@@ -751,7 +751,165 @@
   font-weight: 600;
 }
 
+
+/* ── TRUST / LOGO MARQUEE ────────────────────────── */
+.trustSection {
+  padding: 80px 0 60px;
+}
+
+.trustLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.trustHeading {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 52px;
+}
+
+.marqueeOuter {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marqueeItem {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.12);
+  padding: 0 56px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.marqueeItem:hover { color: rgba(255,255,255,0.5); }
+
+/* ── TESTIMONIALS ──────────────────────────────────── */
+.testimonialHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.testimonialQuoteMark {
+  font-size: 72px;
+  line-height: 1;
+  color: rgba(212,255,0,0.12);
+  font-family: Georgia, serif;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+
+.testimonialTitle {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-top: 10px;
+}
+
+.testimonialGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.testimonialCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  transition: border-color 0.2s ease, transform 0.25s ease;
+}
+
+.testimonialCard:hover {
+  border-color: rgba(255,255,255,0.1);
+  transform: translateY(-3px);
+}
+
+.testimonialCardQuote {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  font-style: italic;
+  flex: 1;
+}
+
+.testimonialCardAuthor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.testimonialAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0a0a0a;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.testimonialName {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.testimonialRole {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
 /* ── CASE STUDIES ────────────────────────────────── */
+
 .caseGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

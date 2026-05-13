@@ -432,39 +432,72 @@ export default function LandingPage() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 5. PROOF */}
-      <section id="proof" className={styles.section} ref={caseRef}>
+      {/* 5b. TRUST / LOGOS */}
+
+      <section id="proof" className={styles.trustSection}>
+        <div className="container" style={{ textAlign: 'center' }}>
+          <div className={styles.trustLabel}>
+            <span>» TRUSTED «</span>
+          </div>
+          <h2 className={styles.trustHeading}>Trusted by businesses building<br />serious digital authority</h2>
+        </div>
+        {/* Infinite marquee */}
+        <div className={styles.marqueeOuter}>
+          <div className={styles.marqueeTrack}>
+            {['VEECLOTHING', 'STRATA.AI', 'SEMRUSH', 'WEBFLOW', 'AHREFS', 'NEXTJS', 'OPENAI', 'VERCEL',
+              'VEECLOTHING', 'STRATA.AI', 'SEMRUSH', 'WEBFLOW', 'AHREFS', 'NEXTJS', 'OPENAI', 'VERCEL'].map((name, i) => (
+              <span key={i} className={styles.marqueeItem}>{name}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.sectionDivider} />
+
+      {/* 5c. TESTIMONIALS */}
+      <section className={styles.section}>
         <div className="container">
-          <motion.div className={styles.sectionHead} initial="hidden" animate={caseInView ? 'visible' : 'hidden'} variants={fadeUp}>
-            <div className={styles.sectionLabel}>
-              <div className={styles.sectionLabelLine} />
-              <span className={styles.sectionLabelText}>Client Results</span>
+          <div className={styles.testimonialHeader}>
+            <span className={styles.testimonialQuoteMark}>““</span>
+            <div>
+              <div className={styles.trustLabel} style={{ justifyContent: 'center' }}>»  TESTIMONIALS  «</div>
+              <h2 className={styles.testimonialTitle}>Don’t take our word for it.<br />Hear it from our clients.</h2>
             </div>
-            <h2 className={`display-xl ${styles.displayTitle}`}>Real Results.</h2>
-            <p className={styles.sectionSubtext}>Numbers, not quotes.</p>
-          </motion.div>
-          <motion.div className={styles.caseGrid} initial="hidden" animate={caseInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
-            {CASE_STUDIES.map((cs, i) => (
-              <div key={cs.industry} className={styles.caseCard}>
-                <div className={styles.caseHeader}>
+            <span className={styles.testimonialQuoteMark} style={{ color: 'rgba(212,255,0,0.15)', alignSelf: 'flex-end' }}>””</span>
+          </div>
+          <div className={styles.testimonialGrid}>
+            {[
+              {
+                quote: 'Strata found content gaps we didn’t even know existed. Within 3 weeks we had 12 new articles indexed, and two of them hit page one for high-intent Lagos queries.',
+                name: 'Chisom Okafor',
+                role: 'Head of Growth at Vee Clothing Co.',
+                initials: 'CO',
+              },
+              {
+                quote: 'The competitor scan alone saved us months of manual research. Strata runs the whole thing automatically and our traffic has been climbing every single week since we launched.',
+                name: 'Kola Adeyemi',
+                role: 'Founder, Abuja Freight Specialists',
+                initials: 'KA',
+              },
+              {
+                quote: 'I was skeptical about AI content but the fact-checking layer is genuinely impressive. Nothing gets published that isn’t accurate. The schema markup alone has driven featured snippet captures.',
+                name: 'Amara Nwosu',
+                role: 'Digital Director, LagosMart',
+                initials: 'AN',
+              },
+            ].map((t) => (
+              <div key={t.name} className={styles.testimonialCard}>
+                <div className={styles.testimonialCardQuote}>“{t.quote}”</div>
+                <div className={styles.testimonialCardAuthor}>
+                  <div className={styles.testimonialAvatar}>{t.initials}</div>
                   <div>
-                    <div className={styles.caseIndustry}>{cs.industry}</div>
-                    <div className={styles.caseTitle}>{cs.title}</div>
+                    <div className={styles.testimonialName}>{t.name}</div>
+                    <div className={styles.testimonialRole}>{t.role}</div>
                   </div>
-                  <div className={styles.caseStatusPill}>DONE</div>
                 </div>
-                <div className={styles.caseMetrics}>
-                  {cs.metrics.map(m => (
-                    <div key={m.label} className={styles.caseMetric}>
-                      <div className={styles.caseMetricValue}>{m.val}</div>
-                      <div className={styles.caseMetricLabel}>{m.label}</div>
-                    </div>
-                  ))}
-                </div>
-                <p className={styles.caseReport} dangerouslySetInnerHTML={{ __html: cs.report }} />
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
