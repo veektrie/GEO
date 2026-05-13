@@ -562,44 +562,124 @@ export default function LandingPage() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 7. FINAL HOOK */}
-      <section className={styles.finalHook} ref={finalRef}>
-        <div className={styles.finalHookGlow} />
-        <div className="container">
-          <motion.div initial="hidden" animate={finalInView ? 'visible' : 'hidden'} variants={fadeUp} style={{ textAlign: 'center' }}>
-            <div className={styles.finalHookTitle}>
+      {/* 7. FINAL CTA */}
+      <section className={styles.ctaSection} ref={finalRef}>
+        <motion.div
+          className={styles.ctaCard}
+          initial="hidden"
+          animate={finalInView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+        >
+          {/* Background glow */}
+          <div className={styles.ctaGlow} />
+
+          {/* Content */}
+          <div className={styles.ctaContent}>
+            <div className={styles.ctaEyebrow}>↗ DEPLOY YOUR ENGINE</div>
+            <h2 className={styles.ctaTitle}>
               Stop Paying Agencies.<br />
-              <span className={styles.finalHookAccent}>Own Your Search Rankings.</span>
+              <span className={styles.ctaTitleAccent}>Own Your Search Rankings.</span>
+            </h2>
+            <p className={styles.ctaSubtext}>
+              Strata runs your entire content operation automatically — scanning competitors,<br />
+              writing verified articles, and publishing directly to your site every month.
+            </p>
+            <div className={styles.ctaActions}>
+              <Link href="/onboarding" className={styles.ctaPrimaryBtn}>
+                Get Started ↗
+              </Link>
+              <Link href="/login" className={styles.ctaSecondaryBtn}>
+                Sign In
+              </Link>
             </div>
-            <Link href="/onboarding" className="btn btn-primary btn-lg">
-              Get Started ↗
-            </Link>
-            <div className={styles.finalIntegrations}>
+            <div className={styles.ctaTags}>
               {['Next.js', 'Webflow', 'WordPress', 'JSON-LD', 'Schema.org'].map(t => (
-                <div key={t} className={styles.integrationTag}>{t}</div>
+                <div key={t} className={styles.ctaTag}>{t}</div>
               ))}
             </div>
-          </motion.div>
-        </div>
+          </div>
+
+          {/* Floating terminal mockup */}
+          <div className={styles.ctaMockup}>
+            <div className={styles.ctaMockupBar}>
+              <span /><span /><span />
+            </div>
+            <div className={styles.ctaMockupBody}>
+              {[
+                { c: 'var(--accent)', t: '$ strata deploy --site veeclothing.co' },
+                { c: '#32D74B', t: '✓ 15 articles queued' },
+                { c: '#32D74B', t: '✓ Schema.org injected' },
+                { c: '#32D74B', t: '✓ Internal links patched' },
+                { c: 'rgba(255,255,255,0.3)', t: '> Publishing to Next.js...' },
+                { c: '#32D74B', t: '✓ LIVE — 200 OK' },
+              ].map((l, i) => (
+                <div key={i} style={{ color: l.c, fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: 2 }}>{l.t}</div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* FOOTER */}
-      <footer className={styles.footer}>
-        <div className={`container ${styles.footerInner}`}>
-          <div className={styles.footerLeft}>
-            <span className={styles.logo}>STR<span className={styles.logoAccent}>A</span>TA</span>
-            <div className={styles.footerLinks}>
-              <a href="#paradigm">Paradigm</a>
-              <a href="#pipeline">Pipeline</a>
-              <a href="#pricing">Pricing</a>
-              <Link href="/login">Sign In</Link>
+      <footer className={styles.newFooter}>
+        <div className={`container ${styles.newFooterInner}`}>
+          {/* Col 1 — Brand */}
+          <div className={styles.newFooterBrand}>
+            <span className={styles.footerLogo}>STR<span className={styles.logoAccent}>A</span>TA</span>
+            <p className={styles.newFooterTagline}>
+              Autonomous content authority for businesses that want to own their search rankings — not rent them.
+            </p>
+            <div className={styles.newFooterSocials}>
+              {['𝕏', 'in', '◎', '▶'].map(s => (
+                <span key={s} className={styles.newFooterSocialIcon}>{s}</span>
+              ))}
             </div>
           </div>
-          <div className={styles.footerRight}>
-            <span className={styles.footerCopy}>© 2026 Strata. AI-powered SEO, automated.</span>
+
+          {/* Col 2 — Quick Links */}
+          <div className={styles.newFooterCol}>
+            <div className={styles.newFooterColTitle}>Quick Links</div>
+            <a href="#paradigm" className={styles.newFooterLink}>Paradigm</a>
+            <a href="#pipeline" className={styles.newFooterLink}>Pipeline</a>
+            <a href="#pricing" className={styles.newFooterLink}>Pricing</a>
+            <Link href="/onboarding" className={styles.newFooterLink}>Get Started</Link>
+          </div>
+
+          {/* Col 3 — Support */}
+          <div className={styles.newFooterCol}>
+            <div className={styles.newFooterColTitle}>Support</div>
+            <a href="#" className={styles.newFooterLink}>Documentation</a>
+            <a href="#" className={styles.newFooterLink}>Terms of Service</a>
+            <a href="#" className={styles.newFooterLink}>Privacy Policy</a>
+            <Link href="/login" className={styles.newFooterLink}>Sign In</Link>
+          </div>
+
+          {/* Col 4 — Contact */}
+          <div className={styles.newFooterCol}>
+            <div className={styles.newFooterColTitle}>Contact Us</div>
+            <div className={styles.newFooterContact}>
+              <span>◎</span>
+              <span>Lagos, Nigeria &amp; Remote</span>
+            </div>
+            <div className={styles.newFooterContact}>
+              <span>✉</span>
+              <span>hello@strata.ai</span>
+            </div>
+            <div className={styles.newFooterContact}>
+              <span>⚡</span>
+              <span>Engine: Always Active</span>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.newFooterBottom}>
+          <div className="container">
+            <span>© 2026 Strata. AI-powered SEO, automated.</span>
+            <span>Built for businesses that move fast.</span>
           </div>
         </div>
       </footer>
+
     </main>
   )
 }
