@@ -91,7 +91,8 @@
 }
 .navItem {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px; /* Slightly larger */
+  font-weight: 600; /* Bolder text */
   color: var(--text-secondary);
   text-decoration: none;
   padding: 10px 12px;
@@ -101,12 +102,10 @@
   align-items: center;
   gap: 12px;
 }
-.navItemIcon { font-size: 14px; opacity: 0.5; }
 .navItem:hover {
   background: var(--bg-elevated);
   color: var(--text-primary);
 }
-.navItem:hover .navItemIcon { opacity: 1; color: var(--accent); }
 
 /* Engine Status */
 .engineStatus {
@@ -160,7 +159,7 @@
 /* ── METRICS ────────────────────────────────────── */
 .metricGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 1px;
   background: var(--border);
   border: 1px solid var(--border);
@@ -445,4 +444,170 @@
   border-radius: 2px;
   padding: 8px 10px;
   margin-top: 10px;
+}
+
+/* ── VAMPIRE GAP PANEL ────────────────────── */
+.gapPanel {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(212,255,0,0.15);
+}
+.gapHeader {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+.gapList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gapItem {
+  background: rgba(212,255,0,0.03);
+  border: 1px solid rgba(212,255,0,0.1);
+  padding: 12px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gapItemText {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+.gapEntity {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ── SYSTEM CONFIG ────────────────────── */
+.configRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.configRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.configLabel {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.configDesc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.clinicalSwitch {
+  display: flex;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.clinicalSwitch button {
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.clinicalSwitch button.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+/* ── PREVIEW DRAWER ────────────────────── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+}
+.drawer {
+  width: 100%;
+  max-width: 600px;
+  background: var(--bg-card);
+  border-left: 1px solid var(--border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+}
+.drawerHeader {
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.drawerTitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+.drawerClose {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+.drawerClose:hover {
+  color: var(--text-primary);
+}
+.drawerBody {
+  padding: 24px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.proseBlock h3 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+.proseBlock p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.schemaBlock pre {
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow-x: auto;
+}
+.drawerFooter {
+  padding: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  background: var(--bg-base);
 }
