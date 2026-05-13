@@ -61,7 +61,8 @@ CREATE TABLE public.published_articles (
     id SERIAL PRIMARY KEY,
     brief_id INTEGER REFERENCES public.content_briefs(id) ON DELETE CASCADE,
     url TEXT NOT NULL,
-    published_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+    published_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    total_revenue NUMERIC DEFAULT 0
 );
 
 -- Row Level Security (RLS) setup

@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, BackgroundTasks
+from fastapi import FastAPI, HTTPException, BackgroundTasks, Request
 from pydantic import BaseModel, HttpUrl
 import sqlite3
 import logging
@@ -210,6 +210,9 @@ def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
                 import markdown
                 html_body = markdown.markdown(clean_markdown)
                 
+                # Inject attribution breadcrumb
+                html_body = router.inject_attribution_breadcrumb(html_body, brief_id)
+                
                 payload = {
                     "id": brief_id,
                     "title": title,
@@ -244,6 +247,50 @@ def run_vampire_pipeline(req: VampireRequest):
     # We call the Celery task asynchronously using .delay()
     tasks.vampire_pipeline.delay(str(req.target_url), req.location)
     return {"status": "accepted", "message": f"Vampire pipeline started against {req.target_url}"}
+
+@app.post("/webhooks/paystack")
+async def paystack_webhook(request: Request):
+    """
+    Revenue Attribution Webhook: Catches Paystack charge.success events
+    and attributes revenue back to the specific Strata asset.
+    """
+    try:
+        payload = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid JSON payload")
+        
+    if payload.get('event') == 'charge.success':
+        data = payload.get('data', {})
+        amount = data.get('amount', 0) / 100  # Convert from Kobo to Naira
+        metadata = data.get('metadata', {})
+        
+        if metadata.get('referrer_engine') == 'strata':
+            article_id = metadata.get('article_id')
+            
+            if article_id and str(article_id) != "direct_entry":
+                conn = get_db_conn()
+                try:
+                    cur = conn.cursor()
+                    if USE_POSTGRES:
+                        # Ensure published_articles table has total_revenue column
+                        cur.execute("UPDATE published_articles SET total_revenue = COALESCE(total_revenue, 0) + %s WHERE id = %s", (amount, article_id))
+                    else:
+                        # Fallback for local SQLite development
+                        # (Requires adding total_revenue to local SQLite schema)
+                        try:
+                            cur.execute("UPDATE published_articles SET total_revenue = COALESCE(total_revenue, 0) + ? WHERE id = ?", (amount, article_id))
+                        except sqlite3.OperationalError:
+                            # Add column if missing during dev
+                            cur.execute("ALTER TABLE published_articles ADD COLUMN total_revenue NUMERIC DEFAULT 0")
+                            cur.execute("UPDATE published_articles SET total_revenue = COALESCE(total_revenue, 0) + ? WHERE id = ?", (amount, article_id))
+                    conn.commit()
+                    logging.info(f"Successfully attributed ₦{amount} to Article #{article_id}")
+                except Exception as e:
+                    logging.error(f"Webhook DB processing error: {e}")
+                finally:
+                    conn.close()
+            
+    return {"status": "success"}
 
 if __name__ == "__main__":
     import uvicorn

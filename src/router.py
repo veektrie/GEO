@@ -46,6 +46,24 @@ def split_aeo_payload(raw_markdown):
 
     return article_body, schema_markup
 
+def inject_attribution_breadcrumb(html_content, article_id):
+    """
+    Appends ?ref_article={article_id} to all links in the HTML body.
+    This creates the tracking breadcrumb for Revenue Attribution.
+    """
+    import re
+    
+    def replacer(match):
+        url = match.group(1)
+        if url.startswith('#') or url.startswith('mailto:') or url.startswith('tel:'):
+            return match.group(0) # Skip anchors and specific protocols
+            
+        separator = '&' if '?' in url else '?'
+        new_url = f"{url}{separator}ref_article={article_id}"
+        return f'href="{new_url}"'
+
+    return re.sub(r'href="(.*?)"', replacer, html_content)
+
 def main():
     parser = argparse.ArgumentParser(description="Phase 4: The Deployment Router")
     parser.add_argument("--db-path", default="graph.db", help="Path for SQLite database")
@@ -105,6 +123,9 @@ def main():
         # We split the raw LLM output into CMS body (HTML) and CMS head (JSON-LD)
         clean_markdown, schema_json = split_aeo_payload(md_content)
         html_body = markdown.markdown(clean_markdown)
+        
+        # Inject attribution breadcrumb for Revenue Attribution tracking
+        html_body = inject_attribution_breadcrumb(html_body, brief_id)
         
         payload = {
             "id": brief_id,
