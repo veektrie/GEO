@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { useState, useEffect, useRef } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import styles from './landing.module.css'
+import SiteNav from '@/components/SiteNav'
+import SiteFooter from '@/components/SiteFooter'
 
 const TERMINAL_SEQUENCE = [
   { text: '$ strata init --target https://example.com', type: 'cmd' },
@@ -273,7 +275,7 @@ export default function LandingPage() {
   const [url, setUrl] = useState('')
   const [termIdx, setTermIdx] = useState(0)
   const [shownLines, setShownLines] = useState<typeof TERMINAL_SEQUENCE>([])
-  const [activeNav, setActiveNav] = useState('paradigm')
+  const [pricingAnnual, setPricingAnnual] = useState(false)
   const heroRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: heroRef })
   const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
@@ -301,23 +303,7 @@ export default function LandingPage() {
   return (
     <main className={styles.main}>
       {/* NAV */}
-      <div className={styles.glassNavWrapper}>
-        <div className={styles.glassNavTop}>
-          <div className={styles.glassNavTopLeft}>
-            <span className={styles.glassLogo}>STR<span className={styles.logoAccent}>A</span>TA</span>
-          </div>
-          <div className={styles.glassNavTopRight}>
-            <Link href="/login" className={styles.glassCtaLink}>Sign In</Link>
-            <Link href="/onboarding" className={styles.glassCtaPrimary}>Initialize Engine</Link>
-          </div>
-        </div>
-        <div className={styles.glassNavBottom}>
-          <a href="#paradigm" onClick={() => setActiveNav('paradigm')} className={`${styles.glassNavItem} ${activeNav === 'paradigm' ? styles.glassNavItemActive : ''}`}>Paradigm</a>
-          <a href="#pipeline" onClick={() => setActiveNav('pipeline')} className={`${styles.glassNavItem} ${activeNav === 'pipeline' ? styles.glassNavItemActive : ''}`}>Pipeline</a>
-          <a href="#proof" onClick={() => setActiveNav('proof')} className={`${styles.glassNavItem} ${activeNav === 'proof' ? styles.glassNavItemActive : ''}`}>Proof</a>
-          <a href="#pricing" onClick={() => setActiveNav('pricing')} className={`${styles.glassNavItem} ${activeNav === 'pricing' ? styles.glassNavItemActive : ''}`}>Pricing</a>
-        </div>
-      </div>
+      <SiteNav />
 
       {/* 1. HERO */}
       <section className={styles.hero} ref={heroRef}>
@@ -511,55 +497,124 @@ export default function LandingPage() {
               <div className={styles.sectionLabelLine} />
               <span className={styles.sectionLabelText}>Pricing</span>
             </div>
-            <h2 className={`display-xl ${styles.displayTitle}`}>Simple Pricing.</h2>
-            <p className={styles.sectionSubtext}>One flat price. No agency markups. No surprises.</p>
+            <h2 className={`display-xl ${styles.displayTitle}`}>Simple, Transparent Pricing.</h2>
+            <p className={styles.sectionSubtext}>No agency markups. No per-article fees. One flat subscription that runs your entire content operation.</p>
           </motion.div>
-          <motion.div className={styles.pricingGrid} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
-            <div className={`${styles.pricingCard} ${styles.operator}`}>
-              <div className={styles.pricingTier}>Starter Plan</div>
-              <div className={styles.pricingAmount}>
-                <span className={styles.pricingNum}>$499</span>
-                <span className={styles.pricingPeriod}>/ month</span>
+
+          {/* Toggle */}
+          <motion.div className={styles.pricingToggleRow} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp} custom={1}>
+            <span className={!pricingAnnual ? styles.pricingToggleActive : styles.pricingToggleLabel}>Monthly</span>
+            <button
+              className={styles.pricingToggleBtn}
+              onClick={() => setPricingAnnual(p => !p)}
+              aria-label="Toggle annual pricing"
+            >
+              <span className={`${styles.pricingToggleKnob} ${pricingAnnual ? styles.pricingToggleKnobOn : ''}`} />
+            </button>
+            <span className={pricingAnnual ? styles.pricingToggleActive : styles.pricingToggleLabel}>Annual</span>
+            {pricingAnnual && <span className={styles.pricingSaveBadge}>30% OFF</span>}
+          </motion.div>
+
+          <motion.div className={styles.pricingGrid4} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
+
+            {/* STARTER */}
+            <div className={styles.pricingCard4}>
+              <div className={styles.pricingCardName}>STARTER</div>
+              <div className={styles.pricingCardCaption}>For businesses just entering the content game</div>
+              <div className={styles.pricingCardPrice}>
+                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$49</span>}
+                <span className={styles.pricingCardAmount}>${pricingAnnual ? '34' : '49'}</span>
+                <span className={styles.pricingCardPer}>/mo</span>
               </div>
-              <p className={styles.pricingSubtext}>Everything you need to rank and stay ranked. Competitor scanning, article writing, and auto-publishing — every month.</p>
-              <div className={styles.pricingDivider} />
-              <div className={styles.pricingLimit}>
-                {PRICING_LIMITS.map(l => (
-                  <div key={l.label} className={styles.pricingLimitRow}>
-                    <span>{l.label}</span>
-                    <span className={styles.pricingLimitVal}>{l.val}</span>
-                  </div>
+              <div className={styles.pricingCardBilling}>
+                {pricingAnnual ? 'Billed $408/yr · Save $180' : 'Billed monthly'}
+              </div>
+              <Link href="/onboarding" className={styles.pricingCardBtnGhost}>Get Started</Link>
+              <div className={styles.pricingCardDivider} />
+              <ul className={styles.pricingCardFeatures}>
+                {['5 verified articles/month', 'Competitor gap scan (3 rivals)', 'Auto-generated JSON-LD schema', 'Deploy to 1 site (Next.js or Webflow)', 'Internal link maintenance', 'Email support'].map(f => (
+                  <li key={f}><span className={styles.pCheck}>✓</span>{f}</li>
                 ))}
-              </div>
-              <ul className={styles.pricingList}>
-                {['Scan unlimited competitors', '15 verified articles per month', 'Auto-generated schema per article', 'Automatic internal link maintenance', 'Publish to Next.js or Webflow'].map(f => (
-                  <li key={f}><span className={styles.pricingCheck}>✓</span>{f}</li>
+                {['Multi-model fact verification', 'Priority publishing queue', 'White-label reports', 'Revenue attribution dashboard'].map(f => (
+                  <li key={f} className={styles.pricingCardFeatureDim}><span className={styles.pCross}>✕</span>{f}</li>
                 ))}
               </ul>
-              <Link href="/onboarding" className="btn btn-primary btn-lg" style={{ width: '100%', justifyContent: 'center' }}>
-                Initialize Engine ↗
-              </Link>
             </div>
-            <div className={styles.pricingCard}>
-              <div className={styles.pricingTier}>Enterprise Plan</div>
-              <div className={styles.pricingAmount}>
-                <span className={styles.pricingNum} style={{ fontSize: 48 }}>Custom</span>
+
+            {/* GROWTH */}
+            <div className={styles.pricingCard4}>
+              <div className={styles.pricingCardName}>GROWTH <span className={styles.pricingOffBadge}>20% OFF</span></div>
+              <div className={styles.pricingCardCaption}>For consistent content-driven lead generation</div>
+              <div className={styles.pricingCardPrice}>
+                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$129</span>}
+                <span className={styles.pricingCardAmount}>${pricingAnnual ? '99' : '129'}</span>
+                <span className={styles.pricingCardPer}>/mo</span>
               </div>
-              <p className={styles.pricingSubtext}>For teams managing multiple sites, custom integrations, and high-volume publishing needs.</p>
-              <div className={styles.pricingDivider} />
-              <ul className={styles.pricingList}>
-                {['Manage multiple websites', 'Connect any CMS platform', 'Dedicated publishing pipeline', 'White-label reports', 'Priority support + Slack channel', 'Custom article volume'].map(f => (
-                  <li key={f}><span className={styles.pricingCheck}>✓</span>{f}</li>
+              <div className={styles.pricingCardBilling}>
+                {pricingAnnual ? 'Billed $1,188/yr · Save $360' : 'Billed monthly'}
+              </div>
+              <Link href="/onboarding" className={styles.pricingCardBtnAccent}>Get Started</Link>
+              <div className={styles.pricingCardDivider} />
+              <ul className={styles.pricingCardFeatures}>
+                {['15 verified articles/month', 'Competitor gap scan (10 rivals)', 'Multi-model fact verification', 'Auto-generated JSON-LD schema', 'Deploy to 2 sites', 'Automatic internal link repair', 'Click-rate optimizer (title rewrites)', 'Priority email support'].map(f => (
+                  <li key={f}><span className={styles.pCheck}>✓</span>{f}</li>
+                ))}
+                {['Revenue attribution dashboard', 'White-label reports'].map(f => (
+                  <li key={f} className={styles.pricingCardFeatureDim}><span className={styles.pCross}>✕</span>{f}</li>
                 ))}
               </ul>
-              <Link href="/contact" className="btn btn-ghost btn-lg" style={{ width: '100%', justifyContent: 'center', marginTop: 'auto' }}>
-                Contact Infrastructure Team
-              </Link>
             </div>
+
+            {/* AUTHORITY — MOST POPULAR */}
+            <div className={`${styles.pricingCard4} ${styles.pricingCard4Popular}`}>
+              <div className={styles.pricingPopularBadge}>✦ MOST POPULAR</div>
+              <div className={styles.pricingCardName}>AUTHORITY <span className={styles.pricingOffBadge}>25% OFF</span></div>
+              <div className={styles.pricingCardCaption}>For businesses building serious search dominance</div>
+              <div className={styles.pricingCardPrice}>
+                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$299</span>}
+                <span className={styles.pricingCardAmount}>${pricingAnnual ? '224' : '299'}</span>
+                <span className={styles.pricingCardPer}>/mo</span>
+              </div>
+              <div className={styles.pricingCardBilling}>
+                {pricingAnnual ? 'Billed $2,688/yr · Save $900' : 'Billed monthly'}
+              </div>
+              <Link href="/onboarding" className={styles.pricingCardBtnPopular}>Get Started</Link>
+              <div className={styles.pricingCardDivider} />
+              <ul className={styles.pricingCardFeatures}>
+                {['40 verified articles/month', 'Unlimited competitor scanning', 'Multi-model fact verification', 'Location-based content variants', 'Auto-generated JSON-LD schema', 'Deploy to 5 sites', 'Automatic internal link repair', 'Click-rate optimizer', 'Revenue attribution dashboard', 'Paystack webhook integration', 'Priority support + onboarding call'].map(f => (
+                  <li key={f}><span className={styles.pCheck}>✓</span>{f}</li>
+                ))}
+                {['White-label reports'].map(f => (
+                  <li key={f} className={styles.pricingCardFeatureDim}><span className={styles.pCross}>✕</span>{f}</li>
+                ))}
+              </ul>
+            </div>
+
+            {/* ENTERPRISE — BEST VALUE */}
+            <div className={`${styles.pricingCard4} ${styles.pricingCard4Enterprise}`}>
+              <div className={styles.pricingEnterpriseBadge}>★ BEST VALUE</div>
+              <div className={styles.pricingCardName}>ENTERPRISE <span className={styles.pricingOffBadge}>30% OFF</span></div>
+              <div className={styles.pricingCardCaption}>For agencies and multi-site operators</div>
+              <div className={styles.pricingCardPrice}>
+                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$699</span>}
+                <span className={styles.pricingCardAmount}>${pricingAnnual ? '489' : '699'}</span>
+                <span className={styles.pricingCardPer}>/mo</span>
+              </div>
+              <div className={styles.pricingCardBilling}>
+                {pricingAnnual ? 'Billed $5,868/yr · Save $2,520' : 'Billed monthly'}
+              </div>
+              <Link href="/contact" className={styles.pricingCardBtnEnterprise}>Contact Team</Link>
+              <div className={styles.pricingCardDivider} />
+              <ul className={styles.pricingCardFeatures}>
+                {['Unlimited verified articles', 'Unlimited competitor scanning', 'Multi-model fact verification', 'Location-based content variants', 'Deploy to unlimited sites', 'White-label reports', 'Revenue attribution dashboard', 'Custom CMS adapter integration', 'Dedicated publishing pipeline', 'Shared workspace (up to 15 seats)', 'Priority Slack channel + SLA'].map(f => (
+                  <li key={f}><span className={styles.pCheck}>✓</span>{f}</li>
+                ))}
+              </ul>
+            </div>
+
           </motion.div>
         </div>
       </section>
-
       <div className={styles.sectionDivider} />
 
       {/* 7. FINAL CTA */}
@@ -621,64 +676,8 @@ export default function LandingPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className={styles.newFooter}>
-        <div className={`container ${styles.newFooterInner}`}>
-          {/* Col 1 — Brand */}
-          <div className={styles.newFooterBrand}>
-            <span className={styles.footerLogo}>STR<span className={styles.logoAccent}>A</span>TA</span>
-            <p className={styles.newFooterTagline}>
-              Autonomous content authority for businesses that want to own their search rankings — not rent them.
-            </p>
-            <div className={styles.newFooterSocials}>
-              {['𝕏', 'in', '◎', '▶'].map(s => (
-                <span key={s} className={styles.newFooterSocialIcon}>{s}</span>
-              ))}
-            </div>
-          </div>
+      <SiteFooter />
 
-          {/* Col 2 — Quick Links */}
-          <div className={styles.newFooterCol}>
-            <div className={styles.newFooterColTitle}>Quick Links</div>
-            <a href="#paradigm" className={styles.newFooterLink}>Paradigm</a>
-            <a href="#pipeline" className={styles.newFooterLink}>Pipeline</a>
-            <a href="#pricing" className={styles.newFooterLink}>Pricing</a>
-            <Link href="/onboarding" className={styles.newFooterLink}>Get Started</Link>
-          </div>
-
-          {/* Col 3 — Support */}
-          <div className={styles.newFooterCol}>
-            <div className={styles.newFooterColTitle}>Support</div>
-            <a href="#" className={styles.newFooterLink}>Documentation</a>
-            <a href="#" className={styles.newFooterLink}>Terms of Service</a>
-            <a href="#" className={styles.newFooterLink}>Privacy Policy</a>
-            <Link href="/login" className={styles.newFooterLink}>Sign In</Link>
-          </div>
-
-          {/* Col 4 — Contact */}
-          <div className={styles.newFooterCol}>
-            <div className={styles.newFooterColTitle}>Contact Us</div>
-            <div className={styles.newFooterContact}>
-              <span>◎</span>
-              <span>Lagos, Nigeria &amp; Remote</span>
-            </div>
-            <div className={styles.newFooterContact}>
-              <span>✉</span>
-              <span>hello@strata.ai</span>
-            </div>
-            <div className={styles.newFooterContact}>
-              <span>⚡</span>
-              <span>Engine: Always Active</span>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.newFooterBottom}>
-          <div className="container">
-            <span>© 2026 Strata. AI-powered SEO, automated.</span>
-            <span>Built for businesses that move fast.</span>
-          </div>
-        </div>
-      </footer>
 
     </main>
   )

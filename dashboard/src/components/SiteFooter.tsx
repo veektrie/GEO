@@ -1,0 +1,75 @@
+import Link from 'next/link'
+import styles from '@/app/landing.module.css'
+
+const SOCIALS = ['𝕏', 'in', '◎', '▶']
+
+export default function SiteFooter() {
+  return (
+    <footer className={styles.newFooter}>
+      <div className={`container ${styles.newFooterInner}`}>
+
+        {/* Col 1 — Brand */}
+        <div className={styles.newFooterBrand}>
+          <Link href="/" className={styles.footerLogo} style={{ textDecoration: 'none' }}>
+            STR<span className={styles.logoAccent}>A</span>TA
+          </Link>
+          <p className={styles.newFooterTagline}>
+            Autonomous content authority for businesses that want to own their search rankings — not rent them.
+          </p>
+          <div className={styles.newFooterSocials}>
+            {SOCIALS.map(s => (
+              <span key={s} className={styles.newFooterSocialIcon}>{s}</span>
+            ))}
+          </div>
+        </div>
+
+        {/* Col 2 — Quick Links */}
+        <div className={styles.newFooterCol}>
+          <div className={styles.newFooterColTitle}>Quick Links</div>
+          <a href="/#paradigm" className={styles.newFooterLink}>Paradigm</a>
+          <a href="/#pipeline" className={styles.newFooterLink}>Pipeline</a>
+          <Link href="/pricing"    className={styles.newFooterLink}>Pricing</Link>
+          <Link href="/onboarding" className={styles.newFooterLink}>Get Started</Link>
+        </div>
+
+        {/* Col 3 — Legal & Support */}
+        <div className={styles.newFooterCol}>
+          <div className={styles.newFooterColTitle}>Legal &amp; Support</div>
+          <Link href="/terms"   className={styles.newFooterLink}>Terms of Service</Link>
+          <Link href="/privacy" className={styles.newFooterLink}>Privacy Policy</Link>
+          <a href="#"           className={styles.newFooterLink}>Documentation</a>
+          <Link href="/login"   className={styles.newFooterLink}>Sign In</Link>
+        </div>
+
+        {/* Col 4 — Contact */}
+        <div className={styles.newFooterCol}>
+          <div className={styles.newFooterColTitle}>Contact Us</div>
+          <div className={styles.newFooterContact}>
+            <span>◎</span>
+            <span>Lagos, Nigeria &amp; Remote</span>
+          </div>
+          <div className={styles.newFooterContact}>
+            <span>✉</span>
+            <a href="mailto:support@strata.so" style={{ color: 'inherit', textDecoration: 'none' }}>
+              support@strata.so
+            </a>
+          </div>
+          <div className={styles.newFooterContact}>
+            <span>✉</span>
+            <a href="mailto:legal@strata.so" style={{ color: 'inherit', textDecoration: 'none' }}>
+              legal@strata.so
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div className={styles.newFooterBottom}>
+        <div className="container">
+          <span>© 2026 Strata. AI-powered SEO, automated.</span>
+          <span>Built for businesses that move fast.</span>
+        </div>
+      </div>
+    </footer>
+  )
+}
