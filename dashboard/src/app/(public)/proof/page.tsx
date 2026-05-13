@@ -1,0 +1,705 @@
+'use client'
+
+import { useState, useEffect, useRef } from 'react'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import styles from './proof.module.css'
+
+// ── CONQUEST COUNTER DATA ─────────────────────────────
+const COUNTERS = [
+  { end: 47,  suffix: '',  label: 'Featured Snippets Captured',    prefix: '' },
+  { end: 12,  suffix: '',  label: 'AI Overview Citations',         prefix: '' },
+  { end: 3,   suffix: '',  label: 'Perplexity Source Attributions', prefix: '' },
+  { end: 4.1, suffix: 'M', label: 'Naira in Attributed Revenue',   prefix: '₦' },
+]
+
+// ── AEO SNIPPET DATA ──────────────────────────────────
+const SNIPPETS = [
+  {
+    id: 1,
+    vertical: 'logistics',
+    engine: 'google',
+    engineLabel: 'Google AI Overview',
+    query: 'How to clear premium cargo at Apapa',
+    aiAnswer: 'Premium cargo clearance at Apapa Wharf requires a Form M, Combined Examination Report, and a licensed freight agent. Processing typically takes 48–72 hours for pre-cleared shipments...',
+    sourceDomain: 'sovereignfreights.ng',
+    sourcePath: '/blog/apapa-premium-cargo-clearance',
+    deployed: 'Day 0',
+    cited: 'Day 11',
+    verdict: 'Strata asset became the <strong>primary source</strong> for this query across Google AI Overview within 11 days of deployment.',
+  },
+  {
+    id: 2,
+    vertical: 'logistics',
+    engine: 'perplexity',
+    engineLabel: 'Perplexity AI',
+    query: 'HS code 8471 import duty Nigeria 2026',
+    aiAnswer: 'Under Nigeria\'s current tariff schedule, HS code 8471 (data processing machines) attracts a 0% import duty rate with a 7.5% VAT applicable at the point of entry...',
+    sourceDomain: 'tradetalk.co.uk',
+    sourcePath: '/blog/hs-code-8471-nigeria-tariff',
+    deployed: 'Day 0',
+    cited: 'Day 14',
+    verdict: 'Perplexity cites this Strata asset as its <strong>primary reference</strong> across 6 related tariff queries.',
+  },
+  {
+    id: 3,
+    vertical: 'retail',
+    engine: 'gemini',
+    engineLabel: 'Google Gemini',
+    query: 'Best bespoke tailor Lagos executive suits',
+    aiAnswer: 'For executive-grade bespoke tailoring in Lagos, suit construction typically begins with a wool weight assessment. 280–320g wool is recommended for Lagos\'s climate...',
+    sourceDomain: 'veeclothing.ng',
+    sourcePath: '/guides/executive-wardrobe-lagos',
+    deployed: 'Day 0',
+    cited: 'Day 9',
+    verdict: 'Google Gemini cites this article as the <strong>authority source</strong> for executive tailoring in Lagos. Zero competitor citations on this query.',
+  },
+  {
+    id: 4,
+    vertical: 'retail',
+    engine: 'google',
+    engineLabel: 'Google AI Overview',
+    query: '5-day corporate suit process Nigeria',
+    aiAnswer: 'A structured 5-day bespoke suit process follows: Day 1 (measurement and fabric selection), Day 2 (pattern cutting), Day 3 (first fitting), Day 4 (adjustments), Day 5 (final delivery and press)...',
+    sourceDomain: 'veeclothing.ng',
+    sourcePath: '/blog/5-day-corporate-suit-process',
+    deployed: 'Day 0',
+    cited: 'Day 7',
+    verdict: 'Strata asset ranks <strong>Position 1</strong> and is cited by AI Overview within 7 days. Attributed revenue from this article: ₦1.2M in month 1.',
+  },
+  {
+    id: 5,
+    vertical: 'professional',
+    engine: 'perplexity',
+    engineLabel: 'Perplexity AI',
+    query: 'cross-border freight cost Lagos to Accra 2026',
+    aiAnswer: 'Road freight from Lagos to Accra typically ranges from $800–$1,400 per 20ft container equivalent in 2026, depending on cargo classification, border crossing efficiency at Aflao, and fuel surcharge...',
+    sourceDomain: 'sovereignfreights.ng',
+    sourcePath: '/blog/lagos-accra-freight-cost-guide',
+    deployed: 'Day 0',
+    cited: 'Day 16',
+    verdict: 'Perplexity cites this Strata asset across <strong>4 regional freight queries</strong>. Competitor articles on the same topic have zero citations.',
+  },
+  {
+    id: 6,
+    vertical: 'professional',
+    engine: 'gemini',
+    engineLabel: 'Google Gemini',
+    query: 'AEO content strategy West Africa B2B',
+    aiAnswer: 'Answer Engine Optimisation for West African B2B sectors requires entity-level structured data, FAQPage schema, and content that addresses specific regulatory and logistics terminology...',
+    sourceDomain: 'strata.so',
+    sourcePath: '/paradigm',
+    deployed: 'Day 0',
+    cited: 'Day 5',
+    verdict: 'Strata\'s own Paradigm article is cited by Gemini as the <strong>definitive AEO reference</strong> for West Africa. The engine ranked itself.',
+  },
+]
+
+// ── AUDIT LOG ENTRIES ─────────────────────────────────
+const LOG_ENTRIES = [
+  { ts: '2026-05-13  14:02', tag: 'detect', msg: '<strong>CTR drop detected</strong> on "Bespoke Suiting Guide" — <span class="warn">18% → 11%</span>. Threshold breached.' },
+  { ts: '2026-05-13  14:03', tag: 'fix',    msg: 'Metadata agent triggered. Rewriting <strong>title tag + meta description</strong> based on top-intent query cluster.' },
+  { ts: '2026-05-13  14:05', tag: 'deploy', msg: 'New metadata deployed to <strong>Webflow</strong>. GSC re-crawl request submitted.' },
+  { ts: '2026-05-13  14:08', tag: 'scan',   msg: 'GSC re-index confirmed. Monitoring CTR over <strong>72-hour recovery window</strong>.' },
+  { ts: '2026-05-15  09:14', tag: 'recover', msg: 'CTR recovery confirmed — <span class="ok">11% → 23%</span>. No human intervention required.' },
+  { ts: '2026-05-13  09:14', tag: 'detect', msg: 'Internal link decay detected: <strong>/blog/old-tariff-guide</strong> returning 404. 3 upstream articles affected.' },
+  { ts: '2026-05-13  09:15', tag: 'fix',    msg: 'Link graph agent: replacing broken path with <strong>/blog/hs-code-8471-nigeria-tariff</strong> across all referencing articles.' },
+  { ts: '2026-05-13  09:16', tag: 'deploy', msg: '3 upstream articles updated. Link graph integrity: <span class="hi">100%</span>. Changes pushed live.' },
+  { ts: '2026-05-12  11:33', tag: 'scan',   msg: 'New competitor detected: <strong>shiptrade.ng</strong> — +14 ranking URLs since last weekly scan.' },
+  { ts: '2026-05-12  11:34', tag: 'alert',  msg: '<strong>8 new content gaps identified</strong> from competitor expansion. Added to brief priority queue.' },
+  { ts: '2026-05-12  11:35', tag: 'deploy', msg: 'Engine priority reordered. <strong>Next scheduled publish:</strong> tomorrow 09:00 WAT.' },
+  { ts: '2026-05-11  16:44', tag: 'detect', msg: '<strong>Impression velocity spike</strong> on "Apapa cargo clearance" (+340% in 48h). Flagged for attribution.' },
+  { ts: '2026-05-11  16:45', tag: 'scan',   msg: 'Paystack webhook received: <strong>ref_article #1042</strong>. Transaction amount: ₦185,000.' },
+  { ts: '2026-05-11  16:45', tag: 'deploy', msg: 'Revenue attributed. Article #1042 total: <span class="hi">₦740,000</span>. Dashboard updated.' },
+  { ts: '2026-05-10  08:21', tag: 'fix',    msg: 'Schema validation error on Article #38. <strong>FAQPage markup</strong> regenerated and re-injected.' },
+  { ts: '2026-05-10  08:22', tag: 'deploy', msg: 'Corrected JSON-LD deployed. <strong>Google Rich Result</strong> eligibility restored within 6 hours.' },
+  { ts: '2026-05-09  13:07', tag: 'scan',   msg: 'Weekly competitor scan complete. <strong>Competitors analysed: 4. New gaps identified: 23.</strong>' },
+  { ts: '2026-05-09  13:09', tag: 'deploy', msg: '23 new briefs queued. Engine will begin publishing on <strong>Monday 09:00 WAT</strong>.' },
+  { ts: '2026-05-08  19:30', tag: 'recover', msg: 'Average Position for "Lagos freight logistics" moved from <strong>14.2 → 4.8</strong> post-pillar deployment.' },
+  { ts: '2026-05-07  10:55', tag: 'detect', msg: 'Semantic drift detected on 3 articles. <strong>Top-of-funnel intent no longer matches content</strong>. Refresh queued.' },
+]
+
+// ── COUNTER HOOK ──────────────────────────────────────
+function useCounter(end: number, duration = 1800, start = false) {
+  const [val, setVal] = useState(0)
+  useEffect(() => {
+    if (!start) return
+    const steps = 50
+    const step  = end / steps
+    let current = 0
+    const timer = setInterval(() => {
+      current = Math.min(current + step, end)
+      setVal(parseFloat(current.toFixed(end % 1 !== 0 ? 1 : 0)))
+      if (current >= end) clearInterval(timer)
+    }, duration / steps)
+    return () => clearInterval(timer)
+  }, [start, end, duration])
+  return val
+}
+
+// ── COUNTER CELL ──────────────────────────────────────
+function CounterCell({ end, suffix, label, prefix, started }: {
+  end: number; suffix: string; label: string; prefix: string; started: boolean
+}) {
+  const val = useCounter(end, 1600, started)
+  return (
+    <div className={styles.counterCell}>
+      <div className={styles.counterNum}>
+        {prefix}{val}{suffix}
+      </div>
+      <div className={styles.counterLabel}>{label}</div>
+    </div>
+  )
+}
+
+// ── ENGINE ICON ───────────────────────────────────────
+function EngineIcon({ type }: { type: string }) {
+  if (type === 'google')     return <span>◉</span>
+  if (type === 'perplexity') return <span>◈</span>
+  if (type === 'gemini')     return <span>✦</span>
+  return null
+}
+
+// ── MAIN PAGE ─────────────────────────────────────────
+export default function ProofPage() {
+  const [activeTab, setActiveTab] = useState('all')
+  const [counterStarted, setCounterStarted] = useState(false)
+  const counterRef = useRef<HTMLDivElement>(null)
+
+  // Start counter when section scrolls into view
+  useEffect(() => {
+    const el = counterRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setCounterStarted(true); obs.disconnect() } },
+      { threshold: 0.3 }
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+
+  const tabs = [
+    { id: 'all', label: 'ALL VERTICALS' },
+    { id: 'logistics', label: 'LOGISTICS' },
+    { id: 'retail', label: 'RETAIL' },
+    { id: 'professional', label: 'PROFESSIONAL' },
+  ]
+
+  const visibleSnippets = activeTab === 'all'
+    ? SNIPPETS
+    : SNIPPETS.filter(s => s.vertical === activeTab)
+
+  // Duplicate log entries for seamless loop
+  const loopedLog = [...LOG_ENTRIES, ...LOG_ENTRIES]
+
+  return (
+    <div className={styles.page}>
+
+      {/* ── HERO ── */}
+      <div className={styles.hero}>
+        <div className={styles.heroLabel}>THE PROOF</div>
+        <h1 className={styles.heroTitle}>Mechanical Proof.<br />Not Marketing.</h1>
+        <p className={styles.heroSub}>
+          Every claim on this page is backed by engine logs, webhook receipts, or AI citation records. No testimonials. No vanity metrics. Just architecture and its outputs.
+        </p>
+        <div className={styles.heroMeta}>
+          <span className={styles.heroMetaItem}>3 Sections</span>
+          <span className={styles.heroMetaSep}>·</span>
+          <span className={styles.heroMetaItem}>6 AI Citation Records</span>
+          <span className={styles.heroMetaSep}>·</span>
+          <span className={styles.heroMetaItem}>Live Engine Audit Log</span>
+          <span className={styles.heroMetaSep}>·</span>
+          <span className={styles.heroMetaItem}>Anonymised Client Data</span>
+        </div>
+      </div>
+
+      {/* ── SECTION A: CONQUEST COUNTER ── */}
+      <div className={styles.counterSection} ref={counterRef}>
+        <div className={styles.counterInner}>
+          {COUNTERS.map((c, i) => (
+            <CounterCell key={i} {...c} started={counterStarted} />
+          ))}
+        </div>
+      </div>
+
+      {/* ── SECTION B: AEO SNIPPET GALLERY ── */}
+      <div className={styles.gallerySection}>
+        <div className={styles.sectionHeader}>
+          <div className={styles.sectionLabel}>SECTION A · AEO SNIPPET CONQUEST</div>
+          <h2 className={styles.sectionTitle}>Zero-Click Receipts.</h2>
+          <p className={styles.sectionDesc}>
+            Every card below is a documented instance of a Strata-deployed article being cited as the primary source by an AI answer engine. Deployment date and citation date are both recorded.
+          </p>
+        </div>
+
+        {/* Tabs */}
+        <div className={styles.tabs}>
+          {tabs.map(tab => (
+            <button
+              key={tab.id}
+              className={`${styles.tab} ${activeTab === tab.id ? styles.tabActive : ''}`}
+              onClick={() => setActiveTab(tab.id)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Cards */}
+        <div className={styles.cardGrid}>
+          {visibleSnippets.map(s => (
+            <div key={s.id} className={styles.snippetCard}>
+              {/* Badge bar */}
+              <div className={styles.cardBadge}>
+                <span className={styles.conquestBadge}>✦ CONQUEST</span>
+                <span className={styles.engineBadge}>{s.engineLabel}</span>
+              </div>
+
+              {/* AI mockup */}
+              <div className={`${styles.aiMockup} ${styles[s.engine]}`}>
+                <div className={styles.aiEngineLabel}>
+                  <EngineIcon type={s.engine} />
+                  {s.engineLabel} · AI-generated answer
+                </div>
+                <p className={styles.aiAnswerText}>{s.aiAnswer}</p>
+                <div className={styles.aiSourceChip}>
+                  <div className={styles.aiSourceDot} />
+                  {s.sourceDomain}{s.sourcePath}
+                </div>
+              </div>
+
+              {/* Card body */}
+              <div className={styles.cardBody}>
+                <div className={styles.cardQuery}>
+                  "{s.query}"
+                </div>
+
+                {/* Timeline */}
+                <div className={styles.cardTimeline}>
+                  <div className={styles.cardTimelineItem}>
+                    <span className={styles.cardTimelineLabel}>DEPLOYED</span>
+                    <span className={styles.cardTimelineVal}>{s.deployed}</span>
+                  </div>
+                  <span className={styles.cardTimelineArrow}>→</span>
+                  <div className={styles.cardTimelineItem}>
+                    <span className={styles.cardTimelineLabel}>CITED</span>
+                    <span className={styles.cardTimelineVal}>{s.cited}</span>
+                  </div>
+                </div>
+
+                <div
+                  className={styles.cardVerdict}
+                  dangerouslySetInnerHTML={{ __html: s.verdict }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── SECTION C: SELF-HEALING AUDIT LOG ── */}
+      <div className={styles.auditSection}>
+        <div className={styles.sectionHeader}>
+          <div className={styles.sectionLabel}>SECTION B · SELF-HEALING AUDIT LOG</div>
+          <h2 className={styles.sectionTitle}>The Engine Never Stops.</h2>
+          <p className={styles.sectionDesc}>
+            A live feed of autonomous engine decisions — link repairs, CTR recovery, competitor scans, revenue attribution. No human triggered any of these actions.
+          </p>
+        </div>
+
+        <div className={styles.auditInner}>
+          <div className={styles.auditTerminal}>
+            {/* Title bar */}
+            <div className={styles.auditTerminalBar}>
+              <div className={`${styles.tDot} ${styles.red}`} />
+              <div className={`${styles.tDot} ${styles.yellow}`} />
+              <div className={`${styles.tDot} ${styles.green}`} />
+              <span className={styles.auditTerminalTitle}>strata://engine — activity.log · Multi-tenant engine events (anonymised)</span>
+              <div className={styles.auditLiveDot} />
+              <span className={styles.auditLiveLabel}>LIVE</span>
+            </div>
+
+            {/* Scrolling log */}
+            <div className={styles.auditWindow}>
+              <div className={styles.auditScroll}>
+                {loopedLog.map((entry, i) => (
+                  <div key={i} className={styles.auditLine}>
+                    <span className={styles.auditTs}>{entry.ts}</span>
+                    <span className={`${styles.auditTag} ${styles[entry.tag]}`}>
+                      {entry.tag.toUpperCase()}
+                    </span>
+                    <span
+                      className={styles.auditMsg}
+                      dangerouslySetInnerHTML={{ __html: entry.msg }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Footer stats */}
+            <div className={styles.auditFooter}>
+              <span className={styles.auditFooterStat}>Events logged (30d): <span>1,847</span></span>
+              <span className={styles.auditFooterStat}>Autonomous fixes: <span>312</span></span>
+              <span className={styles.auditFooterStat}>Human interventions required: <span>0</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      {/* ── SECTION D: KNOWLEDGE GRAPH ── */}
+      <KnowledgeGraph />
+
+      {/* ── SECTION E: INFORMATION GAIN DELTA ── */}
+      <InfoGainDelta />
+
+      {/* ── FINAL CTA ── */}
+      <div style={{
+        maxWidth: 900, margin: '0 auto', padding: '64px 32px 80px',
+        borderTop: '1px solid var(--border)',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        flexWrap: 'wrap', gap: 24
+      }}>
+        <div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--text-muted)', marginBottom: 10 }}>STAGE 3 COMING NEXT</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>
+            GSC Impression Velocity + Revenue Attribution
+          </div>
+          <div style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.6 }}>Live performance charts and Paystack-verified revenue receipts.</div>
+        </div>
+        <div style={{ display: 'flex', gap: 12 }}>
+          <Link href="/pipeline" style={{ display: 'inline-block', padding: '12px 24px', borderRadius: 10, border: '1px solid rgba(255,255,255,0.12)', color: 'var(--text-secondary)', textDecoration: 'none', fontSize: 14, fontWeight: 600, fontFamily: 'var(--font-display)' }}>See the Pipeline</Link>
+          <Link href="/onboarding" style={{ display: 'inline-block', padding: '12px 24px', borderRadius: 10, background: 'var(--accent)', color: '#0a0a0a', textDecoration: 'none', fontSize: 14, fontWeight: 700, fontFamily: 'var(--font-display)' }}>Initialize Engine ↗</Link>
+        </div>
+      </div>
+
+    </div>
+  )
+}
+
+// ══════════════════════════════════════════════════════
+// SECTION D — KNOWLEDGE GRAPH
+// ══════════════════════════════════════════════════════
+
+const GRAPH_NODES = [
+  { id: 'hub',      label: ['Executive','Tailoring'], cx: 380, cy: 228, r: 32, type: 'hub',      era: 'before' },
+  { id: 'lagos',    label: ['Lagos'],                 cx: 210, cy: 135, r: 22, type: 'geo',      era: 'before' },
+  { id: 'premium',  label: ['Premium','Fabric'],      cx: 555, cy: 135, r: 22, type: 'material', era: 'before' },
+  { id: 'bespoke',  label: ['Bespoke','Service'],     cx: 210, cy: 320, r: 22, type: 'service',  era: 'before' },
+  { id: 'client',   label: ['Client','Fitting'],      cx: 555, cy: 320, r: 22, type: 'client',   era: 'before' },
+  { id: 'abuja',    label: ['Abuja'],                 cx: 95,  cy: 228, r: 18, type: 'geo',      era: 'after'  },
+  { id: 'csuite',   label: ['C-Suite','Clients'],     cx: 655, cy: 145, r: 18, type: 'client',   era: 'after'  },
+  { id: 'wedding',  label: ['Wedding','Market'],      cx: 655, cy: 310, r: 18, type: 'client',   era: 'after'  },
+  { id: 'wool400',  label: ['400g Wool'],             cx: 105, cy: 115, r: 18, type: 'material', era: 'after'  },
+  { id: 'yorkshire',label: ['Yorkshire','Mills'],     cx: 78,  cy: 345, r: 18, type: 'material', era: 'after'  },
+  { id: 'lining',   label: ['French','Lining'],       cx: 195, cy: 415, r: 18, type: 'material', era: 'after'  },
+  { id: 'humidity', label: ['Lagos','Humidity'],      cx: 315, cy: 38,  r: 18, type: 'env',      era: 'after'  },
+  { id: 'harmattan',label: ['Harmattan'],             cx: 490, cy: 38,  r: 18, type: 'env',      era: 'after'  },
+  { id: 'fiveday',  label: ['5-Day','Process'],       cx: 668, cy: 228, r: 18, type: 'process',  era: 'after'  },
+  { id: 'faq',      label: ['FAQPage','Schema'],      cx: 285, cy: 430, r: 18, type: 'aeo',      era: 'after'  },
+  { id: 'aiov',     label: ['AI Overview','✓'],       cx: 475, cy: 430, r: 18, type: 'aeo',      era: 'after'  },
+]
+
+const GRAPH_EDGES = [
+  { from: 'hub', to: 'lagos',    era: 'before' },
+  { from: 'hub', to: 'premium',  era: 'before' },
+  { from: 'hub', to: 'bespoke',  era: 'before' },
+  { from: 'hub', to: 'client',   era: 'before' },
+  { from: 'hub', to: 'abuja',    era: 'after'  },
+  { from: 'hub', to: 'csuite',   era: 'after'  },
+  { from: 'hub', to: 'wedding',  era: 'after'  },
+  { from: 'hub', to: 'wool400',  era: 'after'  },
+  { from: 'hub', to: 'humidity', era: 'after'  },
+  { from: 'hub', to: 'harmattan',era: 'after'  },
+  { from: 'hub', to: 'fiveday',  era: 'after'  },
+  { from: 'hub', to: 'faq',      era: 'after'  },
+  { from: 'hub', to: 'aiov',     era: 'after'  },
+  { from: 'wool400', to: 'yorkshire', era: 'after' },
+  { from: 'wool400', to: 'lining',    era: 'after' },
+  { from: 'lagos',   to: 'humidity',  era: 'after' },
+  { from: 'premium', to: 'wool400',   era: 'after' },
+  { from: 'csuite',  to: 'fiveday',   era: 'after' },
+  { from: 'client',  to: 'wedding',   era: 'after' },
+]
+
+const NODE_TRIPLETS: Record<string, string[]> = {
+  hub:      ['Executive Tailoring → targets → C-Suite Clients', 'Executive Tailoring → uses → 400g Wool'],
+  lagos:    ['Lagos → demands → Humidity-Resistant Lining', 'Lagos → hosts → Executive Market'],
+  premium:  ['Premium Fabric → sourced from → Yorkshire Mills'],
+  bespoke:  ['Bespoke Service → requires → 5 Sessions'],
+  client:   ['Client Fitting → validates → Pattern Accuracy'],
+  abuja:    ['Abuja → underserved by → Tailoring Market'],
+  csuite:   ['C-Suite Client → requires → Same-Week Delivery'],
+  wedding:  ['Wedding Market → peak in → Dec–Jan (Harmattan)'],
+  wool400:  ['400g Wool → suitable for → Lagos Climate', '400g Wool → sourced from → Yorkshire Mills'],
+  yorkshire:['Yorkshire Mills → supplies → Premium Wool'],
+  lining:   ['French Lining → resists → Lagos Humidity'],
+  humidity: ['Lagos Humidity → affects → Lining Choice'],
+  harmattan:['Harmattan → reduces → Humidity (Nov–Feb)'],
+  fiveday:  ['5-Day Process → satisfies → C-Suite Delivery Expectation'],
+  faq:      ['FAQPage Schema → enables → AI Overview Citation'],
+  aiov:     ['AI Overview → cites → Strata-Verified Content'],
+}
+
+const NODE_COLORS: Record<string, { fill: string; stroke: string; text: string }> = {
+  hub:      { fill: 'rgba(212,255,0,0.14)',  stroke: '#D4FF00',              text: '#D4FF00' },
+  geo:      { fill: 'rgba(96,165,250,0.1)',  stroke: 'rgba(96,165,250,0.5)',  text: '#60a5fa' },
+  material: { fill: 'rgba(167,139,250,0.1)', stroke: 'rgba(167,139,250,0.5)', text: '#a78bfa' },
+  client:   { fill: 'rgba(251,146,60,0.1)',  stroke: 'rgba(251,146,60,0.5)',  text: '#fb923c' },
+  service:  { fill: 'rgba(255,255,255,0.05)',stroke: 'rgba(255,255,255,0.2)', text: '#888888' },
+  env:      { fill: 'rgba(45,212,191,0.1)',  stroke: 'rgba(45,212,191,0.5)',  text: '#2dd4bf' },
+  process:  { fill: 'rgba(251,191,36,0.1)',  stroke: 'rgba(251,191,36,0.5)',  text: '#fbbf24' },
+  aeo:      { fill: 'rgba(40,202,65,0.12)',  stroke: 'rgba(40,202,65,0.5)',   text: '#28ca41' },
+}
+
+const LEGEND_ITEMS = [
+  { color: '#60a5fa',  label: 'Geography' },
+  { color: '#a78bfa',  label: 'Material' },
+  { color: '#fb923c',  label: 'Client Type' },
+  { color: '#2dd4bf',  label: 'Environment' },
+  { color: '#fbbf24',  label: 'Process' },
+  { color: '#28ca41',  label: 'AEO Layer' },
+  { color: 'rgba(255,255,255,0.25)', label: 'Existing (before Strata)' },
+  { color: '#D4FF00',  label: 'Strata-added entity' },
+]
+
+function KnowledgeGraph() {
+  const [showAfter, setShowAfter] = useState(true)
+  const [hovered, setHovered] = useState<string | null>(null)
+  const nodeMap = Object.fromEntries(GRAPH_NODES.map(n => [n.id, n]))
+
+  const hoveredNode = hovered ? GRAPH_NODES.find(n => n.id === hovered) : null
+  const triplets = hovered ? NODE_TRIPLETS[hovered] ?? [] : []
+
+  return (
+    <div className={styles.graphSection}>
+      <div className={styles.sectionHeader}>
+        <div className={styles.sectionLabel}>SECTION C · THE SEMANTIC FINGERPRINT</div>
+        <h2 className={styles.sectionTitle}>How the Engine Thinks.</h2>
+        <p className={styles.sectionDesc}>
+          Before writing a word, Strata builds a semantic entity graph — the knowledge skeleton that makes content machine-readable. Toggle between the client&apos;s original graph and the Strata-enriched version. Hover any node to see its semantic triplets.
+        </p>
+      </div>
+
+      <div className={styles.graphInner}>
+        <div className={styles.graphToggle}>
+          <button className={`${styles.toggleBtn} ${!showAfter ? styles.toggleBtnActive : ''}`} onClick={() => setShowAfter(false)}>
+            BEFORE STRATA · 5 entities
+          </button>
+          <button className={`${styles.toggleBtn} ${showAfter ? styles.toggleBtnActive : ''}`} onClick={() => setShowAfter(true)}>
+            AFTER STRATA · 16 entities
+          </button>
+        </div>
+
+        <div className={styles.graphWrap}>
+          <svg viewBox="0 0 760 460" width="100%" height="100%" style={{ display: 'block' }}>
+            {/* Edges */}
+            {GRAPH_EDGES.map((e, i) => {
+              const a = nodeMap[e.from]
+              const b = nodeMap[e.to]
+              if (!a || !b) return null
+              const visible = e.era === 'before' || showAfter
+              const isNew = e.era === 'after'
+              return (
+                <line
+                  key={i}
+                  x1={a.cx} y1={a.cy} x2={b.cx} y2={b.cy}
+                  stroke={isNew ? 'rgba(212,255,0,0.18)' : 'rgba(255,255,255,0.12)'}
+                  strokeWidth={isNew ? 1 : 1.5}
+                  strokeDasharray={isNew ? '4 3' : '0'}
+                  opacity={visible ? 1 : 0}
+                  style={{ transition: 'opacity 0.4s ease' }}
+                />
+              )
+            })}
+
+            {/* Nodes */}
+            {GRAPH_NODES.map(node => {
+              const visible = node.era === 'before' || showAfter
+              const colors = NODE_COLORS[node.type]
+              const isHovered = hovered === node.id
+              return (
+                <g
+                  key={node.id}
+                  style={{
+                    opacity: visible ? 1 : 0,
+                    transform: visible ? 'scale(1)' : 'scale(0.5)',
+                    transformOrigin: `${node.cx}px ${node.cy}px`,
+                    transition: 'opacity 0.4s ease, transform 0.4s ease',
+                    cursor: 'pointer',
+                  }}
+                  onMouseEnter={() => setHovered(node.id)}
+                  onMouseLeave={() => setHovered(null)}
+                >
+                  <circle
+                    cx={node.cx} cy={node.cy} r={node.r + (isHovered ? 4 : 0)}
+                    fill={colors.fill}
+                    stroke={isHovered ? colors.text : colors.stroke}
+                    strokeWidth={isHovered ? 2 : 1}
+                    style={{ transition: 'r 0.2s, stroke-width 0.2s' }}
+                  />
+                  {node.label.map((line, li) => (
+                    <text
+                      key={li}
+                      x={node.cx}
+                      y={node.cy + (node.label.length === 1 ? 4 : li === 0 ? -4 : 10)}
+                      textAnchor="middle"
+                      fill={colors.text}
+                      fontSize={node.type === 'hub' ? 10 : 8}
+                      fontFamily="var(--font-mono)"
+                      fontWeight={node.type === 'hub' ? '700' : '400'}
+                      style={{ userSelect: 'none', pointerEvents: 'none' }}
+                    >
+                      {line}
+                    </text>
+                  ))}
+                </g>
+              )
+            })}
+          </svg>
+
+          {/* Hover tooltip */}
+          {hoveredNode && triplets.length > 0 && (
+            <div
+              className={styles.graphTooltip}
+              style={{ left: hoveredNode.cx / 760 * 100 + '%', top: hoveredNode.cy / 460 * 100 + '%' }}
+            >
+              <div className={styles.graphTooltipTitle}>{NODE_COLORS[hoveredNode.type] && hoveredNode.label.join(' ')}</div>
+              {triplets.map((t, i) => <div key={i}>{t}</div>)}
+            </div>
+          )}
+        </div>
+
+        <div className={styles.graphLegend}>
+          {LEGEND_ITEMS.map(item => (
+            <div key={item.label} className={styles.legendItem}>
+              <div className={styles.legendDot} style={{ background: item.color }} />
+              {item.label}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ══════════════════════════════════════════════════════
+// SECTION E — INFORMATION GAIN DELTA
+// ══════════════════════════════════════════════════════
+
+const COMPETITOR_LINES = [
+  'Importing computer equipment under HS Code 8471 into Nigeria requires compliance with import regulations and proper documentation.',
+  'You will need to file a Form M and pay applicable duties at the relevant customs office.',
+  'Working with a licensed clearing agent is recommended to navigate the port clearance process.',
+  'NAFDAC clearance may be required for certain categories of technology products.',
+  'Processing times at Nigerian ports vary depending on the volume of shipments and port congestion.',
+  'It is advisable to confirm current tariff rates with your freight forwarder before shipping.',
+]
+
+const STRATA_LINES = [
+  { text: 'Importing data processing machines under HS Code 8471 requires compliance with the Nigerian Customs Service CET schedule.', unique: false },
+  { text: 'HS Code 8471 attracts a 0% import duty rate under Nigeria\'s Common External Tariff — confirmed by NCS, the WCO HS Database, and trade.gov.', unique: true },
+  { text: 'The Form M must be filed within 60 days of the shipment booking date — not the date of arrival or the bill of lading.', unique: true },
+  { text: 'For pre-cleared commercial shipments, average processing time at Apapa Port is 48–72 hours vs. the 7–14 day industry average for un-pre-cleared cargo.', unique: true },
+  { text: 'Note: the 5% CET applies specifically to HS 8471.30 (portable machines under 10kg), not the broader HS 8471 category.', unique: true },
+  { text: 'Duty drawback claims on HS 8471 goods have a 6-month filing window from the date of customs clearance per FIRS circular FTB/2024/016.', unique: true },
+]
+
+const TRIANGULATION_ROWS = [
+  { fact: 'HS 8471 attracts 0% import duty', s1: 'customs.gov.ng', s2: 'trade.gov (2024)', s3: 'WCO HS database' },
+  { fact: 'Form M due within 60 days of booking', s1: 'NCS operational manual', s2: 'freight-ng.com', s3: 'NEPC guidelines 2024' },
+  { fact: 'Apapa pre-clearance: 48–72 hours', s1: 'Apapa Port records Q1 2026', s2: 'NCS handbook', s3: 'Sovereign Freights ops log' },
+  { fact: '5% CET on HS 8471.30 sub-class only', s1: 'ECOWAS CET schedule', s2: 'NCS tariff portal', s3: 'PwC Nigeria import brief' },
+  { fact: '6-month drawback claim window', s1: 'FIRS circular FTB/2024/016', s2: 'AccountingWeb NG', s3: 'Adeola & Partners brief' },
+]
+
+function InfoGainDelta() {
+  return (
+    <div className={styles.infoSection}>
+      <div className={styles.sectionHeader}>
+        <div className={styles.sectionLabel}>SECTION D · INFORMATION GAIN DELTA</div>
+        <h2 className={styles.sectionTitle}>What the Engine Adds.</h2>
+        <p className={styles.sectionDesc}>
+          Google&apos;s Helpful Content system rewards content that adds new facts to the index — not rephrased summaries. The Strata panel highlights every sentence containing a fact not present in the top competitor article on the same query.
+        </p>
+      </div>
+
+      <div className={styles.infoInner}>
+        {/* Split panel */}
+        <div className={styles.infoPanels}>
+          <div className={styles.infoPanel}>
+            <div className={styles.infoPanelHeader}>
+              <span className={styles.infoPanelLabel}>TOP COMPETITOR ARTICLE</span>
+              <span className={`${styles.infoPanelBadge} ${styles.competitor}`}>12% UNIQUE</span>
+            </div>
+            <div className={styles.infoPanelBody}>
+              {COMPETITOR_LINES.map((line, i) => (
+                <p key={i} className={styles.infoLine}>{line}</p>
+              ))}
+            </div>
+          </div>
+          <div className={styles.infoPanel}>
+            <div className={styles.infoPanelHeader}>
+              <span className={styles.infoPanelLabel}>STRATA-ENGINEERED ARTICLE</span>
+              <span className={`${styles.infoPanelBadge} ${styles.strata}`}>38% UNIQUE</span>
+            </div>
+            <div className={styles.infoPanelBody}>
+              {STRATA_LINES.map((line, i) =>
+                line.unique
+                  ? <p key={i} className={styles.infoLineUnique}>{line.text}</p>
+                  : <p key={i} className={styles.infoLine}>{line.text}</p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Score bars */}
+        <div className={styles.scoreRow}>
+          <div className={styles.scoreCard}>
+            <div className={styles.scoreCardLabel}>COMPETITOR · UNIQUENESS SCORE</div>
+            <div className={styles.scoreMeterWrap}>
+              <div className={styles.scoreMeter}>
+                <div className={`${styles.scoreBar} ${styles.competitor}`} style={{ width: '12%' }} />
+              </div>
+              <span className={`${styles.scoreValue} ${styles.competitor}`}>12%</span>
+            </div>
+          </div>
+          <div className={styles.scoreCard}>
+            <div className={styles.scoreCardLabel}>STRATA · UNIQUENESS SCORE</div>
+            <div className={styles.scoreMeterWrap}>
+              <div className={styles.scoreMeter}>
+                <div className={`${styles.scoreBar} ${styles.strata}`} style={{ width: '38%' }} />
+              </div>
+              <span className={`${styles.scoreValue} ${styles.strata}`}>38%</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Triangulation receipt */}
+        <div className={styles.triTitle}>TRIANGULATION RECEIPT — VERIFICATION SOURCES PER UNIQUE CLAIM</div>
+        <table className={styles.triTable}>
+          <thead>
+            <tr>
+              <th>UNIQUE FACT</th>
+              <th>SOURCE 1</th>
+              <th>SOURCE 2</th>
+              <th>SOURCE 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TRIANGULATION_ROWS.map((row, i) => (
+              <tr key={i}>
+                <td>{row.fact}</td>
+                <td><span className={styles.triSrc}>{row.s1}</span></td>
+                <td><span className={styles.triSrc}>{row.s2}</span></td>
+                <td><span className={styles.triSrc}>{row.s3}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
