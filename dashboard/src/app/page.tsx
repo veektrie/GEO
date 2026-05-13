@@ -183,6 +183,7 @@ export default function LandingPage() {
   const [url, setUrl] = useState('')
   const [termIdx, setTermIdx] = useState(0)
   const [shownLines, setShownLines] = useState<typeof TERMINAL_SEQUENCE>([])
+  const [activeNav, setActiveNav] = useState('paradigm')
   const heroRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: heroRef })
   const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
@@ -210,25 +211,23 @@ export default function LandingPage() {
   return (
     <main className={styles.main}>
       {/* NAV */}
-      <nav className={styles.nav}>
-        <div className={`container ${styles.navInner}`}>
-          <span className={styles.logo}>STR<span className={styles.logoAccent}>A</span>TA</span>
-          <div className={styles.navLinks}>
-            <a href="#paradigm">Paradigm</a>
-            <a href="#pipeline">Pipeline</a>
-            <a href="#proof">Proof</a>
-            <a href="#pricing">Pricing</a>
+      <div className={styles.glassNavWrapper}>
+        <div className={styles.glassNavTop}>
+          <div className={styles.glassNavTopLeft}>
+            <span className={styles.glassLogo}>STR<span className={styles.logoAccent}>A</span>TA</span>
           </div>
-          <div className={styles.navCtas}>
-            <div className={styles.navStatus}>
-              <span className={styles.statusDot} />
-              ENGINE ACTIVE
-            </div>
-            <Link href="/login" className={`btn btn-ghost btn-sm ${styles.navSignIn}`}>Sign In</Link>
-            <Link href="/onboarding" className="btn btn-primary btn-sm">Initialize Engine</Link>
+          <div className={styles.glassNavTopRight}>
+            <Link href="/login" className={styles.glassCtaLink}>Sign In</Link>
+            <Link href="/onboarding" className={styles.glassCtaPrimary}>Initialize Engine</Link>
           </div>
         </div>
-      </nav>
+        <div className={styles.glassNavBottom}>
+          <a href="#paradigm" onClick={() => setActiveNav('paradigm')} className={`${styles.glassNavItem} ${activeNav === 'paradigm' ? styles.glassNavItemActive : ''}`}>Paradigm</a>
+          <a href="#pipeline" onClick={() => setActiveNav('pipeline')} className={`${styles.glassNavItem} ${activeNav === 'pipeline' ? styles.glassNavItemActive : ''}`}>Pipeline</a>
+          <a href="#proof" onClick={() => setActiveNav('proof')} className={`${styles.glassNavItem} ${activeNav === 'proof' ? styles.glassNavItemActive : ''}`}>Proof</a>
+          <a href="#pricing" onClick={() => setActiveNav('pricing')} className={`${styles.glassNavItem} ${activeNav === 'pricing' ? styles.glassNavItemActive : ''}`}>Pricing</a>
+        </div>
+      </div>
 
       {/* 1. HERO */}
       <section className={styles.hero} ref={heroRef}>

@@ -5,7 +5,7 @@ import { useDashboard } from './DashboardContext'
 import { runVampire } from '@/lib/api'
 import styles from './dashboard.module.css'
 
-const METRICS = [
+const DEFAULT_METRICS = [
   { label: 'CONTENT COVERAGE', value: '68%', delta: '+12.4%', positive: true, subLabel: 'Mapped entity clusters' },
   { label: 'TOPIC DEPTH', value: '14', delta: '+3.0', positive: true, subLabel: 'Avg. H2s per asset' },
   { label: 'INTERNAL LINKS', value: '82', delta: '+9.1%', positive: true, subLabel: 'Graph connectivity' },
@@ -16,7 +16,7 @@ const METRICS = [
 type GapFinding = { id: number; entity: string; description: string }
 
 export default function OverviewPage() {
-  const { logs, addLog } = useDashboard()
+  const { logs, addLog, realMetrics } = useDashboard()
   const [vampireUrl, setVampireUrl] = useState('')
   const [location, setLocation] = useState('Lagos')
   const [vampireLoading, setVampireLoading] = useState(false)
@@ -46,11 +46,19 @@ export default function OverviewPage() {
     setVampireLoading(false)
   }
 
+  const displayMetrics = realMetrics ? [
+    { label: 'CONTENT COVERAGE', value: realMetrics.coverage, delta: '+12.4%', positive: true, subLabel: 'Mapped entity clusters' },
+    { label: 'TOPIC DEPTH', value: realMetrics.depth, delta: '+3.0', positive: true, subLabel: 'Avg. H2s per asset' },
+    { label: 'INTERNAL LINKS', value: realMetrics.links, delta: '+9.1%', positive: true, subLabel: 'Graph connectivity' },
+    { label: 'INTENT CONVERSIONS', value: realMetrics.conversions.toString(), delta: '+2', positive: true, subLabel: 'Consultation bookings attributed to AEO assets' },
+    { label: 'REVENUE ATTRIBUTED', value: `₦${(realMetrics.revenue / 1000).toFixed(1)}K`, delta: '+₦120K', positive: true, subLabel: 'Verified via Paystack webhook' },
+  ] : DEFAULT_METRICS
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
       {/* Metrics */}
       <div className={styles.metricGrid}>
-        {METRICS.map(m => (
+        {displayMetrics.map(m => (
           <div key={m.label} className={styles.metricCard} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div className={styles.metricTop}>
