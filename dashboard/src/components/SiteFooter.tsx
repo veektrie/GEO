@@ -26,8 +26,8 @@ export default function SiteFooter() {
         {/* Col 2 — Quick Links */}
         <div className={styles.newFooterCol}>
           <div className={styles.newFooterColTitle}>Quick Links</div>
-          <a href="/#paradigm" className={styles.newFooterLink}>Paradigm</a>
-          <a href="/#pipeline" className={styles.newFooterLink}>Pipeline</a>
+          <Link href="/paradigm" className={styles.newFooterLink}>Paradigm</Link>
+          <Link href="/pipeline" className={styles.newFooterLink}>Pipeline</Link>
           <Link href="/pricing"    className={styles.newFooterLink}>Pricing</Link>
           <Link href="/onboarding" className={styles.newFooterLink}>Get Started</Link>
         </div>
