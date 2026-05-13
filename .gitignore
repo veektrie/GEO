@@ -1,0 +1,50 @@
+# Next.js
+dashboard/node_modules/
+dashboard/.next/
+dashboard/out/
+dashboard/build/
+dashboard/.env*.local
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+# Specific build dirs
+python_build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+# lib/ and build/ are too generic and might hit the frontend
+# they are usually covered by venv/ anyway
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Databases and Local State
+*.db
+*.sqlite
+*-shm
+*-wal
+celerybeat-schedule
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local

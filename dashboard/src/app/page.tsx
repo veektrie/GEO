@@ -1,0 +1,483 @@
+'use client'
+import Link from 'next/link'
+import { useState, useEffect, useRef } from 'react'
+import { motion, useInView, useScroll, useTransform } from 'framer-motion'
+import styles from './landing.module.css'
+
+const TERMINAL_SEQUENCE = [
+  { text: '$ strata init --target https://example.com', type: 'cmd' },
+  { text: '> Connecting to your domain...', type: 'prompt' },
+  { text: '✓ Domain connected. Scan started.', type: 'ok' },
+  { text: '> Scanning competitors [████████░░] 80%', type: 'prompt' },
+  { text: '> Finding content gaps...', type: 'prompt' },
+  { text: '✓ 47 content gaps found. 12 high-priority topics.', type: 'ok' },
+  { text: '> Building your content plan...', type: 'accent' },
+  { text: '✓ Articles ready. Publishing to your site...', type: 'ok' },
+  { text: '> STATUS: CONTENT LIVE AND INDEXED.', type: 'accent' },
+]
+
+const PIPELINE = [
+  {
+    phase: 'Step 01',
+    title: 'Scan Your Site & Competitors',
+    desc: 'Strata crawls your site and your top competitors to find exactly what topics they rank for that you don\'t. The result is a clear list of content you need to write.',
+    code: `scan(domain, competitors)\n  .find_gaps()\n  .rank_by_priority() # 47 gaps found`,
+  },
+  {
+    phase: 'Step 02',
+    title: 'Write Accurate, Unique Content',
+    desc: 'The engine writes each article using multiple AI models and cross-checks every claim across dozens of sources — so nothing gets published that isn\'t true.',
+    code: `write(topic, check_with=["gpt","gemini","mistral"])\n  .verify_facts(accuracy=0.97)`,
+  },
+  {
+    phase: 'Step 03',
+    title: 'Publish Directly to Your Site',
+    desc: 'Finished articles — complete with the structured data Google and AI tools need — are pushed straight to your Next.js or Webflow site. No copy-pasting.',
+    code: `publish(article, schema=jsonld)\n  .to(target="nextjs") # 200 OK`,
+  },
+]
+
+const CASE_STUDIES = [
+  {
+    industry: 'Logistics & Freight',
+    title: 'Tariff Search Authority',
+    metrics: [{ val: '20', label: 'Articles' }, { val: '14', label: 'Days' }],
+    report: 'A Lagos logistics firm needed to rank for cross-border tariff queries. We published 20 articles in 14 days and captured the <mark>top Google result</mark> for their most searched terms.',
+  },
+  {
+    industry: 'Bespoke Retail',
+    title: 'Executive Tailoring Visibility',
+    metrics: [{ val: '100%', label: 'Intent Match' }, { val: 'Auto', label: 'Updates' }],
+    report: 'Built location-specific content for an executive tailor. The engine found the right search terms and published articles that <mark>automatically updated</mark> as search trends shifted.',
+  },
+]
+
+const PRICING_LIMITS = [
+  { label: 'Competitor scans / mo', val: 'Unlimited' },
+  { label: 'Articles written & published', val: '15 / mo' },
+  { label: 'Structured data (schema)', val: 'Auto-generated' },
+  { label: 'Link checks / mo', val: 'Continuous' },
+  { label: 'Supported platforms', val: 'Next.js, Webflow' },
+]
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] } }),
+}
+
+function PipelineSection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-100px' })
+  const [active, setActive] = useState(-1)
+
+  useEffect(() => {
+    if (!inView) return
+    PIPELINE.forEach((_, i) => {
+      setTimeout(() => setActive(i), i * 600)
+    })
+  }, [inView])
+
+  return (
+    <section id="pipeline" className={styles.section} ref={ref}>
+      <div className="container">
+        <motion.div className={styles.sectionHead} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp}>
+          <div className={styles.sectionLabel}>
+            <div className={styles.sectionLabelLine} />
+            <span className={styles.sectionLabelText}>How It Works</span>
+          </div>
+          <h2 className={`display-xl ${styles.displayTitle}`}>Three Steps. Fully Automated.</h2>
+          <p className={styles.sectionSubtext}>The engine runs itself. You review and approve. That's it.</p>
+        </motion.div>
+        <div className={styles.pipelineWrap}>
+          <div className={styles.pipelineConnector}>
+            <motion.div className={styles.pipelineConnectorFill} animate={{ height: inView ? '100%' : '0%' }} transition={{ duration: 2, ease: 'linear', delay: 0.4 }} />
+          </div>
+          {PIPELINE.map((step, i) => (
+            <motion.div key={step.phase} className={`${styles.pipelineStep} ${active >= i ? styles.active : ''}`} initial="hidden" animate={inView ? 'visible' : 'hidden'} custom={i * 2} variants={fadeUp}>
+              <div className={styles.pipelineNumWrap}>
+                <div className={styles.pipelineNum}>{String(i + 1).padStart(2, '0')}</div>
+              </div>
+              <div className={styles.pipelineContent}>
+                <div className={styles.pipelinePhase}>{step.phase}</div>
+                <div className={styles.pipelineTitle}>{step.title}</div>
+                <p className={styles.pipelineDesc}>{step.desc}</p>
+                <div className={styles.pipelineCode}>
+                  {step.code.split('\n').map((line, j) => (
+                    <div key={j}>{line}</div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function FeatureSection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const [loc, setLoc] = useState(0)
+  const locations = ['Lagos, Nigeria', 'Abuja, Nigeria', 'London, UK', 'New York, US']
+
+  useEffect(() => {
+    const t = setInterval(() => setLoc(p => (p + 1) % locations.length), 2200)
+    return () => clearInterval(t)
+  }, [])
+
+  const barHeights = [30, 45, 28, 55, 38, 70, 52, 80, 60, 90]
+
+  return (
+    <section className={styles.section} ref={ref}>
+      <div className="container">
+        <motion.div className={styles.sectionHead} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp}>
+          <div className={styles.sectionLabel}>
+            <div className={styles.sectionLabelLine} />
+            <span className={styles.sectionLabelText}>What Makes It Different</span>
+          </div>
+          <h2 className={`display-xl ${styles.displayTitle}`}>It Keeps Working After You Publish</h2>
+          <p className={styles.sectionSubtext}>Most tools stop after publishing. Strata keeps going — fixing links, improving click rates, and adapting to your visitors.</p>
+        </motion.div>
+        <motion.div className={styles.featureGrid} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
+          <div className={styles.featureCell}>
+            <div className={styles.featureTag}><span className={styles.featureTagAccent}>01 /</span> Auto Link Repair</div>
+            <div className={styles.featureTitle}>Links That Fix Themselves</div>
+            <p className={styles.featureDesc}>As you publish new articles, Strata automatically connects them to older ones. Your site's internal links stay healthy without any manual work.</p>
+          </div>
+          <div className={styles.featureCell}>
+            <div className={styles.featureTag}><span className={styles.featureTagAccent}>02 /</span> Click Rate Optimizer</div>
+            <div className={styles.featureTitle}>Rewrites Low-Performing Titles</div>
+            <p className={styles.featureDesc}>If an article isn't getting clicks, Strata detects it and rewrites the title and description automatically — no manual intervention needed.</p>
+            <div className={styles.ctrGraph} style={{ marginTop: 20 }}>
+              <div className={styles.ctrBars}>
+                {barHeights.map((h, i) => (
+                  <div key={i} className={styles.ctrBar} style={{ height: `${h}%`, background: i >= 6 ? 'var(--accent)' : 'var(--border-mid)' }} />
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className={styles.featureCellWide}>
+            <div>
+              <div className={styles.featureTag}><span className={styles.featureTagAccent}>03 /</span> Location-Based Content</div>
+              <div className={styles.featureTitle}>Shows Each City the Right Version</div>
+              <p className={styles.featureDesc}>A visitor from Lagos sees a Lagos-specific page. A visitor from Abuja sees an Abuja-specific page. One article, automatically adapted by location.</p>
+            </div>
+            <div>
+              <div className={styles.locSwapper}>
+                <div style={{ color: 'var(--text-muted)', fontSize: 11, marginBottom: 8, fontFamily: 'var(--font-mono)', letterSpacing: '0.08em' }}>ACTIVE LOCALE</div>
+                <motion.div key={loc} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: 'linear' }} className={styles.locActive}>
+                  ▸ {locations[loc]}
+                </motion.div>
+                <div style={{ color: 'var(--text-muted)', fontSize: 11, marginTop: 10, fontFamily: 'var(--font-mono)' }}>asset.narrative → localized</div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+export default function LandingPage() {
+  const [url, setUrl] = useState('')
+  const [termIdx, setTermIdx] = useState(0)
+  const [shownLines, setShownLines] = useState<typeof TERMINAL_SEQUENCE>([])
+  const heroRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: heroRef })
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+  const heroY = useTransform(scrollYProgress, [0, 0.6], [0, -40])
+
+  useEffect(() => {
+    if (termIdx >= TERMINAL_SEQUENCE.length) return
+    const delay = termIdx === 0 ? 800 : 1000
+    const t = setTimeout(() => {
+      setShownLines(prev => [...prev, TERMINAL_SEQUENCE[termIdx]])
+      setTermIdx(i => i + 1)
+    }, delay)
+    return () => clearTimeout(t)
+  }, [termIdx])
+
+  const paradigmRef = useRef<HTMLDivElement>(null)
+  const paradigmInView = useInView(paradigmRef, { once: true, margin: '-80px' })
+  const caseRef = useRef<HTMLDivElement>(null)
+  const caseInView = useInView(caseRef, { once: true, margin: '-80px' })
+  const pricingRef = useRef<HTMLDivElement>(null)
+  const pricingInView = useInView(pricingRef, { once: true, margin: '-80px' })
+  const finalRef = useRef<HTMLDivElement>(null)
+  const finalInView = useInView(finalRef, { once: true, margin: '-80px' })
+
+  return (
+    <main className={styles.main}>
+      {/* NAV */}
+      <nav className={styles.nav}>
+        <div className={`container ${styles.navInner}`}>
+          <span className={styles.logo}>STR<span className={styles.logoAccent}>A</span>TA</span>
+          <div className={styles.navLinks}>
+            <a href="#paradigm">Paradigm</a>
+            <a href="#pipeline">Pipeline</a>
+            <a href="#proof">Proof</a>
+            <a href="#pricing">Pricing</a>
+          </div>
+          <div className={styles.navCtas}>
+            <div className={styles.navStatus}>
+              <span className={styles.statusDot} />
+              ENGINE ACTIVE
+            </div>
+            <Link href="/login" className={`btn btn-ghost btn-sm ${styles.navSignIn}`}>Sign In</Link>
+            <Link href="/onboarding" className="btn btn-primary btn-sm">Initialize Engine</Link>
+          </div>
+        </div>
+      </nav>
+
+      {/* 1. HERO */}
+      <section className={styles.hero} ref={heroRef}>
+        <motion.div className="container" style={{ opacity: heroOpacity, y: heroY }}>
+          <div className={styles.heroGrid}>
+            <div className={styles.heroContent}>
+              <motion.div className={styles.heroTag} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: 'linear' }}>
+                <div className={styles.heroTagLine} />
+                <span className={styles.heroTagText}>Autonomous Authority Engine v2.1</span>
+              </motion.div>
+              <motion.h1 className={`display-2xl ${styles.heroTitle}`} initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}>
+                Engineer<br />Absolute<br /><span className="accent-text">Search Authority.</span>
+              </motion.h1>
+              <motion.p className={styles.heroSub} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}>
+                Strata scans your website and competitors, then automatically publishes AI-ready content to your domain. No agencies. No manual work. Just content that ranks.
+              </motion.p>
+              <motion.div className={styles.heroActions} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4, ease: 'linear' }}>
+                <div className={styles.heroInputRow}>
+                  <input type="url" placeholder="https://yourdomain.com" value={url} onChange={e => setUrl(e.target.value)} />
+                  <Link href={`/onboarding${url ? `?url=${encodeURIComponent(url)}` : ''}`} className="btn btn-primary">
+                    Scan My Site ↗
+                  </Link>
+                </div>
+                <div className={styles.heroNote}>
+                  <span>No credit card required</span>
+                  <span style={{ color: 'var(--border-light)' }}>·</span>
+                  <span>First extraction free</span>
+                  <span style={{ color: 'var(--border-light)' }}>·</span>
+                  <span>Deploy in 72 hours</span>
+                </div>
+              </motion.div>
+            </div>
+
+            <motion.div className={styles.heroVisual} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}>
+              <div className={styles.terminal}>
+                <div className={styles.terminalHeader}>
+                  <div className={styles.terminalDots}>
+                    <span style={{ background: '#FF3B30' }} />
+                    <span style={{ background: '#FF9F0A' }} />
+                    <span style={{ background: '#30D158' }} />
+                  </div>
+                  <span className={styles.terminalTitle}>strata-core — extraction-engine</span>
+                  <span className={styles.terminalBadge}>LIVE</span>
+                </div>
+                <div className={styles.terminalBody}>
+                  {shownLines.map((line, i) => (
+                    <motion.div key={i} className={`${styles.terminalLine} ${styles[`terminalLine${line.type.charAt(0).toUpperCase() + line.type.slice(1)}`]}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2, ease: 'linear' }}>
+                      {line.text}
+                    </motion.div>
+                  ))}
+                  {termIdx < TERMINAL_SEQUENCE.length && <span className={styles.terminalCursor} />}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+      </section>
+
+      <div className={styles.sectionDivider} />
+
+      {/* 2. PARADIGM SHIFT */}
+      <section id="paradigm" className={styles.section} ref={paradigmRef}>
+        <div className="container">
+          <motion.div className={styles.sectionHead} initial="hidden" animate={paradigmInView ? 'visible' : 'hidden'} variants={fadeUp}>
+            <div className={styles.sectionLabel}>
+              <div className={styles.sectionLabelLine} />
+              <span className={styles.sectionLabelText}>The Problem</span>
+            </div>
+            <h2 className={`display-xl ${styles.displayTitle}`}>Old-school SEO is dead.</h2>
+            <p className={styles.sectionSubtext}>Agencies are slow and expensive. Generic AI tools make up facts. Neither gets you into Google’s AI answers.</p>
+          </motion.div>
+          <motion.div initial="hidden" animate={paradigmInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
+            <div className={styles.matrixWrap}>
+              <div className={styles.matrixHeader}>
+                {[{ label: 'Traditional Agency', active: false }, { label: 'Generic AI', active: false }, { label: 'Strata', active: true }].map(col => (
+                  <div key={col.label} className={`${styles.matrixHeaderCell} ${col.active ? styles.active : styles.obsolete}`}>
+                    <div className={styles.matrixStatusDot} style={{ background: col.active ? 'var(--accent)' : 'var(--text-muted)' }} />
+                    <h3>{col.label}</h3>
+                  </div>
+                ))}
+              </div>
+              <div className={styles.matrixBody}>
+                {[
+                  { rows: [{ label: 'Time to Deploy', val: '3–6 Weeks' }, { label: 'Output Type', val: 'Generalist Content' }, { label: 'Schema Integration', val: 'Manual / None' }, { label: 'Capital Model', val: 'High OpEx Retainer' }] },
+                  { rows: [{ label: 'Time to Deploy', val: '3 Seconds' }, { label: 'Output Type', val: 'Hallucinated Facts' }, { label: 'Schema Integration', val: 'Zero Structure' }, { label: 'Capital Model', val: 'Unpredictable Output' }] },
+                  { rows: [{ label: 'Time to Deploy', val: '72 Hours', accent: true }, { label: 'Output Type', val: 'Semantic Triangulation', accent: true }, { label: 'Schema Integration', val: 'Dynamic JSON-LD', accent: true }, { label: 'Capital Model', val: 'Predictable Subscription', accent: true }], active: true },
+                ].map((col, ci) => (
+                  <div key={ci} className={`${styles.matrixColumn} ${col.active ? styles.active : styles.obsolete}`}>
+                    {col.rows.map(row => (
+                      <div key={row.label} className={styles.matrixRow}>
+                        <div className={styles.matrixRowLabel}>{row.label}</div>
+                        <div className={`${styles.matrixRowValue} ${(row as {label:string;val:string;accent?:boolean}).accent ? styles.matrixRowAccent : ''}`}>{row.val}</div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <div className={styles.sectionDivider} />
+
+      {/* 3. PIPELINE */}
+      <PipelineSection />
+
+      <div className={styles.sectionDivider} />
+
+      {/* 4. FEATURE MOAT */}
+      <FeatureSection />
+
+      <div className={styles.sectionDivider} />
+
+      {/* 5. PROOF */}
+      <section id="proof" className={styles.section} ref={caseRef}>
+        <div className="container">
+          <motion.div className={styles.sectionHead} initial="hidden" animate={caseInView ? 'visible' : 'hidden'} variants={fadeUp}>
+            <div className={styles.sectionLabel}>
+              <div className={styles.sectionLabelLine} />
+              <span className={styles.sectionLabelText}>Client Results</span>
+            </div>
+            <h2 className={`display-xl ${styles.displayTitle}`}>Real Results.</h2>
+            <p className={styles.sectionSubtext}>Numbers, not quotes.</p>
+          </motion.div>
+          <motion.div className={styles.caseGrid} initial="hidden" animate={caseInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
+            {CASE_STUDIES.map((cs, i) => (
+              <div key={cs.industry} className={styles.caseCard}>
+                <div className={styles.caseHeader}>
+                  <div>
+                    <div className={styles.caseIndustry}>{cs.industry}</div>
+                    <div className={styles.caseTitle}>{cs.title}</div>
+                  </div>
+                  <div className={styles.caseStatusPill}>DONE</div>
+                </div>
+                <div className={styles.caseMetrics}>
+                  {cs.metrics.map(m => (
+                    <div key={m.label} className={styles.caseMetric}>
+                      <div className={styles.caseMetricValue}>{m.val}</div>
+                      <div className={styles.caseMetricLabel}>{m.label}</div>
+                    </div>
+                  ))}
+                </div>
+                <p className={styles.caseReport} dangerouslySetInnerHTML={{ __html: cs.report }} />
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      <div className={styles.sectionDivider} />
+
+      {/* 6. PRICING */}
+      <section id="pricing" className={styles.section} ref={pricingRef}>
+        <div className="container">
+          <motion.div className={styles.sectionHead} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp}>
+            <div className={styles.sectionLabel}>
+              <div className={styles.sectionLabelLine} />
+              <span className={styles.sectionLabelText}>Pricing</span>
+            </div>
+            <h2 className={`display-xl ${styles.displayTitle}`}>Simple Pricing.</h2>
+            <p className={styles.sectionSubtext}>One flat price. No agency markups. No surprises.</p>
+          </motion.div>
+          <motion.div className={styles.pricingGrid} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
+            <div className={`${styles.pricingCard} ${styles.operator}`}>
+              <div className={styles.pricingTier}>Starter Plan</div>
+              <div className={styles.pricingAmount}>
+                <span className={styles.pricingNum}>$499</span>
+                <span className={styles.pricingPeriod}>/ month</span>
+              </div>
+              <p className={styles.pricingSubtext}>Everything you need to rank and stay ranked. Competitor scanning, article writing, and auto-publishing — every month.</p>
+              <div className={styles.pricingDivider} />
+              <div className={styles.pricingLimit}>
+                {PRICING_LIMITS.map(l => (
+                  <div key={l.label} className={styles.pricingLimitRow}>
+                    <span>{l.label}</span>
+                    <span className={styles.pricingLimitVal}>{l.val}</span>
+                  </div>
+                ))}
+              </div>
+              <ul className={styles.pricingList}>
+                {['Scan unlimited competitors', '15 verified articles per month', 'Auto-generated schema per article', 'Automatic internal link maintenance', 'Publish to Next.js or Webflow'].map(f => (
+                  <li key={f}><span className={styles.pricingCheck}>✓</span>{f}</li>
+                ))}
+              </ul>
+              <Link href="/onboarding" className="btn btn-primary btn-lg" style={{ width: '100%', justifyContent: 'center' }}>
+                Initialize Engine ↗
+              </Link>
+            </div>
+            <div className={styles.pricingCard}>
+              <div className={styles.pricingTier}>Enterprise Plan</div>
+              <div className={styles.pricingAmount}>
+                <span className={styles.pricingNum} style={{ fontSize: 48 }}>Custom</span>
+              </div>
+              <p className={styles.pricingSubtext}>For teams managing multiple sites, custom integrations, and high-volume publishing needs.</p>
+              <div className={styles.pricingDivider} />
+              <ul className={styles.pricingList}>
+                {['Manage multiple websites', 'Connect any CMS platform', 'Dedicated publishing pipeline', 'White-label reports', 'Priority support + Slack channel', 'Custom article volume'].map(f => (
+                  <li key={f}><span className={styles.pricingCheck}>✓</span>{f}</li>
+                ))}
+              </ul>
+              <Link href="/contact" className="btn btn-ghost btn-lg" style={{ width: '100%', justifyContent: 'center', marginTop: 'auto' }}>
+                Contact Infrastructure Team
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <div className={styles.sectionDivider} />
+
+      {/* 7. FINAL HOOK */}
+      <section className={styles.finalHook} ref={finalRef}>
+        <div className={styles.finalHookGlow} />
+        <div className="container">
+          <motion.div initial="hidden" animate={finalInView ? 'visible' : 'hidden'} variants={fadeUp} style={{ textAlign: 'center' }}>
+            <div className={styles.finalHookTitle}>
+              Stop Paying Agencies.<br />
+              <span className={styles.finalHookAccent}>Own Your Search Rankings.</span>
+            </div>
+            <Link href="/onboarding" className="btn btn-primary btn-lg">
+              Get Started ↗
+            </Link>
+            <div className={styles.finalIntegrations}>
+              {['Next.js', 'Webflow', 'WordPress', 'JSON-LD', 'Schema.org'].map(t => (
+                <div key={t} className={styles.integrationTag}>{t}</div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className={styles.footer}>
+        <div className={`container ${styles.footerInner}`}>
+          <div className={styles.footerLeft}>
+            <span className={styles.logo}>STR<span className={styles.logoAccent}>A</span>TA</span>
+            <div className={styles.footerLinks}>
+              <a href="#paradigm">Paradigm</a>
+              <a href="#pipeline">Pipeline</a>
+              <a href="#pricing">Pricing</a>
+              <Link href="/login">Sign In</Link>
+            </div>
+          </div>
+          <div className={styles.footerRight}>
+            <span className={styles.footerCopy}>© 2026 Strata. AI-powered SEO, automated.</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  )
+}

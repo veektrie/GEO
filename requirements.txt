@@ -1,0 +1,15 @@
+requests
+beautifulsoup4
+html2text
+argparse
+lxml
+openai
+pydantic
+psycopg2-binary
+markdown
+fastapi
+uvicorn
+python-dotenv
+celery
+redis
+sqlalchemy

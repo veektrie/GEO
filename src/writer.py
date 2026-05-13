@@ -1,0 +1,105 @@
+import os
+import sqlite3
+import logging
+import argparse
+from llm_provider import get_llm
+from prompts import MASTER_AEO_SYSTEM_PROMPT
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+
+def ensure_content_column(conn):
+    cur = conn.cursor()
+    try:
+        cur.execute("ALTER TABLE content_briefs ADD COLUMN markdown_content TEXT;")
+        conn.commit()
+    except sqlite3.OperationalError:
+        pass
+
+def get_next_brief(conn):
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain
+        FROM content_briefs
+        WHERE status = 'draft'
+        ORDER BY id ASC
+        LIMIT 1
+    """)
+    row = cur.fetchone()
+    if row:
+        entity_id = row[2]
+        cur.execute("SELECT name FROM entities WHERE id = ?", (entity_id,))
+        entity_name = cur.fetchone()[0]
+        
+        return {
+            'id': row[0],
+            'title': row[1],
+            'primary_entity': entity_name,
+            'location': row[3],
+            'intent': row[4],
+            'lsi_keywords': row[5],
+            'information_gain': row[6]
+        }
+    return None
+
+def generate_article(llm, brief):
+    """
+    Module 5: The Writer Agent (AEO & DAN Upgrade)
+    Engineers 'Machine-Readable Truth' to capture Zero-Click traffic.
+    Now utilizes the agnostic LLMProvider for Narrative Engineering.
+    """
+    user_prompt = f"""
+ARTICLE BRIEF:
+- Primary Entity: {brief['primary_entity']}
+- Target Location: {brief['location']}
+- High-Intent Title: {brief['title']}
+- LSI Keywords: {brief['lsi_keywords']}
+- Target Intent: {brief['intent']}
+
+PROPRIETARY DATA (Must Include for Information Gain):
+{brief['information_gain'] if brief['information_gain'] else '- [No specific proprietary data provided for this brief]'}
+
+TASK:
+Engineer the authoritative article and generate the FAQ JSON-LD block at the end.
+"""
+    return llm.generate(
+        system_instruction=MASTER_AEO_SYSTEM_PROMPT,
+        user_input=user_prompt
+    )
+
+def save_article(conn, brief_id, markdown_content, output_dir="published"):
+    cur = conn.cursor()
+    cur.execute("UPDATE content_briefs SET status = 'completed', markdown_content = ? WHERE id = ?", (markdown_content, brief_id))
+    conn.commit()
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, f"article_brief_{brief_id}.md"), "w", encoding="utf-8") as f:
+        f.write(markdown_content)
+    logging.info(f"AEO Article saved to published/article_brief_{brief_id}.md")
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--db-path", default="graph.db")
+    parser.add_argument("--provider", help="LLM Provider (gemini or openai)")
+    args = parser.parse_args()
+    
+    if not os.path.exists(args.db_path):
+        logging.error(f"Database {args.db_path} not found.")
+        return
+        
+    conn = sqlite3.connect(args.db_path)
+    ensure_content_column(conn)
+    brief = get_next_brief(conn)
+    if not brief:
+        logging.info("No drafts found in queue.")
+        conn.close()
+        return
+        
+    # Initialize the Agnostic Intelligence Layer
+    llm = get_llm(provider=args.provider)
+    
+    article_content = generate_article(llm, brief)
+    if article_content:
+        save_article(conn, brief['id'], article_content)
+    conn.close()
+
+if __name__ == "__main__":
+    main()
