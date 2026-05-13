@@ -399,194 +399,353 @@
 .matrixColumn.active .matrixRowValue { color: var(--text-primary); }
 .matrixRowAccent { color: var(--accent) !important; }
 
-/* ── PIPELINE ────────────────────────────────────── */
-.pipelineWrap {
-  position: relative;
+/* ── HOW IT WORKS (card grid) ────────────────────── */
+.howGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.howCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.pipelineConnector {
-  position: absolute;
-  left: 23px;
-  top: 48px;
-  bottom: 48px;
-  width: 1px;
-  background: var(--border);
-  z-index: 0;
+
+.howCardActive {
+  border-color: rgba(212, 255, 0, 0.2);
+  box-shadow: 0 0 40px rgba(212, 255, 0, 0.04);
 }
-.pipelineConnectorFill {
-  width: 1px;
-  background: linear-gradient(to bottom, var(--accent), rgba(212,255,0,0.3));
-  transition: height 1.2s linear;
-}
-.pipelineStep {
-  display: flex;
-  gap: 28px;
-  padding: 32px 0;
-  position: relative;
-  z-index: 1;
+
+/* Top dark preview area */
+.howPreview {
+  background: #0a0a0a;
   border-bottom: 1px solid var(--border);
-}
-.pipelineStep:last-child { border-bottom: none; }
-.pipelineNumWrap {
-  flex-shrink: 0;
+  padding: 14px;
+  min-height: 180px;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+
+.howPreviewDots {
+  display: flex;
+  gap: 6px;
+}
+
+.howPreviewDots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.howPreviewDots span:nth-child(1) { background: #FF453A; }
+.howPreviewDots span:nth-child(2) { background: #FF9F0A; }
+.howPreviewDots span:nth-child(3) { background: #32D74B; }
+
+.howPreviewBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.howCodeBlock {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.howCodeLine {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.howCodeNum {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.15);
+  min-width: 10px;
+  text-align: right;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.howCodeText {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.6;
+}
+
+.howCardActive .howCodeText {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.howCodeCursor {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.howStatusBar {
+  display: flex;
   align-items: center;
   gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.06em;
+  padding: 6px 0 2px;
+  transition: color 0.4s ease;
 }
-.pipelineNum {
-  width: 48px;
-  height: 48px;
+
+.howStatusBarDone {
+  color: var(--green);
+}
+
+.howStatusDot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-muted);
-  transition: border-color 0.3s linear, color 0.3s linear;
+  background: currentColor;
+  flex-shrink: 0;
 }
-.pipelineStep.active .pipelineNum {
-  border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: 0 0 16px rgba(212,255,0,0.15);
-}
-.pipelineContent { flex: 1; padding-top: 8px; }
-.pipelinePhase {
+
+/* Bottom text area */
+.howBadge {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: 10px;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+  color: #0a0a0a;
+  background: var(--accent);
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin: 20px 20px 0;
+  font-weight: 700;
+  width: fit-content;
 }
-.pipelineTitle {
+
+.howTitle {
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 12px;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  margin: 10px 20px 0;
+  line-height: 1.3;
 }
-.pipelineDesc {
-  font-size: 14px;
+
+.howDesc {
+  font-size: 13.5px;
   color: var(--text-secondary);
   line-height: 1.7;
-  max-width: 600px;
+  margin: 8px 20px 24px;
 }
-.pipelineCode {
-  margin-top: 16px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 12px 16px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
-  overflow-x: auto;
-}
-.pipelineCode .kw { color: var(--accent); }
-.pipelineCode .str { color: var(--green); }
-.pipelineCode .cm { color: var(--border-light); }
 
-/* ── FEATURE MOAT ────────────────────────────────── */
-.featureGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto;
-  gap: 1px;
-  background: var(--border);
+/* Bottom trust strip */
+.howStrip {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-top: 32px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 14px;
   overflow: hidden;
-}
-.featureCell {
   background: var(--bg-card);
-  padding: 40px;
-  transition: background 0.15s linear;
 }
-.featureCell:hover { background: var(--bg-elevated); }
-.featureCellWide {
-  grid-column: 1 / -1;
-  background: var(--bg-card);
-  padding: 40px;
+
+.howStripItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-right: 1px solid var(--border);
+  font-family: var(--font-body);
+}
+
+.howStripItem:last-child { border-right: none; }
+
+.howStripItem span:first-child {
+  font-size: 16px;
+  color: var(--accent);
+}
+
+/* ── FEATURE BENTO ───────────────────────────── */
+/* Split header: big title left, description right */
+.dualHeader {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
-  align-items: center;
+  align-items: end;
+  margin-bottom: 48px;
 }
-.featureCellWide:hover { background: var(--bg-elevated); }
-.featureTag {
+.dualHeaderLeft {}
+.dualHeaderRight {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 4px;
+}
+
+/* 3-column bento: card col | visual | card col */
+.featureBento {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.featureBentoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.featureBentoCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  flex: 1;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  cursor: default;
+}
+
+.featureBentoCard:hover {
+  border-color: rgba(255,255,255,0.12);
+  transform: translateY(-2px);
+}
+
+.featureBentoNum {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 16px;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
 }
-.featureTag .featureTagAccent { color: var(--accent); }
-.featureTitle {
+
+.featureBentoTitle {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text-primary);
-  letter-spacing: -0.01em;
-  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  line-height: 1.3;
 }
-.featureDesc {
-  font-size: 14px;
+
+.featureBentoDesc {
+  font-size: 13.5px;
   color: var(--text-secondary);
   line-height: 1.7;
 }
 
-/* CTR Mini-graph */
-.ctrGraph {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 16px;
-  height: 100px;
-  position: relative;
+/* Center visual panel */
+.featureBentoCenterPanel {
+  border-radius: 20px;
   overflow: hidden;
-}
-.ctrLine {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--border);
-}
-.ctrBars {
+  background: #060606;
+  border: 1px solid rgba(255,255,255,0.06);
   display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 100%;
-  padding: 0 4px;
-}
-.ctrBar {
-  flex: 1;
-  border-radius: 2px 2px 0 0;
-  transition: height 0.8s ease;
+  flex-direction: column;
 }
 
-/* Location swapper */
-.locSwapper {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 14px 18px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-secondary);
-  overflow: hidden;
-  position: relative;
+.featureBentoVisual {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
 }
+
+.featureBentoEngineWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.featureBentoEngineLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.featureBentoEngineCore {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featureBentoEnginePulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,255,0,0.25) 0%, rgba(212,255,0,0) 70%);
+  border: 1px solid rgba(212,255,0,0.3);
+}
+
+.featureBentoEngineText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  position: relative;
+  z-index: 1;
+}
+
+.featureBentoEngineFeed {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.featureBentoFeedLine {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+}
+
 .locActive {
   color: var(--accent);
   font-weight: 600;

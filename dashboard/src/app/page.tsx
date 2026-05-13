@@ -73,9 +73,15 @@ function PipelineSection() {
   useEffect(() => {
     if (!inView) return
     PIPELINE.forEach((_, i) => {
-      setTimeout(() => setActive(i), i * 600)
+      setTimeout(() => setActive(i), i * 400)
     })
   }, [inView])
+
+  const codeLines = [
+    PIPELINE[0].code.split('\n'),
+    PIPELINE[1].code.split('\n'),
+    PIPELINE[2].code.split('\n'),
+  ]
 
   return (
     <section id="pipeline" className={styles.section} ref={ref}>
@@ -86,92 +92,176 @@ function PipelineSection() {
             <span className={styles.sectionLabelText}>How It Works</span>
           </div>
           <h2 className={`display-xl ${styles.displayTitle}`}>Three Steps. Fully Automated.</h2>
-          <p className={styles.sectionSubtext}>The engine runs itself. You review and approve. That's it.</p>
+          <p className={styles.sectionSubtext}>The engine runs itself. You review and approve. That&apos;s it.</p>
         </motion.div>
-        <div className={styles.pipelineWrap}>
-          <div className={styles.pipelineConnector}>
-            <motion.div className={styles.pipelineConnectorFill} animate={{ height: inView ? '100%' : '0%' }} transition={{ duration: 2, ease: 'linear', delay: 0.4 }} />
-          </div>
+
+        <div className={styles.howGrid}>
           {PIPELINE.map((step, i) => (
-            <motion.div key={step.phase} className={`${styles.pipelineStep} ${active >= i ? styles.active : ''}`} initial="hidden" animate={inView ? 'visible' : 'hidden'} custom={i * 2} variants={fadeUp}>
-              <div className={styles.pipelineNumWrap}>
-                <div className={styles.pipelineNum}>{String(i + 1).padStart(2, '0')}</div>
-              </div>
-              <div className={styles.pipelineContent}>
-                <div className={styles.pipelinePhase}>{step.phase}</div>
-                <div className={styles.pipelineTitle}>{step.title}</div>
-                <p className={styles.pipelineDesc}>{step.desc}</p>
-                <div className={styles.pipelineCode}>
-                  {step.code.split('\n').map((line, j) => (
-                    <div key={j}>{line}</div>
-                  ))}
+            <motion.div
+              key={step.phase}
+              className={`${styles.howCard} ${active >= i ? styles.howCardActive : ''}`}
+              initial="hidden"
+              animate={inView ? 'visible' : 'hidden'}
+              custom={i}
+              variants={fadeUp}
+            >
+              {/* Visual Preview */}
+              <div className={styles.howPreview}>
+                <div className={styles.howPreviewDots}>
+                  <span /><span /><span />
+                </div>
+                <div className={styles.howPreviewBody}>
+                  <div className={styles.howCodeBlock}>
+                    {codeLines[i].map((line, j) => (
+                      <div key={j} className={styles.howCodeLine}>
+                        <span className={styles.howCodeNum}>{j + 1}</span>
+                        <span className={styles.howCodeText}>{line}</span>
+                      </div>
+                    ))}
+                    <div className={styles.howCodeLine}>
+                      <span className={styles.howCodeNum}>&nbsp;</span>
+                      {active >= i && <span className={styles.howCodeCursor} />}
+                    </div>
+                  </div>
+                  <div className={`${styles.howStatusBar} ${active >= i ? styles.howStatusBarDone : ''}`}>
+                    <span className={styles.howStatusDot} />
+                    {active >= i ? 'EXECUTED SUCCESSFULLY' : 'AWAITING TRIGGER...'}
+                  </div>
                 </div>
               </div>
+
+              {/* Step Badge + Text */}
+              <div className={styles.howBadge}>{step.phase}</div>
+              <div className={styles.howTitle}>{step.title}</div>
+              <p className={styles.howDesc}>{step.desc}</p>
             </motion.div>
           ))}
         </div>
+
+        {/* Bottom trust strip */}
+        <motion.div className={styles.howStrip} initial="hidden" animate={inView ? 'visible' : 'hidden'} custom={4} variants={fadeUp}>
+          {[
+            { icon: '⚡', label: 'Real-time competitor scanning' },
+            { icon: '✦', label: 'Multi-model fact verification' },
+            { icon: '↗', label: 'Direct CMS publishing' },
+          ].map(item => (
+            <div key={item.label} className={styles.howStripItem}>
+              <span>{item.icon}</span>
+              <span>{item.label}</span>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   )
 }
 
+const FEATURES = [
+  {
+    num: '01',
+    tag: 'Auto Link Repair',
+    title: 'Links That Fix Themselves',
+    desc: 'As you publish new articles, Strata automatically connects them to older ones. Your internal links stay healthy without any manual work.',
+  },
+  {
+    num: '02',
+    tag: 'Click Rate Optimizer',
+    title: 'Rewrites Low-Performing Titles',
+    desc: 'If an article isn’t getting clicks, Strata detects it and rewrites the title automatically — no manual intervention needed.',
+  },
+  {
+    num: '03',
+    tag: 'Location-Based Content',
+    title: 'Shows Each City the Right Version',
+    desc: 'A visitor from Lagos sees a Lagos page. A visitor from Abuja sees an Abuja page. One article, adapted by location automatically.',
+  },
+  {
+    num: '04',
+    tag: 'Trend Detection',
+    title: 'Rewrites Before You Fall Behind',
+    desc: 'Strata monitors search trends and queues rewrites when a topic shifts, ensuring your content never goes stale or loses its ranking.',
+  },
+]
+
 function FeatureSection() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  const [loc, setLoc] = useState(0)
-  const locations = ['Lagos, Nigeria', 'Abuja, Nigeria', 'London, UK', 'New York, US']
-
-  useEffect(() => {
-    const t = setInterval(() => setLoc(p => (p + 1) % locations.length), 2200)
-    return () => clearInterval(t)
-  }, [])
-
-  const barHeights = [30, 45, 28, 55, 38, 70, 52, 80, 60, 90]
 
   return (
     <section className={styles.section} ref={ref}>
       <div className="container">
-        <motion.div className={styles.sectionHead} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp}>
-          <div className={styles.sectionLabel}>
-            <div className={styles.sectionLabelLine} />
-            <span className={styles.sectionLabelText}>What Makes It Different</span>
+        <motion.div className={styles.dualHeader} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp}>
+          <div className={styles.dualHeaderLeft}>
+            <div className={styles.sectionLabel}>
+              <div className={styles.sectionLabelLine} />
+              <span className={styles.sectionLabelText}>What Makes It Different</span>
+            </div>
+            <h2 className={`display-xl ${styles.displayTitle}`} style={{ margin: 0 }}>It Keeps Working<br />After You Publish</h2>
           </div>
-          <h2 className={`display-xl ${styles.displayTitle}`}>It Keeps Working After You Publish</h2>
-          <p className={styles.sectionSubtext}>Most tools stop after publishing. Strata keeps going — fixing links, improving click rates, and adapting to your visitors.</p>
+          <div className={styles.dualHeaderRight}>
+            <p className={styles.sectionSubtext} style={{ margin: 0 }}>Most tools stop after publishing. Strata keeps going — fixing links, improving click rates, and adapting to your visitors automatically.</p>
+          </div>
         </motion.div>
-        <motion.div className={styles.featureGrid} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
-          <div className={styles.featureCell}>
-            <div className={styles.featureTag}><span className={styles.featureTagAccent}>01 /</span> Auto Link Repair</div>
-            <div className={styles.featureTitle}>Links That Fix Themselves</div>
-            <p className={styles.featureDesc}>As you publish new articles, Strata automatically connects them to older ones. Your site's internal links stay healthy without any manual work.</p>
+
+        <motion.div className={styles.featureBento} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
+          {/* Left column: features 01 + 02 */}
+          <div className={styles.featureBentoCol}>
+            {FEATURES.slice(0, 2).map(f => (
+              <div key={f.num} className={styles.featureBentoCard}>
+                <div className={styles.featureBentoNum}>{f.num}</div>
+                <div className={styles.featureBentoTitle}>{f.title}</div>
+                <p className={styles.featureBentoDesc}>{f.desc}</p>
+              </div>
+            ))}
           </div>
-          <div className={styles.featureCell}>
-            <div className={styles.featureTag}><span className={styles.featureTagAccent}>02 /</span> Click Rate Optimizer</div>
-            <div className={styles.featureTitle}>Rewrites Low-Performing Titles</div>
-            <p className={styles.featureDesc}>If an article isn't getting clicks, Strata detects it and rewrites the title and description automatically — no manual intervention needed.</p>
-            <div className={styles.ctrGraph} style={{ marginTop: 20 }}>
-              <div className={styles.ctrBars}>
-                {barHeights.map((h, i) => (
-                  <div key={i} className={styles.ctrBar} style={{ height: `${h}%`, background: i >= 6 ? 'var(--accent)' : 'var(--border-mid)' }} />
-                ))}
+
+          {/* Center visual panel */}
+          <div className={styles.featureBentoCenterPanel}>
+            <div className={styles.featureBentoVisual}>
+              {/* Animated engine visualization */}
+              <div className={styles.featureBentoEngineWrap}>
+                <div className={styles.featureBentoEngineLabel}>STRATA ENGINE</div>
+                <div className={styles.featureBentoEngineCore}>
+                  <motion.div
+                    className={styles.featureBentoEnginePulse}
+                    animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
+                    transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+                  />
+                  <div className={styles.featureBentoEngineText}>LIVE</div>
+                </div>
+                <div className={styles.featureBentoEngineFeed}>
+                  {[
+                    { color: '#32D74B', text: '+ Lagos article linked' },
+                    { color: '#32D74B', text: '+ Title rewritten ↑ CTR 8.4%' },
+                    { color: 'var(--accent)', text: '~ Trend detected' },
+                    { color: '#32D74B', text: '+ Abuja page localized' },
+                    { color: 'var(--accent)', text: '~ Rewrite queued' },
+                  ].map((line, i) => (
+                    <motion.div
+                      key={i}
+                      className={styles.featureBentoFeedLine}
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={inView ? { opacity: 1, x: 0 } : {}}
+                      transition={{ delay: 0.4 + i * 0.18, duration: 0.4 }}
+                    >
+                      <span style={{ color: line.color, marginRight: 8 }}>●</span>
+                      {line.text}
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-          <div className={styles.featureCellWide}>
-            <div>
-              <div className={styles.featureTag}><span className={styles.featureTagAccent}>03 /</span> Location-Based Content</div>
-              <div className={styles.featureTitle}>Shows Each City the Right Version</div>
-              <p className={styles.featureDesc}>A visitor from Lagos sees a Lagos-specific page. A visitor from Abuja sees an Abuja-specific page. One article, automatically adapted by location.</p>
-            </div>
-            <div>
-              <div className={styles.locSwapper}>
-                <div style={{ color: 'var(--text-muted)', fontSize: 11, marginBottom: 8, fontFamily: 'var(--font-mono)', letterSpacing: '0.08em' }}>ACTIVE LOCALE</div>
-                <motion.div key={loc} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: 'linear' }} className={styles.locActive}>
-                  ▸ {locations[loc]}
-                </motion.div>
-                <div style={{ color: 'var(--text-muted)', fontSize: 11, marginTop: 10, fontFamily: 'var(--font-mono)' }}>asset.narrative → localized</div>
+
+          {/* Right column: features 03 + 04 */}
+          <div className={styles.featureBentoCol}>
+            {FEATURES.slice(2).map(f => (
+              <div key={f.num} className={styles.featureBentoCard}>
+                <div className={styles.featureBentoNum}>{f.num}</div>
+                <div className={styles.featureBentoTitle}>{f.title}</div>
+                <p className={styles.featureBentoDesc}>{f.desc}</p>
               </div>
-            </div>
+            ))}
           </div>
         </motion.div>
       </div>
