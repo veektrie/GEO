@@ -3,8 +3,17 @@ import sqlite3
 import logging
 import json
 import argparse
-import markdown # Used to convert the raw LLM markdown into HTML for standard CMS ingestion
+import markdown  # Used to convert the raw LLM markdown into HTML for standard CMS ingestion
 import re
+
+# Admin instrumentation — fire-and-forget, safe to import-fail
+try:
+    from admin_logger import log_deployment, log_activity
+    _ADMIN_LOGGING = True
+except ImportError:
+    _ADMIN_LOGGING = False
+    def log_deployment(*a, **kw): pass
+    def log_activity(*a, **kw): pass
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -22,7 +31,7 @@ def get_completed_briefs(conn):
     """Fetches articles that the Writer Agent has completed but haven't been deployed."""
     cur = conn.cursor()
     cur.execute("""
-        SELECT id, title, markdown_content, cms_target, cms_credentials
+        SELECT id, title, markdown_content, cms_target, cms_credentials, project_id
         FROM content_briefs
         WHERE status = 'completed'
     """)
@@ -113,8 +122,14 @@ def main():
     }
     
     for row in briefs:
-        brief_id, title, md_content, target, creds_json = row
+        brief_id, title, md_content, target, creds_json, project_id = row
         logging.info(f"Routing article #{brief_id} ('{title}') to {target}...")
+        log_activity(
+            "DEPLOY",
+            f"Routing ‘{title}’ → {target or 'unknown'}...",
+            project_id=project_id,
+            payload={"brief_id": brief_id, "adapter": target}
+        )
         
         # Parse the encrypted keys/tokens for this specific client
         credentials = json.loads(creds_json) if creds_json else {}
@@ -138,16 +153,47 @@ def main():
         # 2. Hand-off to the specific CMS Adapter
         adapter = adapters.get(target)
         if adapter:
-            # We call adapter.deploy(). We don't care if it's WP, Webflow, or Sanity.
-            # The adapter handles its own specific logic.
             logging.info("Payload compiled. Handing off to CMS Adapter...")
             success = adapter.deploy(payload, credentials)
+
+            # ── Admin instrumentation ─────────────────────────────────────
+            article_url = None
+            if success and hasattr(adapter, 'last_published_url'):
+                article_url = adapter.last_published_url
+
+            log_deployment(
+                adapter_type=target or "unknown",
+                success=success,
+                project_id=str(project_id) if project_id else None,
+                brief_id=brief_id,
+                status_code=200 if success else 500,
+                article_url=article_url,
+            )
+            log_activity(
+                event_type="DEPLOY" if success else "ERROR",
+                message=(
+                    f"✅ Deployed ‘{title}’ via {target}"
+                    if success
+                    else f"❌ Deployment failed for ‘{title}’ via {target}"
+                ),
+                severity="info" if success else "error",
+                project_id=str(project_id) if project_id else None,
+                payload={"brief_id": brief_id, "adapter": target,
+                         "url": article_url, "success": success}
+            )
+            # ─────────────────────────────────────────────────────────────
             
             if success:
                 conn.execute("UPDATE content_briefs SET status = 'published' WHERE id = ?", (brief_id,))
                 conn.commit()
         else:
             logging.error(f"No adapter found for target: {target}")
+            log_activity(
+                "ERROR",
+                f"No adapter found for target: '{target}' (brief#{brief_id})",
+                severity="error",
+                project_id=str(project_id) if project_id else None,
+            )
             
     conn.close()
     logging.info("Routing cycle complete.")

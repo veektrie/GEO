@@ -5,6 +5,13 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# Admin instrumentation — fire-and-forget, won't crash the engine if unavailable
+try:
+    from admin_logger import log_token_usage, log_activity
+    _ADMIN_LOGGING = True
+except ImportError:
+    _ADMIN_LOGGING = False
+
 class LLMProvider:
     def __init__(self, provider="groq"):
         self.provider = provider.lower()
@@ -63,13 +70,23 @@ class LLMProvider:
             self.client = None
             self.model = None
 
-    def generate(self, system_instruction, user_input):
-        """Unified method to generate authoritative technical content."""
+    def generate(self, system_instruction, user_input,
+                  task_type: str = "unknown", project_id: str = None):
+        """
+        Unified method to generate authoritative technical content.
+
+        Args:
+            system_instruction: The system/role prompt
+            user_input:         The user-turn content
+            task_type:          Tag for the admin token log ('extract', 'write',
+                                'strategize', 'vampire', 'triangulate')
+            project_id:         Tenant UUID for per-client cost attribution
+        """
         if not self.client:
             return self._mock_response(user_input)
 
         try:
-            # We now use the standard OpenAI SDK for all providers
+            # Standard OpenAI SDK for all providers
             response = self.client.chat.completions.create(
                 model=self.model,
                 messages=[
@@ -78,9 +95,33 @@ class LLMProvider:
                 ],
                 temperature=0.7
             )
+
+            # ── Admin instrumentation ─────────────────────────────────────
+            if _ADMIN_LOGGING and hasattr(response, 'usage') and response.usage:
+                usage = response.usage
+                log_token_usage(
+                    provider=self.provider,
+                    model=self.model,
+                    prompt_tokens=usage.prompt_tokens or 0,
+                    completion_tokens=usage.completion_tokens or 0,
+                    task_type=task_type,
+                    project_id=project_id,
+                )
+            # ─────────────────────────────────────────────────────────────
+
             return response.choices[0].message.content
+
         except Exception as e:
             logging.error(f"LLM Generation failed ({self.provider}): {e}")
+            if _ADMIN_LOGGING:
+                log_activity(
+                    event_type="ERROR",
+                    message=f"LLM call failed [{self.provider}/{self.model}]: {str(e)[:200]}",
+                    severity="error",
+                    project_id=project_id,
+                    payload={"provider": self.provider, "model": self.model,
+                             "task_type": task_type, "error": str(e)}
+                )
             return self._mock_response(user_input)
 
     def _mock_response(self, user_input):
