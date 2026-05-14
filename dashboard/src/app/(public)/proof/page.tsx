@@ -361,16 +361,6 @@ export default function ProofPage() {
       {/* ── SECTION G: REVENUE ATTRIBUTION ── */}
       <RevenueAttribution />
 
-      {/* ── SECTION I: ENTITY EXTRACTION DEMO ── */}
-      <div style={{ maxWidth: 900, margin: '0 auto', padding: '64px 32px 0' }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--accent)', marginBottom: 8 }}>SECTION I · LIVE ENGINE DEMO</div>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', marginBottom: 12 }}>Extract Your Own Entities.</h2>
-        <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: 540, marginBottom: 28 }}>
-          Paste a description of your business. Watch the engine extract the semantic entities and map the relationships it would use to build your authority graph. This is exactly what runs on your domain after initialization.
-        </p>
-        <EntityExtractWidget />
-      </div>
-
       {/* ── SECTION H: 90-DAY TIMELINE SCRUBBER ── */}
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '64px 32px 0' }}>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--accent)', marginBottom: 8 }}>SECTION H · INTERACTIVE RECONSTRUCTION</div>
@@ -379,6 +369,16 @@ export default function ProofPage() {
           Drag the slider to reconstruct a client's 90-day engine cycle — frame by frame. Watch the entity graph grow, the impression curve climb, and the revenue ledger populate in real time.
         </p>
         <TimelineScrubber />
+      </div>
+
+      {/* ── SECTION I: ENTITY EXTRACTION DEMO ── */}
+      <div style={{ maxWidth: 900, margin: '0 auto', padding: '64px 32px 0' }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--accent)', marginBottom: 8 }}>SECTION I · LIVE ENGINE DEMO</div>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', marginBottom: 12 }}>Extract Your Own Entities.</h2>
+        <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: 540, marginBottom: 28 }}>
+          Paste a description of your business. Watch the engine extract the semantic entities and map the relationships it would use to build your authority graph. This is exactly what runs on your domain after initialization.
+        </p>
+        <EntityExtractWidget />
       </div>
 
       {/* ── SECTION J: SHA-256 NOTARY LOG ── */}
