@@ -26,10 +26,12 @@ export default function SiteFooter() {
         {/* Col 2 — Quick Links */}
         <div className={styles.newFooterCol}>
           <div className={styles.newFooterColTitle}>Quick Links</div>
-          <Link href="/paradigm" className={styles.newFooterLink}>Paradigm</Link>
-          <Link href="/pipeline" className={styles.newFooterLink}>Pipeline</Link>
-          <Link href="/pricing"    className={styles.newFooterLink}>Pricing</Link>
-          <Link href="/onboarding" className={styles.newFooterLink}>Get Started</Link>
+          <Link href="/paradigm"          className={styles.newFooterLink}>Paradigm</Link>
+          <Link href="/pipeline"           className={styles.newFooterLink}>Pipeline</Link>
+          <Link href="/proof"              className={styles.newFooterLink}>Proof</Link>
+          <Link href="/proof/case-studies" className={styles.newFooterLink}>Case Studies</Link>
+          <Link href="/pricing"            className={styles.newFooterLink}>Pricing</Link>
+          <Link href="/onboarding"         className={styles.newFooterLink}>Get Started</Link>
         </div>
 
         {/* Col 3 — Legal & Support */}
@@ -37,7 +39,7 @@ export default function SiteFooter() {
           <div className={styles.newFooterColTitle}>Legal &amp; Support</div>
           <Link href="/terms"   className={styles.newFooterLink}>Terms of Service</Link>
           <Link href="/privacy" className={styles.newFooterLink}>Privacy Policy</Link>
-          <a href="#"           className={styles.newFooterLink}>Documentation</a>
+          <Link href="/docs" className={styles.newFooterLink}>Documentation</Link>
           <Link href="/login"   className={styles.newFooterLink}>Sign In</Link>
         </div>
 

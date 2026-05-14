@@ -1,0 +1,306 @@
+/* ── DOCS PAGE ──────────────────────────────────────── */
+
+.docsPage {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-primary);
+  padding-top: 120px;
+}
+
+.docsLayout {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 0;
+  align-items: start;
+  padding: 0 32px;
+}
+
+/* ── SIDEBAR ────────────────────────────────────────── */
+.sidebar {
+  position: sticky;
+  top: 130px;
+  padding: 32px 0 80px;
+  border-right: 1px solid var(--border);
+  padding-right: 32px;
+}
+
+.sidebarLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.navGroup {
+  margin-bottom: 28px;
+}
+
+.navGroupTitle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  padding: 4px 0;
+}
+
+.navItem {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+.navItem:hover { color: var(--text-secondary); background: rgba(255,255,255,0.03); }
+
+.navItemActive {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: rgba(212,255,0,0.05);
+}
+
+/* ── CONTENT ────────────────────────────────────────── */
+.content {
+  padding: 40px 0 80px 48px;
+}
+
+.section {
+  margin-bottom: 72px;
+  scroll-margin-top: 140px;
+}
+
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.sectionDesc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 32px;
+  max-width: 580px;
+}
+
+/* Doc article */
+.docArticle {
+  margin-bottom: 48px;
+  scroll-margin-top: 140px;
+}
+
+.docArticleTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.docArticleNum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(212,255,0,0.1);
+  color: var(--accent);
+  border: 1px solid rgba(212,255,0,0.25);
+  padding: 2px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.docArticleBody {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+
+.docArticleBody strong { color: var(--text-primary); font-weight: 600; }
+
+/* Steps */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  margin: 20px 0;
+  padding-left: 0;
+}
+
+.stepItem {
+  padding: 0 0 24px 24px;
+  position: relative;
+}
+.stepItem:last-child { padding-bottom: 0; }
+
+.stepDot {
+  position: absolute;
+  left: -5px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.stepBody {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.stepBody strong { color: var(--text-secondary); font-weight: 500; }
+
+/* Code block */
+.codeBlock {
+  background: #060606;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.codeBlockHeader {
+  padding: 9px 16px;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.codeLang {
+  background: rgba(212,255,0,0.08);
+  color: var(--accent);
+  border: 1px solid rgba(212,255,0,0.2);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 9px;
+}
+
+.codeBlockBody {
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.9;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.codeBlockBody .cm { color: rgba(255,255,255,0.28); }
+.codeBlockBody .kw { color: #c792ea; }
+.codeBlockBody .st { color: #c3e88d; }
+.codeBlockBody .nu { color: #f78c6c; }
+.codeBlockBody .fn { color: #82aaff; }
+
+/* Callout */
+.callout {
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.callout.info {
+  background: rgba(96,165,250,0.07);
+  border: 1px solid rgba(96,165,250,0.2);
+}
+
+.callout.tip {
+  background: rgba(212,255,0,0.05);
+  border: 1px solid rgba(212,255,0,0.2);
+}
+
+.callout.warn {
+  background: rgba(251,191,36,0.06);
+  border: 1px solid rgba(251,191,36,0.2);
+}
+
+.calloutIcon { font-size: 16px; flex-shrink: 0; line-height: 1.5; }
+
+.calloutBody {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.calloutBody strong { color: var(--text-primary); }
+
+/* Table */
+.docTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.docTable th {
+  padding: 10px 16px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+}
+
+.docTable td {
+  padding: 11px 16px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: top;
+}
+.docTable tr:last-child td { border-bottom: none; }
+.docTable td:first-child { color: var(--text-primary); font-weight: 500; font-family: var(--font-mono); font-size: 12px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .docsLayout { grid-template-columns: 1fr; padding: 0 20px; }
+  .sidebar { position: static; border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 24px; margin-bottom: 32px; }
+  .content { padding: 0 0 60px; }
+}

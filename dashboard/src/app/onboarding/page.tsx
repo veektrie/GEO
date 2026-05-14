@@ -1,167 +1,258 @@
 'use client'
-import { Suspense } from 'react'
-import { useState } from 'react'
+
+import { Suspense, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import Link from 'next/link'
 import styles from './onboarding.module.css'
 
-const STEPS = ['Account', 'Your Website', 'Target City', 'Billing']
+const CMS_OPTIONS = [
+  { id: 'webflow',   icon: '🌊', name: 'Webflow',   detail: 'API token — no plugin required' },
+  { id: 'wordpress', icon: '🔵', name: 'WordPress', detail: 'REST API + Application Password' },
+  { id: 'nextjs',    icon: '▲',  name: 'Next.js',   detail: 'Webhook endpoint in your repo' },
+  { id: 'other',     icon: '⚙',  name: 'Custom API', detail: 'Any headless CMS via webhook' },
+]
 
-// Inner component uses useSearchParams — must be inside Suspense
+const STEPS = [
+  { num: '01', label: 'Domain' },
+  { num: '02', label: 'CMS' },
+  { num: '03', label: 'Competitors' },
+  { num: '04', label: 'Launch' },
+]
+
 function OnboardingInner() {
-  const router = useRouter()
+  const router      = useRouter()
   const searchParams = useSearchParams()
 
-  const [step, setStep] = useState(0)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
-  const [email, setEmail] = useState(searchParams.get('email') || '')
-  const [password, setPassword] = useState('')
-  const [websiteUrl, setWebsiteUrl] = useState('')
-  const [city, setCity] = useState('')
+  const [step, setStep]         = useState(0)
+  const [loading, setLoading]   = useState(false)
+  const [error, setError]       = useState('')
 
-  const next = () => setStep(s => Math.min(s + 1, STEPS.length - 1))
-  const prev = () => setStep(s => Math.max(s - 1, 0))
+  // Step 1 — Domain
+  const [domain, setDomain]     = useState(searchParams.get('domain') || '')
+  const [email, setEmail]       = useState(searchParams.get('email')  || '')
 
-  async function handleAuth() {
-    if (!email || !password) { setError('Please enter email and password.'); return }
-    setLoading(true); setError('')
-    // Mock: just proceed
-    await new Promise(r => setTimeout(r, 400))
-    setLoading(false)
-    next()
+  // Step 2 — CMS
+  const [cms, setCms]           = useState('')
+
+  // Step 3 — Competitors
+  const [competitors, setCompetitors] = useState([''])
+
+  const next = () => { setError(''); setStep(s => Math.min(s + 1, 3)) }
+  const prev = () => { setError(''); setStep(s => Math.max(s - 1, 0)) }
+
+  function addCompetitor() {
+    if (competitors.length < 5) setCompetitors(c => [...c, ''])
   }
 
-  async function handleFinish() {
+  function removeCompetitor(i: number) {
+    setCompetitors(c => c.filter((_, idx) => idx !== i))
+  }
+
+  function setCompetitorUrl(i: number, val: string) {
+    setCompetitors(c => c.map((u, idx) => idx === i ? val : u))
+  }
+
+  function validateStep() {
+    if (step === 0) {
+      if (!domain.trim()) { setError('Please enter your website URL.'); return false }
+      if (!email.trim())  { setError('Please enter your email address.'); return false }
+    }
+    if (step === 1 && !cms) { setError('Please select your CMS.'); return false }
+    if (step === 2 && !competitors.some(c => c.trim())) {
+      setError('Add at least one competitor domain.'); return false
+    }
+    return true
+  }
+
+  function handleNext() {
+    if (validateStep()) next()
+  }
+
+  async function handleLaunch() {
     setLoading(true)
-    await new Promise(r => setTimeout(r, 500))
+    await new Promise(r => setTimeout(r, 800))
     setLoading(false)
     router.push('/dashboard')
   }
 
-  function handlePaystack() {
-    // Skip billing in dev/demo mode
-    handleFinish()
-  }
-
-  const stepValid = [email && password, websiteUrl, city, true]
+  const filledCompetitors = competitors.filter(c => c.trim())
 
   return (
     <div className={styles.page}>
       <div className={styles.card}>
+
+        {/* Header */}
         <div className={styles.header}>
-          <span className={styles.logo}><span className="gradient-text">GEO</span> Engine</span>
-          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Setup your authority engine in 2 minutes</p>
+          <div className={styles.logo}>
+            <span className={styles.logoAccent}>Strata</span> Engine
+          </div>
+          <div className={styles.headerSub}>INITIALIZE YOUR AUTHORITY ENGINE</div>
         </div>
 
+        {/* Progress */}
         <div className={styles.progress}>
           {STEPS.map((s, i) => (
-            <div key={s} className={`${styles.step} ${i < step ? styles.done : ''} ${i === step ? styles.active : ''}`}>
-              <div className={styles.stepDot}>{i < step ? '✓' : i + 1}</div>
-              <span>{s}</span>
+            <div
+              key={s.num}
+              className={`${styles.progressStep} ${i < step ? styles.done : ''} ${i === step ? styles.active : ''}`}
+            >
+              <div className={styles.progressDot}>
+                {i < step ? '✓' : s.num}
+              </div>
             </div>
           ))}
         </div>
 
+        {/* ── STEP 0: DOMAIN ── */}
         {step === 0 && (
           <div className={styles.stepContent}>
-            <h2 className="heading-md">Create your account</h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: 14, marginTop: 4, marginBottom: 24 }}>
-              Access is powered by Supabase Auth — enterprise-grade security.
-            </p>
+            <div className={styles.stepTitle}>Your Domain</div>
+            <p className={styles.stepDesc}>Enter the website the engine will build authority for. This is where your articles will be deployed.</p>
             <div className={styles.field}>
-              <label className="label">Email address</label>
-              <input className="input" type="email" placeholder="you@company.com" value={email} onChange={e => setEmail(e.target.value)} />
+              <label className={styles.label}>WEBSITE URL</label>
+              <input
+                className={styles.input}
+                type="url"
+                placeholder="https://yourwebsite.com"
+                value={domain}
+                onChange={e => setDomain(e.target.value)}
+              />
             </div>
             <div className={styles.field}>
-              <label className="label">Password</label>
-              <input className="input" type="password" placeholder="min. 8 characters" value={password} onChange={e => setPassword(e.target.value)} />
+              <label className={styles.label}>BUSINESS EMAIL</label>
+              <input
+                className={styles.input}
+                type="email"
+                placeholder="you@yourcompany.com"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+              />
             </div>
             {error && <p className={styles.error}>{error}</p>}
-            <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: 8 }} onClick={handleAuth} disabled={loading || !stepValid[0]}>
-              {loading ? <span className="spinner" /> : 'Continue →'}
-            </button>
-          </div>
-        )}
-
-        {step === 1 && (
-          <div className={styles.stepContent}>
-            <h2 className="heading-md">Your website URL</h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: 14, marginTop: 4, marginBottom: 24 }}>
-              This is the domain the engine will build authority for and deploy articles to.
-            </p>
-            <div className={styles.field}>
-              <label className="label">Website URL</label>
-              <input className="input" type="url" placeholder="https://yourwebsite.com" value={websiteUrl} onChange={e => setWebsiteUrl(e.target.value)} />
-            </div>
             <div className={styles.btnRow}>
-              <button className="btn btn-ghost" onClick={prev}>← Back</button>
-              <button className="btn btn-primary" onClick={next} disabled={!stepValid[1]}>Continue →</button>
-            </div>
-          </div>
-        )}
-
-        {step === 2 && (
-          <div className={styles.stepContent}>
-            <h2 className="heading-md">Target city or region</h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: 14, marginTop: 4, marginBottom: 24 }}>
-              The engine will dominate local search in this area first. You can add more later.
-            </p>
-            <div className={styles.field}>
-              <label className="label">Primary target location</label>
-              <input className="input" type="text" placeholder="e.g. Lagos, Abuja, New York..." value={city} onChange={e => setCity(e.target.value)} />
-            </div>
-            <div className={styles.btnRow}>
-              <button className="btn btn-ghost" onClick={prev}>← Back</button>
-              <button className="btn btn-primary" onClick={next} disabled={!stepValid[2]}>Continue →</button>
-            </div>
-          </div>
-        )}
-
-        {step === 3 && (
-          <div className={styles.stepContent}>
-            <h2 className="heading-md">Start building authority</h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: 14, marginTop: 4, marginBottom: 24 }}>
-              Your first 2 articles are free. Add credits to keep the engine running.
-            </p>
-            <div className={styles.planCard}>
-              <div className={styles.planHeader}>
-                <div>
-                  <p className="heading-sm">Starter Pack</p>
-                  <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>10 authority articles · Deploy to any CMS</p>
-                </div>
-                <span className="metric-num">$50</span>
-              </div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8, marginTop: 16 }}>
-                {['10 article credits', 'Competitor analysis', 'WordPress / Webflow deploy', 'Self-healing links'].map(f => (
-                  <li key={f} style={{ display: 'flex', gap: 8, fontSize: 14, color: 'var(--text-secondary)' }}>
-                    <span style={{ color: 'var(--green)' }}>✓</span>{f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className={styles.btnRow} style={{ marginTop: 24 }}>
-              <button className="btn btn-ghost" onClick={prev}>← Back</button>
-              <button className="btn btn-primary" onClick={handlePaystack} disabled={loading}>
-                {loading ? <span className="spinner" /> : 'Pay & Launch Engine →'}
+              <button className={styles.btnPrimary} onClick={handleNext}>
+                Continue →
               </button>
             </div>
-            <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 12, marginTop: 12 }}>
-              Secured by Paystack · Demo mode — billing skipped
-            </p>
-            <button className={styles.skipBtn} onClick={handleFinish} disabled={loading}>Skip for now →</button>
           </div>
         )}
+
+        {/* ── STEP 1: CMS ── */}
+        {step === 1 && (
+          <div className={styles.stepContent}>
+            <div className={styles.stepTitle}>Your CMS</div>
+            <p className={styles.stepDesc}>Select the platform the engine will deploy articles to. You can add more integrations later from your dashboard.</p>
+            <div className={styles.cmsGrid}>
+              {CMS_OPTIONS.map(opt => (
+                <button
+                  key={opt.id}
+                  className={`${styles.cmsCard} ${cms === opt.id ? styles.cmsCardActive : ''}`}
+                  onClick={() => setCms(opt.id)}
+                >
+                  <div className={styles.cmsIcon}>{opt.icon}</div>
+                  <div className={styles.cmsName}>{opt.name}</div>
+                  <div className={styles.cmsDetail}>{opt.detail}</div>
+                </button>
+              ))}
+            </div>
+            {error && <p className={styles.error}>{error}</p>}
+            <div className={styles.btnRow}>
+              <button className={styles.btnGhost} onClick={prev}>← Back</button>
+              <button className={styles.btnPrimary} onClick={handleNext} disabled={!cms}>Continue →</button>
+            </div>
+          </div>
+        )}
+
+        {/* ── STEP 2: COMPETITORS ── */}
+        {step === 2 && (
+          <div className={styles.stepContent}>
+            <div className={styles.stepTitle}>Your Competitors</div>
+            <p className={styles.stepDesc}>Add up to 5 competitor domains. The Vampire Pipeline will scan these to identify your unclaimed search intent.</p>
+            <div className={styles.competitorList}>
+              {competitors.map((url, i) => (
+                <div key={i} className={styles.competitorRow}>
+                  <span className={styles.competitorNum}>#{i + 1}</span>
+                  <input
+                    className={styles.input}
+                    type="text"
+                    placeholder="competitor.com"
+                    value={url}
+                    onChange={e => setCompetitorUrl(i, e.target.value)}
+                    style={{ margin: 0 }}
+                  />
+                  {competitors.length > 1 && (
+                    <button className={styles.removeBtn} onClick={() => removeCompetitor(i)}>✕</button>
+                  )}
+                </div>
+              ))}
+            </div>
+            {competitors.length < 5 && (
+              <button className={styles.addCompBtn} onClick={addCompetitor}>
+                + Add another competitor
+              </button>
+            )}
+            {error && <p className={styles.error}>{error}</p>}
+            <div className={styles.btnRow}>
+              <button className={styles.btnGhost} onClick={prev}>← Back</button>
+              <button className={styles.btnPrimary} onClick={handleNext}>Continue →</button>
+            </div>
+          </div>
+        )}
+
+        {/* ── STEP 3: CONFIRM ── */}
+        {step === 3 && (
+          <div className={styles.stepContent}>
+            <div className={styles.stepTitle}>Ready to Launch</div>
+            <p className={styles.stepDesc}>Confirm your configuration. The engine will initialize your Vampire Extraction immediately after launch.</p>
+
+            <div className={styles.confirmCard}>
+              <div className={styles.confirmRow}>
+                <span className={styles.confirmRowLabel}>DOMAIN</span>
+                <span className={styles.confirmRowVal}>{domain}</span>
+              </div>
+              <div className={styles.confirmRow}>
+                <span className={styles.confirmRowLabel}>EMAIL</span>
+                <span className={styles.confirmRowVal}>{email}</span>
+              </div>
+              <div className={styles.confirmRow}>
+                <span className={styles.confirmRowLabel}>CMS</span>
+                <span className={`${styles.confirmRowVal} ${styles.accent}`}>{CMS_OPTIONS.find(c => c.id === cms)?.name}</span>
+              </div>
+              <div className={styles.confirmRow}>
+                <span className={styles.confirmRowLabel}>COMPETITORS</span>
+                <span className={styles.confirmRowVal}>{filledCompetitors.length} domain{filledCompetitors.length !== 1 ? 's' : ''} queued</span>
+              </div>
+              <div className={styles.confirmRow}>
+                <span className={styles.confirmRowLabel}>FIRST EXTRACTION</span>
+                <span className={`${styles.confirmRowVal} ${styles.accent}`}>Immediate</span>
+              </div>
+            </div>
+
+            <div className={styles.btnRow}>
+              <button className={styles.btnGhost} onClick={prev}>← Back</button>
+              <button className={styles.btnPrimary} onClick={handleLaunch} disabled={loading}>
+                {loading ? 'Initializing...' : 'Launch Engine ↗'}
+              </button>
+            </div>
+            <p className={styles.legalNote}>
+              By launching, you accept our{' '}
+              <Link href="/terms">Terms of Service</Link> and{' '}
+              <Link href="/privacy">Privacy Policy</Link>.{' '}
+              First 2 articles are free. No card required.
+            </p>
+          </div>
+        )}
+
       </div>
     </div>
   )
 }
 
-// Wrap in Suspense — required by Next.js 15 for any component using useSearchParams
 export default function OnboardingPage() {
   return (
     <Suspense fallback={
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)' }}>
-        <span className="spinner" style={{ width: 32, height: 32 }} />
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'rgba(212,255,0,0.5)', letterSpacing: '0.15em' }}>INITIALIZING ENGINE...</div>
       </div>
     }>
       <OnboardingInner />
