@@ -647,3 +647,699 @@
   .monitorGrid { grid-template-columns: 1fr; }
   .colSpan2    { grid-column: auto; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   PHASE 2 — Tenant Command & Control
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Toolbar ──────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 220px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition);
+}
+.searchInput::placeholder { color: var(--text-muted); }
+.searchInput:focus { border-color: var(--border-bright); }
+
+.iconBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.iconBtn:hover {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+}
+.iconBtnAccent {
+  color: var(--accent);
+  border-color: rgba(0,255,148,0.25);
+}
+.iconBtnAccent:hover {
+  background: var(--accent-dim);
+}
+
+/* ── Bulk action bar ─────────────────────────────────────── */
+.bulkBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  animation: feedIn 0.2s ease;
+  flex-wrap: wrap;
+}
+
+.bulkBarLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.bulkBtn {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.bulkBtn:hover { border-color: var(--border-bright); color: var(--text-primary); }
+.bulkBtnDanger { color: var(--danger); border-color: rgba(239,68,68,0.2); }
+.bulkBtnDanger:hover { background: var(--danger-dim); border-color: var(--danger); }
+
+/* ── Data Table ──────────────────────────────────────────── */
+.tableWrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.dataTable thead tr {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.dataTable th {
+  padding: 10px 14px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.dataTable th:hover { color: var(--text-secondary); }
+
+.dataTable tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+.dataTable tbody tr:last-child { border-bottom: none; }
+.dataTable tbody tr:hover { background: var(--bg-hover); }
+.dataTable tbody tr.rowSelected { background: var(--accent-dim); }
+
+.dataTable td {
+  padding: 12px 14px;
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.checkCell {
+  width: 36px;
+  padding: 12px 8px 12px 14px !important;
+}
+
+.checkCell input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+/* ── Tenant name cell ────────────────────────────────────── */
+.tenantName {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.tenantDomain {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Queue badges ────────────────────────────────────────── */
+.queueBadges {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.qBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.qDraft     { background: rgba(148,163,184,0.1); color: var(--text-muted); }
+.qWriting   { background: var(--warning-dim);    color: var(--warning); }
+.qCompleted { background: var(--info-dim);        color: var(--info); }
+.qPublished { background: var(--accent-dim);      color: var(--accent); }
+
+/* ── Authority score bar ─────────────────────────────────── */
+.authorityWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+}
+
+.authorityBar {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-elevated);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.authorityFill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.authorityNum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 26px;
+  text-align: right;
+}
+
+/* ── Status dots / pills ─────────────────────────────────── */
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.statusDot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.statusGreen  { background: var(--accent-dim);   color: var(--accent);   }
+.statusAmber  { background: var(--warning-dim);  color: var(--warning);  }
+.statusRed    { background: var(--danger-dim);   color: var(--danger);   }
+.statusGrey   { background: rgba(148,163,184,0.08); color: var(--text-muted); }
+
+/* ── LLM badge ───────────────────────────────────────────── */
+.llmBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.llmBadge:hover { border-color: var(--border-bright); color: var(--text-primary); }
+
+/* ── Action buttons ──────────────────────────────────────── */
+.actionsCell {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.actionBtn {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.actionBtn:hover { border-color: var(--border-bright); color: var(--text-primary); }
+
+.vampireBtn {
+  color: var(--danger);
+  border-color: rgba(239,68,68,0.2);
+}
+.vampireBtn:hover {
+  background: var(--danger-dim);
+  border-color: var(--danger);
+}
+.vampireBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.drillBtn {
+  color: var(--accent);
+  border-color: rgba(0,255,148,0.2);
+}
+.drillBtn:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+/* ── LLM Switcher dropdown ───────────────────────────────── */
+.llmDropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.llmMenu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-md);
+  min-width: 180px;
+  z-index: 100;
+  overflow: hidden;
+  animation: feedIn 0.15s ease;
+}
+
+.llmMenuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.llmMenuItem:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+.llmMenuTag {
+  font-size: 8px;
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+/* ── Modal overlay ───────────────────────────────────────── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  max-width: 440px;
+  width: 90%;
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modalIcon { font-size: 32px; margin-bottom: 12px; }
+
+.modalTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.modalBody {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.modalBody strong { color: var(--text-primary); }
+
+.modalActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.modalCancel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.modalCancel:hover { border-color: var(--border-bright); color: var(--text-primary); }
+
+.modalConfirm {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(239,68,68,0.4);
+  background: var(--danger-dim);
+  color: var(--danger);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.modalConfirm:hover { background: rgba(239,68,68,0.2); border-color: var(--danger); }
+.modalConfirm:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ── Toast notification ──────────────────────────────────── */
+.toastWrap {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+  min-width: 280px;
+  animation: slideUp 0.2s ease;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.toastSuccess { border-color: rgba(0,255,148,0.3); }
+.toastError   { border-color: rgba(239,68,68,0.3); }
+
+/* ═══════════════════════════════════════════════════════════
+   PHASE 2 — Tenant Deep-Dive
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Back button ─────────────────────────────────────────── */
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: color var(--transition);
+}
+.backBtn:hover { color: var(--text-secondary); }
+
+/* ── Tenant hero ─────────────────────────────────────────── */
+.tenantHero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.tenantAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--accent-dim);
+  border: 1px solid rgba(0,255,148,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.tenantHeroInfo { flex: 1; }
+
+.tenantHeroName {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tenantHeroDomain {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tenantHeroActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────── */
+.tabBar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+
+.tab {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 10px 20px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition);
+  white-space: nowrap;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.tab:hover { color: var(--text-secondary); }
+.tabActive {
+  color: var(--accent) !important;
+  border-bottom-color: var(--accent) !important;
+}
+
+/* ── Deep-dive stats row ─────────────────────────────────── */
+.deepStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* ── Kanban board ────────────────────────────────────────── */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.kanbanCol {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.kanbanHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.kanbanTitle {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.kanbanCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.kanbanCards {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 80px;
+}
+
+.kanbanCard {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  cursor: default;
+  transition: border-color var(--transition);
+}
+.kanbanCard:hover { border-color: var(--border-bright); }
+
+.kanbanCardTitle {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.kanbanCardMeta {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kanbanPromote {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.kanbanPromote:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.kanbanEmpty {
+  padding: 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ── Competitor list ─────────────────────────────────────── */
+.competitorRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.competitorRow:last-child { border-bottom: none; }
+
+.competitorUrl {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.competitorMeta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ── Activity mini-feed ──────────────────────────────────── */
+.miniFeed {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.miniFeedItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.miniFeedItem:last-child { border-bottom: none; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .kanban { grid-template-columns: repeat(2, 1fr); }
+  .deepStats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .kanban { grid-template-columns: 1fr; }
+  .deepStats { grid-template-columns: repeat(2, 1fr); }
+}
+
