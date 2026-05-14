@@ -1565,22 +1565,310 @@
 }
 
 /* ── RESPONSIVE ──────────────────────────────────── */
+
+/* ═══════════════════════════════════════════════════
+   PHASE 3 — LANDING PAGE: ALL SECTION BREAKPOINTS
+   ═══════════════════════════════════════════════════ */
+
+/* ── Tablet: ≤1024px ── */
 @media (max-width: 1024px) {
+
+  /* Hero — stack content above terminal */
   .heroGrid { grid-template-columns: 1fr; gap: 48px; }
+  .heroVisual { max-width: 600px; margin: 0 auto; width: 100%; }
+  .heroSub { max-width: 100%; }
+
+  /* Paradigm matrix — 3-col → 1-col stacked */
   .matrixHeader, .matrixBody { grid-template-columns: 1fr; }
-  .matrixHeaderCell, .matrixColumn { border-right: none; border-bottom: 1px solid var(--border); }
+  .matrixHeaderCell, .matrixColumn {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
   .matrixHeaderCell:last-child, .matrixColumn:last-child { border-bottom: none; }
-  .featureGrid { grid-template-columns: 1fr; }
-  .featureCellWide { grid-template-columns: 1fr; }
-  .caseGrid, .pricingGrid { grid-template-columns: 1fr; }
-  .ctaCard { grid-template-columns: 1fr; padding: 48px 40px; }
+
+  /* Pipeline "How it Works" — 3 cards → 2 + 1 */
+  .howGrid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Feature bento — 3-col → stack center panel then 2-col cards */
+  .featureBento { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  .featureBentoCenterPanel { grid-column: 1 / -1; order: -1; }
+
+  /* Dual header — stacked */
+  .dualHeader { grid-template-columns: 1fr; gap: 20px; }
+
+  /* Testimonials — 3 → 2 col */
+  .testimonialGrid { grid-template-columns: repeat(2, 1fr); }
+  /* Last card takes full width on 2-col to avoid orphan */
+  .testimonialCard:last-child { grid-column: 1 / -1; max-width: 420px; margin: 0 auto; }
+
+  /* Case studies — 2-col stays, just reduce gap */
+  .caseCard { padding: 32px; }
+
+  /* Pricing — 4-col → 2×2 */
+  .pricingGrid4 { grid-template-columns: repeat(2, 1fr); }
+  /* Most Popular first on mobile */
+  .pricingCard4Popular { order: -1; }
+
+  /* CTA card — stacked */
+  .ctaCard { grid-template-columns: 1fr; gap: 40px; padding: 60px 48px; }
+  .ctaMockup { max-width: 480px; }
+
+  /* Footer */
   .newFooterInner { grid-template-columns: 1fr 1fr; }
 }
+
+/* ── Mobile: ≤768px ── */
 @media (max-width: 768px) {
+
+  /* Sections */
   .hero { padding-top: 120px; }
-  .section { padding: 80px 0; }
-  .caseMetrics { grid-template-columns: 1fr 1fr; }
-  .ctaCard { padding: 40px 24px; }
+  .section { padding: 72px 0; }
+  .sectionHead { margin-bottom: 40px; }
+
+  /* Hero — hero input row stacks vertically */
+  .heroInputRow {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  .heroInputRow input { font-size: 15px; }
+  .heroInputRow .btn { width: 100%; justify-content: center; }
+  .heroNote { flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+  /* Terminal — reduce min-height */
+  .terminalBody { min-height: 200px; }
+
+  /* Matrix — hide obsolete columns, show only Strata */
+  .matrixColumn.obsolete { display: none; }
+  .matrixHeaderCell.obsolete { display: none; }
+
+  /* How it works — 2 col → 1 col */
+  .howGrid { grid-template-columns: 1fr; }
+  .howStrip { flex-direction: column; }
+  .howStripItem { border-right: none; border-bottom: 1px solid var(--border); }
+  .howStripItem:last-child { border-bottom: none; }
+
+  /* Cryptographic synthesis panel — inline grid stacks */
+  /* (inline styles override, so we target the motion.div wrapper via feature bento section) */
+
+  /* Feature bento — single column */
+  .featureBento { grid-template-columns: 1fr; }
+  .featureBentoCenterPanel { grid-column: auto; order: 0; min-height: 240px; }
+
+  /* Testimonials — single column */
+  .testimonialGrid { grid-template-columns: 1fr; }
+  .testimonialCard:last-child { grid-column: auto; max-width: 100%; }
+  .testimonialHeader { gap: 16px; }
+  .testimonialQuoteMark { font-size: 48px; }
+
+  /* Case studies — single column */
+  .caseGrid { grid-template-columns: 1fr; }
+  .caseCard { padding: 28px 24px; }
+  .caseMetrics { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .caseMetricValue { font-size: 28px; }
+
+  /* Pricing — single column */
+  .pricingGrid4 { grid-template-columns: 1fr; }
+  .pricingCard4Popular { order: -1; }
+
+  /* CTA */
+  .ctaCard { padding: 40px 28px; gap: 32px; border-radius: 20px; }
+  .ctaActions { flex-direction: column; gap: 10px; }
+  .ctaPrimaryBtn, .ctaSecondaryBtn { width: 100%; justify-content: center; }
+  .ctaMockup { display: none; }  /* Hide decorative terminal on mobile CTA */
+  .ctaTags { flex-wrap: wrap; gap: 8px; }
+
+  /* Trust marquee */
+  .marqueeItem { font-size: 18px; padding: 0 36px; }
+  .trustHeading { font-size: clamp(22px, 5vw, 32px); }
+
+  /* Footer */
   .newFooterInner { grid-template-columns: 1fr; }
+}
+
+/* ── Small phones: ≤480px ── */
+@media (max-width: 480px) {
+
+  /* Section padding tighten */
+  .section { padding: 56px 0; }
+  .hero { padding-top: 100px; }
+
+  /* Hero */
+  .heroTag { margin-bottom: 20px; }
+  .heroTitle { margin-bottom: 20px; }
+  .heroSub { font-size: 15px; margin-bottom: 32px; }
+  .terminalTitle { display: none; }  /* Less chrome on tiny screens */
+
+  /* How it works */
+  .howBadge { margin: 16px 16px 0; }
+  .howTitle { font-size: 16px; margin: 8px 16px 0; }
+  .howDesc { font-size: 13px; margin: 6px 16px 20px; }
+
+  /* Testimonials */
+  .testimonialCard { padding: 24px 20px; }
+
+  /* Pricing */
+  .pricingCard4 { padding: 24px 20px; }
+  .pricingCardAmount { font-size: 32px; }
+  .pricingToggleRow { gap: 8px; }
+
+  /* CTA */
+  .ctaCard { padding: 32px 20px; border-radius: 16px; }
+  .ctaTitle { font-size: clamp(26px, 8vw, 40px); }
+
+  /* Matrix show Strata only at this size too */
+  .matrixColumn.obsolete { display: none; }
+  .matrixHeaderCell.obsolete { display: none; }
+}
+
+
+/* ─────────────────────────────────────────────────── */
+/* PHASE 2 — NAV: HAMBURGER + MOBILE SHEET            */
+/* ─────────────────────────────────────────────────── */
+
+/* Hide / show helpers */
+.navDesktopOnly { display: flex; }
+
+/* Hamburger button — hidden on desktop */
+.navHamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.navHamburgerBar {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  transform-origin: center;
+}
+
+/* Animated X state */
+.navHamburgerBarOpen1 { transform: translateY(6.5px) rotate(45deg); }
+.navHamburgerBarOpen2 { opacity: 0; transform: scaleX(0); }
+.navHamburgerBarOpen3 { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile sheet overlay */
+.navMobileSheet {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99;
+  background: rgba(5,5,5,0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 32px 48px;
+  animation: sheetFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sheetFadeIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.navMobileLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+
+.navMobileLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: color 0.15s ease;
+}
+
+.navMobileLink:last-child { border-bottom: none; }
+.navMobileLink:hover { color: var(--text-primary); }
+
+.navMobileLinkActive { color: var(--accent); }
+
+.navMobileLinkLabel {}
+
+.navMobileLinkArrow {
+  font-size: 18px;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+.navMobileLink:hover .navMobileLinkArrow { color: var(--accent); }
+.navMobileLinkActive .navMobileLinkArrow { color: var(--accent); }
+
+.navMobileFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.navMobileBtn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  text-align: center;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+.navMobileBtn:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.navMobileBtnPrimary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+  font-weight: 600;
+}
+.navMobileBtnPrimary:hover {
+  background: var(--accent-hover);
+}
+
+/* ── Activate hamburger on mobile ── */
+@media (max-width: 768px) {
+  .navDesktopOnly { display: none !important; }
+  .navHamburger { display: flex; }
+  .glassNavWrapper { max-width: calc(100% - 32px); top: 16px; }
+  .glassNavTop { padding: 10px 16px; border-radius: 12px; }
+  .glassLogo { font-size: 18px; }
+}
+
+@media (max-width: 480px) {
+  .glassNavWrapper { max-width: calc(100% - 24px); top: 12px; }
+  .navMobileLink { font-size: 22px; padding: 16px 0; }
+  .navMobileSheet { padding: 90px 24px 40px; }
 }
 

@@ -296,9 +296,49 @@
   border-top: 1px solid rgba(255,255,255,0.06);
 }
 
-/* Responsive */
+/* ═══════════════════════════════════════
+   PHASE 4a — ENTITY EXTRACT RESPONSIVE
+   ═══════════════════════════════════════ */
+
+/* Tablet: ≤768px */
+@media (max-width: 768px) {
+  .inputSection { padding: 20px 20px 16px; }
+  .textarea { min-height: 90px; font-size: 15px; }
+
+  .results {
+    grid-template-columns: 1fr;
+  }
+  .entityPanel {
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .actionRow { flex-wrap: wrap; }
+  .extractBtn { flex: 1; justify-content: center; }
+}
+
+/* Mobile: ≤640px */
 @media (max-width: 640px) {
   .results { grid-template-columns: 1fr; }
   .entityPanel { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
   .tripletSubject { min-width: 80px; }
+
+  /* Sample buttons wrap and go full-width */
+  .samples { gap: 6px; }
+  .sampleBtn { flex: 1 1 calc(50% - 4px); text-align: center; }
+}
+
+/* Small phones: ≤480px */
+@media (max-width: 480px) {
+  .inputSection { padding: 16px 16px 14px; }
+  .entityPanel, .tripletPanel { padding: 16px; }
+  .textarea { min-height: 80px; }
+
+  /* Triplet rows — hide confidence bar on tiny screens */
+  .tripletConf { display: none; }
+  .tripletRow { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+  .tripletArrow { font-size: 9px; padding: 2px 6px; }
+
+  /* Sample buttons single column */
+  .sampleBtn { flex: 1 1 100%; }
 }
