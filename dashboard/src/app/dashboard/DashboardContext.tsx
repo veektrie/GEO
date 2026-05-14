@@ -85,7 +85,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       // 2. Fetch Briefs
       const { data: briefs } = await supabase.from('content_briefs').select('*').order('id', { ascending: false }).limit(20)
       if (briefs && briefs.length > 0) {
-        const mapped = briefs.map((b: any) => ({
+        const mapped: Article[] = briefs.map((b: any) => ({
           id: b.id,
           title: b.title,
           status: b.status === 'published' ? 'deployed' : (b.status === 'completed' ? 'approved' : 'pending'),
