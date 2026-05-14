@@ -3,6 +3,7 @@
 import { Suspense, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
+import { supabase } from '@/lib/supabaseClient'
 import styles from './onboarding.module.css'
 
 const CMS_OPTIONS = [
@@ -30,6 +31,7 @@ function OnboardingInner() {
   // Step 1 — Domain
   const [domain, setDomain]     = useState(searchParams.get('domain') || '')
   const [email, setEmail]       = useState(searchParams.get('email')  || '')
+  const [password, setPassword] = useState('')
 
   // Step 2 — CMS
   const [cms, setCms]           = useState('')
@@ -56,6 +58,7 @@ function OnboardingInner() {
     if (step === 0) {
       if (!domain.trim()) { setError('Please enter your website URL.'); return false }
       if (!email.trim())  { setError('Please enter your email address.'); return false }
+      if (password.length < 6) { setError('Password must be at least 6 characters.'); return false }
     }
     if (step === 1 && !cms) { setError('Please select your CMS.'); return false }
     if (step === 2 && !competitors.some(c => c.trim())) {
@@ -70,9 +73,59 @@ function OnboardingInner() {
 
   async function handleLaunch() {
     setLoading(true)
-    await new Promise(r => setTimeout(r, 800))
-    setLoading(false)
-    router.push('/dashboard')
+    setError('')
+    
+    try {
+      // 1. Sign up the user
+      const { data: authData, error: authError } = await supabase.auth.signUp({
+        email,
+        password,
+      })
+
+      if (authError) throw authError
+      if (!authData.user) throw new Error('Sign up failed.')
+
+      // 2. Create profile in public.users (Supabase trigger might handle this, but let's be explicit if not)
+      const { error: profileError } = await supabase
+        .from('users')
+        .insert([{ id: authData.user.id, email: authData.user.email }])
+        .select()
+      
+      // If user already exists (e.g. from previous attempt), insert might fail. We can ignore or handle.
+      // 3. Create the project
+      const { data: projectData, error: projectError } = await supabase
+        .from('projects')
+        .insert([{
+          user_id: authData.user.id,
+          name: domain.replace(/https?:\/\//, ''),
+          target_location: 'Global' // Default
+        }])
+        .select()
+        .single()
+
+      if (projectError) throw projectError
+
+      // 4. Create competitor research entries
+      const filledCompetitors = competitors.filter(c => c.trim())
+      if (filledCompetitors.length > 0) {
+        const researchRows = filledCompetitors.map(url => ({
+          project_id: projectData.id,
+          competitor_url: url
+        }))
+        const { error: researchError } = await supabase
+          .from('competitor_research')
+          .insert(researchRows)
+        
+        if (researchError) console.error('Failed to insert competitors:', researchError)
+      }
+
+      // 5. Store CMS info in a session or similar if needed, or just redirect
+      router.push('/dashboard')
+    } catch (err: any) {
+      setError(err.message || 'An error occurred during launch.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   const filledCompetitors = competitors.filter(c => c.trim())
@@ -126,6 +179,16 @@ function OnboardingInner() {
                 placeholder="you@yourcompany.com"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
+              />
+            </div>
+            <div className={styles.field}>
+              <label className={styles.label}>CREATE PASSWORD</label>
+              <input
+                className={styles.input}
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
               />
             </div>
             {error && <p className={styles.error}>{error}</p>}

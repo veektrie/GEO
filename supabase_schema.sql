@@ -75,6 +75,7 @@ ALTER TABLE public.published_articles ENABLE ROW LEVEL SECURITY;
 
 -- Allow users to only see their own data
 CREATE POLICY "Users can view their own profile" ON public.users FOR SELECT USING (auth.uid() = id);
+CREATE POLICY "Users can insert their own profile" ON public.users FOR INSERT WITH CHECK (auth.uid() = id);
 CREATE POLICY "Users can view their own projects" ON public.projects FOR ALL USING (auth.uid() = user_id);
 CREATE POLICY "Users can view their own entities" ON public.entities FOR ALL USING (project_id IN (SELECT id FROM public.projects WHERE user_id = auth.uid()));
 CREATE POLICY "Users can view their own relationships" ON public.relationships FOR ALL USING (project_id IN (SELECT id FROM public.projects WHERE user_id = auth.uid()));

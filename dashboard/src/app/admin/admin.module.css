@@ -6,7 +6,7 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* ── TOKENS ─────────────────────────────────────────────── */
-:root {
+.shell {
   --bg-base:       #080A0E;
   --bg-surface:    #0F1218;
   --bg-elevated:   #161B24;

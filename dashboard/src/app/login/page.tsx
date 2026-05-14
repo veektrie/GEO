@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { supabase } from '@/lib/supabaseClient'
 import styles from '../onboarding/onboarding.module.css'
 
 export default function LoginPage() {
@@ -14,9 +15,23 @@ export default function LoginPage() {
   async function handleLogin() {
     if (!email || !password) { setError('Enter your credentials.'); return }
     setLoading(true); setError('')
-    // Mock: just navigate to dashboard
-    await new Promise(r => setTimeout(r, 500))
-    router.push('/dashboard')
+    
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      })
+
+      if (error) {
+        setError(error.message)
+      } else if (data.session) {
+        router.push('/dashboard')
+      }
+    } catch (err: any) {
+      setError('An unexpected error occurred. Please try again.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
