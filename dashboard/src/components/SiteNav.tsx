@@ -26,52 +26,69 @@ export default function SiteNav() {
   }, [menuOpen])
 
   return (
-    <div className={styles.glassNavWrapper}>
-      {/* Top row — logo + CTAs */}
-      <div className={styles.glassNavTop}>
-        <div className={styles.glassNavTopLeft}>
-          <Link href="/" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <span className={styles.glassLogo}>
-              STR<span className={styles.logoAccent}>A</span>TA
-            </span>
-          </Link>
-        </div>
+    <>
+      {/* ── Fixed nav pill ── */}
+      <div className={styles.glassNavWrapper}>
+        {/* Top row — logo + CTAs */}
+        <div className={styles.glassNavTop}>
+          <div className={styles.glassNavTopLeft}>
+            <Link href="/" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <span className={styles.glassLogo}>
+                STR<span className={styles.logoAccent}>A</span>TA
+              </span>
+            </Link>
+          </div>
 
-        {/* Desktop right CTAs */}
-        <div className={`${styles.glassNavTopRight} ${styles.navDesktopOnly}`}>
-          <Link href="/login"      className={styles.glassCtaLink}>Sign In</Link>
-          <Link href="/onboarding" className={styles.glassCtaPrimary}>Initialize Engine</Link>
-        </div>
+          {/* Desktop right CTAs */}
+          <div className={`${styles.glassNavTopRight} ${styles.navDesktopOnly}`}>
+            <Link href="/login"      className={styles.glassCtaLink}>Sign In</Link>
+            <Link href="/onboarding" className={styles.glassCtaPrimary}>Initialize Engine</Link>
+          </div>
 
-        {/* Mobile: hamburger button */}
-        <button
-          className={styles.navHamburger}
-          onClick={() => setMenuOpen(o => !o)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-        >
-          <span className={`${styles.navHamburgerBar} ${menuOpen ? styles.navHamburgerBarOpen1 : ''}`} />
-          <span className={`${styles.navHamburgerBar} ${menuOpen ? styles.navHamburgerBarOpen2 : ''}`} />
-          <span className={`${styles.navHamburgerBar} ${menuOpen ? styles.navHamburgerBarOpen3 : ''}`} />
-        </button>
-      </div>
-
-      {/* Desktop: bottom pill nav */}
-      <div className={`${styles.glassNavBottom} ${styles.navDesktopOnly}`}>
-        {NAV_ITEMS.map(({ label, href }) => (
-          <Link
-            key={label}
-            href={href}
-            className={`${styles.glassNavItem} ${pathname === href ? styles.glassNavItemActive : ''}`}
+          {/* Mobile: hamburger / close button */}
+          <button
+            className={`${styles.navHamburger} ${menuOpen ? styles.navHamburgerActive : ''}`}
+            onClick={() => setMenuOpen(o => !o)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
           >
-            {label}
-          </Link>
-        ))}
+            <span className={`${styles.navHamburgerBar} ${menuOpen ? styles.navHamburgerBarOpen1 : ''}`} />
+            <span className={`${styles.navHamburgerBar} ${menuOpen ? styles.navHamburgerBarOpen2 : ''}`} />
+            <span className={`${styles.navHamburgerBar} ${menuOpen ? styles.navHamburgerBarOpen3 : ''}`} />
+          </button>
+        </div>
+
+        {/* Desktop: bottom pill nav */}
+        <div className={`${styles.glassNavBottom} ${styles.navDesktopOnly}`}>
+          {NAV_ITEMS.map(({ label, href }) => (
+            <Link
+              key={label}
+              href={href}
+              className={`${styles.glassNavItem} ${pathname === href ? styles.glassNavItemActive : ''}`}
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
       </div>
 
-      {/* Mobile: full-screen dropdown sheet */}
+      {/* ── Mobile sheet — rendered at root level, outside the pill wrapper ── */}
       {menuOpen && (
         <div className={styles.navMobileSheet}>
+          {/* Close button fixed top-right */}
+          <button
+            className={styles.navMobileClose}
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+          >
+            ✕
+          </button>
+
+          {/* Strata logo inside sheet */}
+          <div className={styles.navMobileSheetLogo}>
+            STR<span style={{ color: 'var(--accent)' }}>A</span>TA
+          </div>
+
           <nav className={styles.navMobileLinks}>
             {NAV_ITEMS.map(({ label, href }) => (
               <Link
@@ -85,12 +102,13 @@ export default function SiteNav() {
               </Link>
             ))}
           </nav>
+
           <div className={styles.navMobileFooter}>
             <Link href="/login"      className={styles.navMobileBtn} onClick={() => setMenuOpen(false)}>Sign In</Link>
             <Link href="/onboarding" className={`${styles.navMobileBtn} ${styles.navMobileBtnPrimary}`} onClick={() => setMenuOpen(false)}>Initialize Engine ↗</Link>
           </div>
         </div>
       )}
-    </div>
+    </>
   )
 }

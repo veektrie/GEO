@@ -596,6 +596,39 @@
   color: var(--accent);
 }
 
+/* ── SYNTHESIS PANEL ─────────────────────────── */
+.synthesisPanel {
+  margin-top: 48px;
+  background: rgba(212,255,0,0.03);
+  border: 1px solid rgba(212,255,0,0.08);
+  border-radius: 16px;
+  padding: 32px 36px;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0 40px;
+  align-items: start;
+}
+
+.synthesisDivider {
+  background: rgba(255,255,255,0.06);
+  height: 100%;
+  min-height: 120px;
+}
+
+/* Collapse to single column on mobile */
+@media (max-width: 768px) {
+  .synthesisPanel {
+    grid-template-columns: 1fr;
+    gap: 24px 0;
+    padding: 24px 20px;
+  }
+  .synthesisDivider { display: none; }
+}
+
+@media (max-width: 480px) {
+  .synthesisPanel { padding: 20px 16px; margin-top: 32px; border-radius: 12px; }
+}
+
 /* ── FEATURE BENTO ───────────────────────────── */
 /* Split header: big title left, description right */
 .dualHeader {
@@ -1744,6 +1777,13 @@
   border-radius: 8px;
   cursor: pointer;
   flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+/* Active (open) state — subtle accent glow */
+.navHamburgerActive {
+  background: rgba(212,255,0,0.08);
+  border-color: rgba(212,255,0,0.3);
 }
 
 .navHamburgerBar {
@@ -1756,47 +1796,79 @@
   transform-origin: center;
 }
 
-/* Animated X state */
+/* Animated → X state */
 .navHamburgerBarOpen1 { transform: translateY(6.5px) rotate(45deg); }
 .navHamburgerBarOpen2 { opacity: 0; transform: scaleX(0); }
 .navHamburgerBarOpen3 { transform: translateY(-6.5px) rotate(-45deg); }
 
-/* Mobile sheet overlay */
+/* ── Full-screen mobile sheet ──
+   Rendered at React root level (outside the pill wrapper)
+   so it can cover the full viewport regardless of pill width */
 .navMobileSheet {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 99;
-  background: rgba(5,5,5,0.97);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  inset: 0;                  /* top/right/bottom/left: 0 */
+  z-index: 200;              /* above everything */
+  background: #050505;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 100px 32px 48px;
-  animation: sheetFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 32px 32px 40px;
+  animation: sheetFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes sheetFadeIn {
-  from { opacity: 0; transform: translateY(-12px); }
+  from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ── Close button ── */
+.navMobileClose {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.navMobileClose:hover {
+  background: rgba(212,255,0,0.08);
+  border-color: rgba(212,255,0,0.3);
+  color: var(--accent);
+}
+
+/* ── Logo inside sheet ── */
+.navMobileSheetLogo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  margin-bottom: 40px;
+  padding-top: 8px;
+}
+
+/* ── Nav links ── */
 .navMobileLinks {
   display: flex;
   flex-direction: column;
-  gap: 4px;
   flex: 1;
   justify-content: center;
+  gap: 0;
 }
 
 .navMobileLink {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 0;
+  padding: 22px 0;
   border-bottom: 1px solid var(--border);
   text-decoration: none;
   color: var(--text-secondary);
@@ -1806,32 +1878,32 @@
   letter-spacing: -0.02em;
   transition: color 0.15s ease;
 }
-
-.navMobileLink:last-child { border-bottom: none; }
+.navMobileLink:first-child { border-top: 1px solid var(--border); }
 .navMobileLink:hover { color: var(--text-primary); }
 
 .navMobileLinkActive { color: var(--accent); }
-
 .navMobileLinkLabel {}
 
 .navMobileLinkArrow {
   font-size: 18px;
   color: var(--text-muted);
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, transform 0.15s ease;
 }
-.navMobileLink:hover .navMobileLinkArrow { color: var(--accent); }
+.navMobileLink:hover .navMobileLinkArrow { color: var(--accent); transform: translate(2px, -2px); }
 .navMobileLinkActive .navMobileLinkArrow { color: var(--accent); }
 
+/* ── CTA footer ── */
 .navMobileFooter {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  padding-top: 32px;
 }
 
 .navMobileBtn {
   display: block;
   width: 100%;
-  padding: 16px;
+  padding: 15px;
   text-align: center;
   text-decoration: none;
   font-family: var(--font-display);
@@ -1839,36 +1911,33 @@
   font-weight: 500;
   border-radius: var(--radius);
   background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.12);
   color: var(--text-primary);
-  transition: all 0.15s ease;
+  transition: background 0.15s, border-color 0.15s;
 }
-.navMobileBtn:hover {
-  background: rgba(255,255,255,0.08);
-}
+.navMobileBtn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
 
 .navMobileBtnPrimary {
   background: var(--accent);
   border-color: var(--accent);
   color: #000;
-  font-weight: 600;
+  font-weight: 700;
 }
-.navMobileBtnPrimary:hover {
-  background: var(--accent-hover);
-}
+.navMobileBtnPrimary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
 /* ── Activate hamburger on mobile ── */
 @media (max-width: 768px) {
   .navDesktopOnly { display: none !important; }
-  .navHamburger { display: flex; }
+  .navHamburger   { display: flex; }
   .glassNavWrapper { max-width: calc(100% - 32px); top: 16px; }
-  .glassNavTop { padding: 10px 16px; border-radius: 12px; }
-  .glassLogo { font-size: 18px; }
+  .glassNavTop     { padding: 10px 16px; border-radius: 12px; }
+  .glassLogo       { font-size: 18px; }
 }
 
 @media (max-width: 480px) {
   .glassNavWrapper { max-width: calc(100% - 24px); top: 12px; }
-  .navMobileLink { font-size: 22px; padding: 16px 0; }
-  .navMobileSheet { padding: 90px 24px 40px; }
+  .navMobileSheet  { padding: 28px 24px 32px; }
+  .navMobileLink   { font-size: 22px; padding: 18px 0; }
+  .navMobileSheetLogo { font-size: 18px; margin-bottom: 32px; }
 }
 

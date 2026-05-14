@@ -146,17 +146,7 @@ function PipelineSection() {
           animate={inView ? 'visible' : 'hidden'}
           custom={4}
           variants={fadeUp}
-          style={{
-            marginTop: 48,
-            background: 'rgba(212,255,0,0.03)',
-            border: '1px solid rgba(212,255,0,0.08)',
-            borderRadius: 16,
-            padding: '32px 36px',
-            display: 'grid',
-            gridTemplateColumns: '1fr 1px 1fr',
-            gap: '0 40px',
-            alignItems: 'start',
-          }}
+          className={styles.synthesisPanel}
         >
           {/* Left: header + intro */}
           <div>
@@ -189,8 +179,8 @@ function PipelineSection() {
             </p>
           </div>
 
-          {/* Divider */}
-          <div style={{ background: 'rgba(255,255,255,0.06)', height: '100%', minHeight: 120 }} />
+          {/* Divider — hidden on mobile via CSS */}
+          <div className={styles.synthesisDivider} />
 
           {/* Right: numbered steps */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
