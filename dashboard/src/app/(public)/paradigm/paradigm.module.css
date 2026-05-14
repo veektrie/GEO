@@ -376,16 +376,68 @@
 }
 .ctaBtnGhost:hover { border-color: rgba(255,255,255,0.3); color: var(--text-primary); }
 
-/* RESPONSIVE */
+/* ═══════════════════════════════════════════
+   PHASE 5a — PARADIGM PAGE RESPONSIVE
+   ═══════════════════════════════════════════ */
+
+/* Tablet: ≤1024px */
+@media (max-width: 1024px) {
+  .hero  { padding: 64px 24px 80px; }
+  .body  { padding: 0 24px; }
+  .cta   { padding: 80px 24px; }
+}
+
+/* Mobile: ≤768px */
 @media (max-width: 768px) {
+  .page { padding-top: 100px; }
   .hero { padding: 48px 20px 64px; }
+  .heroSubtext { font-size: 16px; }
+  .heroMeta { flex-wrap: wrap; gap: 12px; }
   .body { padding: 0 20px; }
+  .chapter { padding: 56px 0; }
+
+  /* Contrast box: 2-col → 1-col */
   .contrastBox { grid-template-columns: 1fr; }
+  .contrastCell { padding: 20px; }
+
+  /* Stat row: horizontal → vertical */
   .statRow { flex-direction: column; }
+  .statCell { padding: 20px; }
+  .statNum { font-size: 32px; }
+
+  /* AEO table: 3-col → stacked */
   .aeoTableHeader, .aeoTableRow { grid-template-columns: 1fr; }
   .aeoTableHeaderCell:nth-child(2), .aeoTableHeaderCell:nth-child(3),
-  .aeoTableCell:nth-child(2), .aeoTableCell:nth-child(3) { border-left: none; border-top: 1px solid var(--border); }
-  .cta { padding: 60px 20px; }
-  .ctaBtns { flex-direction: column; }
+  .aeoTableCell:nth-child(2), .aeoTableCell:nth-child(3) {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Thesis items: slim the number col */
   .thesisItem { grid-template-columns: 48px 1fr; }
+  .thesisItemBody { padding: 18px; }
+
+  /* Pull quote */
+  .pullQuote { padding: 16px 20px; }
+  .pullQuote p { font-size: 17px !important; }
+
+  /* CTA */
+  .cta { padding: 60px 20px; }
+  .ctaBtns { flex-direction: column; gap: 10px; }
+  .ctaBtnPrimary, .ctaBtnGhost { width: 100%; text-align: center; }
 }
+
+/* Small phones: ≤480px */
+@media (max-width: 480px) {
+  .page { padding-top: 90px; }
+  .hero { padding: 36px 16px 48px; }
+  .body { padding: 0 16px; }
+  .chapter { padding: 40px 0; }
+  .prose p { font-size: 15px; }
+  .cta { padding: 48px 16px; }
+  .contrastCell { padding: 16px; }
+  .statNum { font-size: 28px; }
+  .thesisItem { grid-template-columns: 40px 1fr; }
+  .thesisItemNum { font-size: 10px; }
+}
+

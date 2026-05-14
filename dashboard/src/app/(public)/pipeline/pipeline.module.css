@@ -372,16 +372,74 @@
 }
 .ctaGhost:hover { border-color: rgba(255,255,255,0.3); color: var(--text-primary); }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .hero { padding: 48px 20px 64px; }
+/* ═══════════════════════════════════════════
+   PHASE 5b — PIPELINE PAGE RESPONSIVE
+   ═══════════════════════════════════════════ */
+
+/* Tablet: ≤1024px */
+@media (max-width: 1024px) {
+  .hero       { padding: 48px 24px 64px; }
+  .stepsBody  { padding: 0 24px; }
+  .cta        { padding: 64px 24px; }
+
+  /* Overview bar — 2-col wrap */
   .overviewBar { flex-wrap: wrap; }
-  .overviewStep { border-right: none; border-bottom: 1px solid var(--border); min-width: 45%; }
+  .overviewStep { min-width: calc(50% - 1px); border-bottom: 1px solid var(--border); }
+  .overviewStep:nth-child(odd) { border-right: 1px solid var(--border); }
+  .overviewStep:last-child { border-bottom: none; }
+}
+
+/* Mobile: ≤768px */
+@media (max-width: 768px) {
+  .page      { padding-top: 100px; }
+  .hero      { padding: 44px 20px 56px; }
+  .heroSubtext { font-size: 15px; }
   .stepsBody { padding: 0 20px; }
-  .step { grid-template-columns: 56px 1fr; }
+
+  /* Overview bar — fully stacked */
+  .overviewBar { flex-direction: column; }
+  .overviewStep { min-width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+  .overviewStep:last-child { border-bottom: none; }
+
+  /* Step layout: shrink number column */
+  .step { grid-template-columns: 56px 1fr; padding: 48px 0; }
   .step::before { left: 27px; }
   .stepContent { padding-left: 20px; }
+  .stepDesc { max-width: 100%; font-size: 14px; }
+
+  /* Stats: vertical */
   .stepStats { flex-direction: column; gap: 0; }
-  .cta { padding: 60px 20px; }
-  .ctaBtns { flex-direction: column; }
+  .stepStat { padding: 16px; }
+  .stepStatNum { font-size: 24px; }
+
+  /* IO chips */
+  .ioRow { gap: 8px; }
+  .ioChip { padding: 6px 12px; font-size: 12px; }
+
+  /* CTA */
+  .cta { padding: 56px 20px; }
+  .ctaBtns { flex-direction: column; gap: 10px; }
+  .ctaPrimary, .ctaGhost { width: 100%; text-align: center; }
 }
+
+/* Small phones: ≤480px */
+@media (max-width: 480px) {
+  .page { padding-top: 90px; }
+  .hero { padding: 32px 16px 48px; }
+  .stepsBody { padding: 0 16px; }
+
+  /* Step number — even smaller */
+  .step { grid-template-columns: 44px 1fr; }
+  .step::before { left: 21px; }
+  .stepBubble { width: 32px; height: 32px; font-size: 10px; }
+  .stepContent { padding-left: 16px; }
+
+  /* Terminal on mobile — reduce font */
+  .terminalBody { padding: 14px; }
+
+  /* Schema block — horizontal scroll */
+  .schemaBlock { font-size: 11px; padding: 14px; }
+
+  .cta { padding: 40px 16px; }
+}
+

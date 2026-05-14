@@ -1193,11 +1193,76 @@
   margin-top: 6px;
 }
 
-/* Responsive Stage 3 */
+/* ═══════════════════════════════════════════
+   PHASE 5c — PROOF PAGE RESPONSIVE
+   ═══════════════════════════════════════════ */
+
+/* Tablet: ≤1024px */
+@media (max-width: 1024px) {
+  .hero         { padding: 56px 24px 56px; }
+  .sectionHeader { padding: 56px 24px 32px; }
+  .tabs         { padding: 0 24px; }
+  .cardGrid     { padding: 0 24px; grid-template-columns: repeat(2, 1fr); }
+  .auditInner   { padding: 0 24px; }
+
+  /* Counter bar: 4-col → 2-col */
+  .counterInner { grid-template-columns: repeat(2, 1fr); padding: 0 24px; }
+  .counterCell  { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .counterCell:nth-child(even) { border-right: none; }
+  .counterCell:nth-child(3),
+  .counterCell:nth-child(4)   { border-bottom: none; }
+}
+
+/* Mobile: ≤768px */
 @media (max-width: 768px) {
+  .page         { padding-top: 100px; }
+  .hero         { padding: 44px 20px 48px; }
+  .heroSub      { font-size: 15px; }
+  .heroMeta     { flex-wrap: wrap; gap: 10px; }
+  .sectionHeader { padding: 48px 20px 28px; }
+  .sectionDesc  { font-size: 14px; }
+  .tabs         { padding: 0 20px; }
+  .cardGrid     { padding: 0 20px; grid-template-columns: 1fr; }
+
+  /* Counter bar: 2-col → single col */
+  .counterInner { grid-template-columns: repeat(2, 1fr); padding: 0 20px; }
+  .counterNum   { font-size: 32px; }
+  .counterCell  { padding: 24px 16px; }
+
+  /* Audit section */
+  .auditInner   { padding: 0 20px; }
   .gscInner, .revenueInner { padding: 0 20px; }
-  .chartStatRow { grid-template-columns: 1fr; }
+
+  /* Attribution / flow */
+  .chartStatRow    { grid-template-columns: 1fr; }
   .attributionCard { grid-template-columns: 1fr; text-align: center; }
-  .flowNode { max-width: 100%; }
+  .flowNode        { max-width: 100%; }
+}
+
+/* Small phones: ≤480px */
+@media (max-width: 480px) {
+  .page      { padding-top: 90px; }
+  .hero      { padding: 32px 16px 40px; }
+  .sectionHeader { padding: 40px 16px 24px; }
+  .tabs      { padding: 0 16px; }
+  .cardGrid  { padding: 0 16px; }
+  .auditInner { padding: 0 16px; }
+
+  /* Counter: single col */
+  .counterInner { grid-template-columns: 1fr; padding: 0 16px; }
+  .counterCell  {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .counterCell:last-child { border-bottom: none; }
+  .counterNum { font-size: 36px; }
+
+  /* Tabs — scroll horizontally */
+  .tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .tab  { white-space: nowrap; flex-shrink: 0; }
+
+  /* Snippet cards reduce padding */
+  .aiMockup { padding: 12px; margin: 10px 10px 0; }
+  .cardBody { padding: 12px; }
 }
 

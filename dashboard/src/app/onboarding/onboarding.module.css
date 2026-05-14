@@ -361,3 +361,43 @@
 }
 
 .legalNote a { color: var(--text-muted); text-decoration: underline; }
+
+/* ═══════════════════════════════════════════
+   PHASE 5d — ONBOARDING / LOGIN RESPONSIVE
+   ═══════════════════════════════════════════ */
+
+/* Tablet: ≤768px */
+@media (max-width: 768px) {
+  .page { padding: 32px 16px; align-items: flex-start; padding-top: 80px; }
+  .card { padding: 32px 28px; }
+
+  /* CMS grid: 2-col → 1-col */
+  .cmsGrid { grid-template-columns: 1fr; }
+
+  /* Confirm card rows wrap */
+  .confirmRow { flex-direction: column; gap: 4px; }
+  .confirmRowVal { text-align: left; }
+
+  /* Buttons */
+  .btnRow { flex-direction: column; }
+  .btnPrimary, .btnGhost { width: 100%; text-align: center; }
+}
+
+/* Small phones: ≤480px */
+@media (max-width: 480px) {
+  .page { padding: 20px 12px; padding-top: 72px; }
+  .card { padding: 24px 20px; border-radius: 16px; max-width: 100%; }
+
+  /* Progress stepper — hide connector lines on very small screens */
+  .progressStep:not(:last-child)::after { display: none; }
+
+  /* Compact form */
+  .stepTitle { font-size: 18px; }
+  .field { margin-bottom: 12px; }
+  .input { padding: 10px 12px; font-size: 13px; }
+
+  /* Header */
+  .header { margin-bottom: 24px; padding-bottom: 20px; }
+  .logo { font-size: 18px; }
+}
+
