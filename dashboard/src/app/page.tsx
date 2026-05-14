@@ -140,6 +140,115 @@ function PipelineSection() {
           ))}
         </div>
 
+        {/* ── SYNTHESIS: CRYPTOGRAPHIC AUTHORITY ── */}
+        <motion.div
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          custom={4}
+          variants={fadeUp}
+          style={{
+            marginTop: 48,
+            background: 'rgba(212,255,0,0.03)',
+            border: '1px solid rgba(212,255,0,0.08)',
+            borderRadius: 16,
+            padding: '32px 36px',
+            display: 'grid',
+            gridTemplateColumns: '1fr 1px 1fr',
+            gap: '0 40px',
+            alignItems: 'start',
+          }}
+        >
+          {/* Left: header + intro */}
+          <div>
+            <div style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: 9,
+              letterSpacing: '0.2em',
+              color: 'var(--accent)',
+              marginBottom: 10,
+            }}>
+              THE SYNTHESIS · CRYPTOGRAPHIC AUTHORITY
+            </div>
+            <h3 style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 20,
+              fontWeight: 600,
+              letterSpacing: '-0.03em',
+              color: 'var(--text-primary)',
+              marginBottom: 12,
+              lineHeight: 1.3,
+            }}>
+              Most AI tools contribute to the noise.
+            </h3>
+            <p style={{
+              fontSize: 13,
+              color: 'var(--text-secondary)',
+              lineHeight: 1.75,
+            }}>
+              Strata solves the trust deficit of the modern web by integrating AI generation with Blockchain verification.
+            </p>
+          </div>
+
+          {/* Divider */}
+          <div style={{ background: 'rgba(255,255,255,0.06)', height: '100%', minHeight: 120 }} />
+
+          {/* Right: numbered steps */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            {[
+              {
+                n: '1',
+                label: 'Intelligence',
+                text: 'Our engine utilizes high-density LLMs to extract semantic triplets and engineer technical narratives.',
+              },
+              {
+                n: '2',
+                label: 'Verification',
+                text: 'Every fact is triangulated across independent models to remove hallucination risk.',
+              },
+              {
+                n: '3',
+                label: 'Immutability',
+                text: 'Upon deployment, a cryptographic hash of the content is anchored to the blockchain — providing an immutable timestamp and proof of originality.',
+              },
+            ].map(item => (
+              <div key={item.n} style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+                <div style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 10,
+                  color: 'var(--accent)',
+                  background: 'rgba(212,255,0,0.08)',
+                  border: '1px solid rgba(212,255,0,0.15)',
+                  borderRadius: 4,
+                  padding: '2px 7px',
+                  flexShrink: 0,
+                  marginTop: 2,
+                }}>
+                  {item.n}
+                </div>
+                <div>
+                  <div style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: 10,
+                    letterSpacing: '0.1em',
+                    color: 'var(--text-primary)',
+                    marginBottom: 3,
+                  }}>
+                    {item.label.toUpperCase()}
+                  </div>
+                  <p style={{
+                    fontSize: 12,
+                    color: 'var(--text-secondary)',
+                    lineHeight: 1.7,
+                    margin: 0,
+                  }}>
+                    {item.text}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
         {/* Bottom trust strip */}
         <motion.div className={styles.howStrip} initial="hidden" animate={inView ? 'visible' : 'hidden'} custom={4} variants={fadeUp}>
           {[
