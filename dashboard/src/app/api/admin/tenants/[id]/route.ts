@@ -9,9 +9,9 @@ const supabase = createClient(
 /** GET /api/admin/tenants/[id] — single tenant details */
 export async function GET(
   _req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const { id } = params
+  const { id } = await params
   try {
     const [
       { data: project },
@@ -48,13 +48,11 @@ export async function GET(
 /** PUT /api/admin/tenants/[id] — update LLM provider */
 export async function PUT(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const { id } = params
+  const { id } = await params
   try {
     const body = await req.json()
-    // For now we store llmProvider in a notes field or just acknowledge
-    // When llm_config column is added this will update it
     return NextResponse.json({ success: true, projectId: id, ...body })
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 })
