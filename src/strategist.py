@@ -95,7 +95,7 @@ def save_briefs(engine, entity_id, facts_str, brief_queue: BriefQueue):
 # ---------------------------------------------------------
 # The LLM Integration (Geo-Expansion Trigger)
 # ---------------------------------------------------------
-def generate_briefs(client, entity_name, location):
+def generate_briefs(llm, entity_name, location):
     """Calls the LLM to generate high-intent SAB briefs for the target location."""
     prompt = f"""
     You are an expert Local SEO Strategist for a Service Area Business.
@@ -103,11 +103,12 @@ def generate_briefs(client, entity_name, location):
     The core business pillar (entity) is: {entity_name}.
     
     Generate 3 distinct, high-intent article briefs designed to dominate local search in {location} for {entity_name}.
-    Ensure the titles sound authoritative and use local context (e.g., local landmarks, neighborhoods, or regional business terms if known).
+    Ensure the titles sound authoritative and use local context.
+    Return ONLY a valid JSON array of objects with keys: title, primary_entity, location, intent, lsi_keywords.
     """
     
     # Mock fallback if the user hasn't provided an API key yet
-    if not client:
+    if not llm or not llm.client:
         logging.info("Mocking LLM Generation (No API Key)...")
         return BriefQueue(briefs=[
             ContentBrief(
@@ -120,15 +121,40 @@ def generate_briefs(client, entity_name, location):
         ])
 
     try:
-        completion = client.beta.chat.completions.parse(
-            model="gpt-4o-mini",
-            messages=[
-                {"role": "system", "content": "You are a programmatic SEO engine generating local content briefs."},
-                {"role": "user", "content": prompt}
-            ],
-            response_format=BriefQueue,
+        response_text = llm.generate(
+            "You are a programmatic SEO engine generating local content briefs. Return only valid JSON.",
+            prompt,
+            task_type="strategize"
         )
-        return completion.choices[0].message.parsed
+        
+        # Robust JSON Array Extraction (same logic as initialization loop)
+        def extract_json_array(text):
+            start = text.find('[')
+            if start == -1: return None
+            depth = 0
+            for i, ch in enumerate(text[start:], start):
+                if ch == '[': depth += 1
+                elif ch == ']':
+                    depth -= 1
+                    if depth == 0: return text[start:i+1]
+            return None
+
+        js = extract_json_array(response_text)
+        if not js:
+            raise ValueError("No valid JSON array found in LLM response.")
+            
+        briefs_data = json.loads(js)
+        parsed_briefs = []
+        for b in briefs_data:
+            parsed_briefs.append(ContentBrief(
+                title=b.get("title", f"{entity_name} in {location}"),
+                primary_entity=b.get("primary_entity", entity_name),
+                location=b.get("location", location),
+                intent=b.get("intent", "Transactional"),
+                lsi_keywords=b.get("lsi_keywords", [])
+            ))
+        return BriefQueue(briefs=parsed_briefs)
+        
     except Exception as e:
         logging.error(f"LLM Strategy Generation failed: {e}")
         return None

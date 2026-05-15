@@ -73,7 +73,9 @@ export default function QueuePage() {
                   {/* Row 1: Status + Intent + Location */}
                   <div className={styles.articleMeta}>
                     <span className={`${styles.statusBadge} ${styles[article.status]}`}>
-                      {article.status === 'deployed' ? 'DEPLOYED 200 OK' : 'PENDING'}
+                      {article.status === 'deployed' ? 'DEPLOYED 200 OK' : 
+                       article.status === 'approved' ? 'READY TO DEPLOY' : 
+                       'PENDING (DRAFT)'}
                     </span>
                     <span className={styles.intentBadge}>{article.intent}</span>
                     <span className={styles.locMeta}>⌖ {article.location}</span>

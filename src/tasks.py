@@ -76,10 +76,21 @@ def vampire_pipeline(target_url, location, project_id=None):
         )
         
         # Attempt to parse response as JSON array
+        def extract_json_array(text):
+            start = text.find('[')
+            if start == -1: return None
+            depth = 0
+            for i, ch in enumerate(text[start:], start):
+                if ch == '[': depth += 1
+                elif ch == ']':
+                    depth -= 1
+                    if depth == 0: return text[start:i+1]
+            return None
+
         try:
-            json_match = re.search(r'\[.*\]', response_text, re.DOTALL)
-            if json_match:
-                gap_topics = json.loads(json_match.group(0))
+            js = extract_json_array(response_text)
+            if js:
+                gap_topics = json.loads(js)
             else:
                 gap_topics = ["Competitor Gap Topic 1", "Competitor Gap Topic 2", "Competitor Gap Topic 3"]
         except Exception:
@@ -114,7 +125,7 @@ def vampire_pipeline(target_url, location, project_id=None):
                 conn.commit()
 
             # Generate brief using the standard strategist pipeline
-            brief_queue = strategist.generate_briefs(llm.client, topic, location)
+            brief_queue = strategist.generate_briefs(llm, topic, location)
             if brief_queue:
                 if USE_POSTGRES:
                     cur = conn.cursor()

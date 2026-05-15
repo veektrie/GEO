@@ -225,14 +225,13 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
                 return
 
             llm = get_llm(provider=req.provider)
-            client = llm.client
 
             for node_id, node_name, degree, facts in power_nodes:
                 if node_name.lower() == req.location.lower():
                     continue
                 
-                # generate_briefs expects an OpenAI-like client
-                brief_queue = strategist.generate_briefs(client, node_name, req.location)
+                # generate_briefs now uses the LLMProvider directly for cross-model compatibility
+                brief_queue = strategist.generate_briefs(llm, node_name, req.location)
                 if brief_queue:
                     # Use SQLAlchemy to unify placeholders and prevent SQL injection
                     import json
