@@ -54,7 +54,7 @@ class LLMProvider:
                     api_key=api_key,
                     base_url="https://api.groq.com/openai/v1"
                 )
-                self.model = "llama3-70b-8192"
+                self.model = "llama-3.3-70b-versatile"
             elif self.provider == "openai":
                 api_key = os.environ.get("OPENAI_API_KEY")
                 if not api_key:

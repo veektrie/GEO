@@ -98,7 +98,7 @@ export default function QueuePage() {
                   <p className={styles.articleTitle}>{article.title}</p>
 
                   {/* Row 4: Action */}
-                  {article.status === 'pending' && (
+                  {(article.status === 'pending' || article.status === 'approved') && (
                     <>
                       {article.certaintyScore < 65 && (
                         <div className={styles.lowCertaintyWarn}>
@@ -169,11 +169,17 @@ export default function QueuePage() {
                 {/* Prose Preview */}
                 <div className={styles.proseBlock}>
                   <h3>Technical Prose (Markdown)</h3>
-                  <p>
-                    <strong># {previewArticle.title}</strong><br/><br/>
-                    <em>Drafted to satisfy "{previewArticle.intent}" search intent in {previewArticle.location}.</em><br/><br/>
-                    When evaluating corporate tailoring options in {previewArticle.location}, executives face a fragmented market of bespoke providers and ready-to-wear retailers. This guide maps the optimal fabric sourcing and fitting protocols required to build a resilient professional wardrobe...
-                  </p>
+                  {previewArticle.markdownContent ? (
+                    <div style={{ whiteSpace: 'pre-wrap', fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: 1.7, color: 'var(--text-secondary)' }}>
+                      {previewArticle.markdownContent}
+                    </div>
+                  ) : (
+                    <p>
+                      <strong># {previewArticle.title}</strong><br/><br/>
+                      <em>Drafted to satisfy "{previewArticle.intent}" search intent in {previewArticle.location}.</em><br/><br/>
+                      The AI is currently generating the full technical prose for this asset. Once completed, the semantic structure will be visible here.
+                    </p>
+                  )}
                 </div>
 
                 {/* Schema Preview */}

@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Request
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, HttpUrl
 import sqlite3
 import logging
@@ -23,17 +24,38 @@ load_dotenv()
 app = FastAPI(title="GEO Engine API", description="API Bridge for the Autonomous Authority Engine")
 logging.basicConfig(level=logging.INFO)
 
+# Allow Next.js frontend to call this API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", "*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # --- Configuration & DB Connection ---
+DB_HOST = os.environ.get("DB_HOST")
+DB_PORT = int(os.environ.get("DB_PORT", "6543"))
+DB_NAME = os.environ.get("DB_NAME", "postgres")
+DB_USER = os.environ.get("DB_USER")
+DB_PASSWORD = os.environ.get("DB_PASSWORD")
 DB_URL = os.environ.get("DATABASE_URL")
-USE_POSTGRES = bool(DB_URL)
+USE_POSTGRES = bool(DB_HOST and DB_USER and DB_PASSWORD) or bool(DB_URL)
 
 def get_db_conn():
-    if USE_POSTGRES:
+    if DB_HOST and DB_USER and DB_PASSWORD:
+        return psycopg2.connect(host=DB_HOST, port=DB_PORT, dbname=DB_NAME, user=DB_USER, password=DB_PASSWORD, sslmode="require")
+    if DB_URL:
         return psycopg2.connect(DB_URL)
     return sqlite3.connect(os.path.join(os.path.dirname(__file__), "..", "graph.db"))
 
 def get_sqla_engine():
-    if USE_POSTGRES:
+    from sqlalchemy.pool import NullPool
+    if DB_HOST and DB_USER and DB_PASSWORD:
+        def creator():
+            return psycopg2.connect(host=DB_HOST, port=DB_PORT, dbname=DB_NAME, user=DB_USER, password=DB_PASSWORD, sslmode="require")
+        return create_engine("postgresql+psycopg2://", creator=creator, poolclass=NullPool)
+    if DB_URL:
         return create_engine(DB_URL)
     db_path = os.path.join(os.path.dirname(__file__), "..", "graph.db")
     return create_engine(f"sqlite:///{db_path}")
@@ -55,9 +77,134 @@ class VampireRequest(BaseModel):
 
 # --- API Endpoints ---
 
+class InitializeRequest(BaseModel):
+    tenant_name: str = "Vee Clothing"
+    target_location: str = "Lagos"
+    target_domain: str = "https://example.com"
+    provider: str = "groq"
+
+# --- API Endpoints ---
+
 @app.get("/health")
 def health_check():
     return {"status": "ok", "message": "GEO Engine is online"}
+
+@app.post("/api/initialize")
+def initialize_project(req: InitializeRequest, background_tasks: BackgroundTasks):
+    """
+    Full Initialization Loop:
+    Creates a tenant, runs extraction, generates 5 briefs via Strategist,
+    and writes all articles via the Writer Agent.
+    """
+    import json as _json
+    import re as _re
+    import requests as _requests
+    from bs4 import BeautifulSoup
+
+    def run_init():
+        engine = get_sqla_engine()
+        llm = get_llm(provider=req.provider)
+
+        def extract_json_array(text):
+            start = text.find('[')
+            if start == -1:
+                return None
+            depth = 0
+            for i, ch in enumerate(text[start:], start):
+                if ch == '[': depth += 1
+                elif ch == ']':
+                    depth -= 1
+                    if depth == 0:
+                        return text[start:i+1]
+            return None
+
+        try:
+            # 1. Create Tenant
+            with engine.begin() as conn:
+                result = conn.execute(text(
+                    "INSERT INTO projects (name, target_location) VALUES (:name, :loc) RETURNING id"
+                ), {"name": req.tenant_name, "loc": req.target_location})
+                project_id = result.scalar()
+            logging.info(f"[INIT] Tenant '{req.tenant_name}' created: {project_id}")
+
+            # 2. Extraction
+            try:
+                resp = _requests.get(req.target_domain, timeout=5)
+                soup = BeautifulSoup(resp.text, 'html.parser')
+                text_chunk = ' '.join(soup.stripped_strings)[:2000]
+            except Exception:
+                text_chunk = f"{req.tenant_name} provides premium services in {req.target_location}."
+
+            raw = llm.generate(
+                "You are a semantic knowledge graph engineer. Return only valid JSON.",
+                f"Extract 5-8 semantic triplets from this text as a JSON array: [{{'subject','predicate','object','weight'}}]\nText: {text_chunk}",
+                task_type="extract", project_id=str(project_id)
+            )
+            triplets = []
+            try:
+                js = extract_json_array(raw)
+                if js:
+                    triplets = _json.loads(js)
+            except Exception:
+                pass
+            if not triplets:
+                triplets = [
+                    {"subject": req.tenant_name, "predicate": "provides_service", "object": "Premium Service", "weight": 0.9},
+                    {"subject": req.tenant_name, "predicate": "located_in", "object": req.target_location, "weight": 1.0},
+                ]
+            with engine.begin() as conn:
+                for t in triplets:
+                    subj = t.get('subject', req.tenant_name)
+                    obj = t.get('object', 'Service')
+                    pred = t.get('predicate', 'provides')
+                    wt = t.get('weight', 1.0)
+                    sid = conn.execute(text("INSERT INTO entities (project_id, name) VALUES (:p,:n) ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"), {"p": project_id, "n": subj}).scalar()
+                    oid = conn.execute(text("INSERT INTO entities (project_id, name) VALUES (:p,:n) ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"), {"p": project_id, "n": obj}).scalar()
+                    conn.execute(text("INSERT INTO relationships (project_id, subject_id, predicate, object_id, weight) VALUES (:p,:s,:pr,:o,:w) ON CONFLICT DO NOTHING"), {"p": project_id, "s": sid, "pr": pred, "o": oid, "w": wt})
+            logging.info(f"[INIT] {len(triplets)} triplets inserted.")
+
+            # 3. Strategist
+            briefs_raw = llm.generate(
+                "You are a programmatic SEO engine. Return ONLY a valid JSON array, no other text.",
+                f'Generate 5 high-intent SEO article briefs for {req.tenant_name} in {req.target_location}. Return JSON array with keys: title, primary_entity, location, intent, lsi_keywords.',
+                task_type="strategize", project_id=str(project_id)
+            )
+            briefs_list = []
+            try:
+                js = extract_json_array(briefs_raw)
+                if js:
+                    briefs_list = _json.loads(js)[:5]
+            except Exception:
+                pass
+            if not briefs_list:
+                briefs_list = [{"title": f"Guide to {req.tenant_name} in {req.target_location} Part {i+1}", "primary_entity": req.tenant_name, "location": req.target_location, "intent": "Transactional", "lsi_keywords": []} for i in range(5)]
+
+            inserted_briefs = []
+            with engine.begin() as conn:
+                for b in briefs_list:
+                    eid = conn.execute(text("SELECT id FROM entities WHERE name=:n AND project_id=:p LIMIT 1"), {"n": b.get("primary_entity", req.tenant_name), "p": project_id}).scalar()
+                    bid = conn.execute(text("INSERT INTO content_briefs (project_id, primary_entity_id, title, location, intent, lsi_keywords, status) VALUES (:p,:e,:t,:l,:i,:lsi,'draft') RETURNING id"),
+                        {"p": project_id, "e": eid, "t": b.get("title"), "l": b.get("location", req.target_location), "i": b.get("intent", "Transactional"), "lsi": _json.dumps(b.get("lsi_keywords", []))}).scalar()
+                    inserted_briefs.append({"id": bid, "title": b.get("title"), "primary_entity": b.get("primary_entity", req.tenant_name), "location": b.get("location", req.target_location), "intent": b.get("intent"), "lsi_keywords": b.get("lsi_keywords", []), "information_gain": ""})
+            logging.info(f"[INIT] {len(inserted_briefs)} briefs created.")
+
+            # 4. Writer
+            import writer as _writer
+            for brief in inserted_briefs:
+                content = _writer.generate_article(llm, brief)
+                if content:
+                    with engine.begin() as conn:
+                        conn.execute(text("UPDATE content_briefs SET status='completed', markdown_content=:c WHERE id=:id"), {"c": content, "id": brief["id"]})
+                        conn.execute(text("INSERT INTO published_articles (brief_id, url, status) VALUES (:b,:u,'pending_review')"), {"b": brief["id"], "u": f"/articles/{brief['id']}-draft"})
+            logging.info(f"[INIT] Initialization complete for project {project_id}.")
+
+        except Exception as e:
+            logging.error(f"[INIT] Failed: {e}")
+
+    background_tasks.add_task(run_init)
+    return {"status": "accepted", "message": f"Initialization started for '{req.tenant_name}' in {req.target_location}. Check Supabase in ~60s."}
+
+
 
 @app.post("/api/strategy/generate")
 def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):

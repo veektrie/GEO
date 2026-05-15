@@ -37,6 +37,18 @@ export async function runVampire(target_url: string, location: string) {
 }
 
 export async function healthCheck() {
-  const res = await fetch(`${API_BASE}/health`)
+  const res = await fetch(`/api/health`, { cache: 'no-store' })
+  if (!res.ok) throw new Error('Engine offline')
   return res.json()
+}
+
+export async function initializeProject(tenantName: string, targetLocation: string, targetDomain: string, provider = 'groq') {
+  const res = await fetch(`/api/initialize`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tenant_name: tenantName, target_location: targetLocation, target_domain: targetDomain, provider }),
+  })
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.error || `Request failed with status ${res.status}`)
+  return data
 }

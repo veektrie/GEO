@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useDashboard } from './DashboardContext'
-import { runVampire } from '@/lib/api'
+import { runVampire, initializeProject } from '@/lib/api'
 import styles from './dashboard.module.css'
 
 const DEFAULT_METRICS = [
@@ -21,6 +21,26 @@ export default function OverviewPage() {
   const [location, setLocation] = useState('Lagos')
   const [vampireLoading, setVampireLoading] = useState(false)
   const [gapFindings, setGapFindings] = useState<GapFinding[]>([])
+
+  // Initialize Project modal
+  const [showInitModal, setShowInitModal] = useState(false)
+  const [initLoading, setInitLoading] = useState(false)
+  const [initForm, setInitForm] = useState({ tenantName: '', targetLocation: 'Lagos', targetDomain: '' })
+
+  async function handleInitialize() {
+    if (!initForm.tenantName || !initForm.targetLocation) return
+    setInitLoading(true)
+    addLog(`Initializing project: ${initForm.tenantName}...`, 'info')
+    try {
+      const res = await initializeProject(initForm.tenantName, initForm.targetLocation, initForm.targetDomain || 'https://example.com')
+      addLog(res.message || 'Initialization started. Articles will appear in queue shortly.', 'success')
+      setShowInitModal(false)
+      setInitForm({ tenantName: '', targetLocation: 'Lagos', targetDomain: '' })
+    } catch (err: any) {
+      addLog(`Initialization failed: ${err.message}`, 'error')
+    }
+    setInitLoading(false)
+  }
 
   async function handleVampire() {
     if (!vampireUrl) return
@@ -55,6 +75,7 @@ export default function OverviewPage() {
   ] : DEFAULT_METRICS
 
   return (
+    <>
     <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
       {/* Metrics */}
       <div className={styles.metricGrid}>
@@ -83,6 +104,14 @@ export default function OverviewPage() {
                 The Strata Engine is actively monitoring your connected properties. All systems are operating within normal parameters. 
                 Use the sidebar to manage specific modules like the Content Queue or Settings.
               </p>
+              <button
+                id="init-project-btn"
+                className="btn btn-primary"
+                style={{ marginTop: 20, width: '100%', justifyContent: 'center' }}
+                onClick={() => setShowInitModal(true)}
+              >
+                + Initialize New Project
+              </button>
             </div>
           </div>
 
@@ -178,5 +207,105 @@ export default function OverviewPage() {
         </div>
       </div>
     </div>
+
+      {/* Initialize Project Modal */}
+      <AnimatePresence>
+        {showInitModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={(e) => { if (e.target === e.currentTarget) setShowInitModal(false) }}
+            style={{
+              position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              zIndex: 1000, backdropFilter: 'blur(4px)'
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              style={{
+                background: 'var(--surface)', border: '1px solid var(--border)',
+                borderRadius: 12, padding: 40, width: '100%', maxWidth: 520,
+                boxShadow: '0 0 80px rgba(212,255,0,0.06)'
+              }}
+            >
+              <div style={{ marginBottom: 28 }}>
+                <div className="label-upper" style={{ color: 'var(--accent)', marginBottom: 8, fontSize: 11 }}>STRATA ENGINE</div>
+                <h2 style={{ fontSize: 22, fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>Initialize New Project</h2>
+                <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 8 }}>
+                  This will run the full autonomous loop — extraction, strategy, and article generation — and populate your queue.
+                </p>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: 11, color: 'var(--text-secondary)', marginBottom: 6, fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Client / Tenant Name *</label>
+                  <input
+                    id="init-tenant-name"
+                    className="input"
+                    style={{ width: '100%' }}
+                    placeholder="e.g. Vee Clothing"
+                    value={initForm.tenantName}
+                    onChange={e => setInitForm(f => ({ ...f, tenantName: e.target.value }))}
+                  />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: 11, color: 'var(--text-secondary)', marginBottom: 6, fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Target Location *</label>
+                  <input
+                    id="init-target-location"
+                    className="input"
+                    style={{ width: '100%' }}
+                    placeholder="e.g. Lagos"
+                    value={initForm.targetLocation}
+                    onChange={e => setInitForm(f => ({ ...f, targetLocation: e.target.value }))}
+                  />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: 11, color: 'var(--text-secondary)', marginBottom: 6, fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Target Domain (optional)</label>
+                  <input
+                    id="init-target-domain"
+                    className="input"
+                    style={{ width: '100%' }}
+                    placeholder="https://veeclothing.com"
+                    value={initForm.targetDomain}
+                    onChange={e => setInitForm(f => ({ ...f, targetDomain: e.target.value }))}
+                  />
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: 12, marginTop: 32 }}>
+                <button
+                  className="btn btn-ghost"
+                  style={{ flex: 1 }}
+                  onClick={() => setShowInitModal(false)}
+                  disabled={initLoading}
+                >
+                  Cancel
+                </button>
+                <button
+                  id="init-submit-btn"
+                  className="btn btn-primary"
+                  style={{ flex: 2, justifyContent: 'center' }}
+                  onClick={handleInitialize}
+                  disabled={initLoading || !initForm.tenantName || !initForm.targetLocation}
+                >
+                  {initLoading ? <><span className="spinner dark" style={{ marginRight: 8 }} /> Initializing...</> : 'Run Initialization Loop'}
+                </button>
+              </div>
+
+              {initLoading && (
+                <p style={{ marginTop: 16, fontSize: 12, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', textAlign: 'center' }}>
+                  Watch the Activity Log for live progress. This takes ~60 seconds.
+                </p>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   )
 }

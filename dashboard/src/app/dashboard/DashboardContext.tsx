@@ -16,12 +16,12 @@ export type Article = {
   infoGain: number
   models: number
   sources: number
+  markdownContent?: string
 }
 
 function now() { return new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '.' + new Date().getMilliseconds().toString().padStart(3, '0') }
-let _logId = 3
 export function mkLog(message: string, level: LogLevel = 'info'): LogEntry {
-  return { id: ++_logId, time: now(), message, level }
+  return { id: Date.now() + Math.floor(Math.random() * 1000), time: now(), message, level }
 }
 
 const MOCK_ARTICLES: Article[] = []
@@ -50,9 +50,9 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [engineOnline, setEngineOnline] = useState<boolean | null>(null)
   const [credits, setCredits] = useState(10)
   const [logs, setLogs] = useState<LogEntry[]>([
-    { id: 1, time: '00:00:00.000', message: 'System ready.', level: 'info' },
-    { id: 2, time: '00:00:00.100', message: 'Lagos content map loaded.', level: 'success' },
-    { id: 3, time: '00:00:00.200', message: 'Tracking 3 competitor sites.', level: 'vampire' },
+    mkLog('System ready.', 'info'),
+    mkLog('Lagos content map loaded.', 'success'),
+    mkLog('Tracking 3 competitor sites.', 'vampire'),
   ])
   const [articles, setArticles] = useState<Article[]>(MOCK_ARTICLES)
   const [realMetrics, setRealMetrics] = useState<MetricsData | null>(null)
@@ -84,10 +84,11 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
           status: b.status === 'published' ? 'deployed' : (b.status === 'completed' ? 'approved' : 'pending'),
           location: b.location,
           intent: b.intent,
-          certaintyScore: 85 + (b.id % 15),
-          infoGain: 20 + (b.id % 30),
+          certaintyScore: b.status === 'completed' ? 98 : 68,
+          infoGain: b.status === 'completed' ? 24 : 12,
           models: 3,
-          sources: 40 + (b.id % 20)
+          sources: 42,
+          markdownContent: b.markdown_content
         }))
         setArticles(mapped)
       }
