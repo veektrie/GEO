@@ -8,9 +8,10 @@ export default function VaultStatus({ vault }: { vault: any }) {
   const keys = [
     { label: 'Supabase URL', active: vault.supabase },
     { label: 'Paystack Secret', active: vault.paystack },
+    { label: 'Groq API Key', active: vault.groq },
+    { label: 'Gemini API Key', active: vault.gemini },
+    { label: 'Mistral API Key', active: vault.mistral },
     { label: 'OpenAI API Key', active: vault.openai },
-    { label: 'Anthropic API Key', active: vault.anthropic },
-    { label: 'Cloudflare API Key', active: vault.cloudflare },
   ]
 
   return (

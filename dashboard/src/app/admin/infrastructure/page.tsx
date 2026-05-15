@@ -6,6 +6,7 @@ import DeploymentLogStream from './DeploymentLogStream'
 import BlockchainLog from './BlockchainLog'
 import WorkerHealth from './WorkerHealth'
 import VaultStatus from './VaultStatus'
+import AlertRules from './AlertRules'
 
 export default function InfrastructurePage() {
   const [data, setData] = useState<any>(null)
@@ -69,6 +70,12 @@ export default function InfrastructurePage() {
           <div>
             <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 16, color: 'var(--text-muted)' }}>BLOCKCHAIN ANCHORS (CONTENT INTEGRITY)</div>
             <BlockchainLog anchors={data?.anchors} />
+          </div>
+
+          {/* Row 4: Alert Rules */}
+          <div>
+            <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 16, color: 'var(--text-muted)' }}>NETWORK ALERT RULES</div>
+            <AlertRules />
           </div>
 
         </div>

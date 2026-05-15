@@ -30,9 +30,10 @@ export async function GET() {
     const vault = {
       supabase: !!process.env.NEXT_PUBLIC_SUPABASE_URL,
       paystack: !!process.env.PAYSTACK_SECRET_KEY,
+      groq: !!process.env.GROQ_API_KEY,
+      gemini: !!process.env.GEMINI_API_KEY,
+      mistral: !!process.env.MISTRAL_API_KEY,
       openai: !!process.env.OPENAI_API_KEY,
-      anthropic: !!process.env.ANTHROPIC_API_KEY,
-      cloudflare: !!process.env.CLOUDFLARE_API_KEY,
     }
 
     // Mock Celery Workers for now (unless we have a real celery-status API)

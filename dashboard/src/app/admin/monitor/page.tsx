@@ -5,6 +5,7 @@ import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid,
 } from 'recharts'
 import { supabase } from '@/lib/supabaseClient'
+import CostForecast from './CostForecast'
 import styles from '../admin.module.css'
 
 // ── Constants ──────────────────────────────────────────────────────────────
@@ -407,6 +408,9 @@ export default function IntelligenceMonitor() {
             </div>
           )}
         </div>
+
+        {/* Cost Forecasting */}
+        <CostForecast kpis={kpis} />
 
         {/* Success Rate Gauges */}
         <div className={styles.card}>
