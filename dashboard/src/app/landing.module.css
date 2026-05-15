@@ -1122,32 +1122,40 @@
 }
 
 .pricingPopularBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
   background: rgba(212,255,0,0.12);
   border: 1px solid rgba(212,255,0,0.3);
+  border-top: none;
+  border-right: none;
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.12em;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 0 18px 0 18px;
   text-align: center;
-  margin-bottom: 16px;
   width: fit-content;
 }
 
 .pricingEnterpriseBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
   background: rgba(59,130,246,0.1);
   border: 1px solid rgba(59,130,246,0.3);
+  border-top: none;
+  border-right: none;
   color: #60a5fa;
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.12em;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 0 18px 0 18px;
   text-align: center;
-  margin-bottom: 16px;
   width: fit-content;
 }
 
