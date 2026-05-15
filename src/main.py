@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Request
 from pydantic import BaseModel, HttpUrl
 import sqlite3
+import logging
 import os
 import psycopg2
 from sqlalchemy import create_engine, text
@@ -86,23 +87,23 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
                 # generate_briefs expects an OpenAI-like client
                 brief_queue = strategist.generate_briefs(client, node_name, req.location)
                 if brief_queue:
-                # Use SQLAlchemy to unify placeholders and prevent SQL injection
-                import json
-                import random
-                available_facts = [f.strip() for f in (facts or "").split(";") if f.strip()]
-                engine = get_sqla_engine()
-                with engine.begin() as sqla_conn:
-                    for brief in brief_queue.briefs:
-                        lsi_json = json.dumps(brief.lsi_keywords)
-                        selected_facts = random.sample(available_facts, min(2, len(available_facts))) if available_facts else []
-                        gain_text = "\n".join([f"- {f}" for f in selected_facts])
-                        sqla_conn.execute(text("""
-                            INSERT INTO content_briefs (primary_entity_id, title, location, intent, lsi_keywords, information_gain, status)
-                            VALUES (:entity_id, :title, :location, :intent, :lsi, :gain, 'draft')
-                        """), {
-                            "entity_id": node_id, "title": brief.title, "location": brief.location, 
-                            "intent": brief.intent, "lsi": lsi_json, "gain": gain_text
-                        })
+                    # Use SQLAlchemy to unify placeholders and prevent SQL injection
+                    import json
+                    import random
+                    available_facts = [f.strip() for f in (facts or "").split(";") if f.strip()]
+                    engine = get_sqla_engine()
+                    with engine.begin() as sqla_conn:
+                        for brief in brief_queue.briefs:
+                            lsi_json = json.dumps(brief.lsi_keywords)
+                            selected_facts = random.sample(available_facts, min(2, len(available_facts))) if available_facts else []
+                            gain_text = "\n".join([f"- {f}" for f in selected_facts])
+                            sqla_conn.execute(text("""
+                                INSERT INTO content_briefs (primary_entity_id, title, location, intent, lsi_keywords, information_gain, status)
+                                VALUES (:entity_id, :title, :location, :intent, :lsi, :gain, 'draft')
+                            """), {
+                                "entity_id": node_id, "title": brief.title, "location": brief.location, 
+                                "intent": brief.intent, "lsi": lsi_json, "gain": gain_text
+                            })
         except Exception as e:
             logging.error(f"Strategy generation error: {e}")
             try:

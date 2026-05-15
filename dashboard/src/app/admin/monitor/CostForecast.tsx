@@ -8,7 +8,7 @@ export default function CostForecast({ kpis }: { kpis: any }) {
   const forecast30 = currentDailyBurn * 30
   
   // Calculate savings if moved to Cloudflare Llama 3 (mock assumption: 80% cheaper than OpenAI/Claude)
-  const isOptimized = currentDailyBurn < 1.0 // threshold
+  const isOptimized = forecast30 < 1.0 // threshold
   const savings = forecast30 * 0.8
 
   return (
