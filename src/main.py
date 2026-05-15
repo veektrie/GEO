@@ -1,9 +1,9 @@
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Request
 from pydantic import BaseModel, HttpUrl
 import sqlite3
-import logging
 import os
 import psycopg2
+from sqlalchemy import create_engine, text
 import hmac
 import hashlib
 from dotenv import load_dotenv
@@ -30,6 +30,12 @@ def get_db_conn():
     if USE_POSTGRES:
         return psycopg2.connect(DB_URL)
     return sqlite3.connect(os.path.join(os.path.dirname(__file__), "..", "graph.db"))
+
+def get_sqla_engine():
+    if USE_POSTGRES:
+        return create_engine(DB_URL)
+    db_path = os.path.join(os.path.dirname(__file__), "..", "graph.db")
+    return create_engine(f"sqlite:///{db_path}")
 
 # --- Pydantic Models ---
 class StrategyRequest(BaseModel):
@@ -80,26 +86,23 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
                 # generate_briefs expects an OpenAI-like client
                 brief_queue = strategist.generate_briefs(client, node_name, req.location)
                 if brief_queue:
-                    # Modify strategist save_briefs to handle psycopg2 vs sqlite3 if necessary
-                    # For simplicity, we assume strategist.save_briefs works or falls back.
-                    # Standard SQL used in save_briefs might need adjustments for Postgres placeholders
-                    if USE_POSTGRES:
-                        # Postgres uses %s
-                        import json
-                        import random
-                        available_facts = [f.strip() for f in (facts or "").split(";") if f.strip()]
-                        cur = conn.cursor()
-                        for brief in brief_queue.briefs:
-                            lsi_json = json.dumps(brief.lsi_keywords)
-                            selected_facts = random.sample(available_facts, min(2, len(available_facts))) if available_facts else []
-                            gain_text = "\n".join([f"- {f}" for f in selected_facts])
-                            cur.execute("""
-                                INSERT INTO content_briefs (primary_entity_id, title, location, intent, lsi_keywords, information_gain, status)
-                                VALUES (%s, %s, %s, %s, %s, %s, 'draft')
-                            """, (node_id, brief.title, brief.location, brief.intent, lsi_json, gain_text))
-                        conn.commit()
-                    else:
-                        strategist.save_briefs(conn, node_id, facts, brief_queue)
+                # Use SQLAlchemy to unify placeholders and prevent SQL injection
+                import json
+                import random
+                available_facts = [f.strip() for f in (facts or "").split(";") if f.strip()]
+                engine = get_sqla_engine()
+                with engine.begin() as sqla_conn:
+                    for brief in brief_queue.briefs:
+                        lsi_json = json.dumps(brief.lsi_keywords)
+                        selected_facts = random.sample(available_facts, min(2, len(available_facts))) if available_facts else []
+                        gain_text = "\n".join([f"- {f}" for f in selected_facts])
+                        sqla_conn.execute(text("""
+                            INSERT INTO content_briefs (primary_entity_id, title, location, intent, lsi_keywords, information_gain, status)
+                            VALUES (:entity_id, :title, :location, :intent, :lsi, :gain, 'draft')
+                        """), {
+                            "entity_id": node_id, "title": brief.title, "location": brief.location, 
+                            "intent": brief.intent, "lsi": lsi_json, "gain": gain_text
+                        })
         except Exception as e:
             logging.error(f"Strategy generation error: {e}")
             try:
@@ -125,46 +128,45 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
             if not USE_POSTGRES:
                 writer.ensure_content_column(conn)
             
-            # Fetch next brief (customizing query for Postgres if needed)
-            cur = conn.cursor()
-            cur.execute("""
-                SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain
-                FROM content_briefs
-                WHERE status = 'draft'
-                ORDER BY id ASC
-                LIMIT 1
-            """)
-            row = cur.fetchone()
-            if not row:
-                logging.info("No drafts found in queue.")
-                return
+            # Fetch next brief using SQLAlchemy to unify dialect parameters
+            engine = get_sqla_engine()
+            with engine.begin() as sqla_conn:
+                row = sqla_conn.execute(text("""
+                    SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain
+                    FROM content_briefs
+                    WHERE status = 'draft'
+                    ORDER BY id ASC
+                    LIMIT 1
+                """)).fetchone()
+                
+                if not row:
+                    logging.info("No drafts found in queue.")
+                    return
 
-            entity_id = row[2]
-            placeholder = "%s" if USE_POSTGRES else "?"
-            cur.execute(f"SELECT name FROM entities WHERE id = {placeholder}", (entity_id,))
-            entity_name = cur.fetchone()[0]
-            
-            brief = {
-                'id': row[0],
-                'title': row[1],
-                'primary_entity': entity_name,
-                'location': row[3],
-                'intent': row[4],
-                'lsi_keywords': row[5],
-                'information_gain': row[6]
-            }
+                entity_id = row.primary_entity_id
+                entity_name = sqla_conn.execute(text("SELECT name FROM entities WHERE id = :id"), {"id": entity_id}).scalar()
+                
+                brief = {
+                    'id': row.id,
+                    'title': row.title,
+                    'primary_entity': entity_name,
+                    'location': row.location,
+                    'intent': row.intent,
+                    'lsi_keywords': row.lsi_keywords,
+                    'information_gain': row.information_gain
+                }
 
-            llm = get_llm(provider=req.provider)
-            article_content = writer.generate_article(llm, brief)
-            
-            if article_content:
-                placeholder = "%s" if USE_POSTGRES else "?"
-                cur.execute(f"UPDATE content_briefs SET status = 'completed', markdown_content = {placeholder} WHERE id = {placeholder}", (article_content, brief['id']))
-                conn.commit()
-                # We could also save to disk as before
-                os.makedirs("published", exist_ok=True)
-                with open(os.path.join("published", f"article_brief_{brief['id']}.md"), "w", encoding="utf-8") as f:
-                    f.write(article_content)
+                llm = get_llm(provider=req.provider)
+                article_content = writer.generate_article(llm, brief)
+                
+                if article_content:
+                    sqla_conn.execute(text("UPDATE content_briefs SET status = 'completed', markdown_content = :content WHERE id = :id"), 
+                        {"content": article_content, "id": brief['id']})
+                    
+                    # We could also save to disk as before
+                    os.makedirs("published", exist_ok=True)
+                    with open(os.path.join("published", f"article_brief_{brief['id']}.md"), "w", encoding="utf-8") as f:
+                        f.write(article_content)
 
         except Exception as e:
             logging.error(f"Writer error: {e}")
@@ -191,13 +193,13 @@ def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
             if not USE_POSTGRES:
                 router.ensure_cms_columns(conn)
 
-            cur = conn.cursor()
-            cur.execute("""
-                SELECT id, title, markdown_content, cms_target, cms_credentials
-                FROM content_briefs
-                WHERE status = 'completed'
-            """)
-            briefs = cur.fetchall()
+            engine = get_sqla_engine()
+            with engine.begin() as sqla_conn:
+                briefs = sqla_conn.execute(text("""
+                    SELECT id, title, markdown_content, cms_target, cms_credentials
+                    FROM content_briefs
+                    WHERE status = 'completed'
+                """)).fetchall()
 
             if not briefs:
                 logging.info("No completed briefs ready for deployment.")
@@ -211,37 +213,36 @@ def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
                 'webflow': WebflowAdapter()
             }
             
-            for row in briefs:
-                brief_id, title, md_content, target, creds_json = row
-                
-                target_cms = target or req.target_cms
-                import json
-                credentials = json.loads(creds_json) if creds_json else {}
-                
-                clean_markdown, schema_json = router.split_aeo_payload(md_content)
-                import markdown
-                html_body = markdown.markdown(clean_markdown)
-                
-                # Inject attribution breadcrumb
-                html_body = router.inject_attribution_breadcrumb(html_body, brief_id)
-                
-                payload = {
-                    "id": brief_id,
-                    "title": title,
-                    "content": html_body,
-                    "schema": schema_json,
-                    "raw_markdown": md_content
-                }
-                
-                adapter = adapters.get(target_cms)
-                if adapter:
-                    success = adapter.deploy(payload, credentials)
-                    if success:
-                        placeholder = "%s" if USE_POSTGRES else "?"
-                        cur.execute(f"UPDATE content_briefs SET status = 'published' WHERE id = {placeholder}", (brief_id,))
-                        conn.commit()
-                else:
-                    logging.error(f"No adapter found for target: {target_cms}")
+            with engine.begin() as sqla_conn:
+                for row in briefs:
+                    brief_id, title, md_content, target, creds_json = row.id, row.title, row.markdown_content, row.cms_target, row.cms_credentials
+                    
+                    target_cms = target or req.target_cms
+                    import json
+                    credentials = json.loads(creds_json) if creds_json else {}
+                    
+                    clean_markdown, schema_json = router.split_aeo_payload(md_content)
+                    import markdown
+                    html_body = markdown.markdown(clean_markdown)
+                    
+                    # Inject attribution breadcrumb
+                    html_body = router.inject_attribution_breadcrumb(html_body, brief_id)
+                    
+                    payload = {
+                        "id": brief_id,
+                        "title": title,
+                        "content": html_body,
+                        "schema": schema_json,
+                        "raw_markdown": md_content
+                    }
+                    
+                    adapter = adapters.get(target_cms)
+                    if adapter:
+                        success = adapter.deploy(payload, credentials)
+                        if success:
+                            sqla_conn.execute(text("UPDATE content_briefs SET status = 'published' WHERE id = :id"), {"id": brief_id})
+                    else:
+                        logging.error(f"No adapter found for target: {target_cms}")
         except Exception as e:
             logging.error(f"Router error: {e}")
             try:
@@ -298,27 +299,19 @@ async def paystack_webhook(request: Request):
             article_id = metadata.get('article_id')
             
             if article_id and str(article_id) != "direct_entry":
-                conn = get_db_conn()
+                engine = get_sqla_engine()
                 try:
-                    cur = conn.cursor()
-                    if USE_POSTGRES:
-                        # Ensure published_articles table has total_revenue column
-                        cur.execute("UPDATE published_articles SET total_revenue = COALESCE(total_revenue, 0) + %s WHERE id = %s", (amount, article_id))
-                    else:
-                        # Fallback for local SQLite development
-                        # (Requires adding total_revenue to local SQLite schema)
+                    with engine.begin() as sqla_conn:
                         try:
-                            cur.execute("UPDATE published_articles SET total_revenue = COALESCE(total_revenue, 0) + ? WHERE id = ?", (amount, article_id))
-                        except sqlite3.OperationalError:
-                            # Add column if missing during dev
-                            cur.execute("ALTER TABLE published_articles ADD COLUMN total_revenue NUMERIC DEFAULT 0")
-                            cur.execute("UPDATE published_articles SET total_revenue = COALESCE(total_revenue, 0) + ? WHERE id = ?", (amount, article_id))
-                    conn.commit()
+                            sqla_conn.execute(text("UPDATE published_articles SET total_revenue = COALESCE(total_revenue, 0) + :amt WHERE id = :id"), {"amt": amount, "id": article_id})
+                        except Exception:
+                            if not USE_POSTGRES:
+                                # Fallback for local SQLite development schema migration
+                                sqla_conn.execute(text("ALTER TABLE published_articles ADD COLUMN total_revenue NUMERIC DEFAULT 0"))
+                                sqla_conn.execute(text("UPDATE published_articles SET total_revenue = COALESCE(total_revenue, 0) + :amt WHERE id = :id"), {"amt": amount, "id": article_id})
                     logging.info(f"Successfully attributed ₦{amount} to Article #{article_id}")
                 except Exception as e:
                     logging.error(f"Webhook DB processing error: {e}")
-                finally:
-                    conn.close()
             
     return {"status": "success"}
 
