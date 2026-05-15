@@ -7,7 +7,7 @@ import { supabase } from '@/lib/supabaseClient'
 import styles from './onboarding.module.css'
 
 const CMS_OPTIONS = [
-  { id: 'webflow',   icon: '🌊', name: 'Webflow',   detail: 'API token — no plugin required' },
+  { id: 'webflow',   icon: '🌊', name: 'Webflow',   detail: 'API token: no plugin required' },
   { id: 'wordpress', icon: '🔵', name: 'WordPress', detail: 'REST API + Application Password' },
   { id: 'nextjs',    icon: '▲',  name: 'Next.js',   detail: 'Webhook endpoint in your repo' },
   { id: 'other',     icon: '⚙',  name: 'Custom API', detail: 'Any headless CMS via webhook' },

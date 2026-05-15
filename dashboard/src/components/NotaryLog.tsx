@@ -10,7 +10,7 @@ import styles from './NotaryLog.module.css'
 const ARTICLES = [
   {
     id: '#1042',
-    title: 'The 5-Day Corporate Suit Process — Lagos Executive Tailoring Guide',
+    title: 'The 5-Day Corporate Suit Process | Lagos Executive Tailoring Guide',
     domain: 'veeclothing.ng',
     timestamp: '2026-04-28T14:02:31Z',
     content:
@@ -20,7 +20,7 @@ const ARTICLES = [
   },
   {
     id: '#1018',
-    title: 'Premium Cargo Clearance at Apapa Wharf — The Complete Importer Guide',
+    title: 'Premium Cargo Clearance at Apapa Wharf | The Complete Importer Guide',
     domain: 'sovereignfreights.ng',
     timestamp: '2026-04-30T09:14:07Z',
     content:
@@ -40,12 +40,12 @@ const ARTICLES = [
   },
   {
     id: '#1071',
-    title: 'AEO Content Strategy for West African B2B — The Strata Framework',
+    title: 'AEO Content Strategy for West African B2B | The Strata Framework',
     domain: 'strata.so',
     timestamp: '2026-05-07T08:00:00Z',
     content:
       'Answer Engine Optimisation for West African B2B sectors requires entity-level structured data, ' +
-      'FAQPage schema injection, and content built around semantic triplets — a Subject → Predicate → Object ' +
+      'FAQPage schema injection, and content built around semantic triplets (a Subject → Predicate → Object ' +
       'architecture. Strata\'s Paradigm framework describes this as the shift from keyword density to entity density.',
   },
 ]

@@ -3,7 +3,7 @@ import type { CaseStudyData } from '@/components/CaseStudyPage'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Ghost to Authority — Strata Case Study',
+  title: 'Ghost to Authority | Strata Case Study',
   description: 'From 3 indexed entities to 147 in 60 days. Perplexity source attribution with zero prior domain authority.',
 }
 
@@ -11,7 +11,7 @@ const DATA: CaseStudyData = {
   slug: 'ghost-to-authority',
   vertical: 'NEW MARKET ENTRY · B2B PROFESSIONAL SERVICES',
   title: '"Ghost to Authority"',
-  hook: 'A new-to-market B2B professional services firm had 3 indexed entities and zero organic presence. No backlinks, no domain authority, no brand recognition. Strata initialized the Vampire Pipeline, identified a completely vacant query cluster, and built authority from scratch — 147 entities and a Perplexity source citation in 60 days.',
+  hook: 'A new-to-market B2B professional services firm had 3 indexed entities and zero organic presence. No backlinks, no domain authority, no brand recognition. Strata initialized the Vampire Pipeline, identified a completely vacant query cluster, and built authority from scratch: 147 entities and a Perplexity source citation in 60 days.',
   primaryMetric: '147',
   primaryMetricLabel: 'INDEXED ENTITIES AFTER 60 DAYS (FROM 3)',
   heroStats: [
@@ -25,7 +25,7 @@ const DATA: CaseStudyData = {
     competitorShare: 94,
     clientBeforeShare: 0,
     strataAfterShare: 41,
-    gapStatement: 'The client entered a market where 94% of search intent was held by three established firms. The client had zero ranking URLs and only 3 indexed entities — their homepage, an About page, and a contact form. Strata\'s Vampire scan identified 47 technical queries with zero competition — niche regulatory, compliance, and sector-specific questions that established firms had never addressed.',
+    gapStatement: 'The client entered a market where 94% of search intent was held by three established firms. The client had zero ranking URLs and only 3 indexed entities: their homepage, an About page, and a contact form. Strata\'s Vampire scan identified 47 technical queries with zero competition: niche regulatory, compliance, and sector-specific questions that established firms had never addressed.',
     beforeEntities: [
       { label: 'Homepage', type: 'existing' },
       { label: 'Services', type: 'existing' },
@@ -71,7 +71,7 @@ const DATA: CaseStudyData = {
     sourceDomain: '[Client Domain Redacted]/blog/cama-2020-compliance-nigeria',
     deployedDay: 'Day 0',
     citedDay: 'Day 16',
-    verdict: 'Perplexity began citing the Strata-deployed CAMA 2020 compliance guide as its primary source on Day 16 — with zero prior domain authority, zero backlinks, and a 16-day-old domain. Entity density and FAQPage schema were the only signals. This is pure AEO architecture.',
+    verdict: 'Perplexity began citing the Strata-deployed CAMA 2020 compliance guide as its primary source on Day 16, with zero prior domain authority, zero backlinks, and a 16-day-old domain. Entity density and FAQPage schema were the only signals. This is pure AEO architecture.',
   },
   act04: {
     quote: 'Within 60 days, the client moved from ghost to the <em>primary cited authority</em> for their core query cluster. Graph saturation increased from 3 entities to <em>147</em>. Three qualified enterprise inquiries in Month 2. Pipeline value: <em>₦18M</em>.',

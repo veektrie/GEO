@@ -28,13 +28,13 @@ const PIPELINE = [
   {
     phase: 'Step 02',
     title: 'Write Accurate, Unique Content',
-    desc: 'The engine writes each article using multiple AI models and cross-checks every claim across dozens of sources — so nothing gets published that isn\'t true.',
+    desc: 'The engine writes each article using multiple AI models and cross-checks every claim across dozens of sources; so nothing gets published that isn\'t true.',
     code: `write(topic, check_with=["gpt","gemini","mistral"])\n  .verify_facts(accuracy=0.97)`,
   },
   {
     phase: 'Step 03',
     title: 'Publish Directly to Your Site',
-    desc: 'Finished articles — complete with the structured data Google and AI tools need — are pushed straight to your Next.js or Webflow site. No copy-pasting.',
+    desc: 'Finished articles (complete with the structured data Google and AI tools need) are pushed straight to your Next.js or Webflow site. No copy-pasting.',
     code: `publish(article, schema=jsonld)\n  .to(target="nextjs") # 200 OK`,
   },
 ]
@@ -198,7 +198,7 @@ function PipelineSection() {
               {
                 n: '3',
                 label: 'Immutability',
-                text: 'Upon deployment, a cryptographic hash of the content is anchored to the blockchain — providing an immutable timestamp and proof of originality.',
+                text: 'Upon deployment, a cryptographic hash of the content is anchored to the blockchain, providing an immutable timestamp and proof of originality.',
               },
             ].map(item => (
               <div key={item.n} style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
@@ -268,7 +268,7 @@ const FEATURES = [
     num: '02',
     tag: 'Click Rate Optimizer',
     title: 'Rewrites Low-Performing Titles',
-    desc: 'If an article isn’t getting clicks, Strata detects it and rewrites the title automatically — no manual intervention needed.',
+    desc: 'If an article isn’t getting clicks, Strata detects it and rewrites the title automatically; no manual intervention needed.',
   },
   {
     num: '03',
@@ -300,7 +300,7 @@ function FeatureSection() {
             <h2 className={`display-xl ${styles.displayTitle}`} style={{ margin: 0 }}>It Keeps Working<br />After You Publish</h2>
           </div>
           <div className={styles.dualHeaderRight}>
-            <p className={styles.sectionSubtext} style={{ margin: 0 }}>Most tools stop after publishing. Strata keeps going — fixing links, improving click rates, and adapting to your visitors automatically.</p>
+            <p className={styles.sectionSubtext} style={{ margin: 0 }}>Most tools stop after publishing. Strata keeps going: fixing links, improving click rates, and adapting to your visitors automatically.</p>
           </div>
         </motion.div>
 
@@ -444,7 +444,7 @@ export default function LandingPage() {
                     <span style={{ background: '#FF9F0A' }} />
                     <span style={{ background: '#30D158' }} />
                   </div>
-                  <span className={styles.terminalTitle}>strata-core — extraction-engine</span>
+                  <span className={styles.terminalTitle}>strata-core : extraction-engine</span>
                   <span className={styles.terminalBadge}>LIVE</span>
                 </div>
                 <div className={styles.terminalBody}>
@@ -735,7 +735,7 @@ export default function LandingPage() {
               <span className={styles.ctaTitleAccent}>Own Your Search Rankings.</span>
             </h2>
             <p className={styles.ctaSubtext}>
-              Strata runs your entire content operation automatically — scanning competitors,<br />
+              Strata runs your entire content operation automatically: scanning competitors,<br />
               writing verified articles, and publishing directly to your site every month.
             </p>
             <div className={styles.ctaActions}>
@@ -765,7 +765,7 @@ export default function LandingPage() {
                 { c: '#32D74B', t: '✓ Schema.org injected' },
                 { c: '#32D74B', t: '✓ Internal links patched' },
                 { c: 'rgba(255,255,255,0.3)', t: '> Publishing to Next.js...' },
-                { c: '#32D74B', t: '✓ LIVE — 200 OK' },
+                { c: '#32D74B', t: '✓ LIVE : 200 OK' },
               ].map((l, i) => (
                 <div key={i} style={{ color: l.c, fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: 2 }}>{l.t}</div>
               ))}

@@ -14,7 +14,7 @@ export default function SiteFooter() {
             STR<span className={styles.logoAccent}>A</span>TA
           </Link>
           <p className={styles.newFooterTagline}>
-            Autonomous content authority for businesses that want to own their search rankings — not rent them.
+            Autonomous content authority for businesses that want to own their search rankings, not rent them.
           </p>
           <div className={styles.newFooterSocials}>
             {SOCIALS.map(s => (

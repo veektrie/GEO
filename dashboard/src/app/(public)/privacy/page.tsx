@@ -3,7 +3,7 @@ import styles from '@/app/privacy/legal.module.css'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Strata',
+  title: 'Privacy Policy | Strata',
   description: 'How Strata collects, uses, and protects your data and your clients\' proprietary information.',
 }
 
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           <h1 className={styles.legalTitle}>Privacy Policy</h1>
           <p className={styles.legalMeta}>Effective Date: 13 May 2026 · Last Updated: 13 May 2026</p>
           <p className={styles.legalLead}>
-            Strata ("we," "our," or "the Platform") is an autonomous content authority engine. This Privacy Policy explains how we collect, process, and protect data when you use the Strata platform — including any APIs, dashboards, and automated deployment systems.
+            Strata ("we," "our," or "the Platform") is an autonomous content authority engine. This Privacy Policy explains how we collect, process, and protect data when you use the Strata platform, including any APIs, dashboards, and automated deployment systems.
           </p>
           <div className={styles.legalAlert}>
             <span className={styles.legalAlertIcon}>⚠</span>

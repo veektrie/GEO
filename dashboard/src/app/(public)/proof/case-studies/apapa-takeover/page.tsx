@@ -3,7 +3,7 @@ import type { CaseStudyData } from '@/components/CaseStudyPage'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'The Apapa Takeover — Strata Case Study',
+  title: 'The Apapa Takeover | Strata Case Study',
   description: 'How Strata took a freight company from 0% to 82% search intent ownership for premium cargo clearance at Apapa in 21 days.',
 }
 
@@ -25,7 +25,7 @@ const DATA: CaseStudyData = {
     competitorShare: 82,
     clientBeforeShare: 0,
     strataAfterShare: 74,
-    gapStatement: 'When the Vampire Pipeline scanned the "premium cargo clearance Apapa" search landscape, the client had zero ranking URLs for their core commercial intent. Competitors had built an 82% stranglehold on the query cluster. Strata identified 31 unclaimed technical queries — HS codes, Form M procedures, pre-clearance timelines — that competitors had ignored entirely.',
+    gapStatement: 'When the Vampire Pipeline scanned the "premium cargo clearance Apapa" search landscape, the client had zero ranking URLs for their core commercial intent. Competitors had built an 82% stranglehold on the query cluster. Strata identified 31 unclaimed technical queries (HS codes, Form M procedures, pre-clearance timelines) that competitors had ignored entirely.',
     beforeEntities: [
       { label: 'Freight', type: 'existing' },
       { label: 'Lagos', type: 'existing' },

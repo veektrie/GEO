@@ -83,7 +83,7 @@ export default function VampirePage() {
                       }}
                     >
                       <div className={styles.gapItemText}>
-                        <span className={styles.gapEntity}>▸ "{gap.entity}"</span> — {gap.description}
+                        <span className={styles.gapEntity}>▸ "{gap.entity}"</span> : {gap.description}
                       </div>
                       <button className="btn btn-ghost btn-sm" onClick={() => {
                         addLog(`Brief queued for ${gap.entity}`, 'success')

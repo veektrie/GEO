@@ -147,7 +147,7 @@ export default function CaseStudyPage({ data }: { data: CaseStudyData }) {
         <div className={styles.actNum}>ACT 02 · THE BUILD</div>
         <h2 className={styles.actTitle}>{act02.headline}</h2>
         <p className={styles.actDesc}>
-          {act02.assetCount} high-authority assets deployed in {act02.timeframe}. {act02.uniqueIntents} unique technical intents covered — none addressed by competitors.
+          {act02.assetCount} high-authority assets deployed in {act02.timeframe}. {act02.uniqueIntents} unique technical intents covered, none addressed by competitors.
         </p>
         <div className={styles.timeline}>
           {act02.timelineItems.map((item, i) => (

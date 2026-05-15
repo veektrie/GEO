@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import styles from './case-study.module.css'
 
 export const metadata: Metadata = {
-  title: 'Case Studies — Strata Engine',
+  title: 'Case Studies | Strata Engine',
   description: 'Clinical data-backed teardowns of how Strata dismantled competitor authority across logistics, luxury retail, and new market entry verticals.',
 }
 
@@ -63,7 +63,7 @@ export default function CaseStudiesIndex() {
       </div>
 
       <div className={styles.indexContent}>
-        {/* Featured — Self-Generated Receipt */}
+        {/* Featured : Self-Generated Receipt */}
         <Link href={`/proof/case-studies/${FEATURED.slug}`} className={styles.featuredCard}>
           <div>
             <div className={styles.featuredTag}>{FEATURED.tag}</div>

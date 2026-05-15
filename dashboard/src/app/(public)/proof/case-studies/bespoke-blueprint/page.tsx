@@ -3,7 +3,7 @@ import type { CaseStudyData } from '@/components/CaseStudyPage'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'The Bespoke Blueprint — Strata Case Study',
+  title: 'The Bespoke Blueprint | Strata Case Study',
   description: '₦1.2M in Paystack-attributed revenue from a single Strata-deployed article within 30 days. Gemini AI Overview citation on Day 9.',
 }
 
@@ -11,7 +11,7 @@ const DATA: CaseStudyData = {
   slug: 'bespoke-blueprint',
   vertical: 'LUXURY RETAIL · B2C · EXECUTIVE TAILORING',
   title: '"The Bespoke Blueprint"',
-  hook: 'A Lagos-based bespoke tailoring brand held 3% of search intent while three competitors shared 89%. Strata identified 28 unclaimed queries around executive tailoring, fabric sourcing, and suit processes — and deployed 12 high-authority pillar assets in 48 hours. One article alone generated ₦1.2M in Paystack-attributed revenue within 30 days.',
+  hook: 'A Lagos-based bespoke tailoring brand held 3% of search intent while three competitors shared 89%. Strata identified 28 unclaimed queries around executive tailoring, fabric sourcing, and suit processes, and deployed 12 high-authority pillar assets in 48 hours. One article alone generated ₦1.2M in Paystack-attributed revenue within 30 days.',
   primaryMetric: '₦1.2M',
   primaryMetricLabel: 'ATTRIBUTED REVENUE · SINGLE ARTICLE · 30 DAYS',
   heroStats: [
@@ -25,7 +25,7 @@ const DATA: CaseStudyData = {
     competitorShare: 89,
     clientBeforeShare: 3,
     strataAfterShare: 67,
-    gapStatement: 'Three Lagos tailoring brands held 89% of search intent for "executive bespoke suits Lagos." The client had 3%. Strata\'s Vampire Pipeline identified 28 unclaimed queries — fabric weight guides, climate-appropriate lining choices, the 5-day suit process — that competitors had never addressed. These were the highest-intent, lowest-competition gaps in the market.',
+    gapStatement: 'Three Lagos tailoring brands held 89% of search intent for "executive bespoke suits Lagos." The client had 3%. Strata\'s Vampire Pipeline identified 28 unclaimed queries (fabric weight guides, climate-appropriate lining choices, the 5-day suit process) that competitors had never addressed. These were the highest-intent, lowest-competition gaps in the market.',
     beforeEntities: [
       { label: 'Tailoring', type: 'existing' },
       { label: 'Lagos', type: 'existing' },
@@ -75,7 +75,7 @@ const DATA: CaseStudyData = {
     verdict: 'Google Gemini began citing the Strata-deployed executive wardrobe guide as the primary authority source for Lagos executive tailoring on Day 9. Zero competitor articles are cited for this query. The AI Overview for "5-day corporate suit process Nigeria" appeared on Day 7.',
   },
   act04: {
-    quote: 'Article #1042 — "The 5-Day Corporate Suit Process" — generated <em>₦1,200,000</em> in Paystack-attributed revenue within 30 days of deployment. 9 transactions. Average order value: <em>₦133,000</em>. Subscription cost: <em>₦29,000/mo</em>.',
+    quote: 'Article #1042, "The 5-Day Corporate Suit Process", generated <em>₦1,200,000</em> in Paystack-attributed revenue within 30 days of deployment. 9 transactions. Average order value: <em>₦133,000</em>. Subscription cost: <em>₦29,000/mo</em>.',
     formulaLines: [
       'Attributed revenue: ₦1,200,000',
       'Subscription cost: ₦29,000',

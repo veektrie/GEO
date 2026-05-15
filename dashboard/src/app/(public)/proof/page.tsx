@@ -99,15 +99,15 @@ const SNIPPETS = [
 
 // ── AUDIT LOG ENTRIES ─────────────────────────────────
 const LOG_ENTRIES = [
-  { ts: '2026-05-13  14:02', tag: 'detect', msg: '<strong>CTR drop detected</strong> on "Bespoke Suiting Guide" — <span class="warn">18% → 11%</span>. Threshold breached.' },
+  { ts: '2026-05-13  14:02', tag: 'detect', msg: '<strong>CTR drop detected</strong> on "Bespoke Suiting Guide": <span class="warn">18% → 11%</span>. Threshold breached.' },
   { ts: '2026-05-13  14:03', tag: 'fix',    msg: 'Metadata agent triggered. Rewriting <strong>title tag + meta description</strong> based on top-intent query cluster.' },
   { ts: '2026-05-13  14:05', tag: 'deploy', msg: 'New metadata deployed to <strong>Webflow</strong>. GSC re-crawl request submitted.' },
   { ts: '2026-05-13  14:08', tag: 'scan',   msg: 'GSC re-index confirmed. Monitoring CTR over <strong>72-hour recovery window</strong>.' },
-  { ts: '2026-05-15  09:14', tag: 'recover', msg: 'CTR recovery confirmed — <span class="ok">11% → 23%</span>. No human intervention required.' },
+  { ts: '2026-05-15  09:14', tag: 'recover', msg: 'CTR recovery confirmed: <span class="ok">11% → 23%</span>. No human intervention required.' },
   { ts: '2026-05-13  09:14', tag: 'detect', msg: 'Internal link decay detected: <strong>/blog/old-tariff-guide</strong> returning 404. 3 upstream articles affected.' },
   { ts: '2026-05-13  09:15', tag: 'fix',    msg: 'Link graph agent: replacing broken path with <strong>/blog/hs-code-8471-nigeria-tariff</strong> across all referencing articles.' },
   { ts: '2026-05-13  09:16', tag: 'deploy', msg: '3 upstream articles updated. Link graph integrity: <span class="hi">100%</span>. Changes pushed live.' },
-  { ts: '2026-05-12  11:33', tag: 'scan',   msg: 'New competitor detected: <strong>shiptrade.ng</strong> — +14 ranking URLs since last weekly scan.' },
+  { ts: '2026-05-12  11:33', tag: 'scan',   msg: 'New competitor detected: <strong>shiptrade.ng</strong> (+14 ranking URLs since last weekly scan).' },
   { ts: '2026-05-12  11:34', tag: 'alert',  msg: '<strong>8 new content gaps identified</strong> from competitor expansion. Added to brief priority queue.' },
   { ts: '2026-05-12  11:35', tag: 'deploy', msg: 'Engine priority reordered. <strong>Next scheduled publish:</strong> tomorrow 09:00 WAT.' },
   { ts: '2026-05-11  16:44', tag: 'detect', msg: '<strong>Impression velocity spike</strong> on "Apapa cargo clearance" (+340% in 48h). Flagged for attribution.' },
@@ -305,7 +305,7 @@ export default function ProofPage() {
           <div className={styles.sectionLabel}>SECTION B · SELF-HEALING AUDIT LOG</div>
           <h2 className={styles.sectionTitle}>The Engine Never Stops.</h2>
           <p className={styles.sectionDesc}>
-            A live feed of autonomous engine decisions — link repairs, CTR recovery, competitor scans, revenue attribution. No human triggered any of these actions.
+            A live feed of autonomous engine decisions: link repairs, CTR recovery, competitor scans, revenue attribution. No human triggered any of these actions.
           </p>
         </div>
 
@@ -316,7 +316,7 @@ export default function ProofPage() {
               <div className={`${styles.tDot} ${styles.red}`} />
               <div className={`${styles.tDot} ${styles.yellow}`} />
               <div className={`${styles.tDot} ${styles.green}`} />
-              <span className={styles.auditTerminalTitle}>strata://engine — activity.log · Multi-tenant engine events (anonymised)</span>
+              <span className={styles.auditTerminalTitle}>strata://engine : activity.log · Multi-tenant engine events (anonymised)</span>
               <div className={styles.auditLiveDot} />
               <span className={styles.auditLiveLabel}>LIVE</span>
             </div>
@@ -366,7 +366,7 @@ export default function ProofPage() {
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--accent)', marginBottom: 8 }}>SECTION H · INTERACTIVE RECONSTRUCTION</div>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', marginBottom: 12 }}>The 90-Day Growth Scrubber.</h2>
         <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: 520, marginBottom: 28 }}>
-          Drag the slider to reconstruct a client's 90-day engine cycle — frame by frame. Watch the entity graph grow, the impression curve climb, and the revenue ledger populate in real time.
+          Drag the slider to reconstruct a client's 90-day engine cycle, frame by frame. Watch the entity graph grow, the impression curve climb, and the revenue ledger populate in real time.
         </p>
         <TimelineScrubber />
       </div>
@@ -517,7 +517,7 @@ function KnowledgeGraph() {
         <div className={styles.sectionLabel}>SECTION C · THE SEMANTIC FINGERPRINT</div>
         <h2 className={styles.sectionTitle}>How the Engine Thinks.</h2>
         <p className={styles.sectionDesc}>
-          Before writing a word, Strata builds a semantic entity graph — the knowledge skeleton that makes content machine-readable. Toggle between the client&apos;s original graph and the Strata-enriched version. Hover any node to see its semantic triplets.
+          Before writing a word, Strata builds a semantic entity graph (the knowledge skeleton that makes content machine-readable). Toggle between the client&apos;s original graph and the Strata-enriched version. Hover any node to see its semantic triplets.
         </p>
       </div>
 
@@ -638,8 +638,8 @@ const COMPETITOR_LINES = [
 
 const STRATA_LINES = [
   { text: 'Importing data processing machines under HS Code 8471 requires compliance with the Nigerian Customs Service CET schedule.', unique: false },
-  { text: 'HS Code 8471 attracts a 0% import duty rate under Nigeria\'s Common External Tariff — confirmed by NCS, the WCO HS Database, and trade.gov.', unique: true },
-  { text: 'The Form M must be filed within 60 days of the shipment booking date — not the date of arrival or the bill of lading.', unique: true },
+  { text: 'HS Code 8471 attracts a 0% import duty rate under Nigeria\'s Common External Tariff, confirmed by NCS, the WCO HS Database, and trade.gov.', unique: true },
+  { text: 'The Form M must be filed within 60 days of the shipment booking date, not the date of arrival or the bill of lading.', unique: true },
   { text: 'For pre-cleared commercial shipments, average processing time at Apapa Port is 48–72 hours vs. the 7–14 day industry average for un-pre-cleared cargo.', unique: true },
   { text: 'Note: the 5% CET applies specifically to HS 8471.30 (portable machines under 10kg), not the broader HS 8471 category.', unique: true },
   { text: 'Duty drawback claims on HS 8471 goods have a 6-month filing window from the date of customs clearance per FIRS circular FTB/2024/016.', unique: true },
@@ -660,7 +660,7 @@ function InfoGainDelta() {
         <div className={styles.sectionLabel}>SECTION D · INFORMATION GAIN DELTA</div>
         <h2 className={styles.sectionTitle}>What the Engine Adds.</h2>
         <p className={styles.sectionDesc}>
-          Google&apos;s Helpful Content system rewards content that adds new facts to the index — not rephrased summaries. The Strata panel highlights every sentence containing a fact not present in the top competitor article on the same query.
+          Google&apos;s Helpful Content system rewards content that adds new facts to the index, not rephrased summaries. The Strata panel highlights every sentence containing a fact not present in the top competitor article on the same query.
         </p>
       </div>
 
@@ -716,7 +716,7 @@ function InfoGainDelta() {
         </div>
 
         {/* Triangulation receipt */}
-        <div className={styles.triTitle}>TRIANGULATION RECEIPT — VERIFICATION SOURCES PER UNIQUE CLAIM</div>
+        <div className={styles.triTitle}>TRIANGULATION RECEIPT : VERIFICATION SOURCES PER UNIQUE CLAIM</div>
         <table className={styles.triTable}>
           <thead>
             <tr>
@@ -812,7 +812,7 @@ function GscChart() {
         <div className={styles.sectionLabel}>SECTION E · GSC IMPRESSION VELOCITY</div>
         <h2 className={styles.sectionTitle}>How Markets Respond.</h2>
         <p className={styles.sectionDesc}>
-          Three anonymised client deployments. Each vertical line marks Day 0 — the moment a Strata Pillar went live. Track impressions and average position across the first 90 days. The pattern is repeatable.
+          Three anonymised client deployments. Each vertical line marks Day 0: the moment a Strata Pillar went live. Track impressions and average position across the first 90 days. The pattern is repeatable.
         </p>
       </div>
 
@@ -943,7 +943,7 @@ const FLOW_NODES = [
     icon: '📄',
     label: 'STEP 01 · CONTENT',
     title: 'Strata Pillar Article Published',
-    detail: 'Article #1042 — "5-Day Corporate Suit Process Nigeria"\nDeployed to Webflow · <strong>Day 0, 09:14 WAT</strong>',
+    detail: 'Article #1042: "5-Day Corporate Suit Process Nigeria"\nDeployed to Webflow · <strong>Day 0, 09:14 WAT</strong>',
     active: false,
   },
   {
@@ -983,7 +983,7 @@ function RevenueAttribution() {
         <div className={styles.sectionLabel}>SECTION F · REVENUE ATTRIBUTION RECEIPT</div>
         <h2 className={styles.sectionTitle}>The Money Slide.</h2>
         <p className={styles.sectionDesc}>
-          A Strata ID is embedded in every article URL. When a reader clicks through to checkout, the Paystack webhook captures the source article and attributes the transaction. This is not estimated revenue — it is logged revenue.
+          A Strata ID is embedded in every article URL. When a reader clicks through to checkout, the Paystack webhook captures the source article and attributes the transaction. This is not estimated revenue, it is logged revenue.
         </p>
       </div>
 

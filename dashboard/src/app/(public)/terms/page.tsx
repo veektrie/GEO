@@ -3,7 +3,7 @@ import styles from '@/app/privacy/legal.module.css'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — Strata',
+  title: 'Terms of Service | Strata',
   description: 'The terms governing your use of the Strata autonomous content engine.',
 }
 
@@ -64,10 +64,10 @@ export default function TermsPage() {
             <p>Each subscription tier provides an Allocated Capacity per monthly billing cycle:</p>
             <div className={styles.legalTable}>
               {[
-                ['Starter — $49/mo', '5 verified articles · 3 competitor scans · 1 site deployment'],
-                ['Growth — $129/mo', '15 verified articles · 10 competitor scans · 2 site deployments'],
-                ['Authority — $299/mo', '40 verified articles · Unlimited scans · 5 site deployments'],
-                ['Enterprise — $699/mo', 'Unlimited articles · Unlimited scans · Unlimited deployments · Up to 15 workspace seats'],
+                ['Starter : $49/mo', '5 verified articles · 3 competitor scans · 1 site deployment'],
+                ['Growth : $129/mo', '15 verified articles · 10 competitor scans · 2 site deployments'],
+                ['Authority : $299/mo', '40 verified articles · Unlimited scans · 5 site deployments'],
+                ['Enterprise : $699/mo', 'Unlimited articles · Unlimited scans · Unlimited deployments · Up to 15 workspace seats'],
               ].map(([k, v]) => (
                 <div key={k} className={styles.legalTableRow}>
                   <div className={styles.legalTableKey}>{k}</div>

@@ -22,11 +22,11 @@ const STEPS = [
     num: '01',
     phase: 'INTELLIGENCE LAYER',
     title: 'Competitor Vampire Extraction',
-    desc: 'The engine begins by crawling your top competitors — not to copy them, but to identify every topic cluster they rank for that you do not. This produces a ranked list of content gaps ordered by search intent value, updated weekly as the competitive landscape shifts.',
+    desc: 'The engine begins by crawling your top competitors, not to copy them, but to identify every topic cluster they rank for that you do not. This produces a ranked list of content gaps ordered by search intent value, updated weekly as the competitive landscape shifts.',
     inputs:  [{ label: 'INPUT', text: 'competitor URLs' }, { label: 'INPUT', text: 'your domain' }, { label: 'INPUT', text: 'target industry' }],
     outputs: [{ label: 'OUTPUT', text: 'content gap matrix' }, { label: 'OUTPUT', text: 'priority brief queue' }],
     terminal: {
-      title: 'strata://extraction — vampire.ts',
+      title: 'strata://extraction : vampire.ts',
       lines: [
         { type: 'cmd',    text: '$ strata extract --competitors rivals.json' },
         { type: 'prompt', text: '> Crawling competitor #1: tradetalk.co.uk...' },
@@ -35,8 +35,8 @@ const STEPS = [
         { type: 'ok',     text: '✓ 612 unique topic clusters indexed' },
         { type: 'accent', text: '> Cross-referencing against your domain...' },
         { type: 'ok',     text: '✓ 203 gaps identified. 41 high-priority.' },
-        { type: 'data',   text: '  Top gap: "HS code 8471 tariff Nigeria" — 2.4K/mo' },
-        { type: 'data',   text: '  Top gap: "cross-border freight cost Lagos" — 1.1K/mo' },
+        { type: 'data',   text: '  Top gap: "HS code 8471 tariff Nigeria" : 2.4K/mo' },
+        { type: 'data',   text: '  Top gap: "cross-border freight cost Lagos" : 1.1K/mo' },
         { type: 'accent', text: '> Brief queue built. 41 articles ready to write.' },
       ],
     },
@@ -50,19 +50,19 @@ const STEPS = [
     num: '02',
     phase: 'VERIFICATION LAYER',
     title: 'Semantic Triangulation',
-    desc: 'Every brief in the queue is expanded into a full article draft, then passed through a multi-model verification chain. Claims are checked against at least three independent corroborating sources. Semantic triplets — subject-predicate-object structures — are extracted and stored as the factual backbone of each piece.',
+    desc: 'Every brief in the queue is expanded into a full article draft, then passed through a multi-model verification chain. Claims are checked against at least three independent corroborating sources. Semantic triplets (subject-predicate-object structures) are extracted and stored as the factual backbone of each piece.',
     inputs:  [{ label: 'INPUT', text: 'content brief' }, { label: 'INPUT', text: 'target keyword cluster' }],
     outputs: [{ label: 'OUTPUT', text: 'verified article draft' }, { label: 'OUTPUT', text: 'semantic triplet graph' }],
     terminal: {
-      title: 'strata://triangulation — verify.ts',
+      title: 'strata://triangulation : verify.ts',
       lines: [
         { type: 'cmd',    text: '$ strata verify --brief "HS code 8471 tariff Nigeria"' },
         { type: 'prompt', text: '> Drafting article [GPT-4o]...' },
         { type: 'ok',     text: '✓ Initial draft: 1,847 words' },
         { type: 'prompt', text: '> Verifying claim: "HS 8471 attracts 0% import duty"' },
-        { type: 'prompt', text: '  Source 1: customs.gov.ng — ✓ confirmed' },
-        { type: 'prompt', text: '  Source 2: trade.gov (2024 schedule) — ✓ confirmed' },
-        { type: 'prompt', text: '  Source 3: WCO HS database — ✓ confirmed' },
+        { type: 'prompt', text: '  Source 1: customs.gov.ng : ✓ confirmed' },
+        { type: 'prompt', text: '  Source 2: trade.gov (2024 schedule) : ✓ confirmed' },
+        { type: 'prompt', text: '  Source 3: WCO HS database : ✓ confirmed' },
         { type: 'ok',     text: '✓ Claim verified. Triplet stored.' },
         { type: 'accent', text: '> Semantic triplets extracted: 23' },
         { type: 'ok',     text: '✓ Article ready for schema injection.' },
@@ -106,7 +106,7 @@ const STEPS = [
 <span class="schemaPunc">}</span>`,
     stats: [
       { num: '4+', label: 'schema types generated per article (Article, FAQ, BreadcrumbList, Entity)' },
-      { num: '0', label: 'manual schema additions required — all generated from article structure' },
+      { num: '0', label: 'manual schema additions required: all generated from article structure' },
       { num: '↑63%', label: 'average AI Overview eligibility increase on structured vs unstructured content' },
     ],
   },
@@ -114,11 +114,11 @@ const STEPS = [
     num: '04',
     phase: 'DEPLOYMENT LAYER',
     title: 'Headless CMS Deployment',
-    desc: 'The verified, schema-wrapped article is published directly to your CMS — Next.js via webhook, Webflow via REST API, or WordPress via REST API. The engine handles image selection, internal link injection, and URL slug generation. No CMS login required. No copy-paste. No human in the loop.',
+    desc: 'The verified, schema-wrapped article is published directly to your CMS (Next.js via webhook, Webflow via REST API, or WordPress via REST API). The engine handles image selection, internal link injection, and URL slug generation. No CMS login required. No copy-paste. No human in the loop.',
     inputs:  [{ label: 'INPUT', text: 'schema-wrapped article' }, { label: 'INPUT', text: 'CMS credentials (encrypted)' }],
     outputs: [{ label: 'OUTPUT', text: 'live URL' }, { label: 'OUTPUT', text: 'sitemap update' }, { label: 'OUTPUT', text: 'GSC index request' }],
     terminal: {
-      title: 'strata://deployment — publish.ts',
+      title: 'strata://deployment : publish.ts',
       lines: [
         { type: 'cmd',    text: '$ strata publish --article 203-hs-code-8471-nigeria.md' },
         { type: 'prompt', text: '> Connecting to CMS: Webflow REST API...' },
@@ -142,11 +142,11 @@ const STEPS = [
     num: '05',
     phase: 'MAINTENANCE LAYER',
     title: 'Automatic Internal Link Repair',
-    desc: 'Content rots. As new articles are published, older pieces accumulate broken internal links, missed linking opportunities, and anchor text that no longer reflects the site\'s semantic structure. Strata runs a link maintenance cycle on every publish — repairing broken links and injecting new contextual links between related articles automatically.',
+    desc: 'Content rots. As new articles are published, older pieces accumulate broken internal links, missed linking opportunities, and anchor text that no longer reflects the site\'s semantic structure. Strata runs a link maintenance cycle on every publish: repairing broken links and injecting new contextual links between related articles automatically.',
     inputs:  [{ label: 'INPUT', text: 'new article published' }, { label: 'INPUT', text: 'existing site graph' }],
     outputs: [{ label: 'OUTPUT', text: 'updated internal link graph' }, { label: 'OUTPUT', text: 'repaired anchor texts' }],
     terminal: {
-      title: 'strata://maintenance — links.ts',
+      title: 'strata://maintenance : links.ts',
       lines: [
         { type: 'cmd',    text: '$ strata links --scan site.tradetalk.co.uk' },
         { type: 'prompt', text: '> Scanning 47 published articles...' },
@@ -173,7 +173,7 @@ const STEPS = [
     inputs:  [{ label: 'INPUT', text: 'Paystack webhook event' }, { label: 'INPUT', text: 'ref_article parameter' }],
     outputs: [{ label: 'OUTPUT', text: 'revenue per article' }, { label: 'OUTPUT', text: 'conversion rate per article' }],
     terminal: {
-      title: 'strata://attribution — webhook.ts',
+      title: 'strata://attribution : webhook.ts',
       lines: [
         { type: 'prompt', text: '> Paystack webhook received: charge.success' },
         { type: 'data',   text: '  amount: ₦185,000' },
@@ -203,7 +203,7 @@ export default function PipelinePage() {
         <div className={styles.heroLabel}>THE PIPELINE</div>
         <h1 className={styles.heroTitle}>How the Engine Works.</h1>
         <p className={styles.heroSubtext}>
-          Six automated layers, operating continuously. From competitive intelligence to live article to attributed revenue — with no human approval required at any stage.
+          Six automated layers, operating continuously. From competitive intelligence to live article to attributed revenue: with no human approval required at any stage.
         </p>
 
         {/* Overview bar */}
