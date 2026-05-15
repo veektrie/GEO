@@ -1,11 +1,11 @@
 import os
-import sqlite3
 import logging
 import json
 from pydantic import BaseModel, Field
 from typing import List
 from openai import OpenAI
 import argparse
+from sqlalchemy import create_engine, text
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -25,49 +25,48 @@ class BriefQueue(BaseModel):
 # ---------------------------------------------------------
 # Database Operations
 # ---------------------------------------------------------
-def setup_content_table(conn):
+def setup_content_table(engine):
     """Creates the content_briefs table to store the queued drafts."""
-    cur = conn.cursor()
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS content_briefs (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            primary_entity_id INTEGER REFERENCES entities(id),
-            title TEXT NOT NULL,
-            location TEXT NOT NULL,
-            intent TEXT NOT NULL,
-            lsi_keywords TEXT,
-            information_gain TEXT,
-            status TEXT DEFAULT 'draft'
-        );
-    """)
-    # Migration for existing databases
-    try:
-        cur.execute("ALTER TABLE content_briefs ADD COLUMN information_gain TEXT;")
-    except sqlite3.OperationalError:
-        pass
-    try:
-        cur.execute("ALTER TABLE entities ADD COLUMN proprietary_facts TEXT;")
-    except sqlite3.OperationalError:
-        pass
-    conn.commit()
+    with engine.begin() as conn:
+        conn.execute(text("""
+            CREATE TABLE IF NOT EXISTS content_briefs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                primary_entity_id INTEGER REFERENCES entities(id),
+                title TEXT NOT NULL,
+                location TEXT NOT NULL,
+                intent TEXT NOT NULL,
+                lsi_keywords TEXT,
+                information_gain TEXT,
+                status TEXT DEFAULT 'draft'
+            );
+        """))
+        # Migration for existing databases
+        try:
+            conn.execute(text("ALTER TABLE content_briefs ADD COLUMN information_gain TEXT;"))
+        except Exception:
+            pass
+        try:
+            conn.execute(text("ALTER TABLE entities ADD COLUMN proprietary_facts TEXT;"))
+        except Exception:
+            pass
 
-def get_power_nodes(conn, limit=3):
+def get_power_nodes(engine, limit=3):
     """
     Identifies the 'Pillars' via Degree Centrality.
     Now also fetches proprietary facts for Information Gain.
     """
-    cur = conn.cursor()
-    cur.execute("""
-        SELECT e.id, e.name, COUNT(r.id) as degree, e.proprietary_facts
-        FROM entities e
-        LEFT JOIN relationships r ON e.id = r.subject_id OR e.id = r.object_id
-        GROUP BY e.id, e.name
-        ORDER BY degree DESC
-        LIMIT ?
-    """, (limit,))
-    return cur.fetchall()
+    with engine.begin() as conn:
+        result = conn.execute(text("""
+            SELECT e.id, e.name, COUNT(r.id) as degree, e.proprietary_facts
+            FROM entities e
+            LEFT JOIN relationships r ON e.id = r.subject_id OR e.id = r.object_id
+            GROUP BY e.id, e.name
+            ORDER BY degree DESC
+            LIMIT :limit
+        """), {"limit": limit})
+        return result.fetchall()
 
-def save_briefs(conn, entity_id, facts_str, brief_queue: BriefQueue):
+def save_briefs(engine, entity_id, facts_str, brief_queue: BriefQueue):
     """Saves the generated briefs and injects random proprietary facts."""
     if not brief_queue or not brief_queue.briefs:
         return
@@ -76,19 +75,21 @@ def save_briefs(conn, entity_id, facts_str, brief_queue: BriefQueue):
     import random
     available_facts = [f.strip() for f in (facts_str or "").split(";") if f.strip()]
     
-    cur = conn.cursor()
-    for brief in brief_queue.briefs:
-        lsi_json = json.dumps(brief.lsi_keywords)
-        
-        # Select 2 random facts for Information Gain
-        selected_facts = random.sample(available_facts, min(2, len(available_facts))) if available_facts else []
-        gain_text = "\n".join([f"- {f}" for f in selected_facts])
-        
-        cur.execute("""
-            INSERT INTO content_briefs (primary_entity_id, title, location, intent, lsi_keywords, information_gain, status)
-            VALUES (?, ?, ?, ?, ?, ?, 'draft')
-        """, (entity_id, brief.title, brief.location, brief.intent, lsi_json, gain_text))
-    conn.commit()
+    with engine.begin() as conn:
+        for brief in brief_queue.briefs:
+            lsi_json = json.dumps(brief.lsi_keywords)
+            
+            # Select 2 random facts for Information Gain
+            selected_facts = random.sample(available_facts, min(2, len(available_facts))) if available_facts else []
+            gain_text = "\n".join([f"- {f}" for f in selected_facts])
+            
+            conn.execute(text("""
+                INSERT INTO content_briefs (primary_entity_id, title, location, intent, lsi_keywords, information_gain, status)
+                VALUES (:entity_id, :title, :location, :intent, :lsi_keywords, :gain_text, 'draft')
+            """), {
+                "entity_id": entity_id, "title": brief.title, "location": brief.location,
+                "intent": brief.intent, "lsi_keywords": lsi_json, "gain_text": gain_text
+            })
     logging.info(f"Saved {len(brief_queue.briefs)} new Content Briefs with Information Gain facts.")
 
 # ---------------------------------------------------------
@@ -142,15 +143,15 @@ def main():
         logging.error(f"Database {args.db_path} not found. Run graph_init.py first.")
         return
         
-    conn = sqlite3.connect(args.db_path)
-    setup_content_table(conn)
+    engine = create_engine(f"sqlite:///{args.db_path}")
+    setup_content_table(engine)
     
     api_key = os.environ.get("OPENAI_API_KEY")
     client = OpenAI(api_key=api_key) if api_key else None
     if not client:
         logging.warning("OPENAI_API_KEY missing. Running in Mock Generation Mode.")
     
-    power_nodes = get_power_nodes(conn)
+    power_nodes = get_power_nodes(engine)
     if not power_nodes:
         logging.warning("No entities found in the graph.")
         return
@@ -166,9 +167,7 @@ def main():
             
         brief_queue = generate_briefs(client, node_name, args.location)
         if brief_queue:
-            save_briefs(conn, node_id, facts, brief_queue)
-            
-    conn.close()
+            save_briefs(engine, node_id, facts, brief_queue)
     logging.info("Strategy Phase Complete. The Content Queue is populated and ready for the Writer Agent.")
 
 if __name__ == "__main__":

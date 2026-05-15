@@ -1,10 +1,10 @@
 import os
-import sqlite3
 import logging
 import json
 import argparse
 import markdown  # Used to convert the raw LLM markdown into HTML for standard CMS ingestion
 import re
+from sqlalchemy import create_engine, text
 
 # Admin instrumentation — fire-and-forget, safe to import-fail
 try:
@@ -17,25 +17,24 @@ except ImportError:
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-def ensure_cms_columns(conn):
+def ensure_cms_columns(engine):
     """Updates the database schema to support the Headless Adapter pattern."""
-    cur = conn.cursor()
-    try:
-        cur.execute("ALTER TABLE content_briefs ADD COLUMN cms_target TEXT;")
-        cur.execute("ALTER TABLE content_briefs ADD COLUMN cms_credentials TEXT;")
-        conn.commit()
-    except sqlite3.OperationalError:
-        pass # Columns already exist
+    with engine.begin() as conn:
+        try:
+            conn.execute(text("ALTER TABLE content_briefs ADD COLUMN cms_target TEXT;"))
+            conn.execute(text("ALTER TABLE content_briefs ADD COLUMN cms_credentials TEXT;"))
+        except Exception:
+            pass # Columns already exist
 
-def get_completed_briefs(conn):
+def get_completed_briefs(engine):
     """Fetches articles that the Writer Agent has completed but haven't been deployed."""
-    cur = conn.cursor()
-    cur.execute("""
-        SELECT id, title, markdown_content, cms_target, cms_credentials, project_id
-        FROM content_briefs
-        WHERE status = 'completed'
-    """)
-    return cur.fetchall()
+    with engine.begin() as conn:
+        result = conn.execute(text("""
+            SELECT id, title, markdown_content, cms_target, cms_credentials, project_id
+            FROM content_briefs
+            WHERE status = 'completed'
+        """))
+        return result.fetchall()
 
 def split_aeo_payload(raw_markdown):
     """
@@ -82,8 +81,8 @@ def main():
         logging.error(f"Database {args.db_path} not found.")
         return
         
-    conn = sqlite3.connect(args.db_path)
-    ensure_cms_columns(conn)
+    engine = create_engine(f"sqlite:///{args.db_path}")
+    ensure_cms_columns(engine)
     
     # ---------------------------------------------------------
     # SIMULATION BLOCK: Setting up dummy credentials
@@ -96,18 +95,17 @@ def main():
         "app_password": "xxxx-xxxx-xxxx-xxxx"
     })
     # Target any completed article and pretend the user set it to deploy to WP
-    conn.execute("""
-        UPDATE content_briefs 
-        SET cms_target = 'wordpress', cms_credentials = ? 
-        WHERE status = 'completed' AND cms_target IS NULL
-    """, (dummy_creds,))
-    conn.commit()
+    with engine.begin() as conn:
+        conn.execute(text("""
+            UPDATE content_briefs 
+            SET cms_target = 'wordpress', cms_credentials = :creds
+            WHERE status = 'completed' AND cms_target IS NULL
+        """), {"creds": dummy_creds})
     # ---------------------------------------------------------
 
-    briefs = get_completed_briefs(conn)
+    briefs = get_completed_briefs(engine)
     if not briefs:
         logging.info("No completed briefs ready for deployment. Run writer.py first.")
-        conn.close()
         return
         
     # Lazy load adapters to avoid crashing if an adapter has missing dependencies
@@ -184,8 +182,8 @@ def main():
             # ─────────────────────────────────────────────────────────────
             
             if success:
-                conn.execute("UPDATE content_briefs SET status = 'published' WHERE id = ?", (brief_id,))
-                conn.commit()
+                with engine.begin() as conn:
+                    conn.execute(text("UPDATE content_briefs SET status = 'published' WHERE id = :id"), {"id": brief_id})
         else:
             logging.error(f"No adapter found for target: {target}")
             log_activity(
@@ -194,8 +192,6 @@ def main():
                 severity="error",
                 project_id=str(project_id) if project_id else None,
             )
-            
-    conn.close()
     logging.info("Routing cycle complete.")
 
 if __name__ == "__main__":

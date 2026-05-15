@@ -1,45 +1,44 @@
 import os
-import sqlite3
 import logging
 import argparse
+from sqlalchemy import create_engine, text
 from llm_provider import get_llm
 from prompts import MASTER_AEO_SYSTEM_PROMPT
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-def ensure_content_column(conn):
-    cur = conn.cursor()
-    try:
-        cur.execute("ALTER TABLE content_briefs ADD COLUMN markdown_content TEXT;")
-        conn.commit()
-    except sqlite3.OperationalError:
-        pass
+def ensure_content_column(engine):
+    with engine.begin() as conn:
+        try:
+            conn.execute(text("ALTER TABLE content_briefs ADD COLUMN markdown_content TEXT;"))
+        except Exception:
+            pass
 
-def get_next_brief(conn):
-    cur = conn.cursor()
-    cur.execute("""
-        SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain
-        FROM content_briefs
-        WHERE status = 'draft'
-        ORDER BY id ASC
-        LIMIT 1
-    """)
-    row = cur.fetchone()
-    if row:
-        entity_id = row[2]
-        cur.execute("SELECT name FROM entities WHERE id = ?", (entity_id,))
-        entity_name = cur.fetchone()[0]
-        
-        return {
-            'id': row[0],
-            'title': row[1],
-            'primary_entity': entity_name,
-            'location': row[3],
-            'intent': row[4],
-            'lsi_keywords': row[5],
-            'information_gain': row[6]
-        }
-    return None
+def get_next_brief(engine):
+    with engine.begin() as conn:
+        result = conn.execute(text("""
+            SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain
+            FROM content_briefs
+            WHERE status = 'draft'
+            ORDER BY id ASC
+            LIMIT 1
+        """))
+        row = result.fetchone()
+        if row:
+            entity_id = row[2]
+            entity_result = conn.execute(text("SELECT name FROM entities WHERE id = :id"), {"id": entity_id})
+            entity_name = entity_result.fetchone()[0]
+            
+            return {
+                'id': row[0],
+                'title': row[1],
+                'primary_entity': entity_name,
+                'location': row[3],
+                'intent': row[4],
+                'lsi_keywords': row[5],
+                'information_gain': row[6]
+            }
+        return None
 
 def generate_article(llm, brief):
     """

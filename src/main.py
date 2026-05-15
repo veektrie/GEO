@@ -66,13 +66,13 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
     Identifies Pillar entities and generates Content Briefs for a location.
     """
     def run_strategy():
-        conn = get_db_conn()
+        engine = get_sqla_engine()
         try:
             # We ensure the table exists (sqlite version, or expect supabase to have it)
             if not USE_POSTGRES:
-                strategist.setup_content_table(conn)
+                strategist.setup_content_table(engine)
             
-            power_nodes = strategist.get_power_nodes(conn)
+            power_nodes = strategist.get_power_nodes(engine)
             if not power_nodes:
                 logging.warning("No entities found in the graph.")
                 return
@@ -111,8 +111,6 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
                 admin_logger.log_activity(None, "ERROR", f"Strategy generation failed: {str(e)}", severity="error")
             except:
                 pass
-        finally:
-            conn.close()
 
     background_tasks.add_task(run_strategy)
     return {"status": "accepted", "message": f"Strategy generation for {req.location} initiated in background using {req.provider}."}
@@ -124,13 +122,12 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
     Processes the next draft in the queue.
     """
     def run_writer():
-        conn = get_db_conn()
+        engine = get_sqla_engine()
         try:
             if not USE_POSTGRES:
-                writer.ensure_content_column(conn)
+                writer.ensure_content_column(engine)
             
             # Fetch next brief using SQLAlchemy to unify dialect parameters
-            engine = get_sqla_engine()
             with engine.begin() as sqla_conn:
                 row = sqla_conn.execute(text("""
                     SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain
@@ -176,8 +173,6 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
                 admin_logger.log_activity(None, "ERROR", f"Writer failed: {str(e)}", severity="error")
             except:
                 pass
-        finally:
-            conn.close()
 
     background_tasks.add_task(run_writer)
     return {"status": "accepted", "message": f"Writer agent initiated in background using {req.provider}."}
@@ -189,12 +184,11 @@ def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
     Pushes completed articles to the designated CMS.
     """
     def run_router():
-        conn = get_db_conn()
+        engine = get_sqla_engine()
         try:
             if not USE_POSTGRES:
-                router.ensure_cms_columns(conn)
+                router.ensure_cms_columns(engine)
 
-            engine = get_sqla_engine()
             with engine.begin() as sqla_conn:
                 briefs = sqla_conn.execute(text("""
                     SELECT id, title, markdown_content, cms_target, cms_credentials
@@ -251,8 +245,6 @@ def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
                 admin_logger.log_activity(None, "ERROR", f"Router failed: {str(e)}", severity="error")
             except:
                 pass
-        finally:
-            conn.close()
 
     background_tasks.add_task(run_router)
     return {"status": "accepted", "message": f"Router initiated in background targeting {req.target_cms}."}
