@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useAdminAuth } from '@/lib/useAdminAuth'
+import CommandPalette from './CommandPalette'
 import styles from './admin.module.css'
 
 const NAV = [
@@ -96,6 +97,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </header>
 
         <div className={styles.pageContent}>
+          <CommandPalette />
           {children}
         </div>
       </div>

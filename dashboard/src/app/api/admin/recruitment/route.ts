@@ -1,0 +1,49 @@
+import { NextResponse } from 'next/server'
+import { createClient } from '@supabase/supabase-js'
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+)
+
+export async function GET() {
+  try {
+    const [
+      { data: onboarding },
+      { data: applications }
+    ] = await Promise.all([
+      supabase.from('onboarding_submissions')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(100),
+      supabase.from('recruitment_applications')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(100)
+    ])
+
+    return NextResponse.json({
+      onboarding: onboarding || [],
+      applications: applications || []
+    })
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 })
+  }
+}
+
+export async function PUT(req: Request) {
+  try {
+    const { id, type, status } = await req.json()
+    const table = type === 'onboarding' ? 'onboarding_submissions' : 'recruitment_applications'
+    
+    const { error } = await supabase
+      .from(table)
+      .update({ status })
+      .eq('id', id)
+
+    if (error) throw error
+    return NextResponse.json({ success: true })
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 })
+  }
+}
