@@ -3,8 +3,18 @@ import Link from 'next/link'
 import styles from './paradigm.module.css'
 
 export const metadata: Metadata = {
-  title: 'The Paradigm — Strata',
-  description: 'Why the agency model is dead, why AI spam fails, and why machine-readable authority is the only content strategy that survives the next decade of search.',
+  title: 'The Paradigm Shift | Strategic Foundation',
+  description:
+    'Dismantling the manual agency model. Explore the transition from traditional keyword-based SEO to machine-readable authority protocols. The new operating system for digital growth.',
+  openGraph: {
+    title: 'The Paradigm Shift | Strategic Foundation',
+    description: 'The new operating system for digital growth.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Strata Paradigm Architecture' }],
+  },
+  twitter: {
+    title: 'The Paradigm Shift | Strategic Foundation',
+    description: 'Dismantling the manual agency model. Machine-readable authority protocols.',
+  },
 }
 
 export default function ParadigmPage() {

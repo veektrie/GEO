@@ -1,0 +1,8 @@
+/* 
+  Copy the generated OG image manually:
+  From: C:\Users\HP\.gemini\antigravity\brain\b3c35142-1801-4a44-beae-4ab4a5064a6c\og_strata_default_1778822063038.png
+  To:   C:\Users\HP\Desktop\GEO\dashboard\public\og-image.png
+  
+  Run in PowerShell:
+  Copy-Item "C:\Users\HP\.gemini\antigravity\brain\b3c35142-1801-4a44-beae-4ab4a5064a6c\og_strata_default_1778822063038.png" "C:\Users\HP\Desktop\GEO\dashboard\public\og-image.png"
+*/

@@ -3,8 +3,18 @@ import Link from 'next/link'
 import styles from './pipeline.module.css'
 
 export const metadata: Metadata = {
-  title: 'The Pipeline — Strata',
-  description: 'A technical walkthrough of the Strata engine — from Competitor Vampire Extraction through Semantic Triangulation, JSON-LD deployment, and revenue attribution.',
+  title: 'Technical Pipeline | Autonomous Execution',
+  description:
+    'A clinical breakdown of the Strata engine. From competitor vampire extraction to semantic triangulation and headless link topology. View the architecture of the future.',
+  openGraph: {
+    title: 'Technical Pipeline | Autonomous Execution',
+    description: 'From competitor vampire extraction to semantic triangulation and headless link topology.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Strata Pipeline Architecture' }],
+  },
+  twitter: {
+    title: 'Technical Pipeline | Autonomous Execution',
+    description: 'A clinical breakdown of the Strata autonomous engine architecture.',
+  },
 }
 
 const STEPS = [
