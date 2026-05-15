@@ -4,6 +4,8 @@ import sqlite3
 import logging
 import os
 import psycopg2
+import hmac
+import hashlib
 from dotenv import load_dotenv
 import sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -100,6 +102,11 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
                         strategist.save_briefs(conn, node_id, facts, brief_queue)
         except Exception as e:
             logging.error(f"Strategy generation error: {e}")
+            try:
+                import admin_logger
+                admin_logger.log_activity(None, "ERROR", f"Strategy generation failed: {str(e)}", severity="error")
+            except:
+                pass
         finally:
             conn.close()
 
@@ -161,6 +168,11 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
 
         except Exception as e:
             logging.error(f"Writer error: {e}")
+            try:
+                import admin_logger
+                admin_logger.log_activity(None, "ERROR", f"Writer failed: {str(e)}", severity="error")
+            except:
+                pass
         finally:
             conn.close()
 
@@ -232,6 +244,11 @@ def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
                     logging.error(f"No adapter found for target: {target_cms}")
         except Exception as e:
             logging.error(f"Router error: {e}")
+            try:
+                import admin_logger
+                admin_logger.log_activity(None, "ERROR", f"Router failed: {str(e)}", severity="error")
+            except:
+                pass
         finally:
             conn.close()
 
@@ -254,8 +271,21 @@ async def paystack_webhook(request: Request):
     Revenue Attribution Webhook: Catches Paystack charge.success events
     and attributes revenue back to the specific Strata asset.
     """
+    # 1. Verify Webhook Signature
+    signature = request.headers.get("x-paystack-signature")
+    if not signature:
+        raise HTTPException(status_code=401, detail="Missing signature header")
+
+    payload_bytes = await request.body()
+    secret_key = os.environ.get("PAYSTACK_SECRET_KEY", "").encode("utf-8")
+    
+    expected_signature = hmac.new(secret_key, payload_bytes, hashlib.sha512).hexdigest()
+    if not hmac.compare_digest(expected_signature, signature):
+        raise HTTPException(status_code=401, detail="Invalid signature")
+
     try:
-        payload = await request.json()
+        import json
+        payload = json.loads(payload_bytes.decode("utf-8"))
     except Exception:
         raise HTTPException(status_code=400, detail="Invalid JSON payload")
         
