@@ -2,7 +2,8 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useDashboard, Article } from '../DashboardContext'
-import { generateStrategy, generateArticle, deployArticles } from '@/lib/api'
+import { generateStrategy, generateArticle, deployArticles, setBriefTone } from '@/lib/api'
+import { ToneBadge, TONES } from '@/components/ToneBadge'
 import styles from '../dashboard.module.css'
 
 export default function QueuePage() {
@@ -12,6 +13,19 @@ export default function QueuePage() {
   
   const [location, setLocation] = useState('Lagos')
   const [strategyLoading, setStrategyLoading] = useState(false)
+  const [toneFilter, setToneFilter] = useState<string>('all')
+
+  async function handleToneChange(id: number, newTone: string) {
+    try {
+      await setBriefTone(id, newTone)
+      setArticles(prev => prev.map(a => a.id === id ? { ...a, tone: newTone } : a))
+      addLog(`Tone updated to ${newTone}`, 'success')
+    } catch {
+      addLog('Failed to update tone', 'error')
+    }
+  }
+
+  const filteredArticles = articles.filter(a => toneFilter === 'all' || (a as any).tone === toneFilter)
 
   async function handleGenerateStrategy() {
     setStrategyLoading(true)
@@ -58,11 +72,22 @@ export default function QueuePage() {
       <div className={styles.panel}>
         <div className={styles.panelHeader}>
           <div className={styles.panelTitle}>[ CONTENT QUEUE ]</div>
-          <div className="label-upper" style={{ color: 'var(--accent)' }}>{articles.filter(a => a.status === 'pending').length} PENDING</div>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <select 
+              className="input" 
+              style={{ padding: '4px 8px', fontSize: 12 }}
+              value={toneFilter}
+              onChange={e => setToneFilter(e.target.value)}
+            >
+              <option value="all">All Tones</option>
+              {TONES.map(t => <option key={t} value={t}>{t.replace('_', ' ')}</option>)}
+            </select>
+            <div className="label-upper" style={{ color: 'var(--accent)' }}>{filteredArticles.filter(a => a.status === 'pending').length} PENDING</div>
+          </div>
         </div>
         <div className={styles.panelBody}>
           <div className={styles.articleList}>
-            {articles.map(article => {
+            {filteredArticles.map(article => {
               const scoreClass = article.certaintyScore >= 85
                 ? styles.scoreHigh
                 : article.certaintyScore >= 65
@@ -78,6 +103,7 @@ export default function QueuePage() {
                        'PENDING (DRAFT)'}
                     </span>
                     <span className={styles.intentBadge}>{article.intent}</span>
+                    <ToneBadge tone={(article as any).tone} />
                     <span className={styles.locMeta}>⌖ {article.location}</span>
                   </div>
 
@@ -105,6 +131,19 @@ export default function QueuePage() {
                       {article.certaintyScore < 65 && (
                         <div className={styles.lowCertaintyWarn}>
                           ⚠ Still being verified. Check back soon.
+                        </div>
+                      )}
+                      {article.status === 'pending' && (
+                        <div style={{ marginTop: 12, display: 'flex', gap: 8, alignItems: 'center' }}>
+                          <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Override Tone:</span>
+                          <select 
+                            className="input" 
+                            style={{ flex: 1, padding: '4px 8px', fontSize: 12 }}
+                            value={(article as any).tone || 'informational'}
+                            onChange={e => handleToneChange(article.id, e.target.value)}
+                          >
+                            {TONES.map(t => <option key={t} value={t}>{t.replace('_', ' ')}</option>)}
+                          </select>
                         </div>
                       )}
                       <button

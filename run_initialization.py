@@ -49,6 +49,7 @@ class ContentBrief(BaseModel):
     location: str = Field(description="The specific target city or region.")
     intent: str = Field(description="Search Intent (e.g., Transactional, Informational, Local).")
     lsi_keywords: List[str] = Field(description="List of 5 semantic keywords related to the entity and location.")
+    tone: str = Field(default="informational", description="Tone from the 17-tone library.")
 
 class BriefQueue(BaseModel):
     briefs: List[ContentBrief] = Field(description="List of exactly 5 generated content briefs.")
@@ -227,9 +228,9 @@ Text: {text_chunk}"""
             briefs_raw = llm.generate(
                 "You are a programmatic SEO engine. Return ONLY a valid JSON array, no other text.",
                 f"""Generate exactly 5 high-intent SEO article briefs for {tenant_name} in {target_location}.
-Return a JSON array of objects with these exact keys: title, primary_entity, location, intent, lsi_keywords (array of 5 strings).
+Return a JSON array of objects with these exact keys: title, primary_entity, location, intent, lsi_keywords (array of 5 strings), tone.
 Example format:
-[{{"title": "...", "primary_entity": "{tenant_name}", "location": "{target_location}", "intent": "Transactional", "lsi_keywords": ["kw1","kw2","kw3","kw4","kw5"]}}]""",
+[{{"title": "...", "primary_entity": "{tenant_name}", "location": "{target_location}", "intent": "Transactional", "lsi_keywords": ["kw1","kw2","kw3","kw4","kw5"], "tone": "sales"}}]""",
                 task_type="strategize"
             )
             json_str = extract_json_array(briefs_raw)
@@ -241,7 +242,8 @@ Example format:
                         primary_entity=b.get("primary_entity", tenant_name),
                         location=b.get("location", target_location),
                         intent=b.get("intent", "Transactional"),
-                        lsi_keywords=b.get("lsi_keywords", [])
+                        lsi_keywords=b.get("lsi_keywords", []),
+                        tone=b.get("tone", "informational")
                     ))
         except Exception as e:
             logging.error(f"Strategist LLM call failed: {e}")
@@ -254,7 +256,8 @@ Example format:
                 primary_entity=tenant_name,
                 location=target_location,
                 intent="Transactional",
-                lsi_keywords=["bespoke", "custom suits", "corporate wear"]
+                lsi_keywords=["bespoke", "custom suits", "corporate wear"],
+                tone="informational"
             ))
 
     # Insert Briefs into content_briefs
@@ -271,11 +274,11 @@ Example format:
             
             brief_id = conn.execute(
                 text("""
-                    INSERT INTO content_briefs (project_id, primary_entity_id, title, location, intent, lsi_keywords, status)
-                    VALUES (:pid, :eid, :title, :loc, :intent, :lsi, 'draft')
+                    INSERT INTO content_briefs (project_id, primary_entity_id, title, location, intent, lsi_keywords, tone, status)
+                    VALUES (:pid, :eid, :title, :loc, :intent, :lsi, :tone, 'draft')
                     RETURNING id
                 """),
-                {"pid": project_id, "eid": ent_id, "title": b.title, "loc": b.location, "intent": b.intent, "lsi": lsi_json}
+                {"pid": project_id, "eid": ent_id, "title": b.title, "loc": b.location, "intent": b.intent, "lsi": lsi_json, "tone": b.tone}
             ).scalar()
             
             inserted_briefs.append({
@@ -285,7 +288,8 @@ Example format:
                 "location": b.location,
                 "intent": b.intent,
                 "lsi_keywords": b.lsi_keywords,
-                "information_gain": "Extracted competitive gap analysis."
+                "information_gain": "Extracted competitive gap analysis.",
+                "tone": b.tone
             })
     logging.info(f" -> Generated {len(inserted_briefs)} briefs and saved to content_briefs.")
 

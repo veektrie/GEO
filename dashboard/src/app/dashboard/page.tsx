@@ -16,7 +16,7 @@ const DEFAULT_METRICS = [
 type GapFinding = { id: number; entity: string; description: string }
 
 export default function OverviewPage() {
-  const { logs, addLog, realMetrics } = useDashboard()
+  const { logs, addLog, realMetrics, articles } = useDashboard()
   const [vampireUrl, setVampireUrl] = useState('')
   const [location, setLocation] = useState('Lagos')
   const [vampireLoading, setVampireLoading] = useState(false)
@@ -112,6 +112,43 @@ export default function OverviewPage() {
               >
                 + Initialize New Project
               </button>
+            </div>
+          </div>
+
+          <div className={styles.panel}>
+            <div className={styles.panelHeader}>
+              <div className={styles.panelTitle}>[ TONE MIX ANALYTICS ]</div>
+            </div>
+            <div className={styles.panelBody}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 16 }}>
+                Distribution of content tones across the active project's queued and published assets.
+              </p>
+              {(() => {
+                const tones: Record<string, number> = {};
+                articles.forEach(a => {
+                  const t = (a as any).tone || 'informational';
+                  tones[t] = (tones[t] || 0) + 1;
+                });
+                const total = Math.max(1, articles.length);
+                const sorted = Object.entries(tones).sort((a, b) => b[1] - a[1]);
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    {sorted.map(([t, count]) => {
+                      const pct = Math.round((count / total) * 100);
+                      return (
+                        <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                          <div style={{ width: 140, fontSize: 12, color: 'var(--text-primary)', textTransform: 'uppercase' }}>{t.replace('_', ' ')}</div>
+                          <div style={{ flex: 1, height: 8, background: 'rgba(255,255,255,0.05)', borderRadius: 4, overflow: 'hidden' }}>
+                            <div style={{ height: '100%', width: `${pct}%`, background: 'var(--accent)', transition: 'width 0.5s ease-out' }} />
+                          </div>
+                          <div style={{ width: 40, fontSize: 12, color: 'var(--text-secondary)', textAlign: 'right' }}>{pct}%</div>
+                        </div>
+                      )
+                    })}
+                    {sorted.length === 0 && <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>No articles found.</div>}
+                  </div>
+                )
+              })()}
             </div>
           </div>
 

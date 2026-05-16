@@ -1,3 +1,6 @@
+# Runtime overrides: populated by /api/tones/calibrate — survives in memory until restart
+_RUNTIME_OVERRIDES: dict = {}
+
 TONE_CONFIG = {
     # CATEGORY A: ANALYTICAL & AUTHORITY
     "informational": {
@@ -139,10 +142,17 @@ Structure the end of your response EXACTLY like this:
 </script>
 """
 
+def apply_runtime_override(tone_name: str, config: dict) -> None:
+    """Called by /api/tones/calibrate to hot-load a calibrated tone into memory."""
+    _RUNTIME_OVERRIDES[tone_name] = config
+
 def get_aeo_prompt(topic: str, tone_type: str) -> str:
-    """Prompt Factory: Returns the fully constructed system prompt for the Writer Agent."""
-    config = TONE_CONFIG.get(tone_type, TONE_CONFIG["informational"])
-    
+    """Prompt Factory: Returns the fully constructed system prompt for the Writer Agent.
+    Priority: _RUNTIME_OVERRIDES (DB-calibrated) > TONE_CONFIG (hardcoded) > informational fallback.
+    """
+    # Check DB-calibrated overrides first
+    config = _RUNTIME_OVERRIDES.get(tone_type) or TONE_CONFIG.get(tone_type) or TONE_CONFIG["informational"]
+
     return f"""You are the Strata Writer Agent — an elite technical writer and SEO architect.
 
 STYLE CONSTRAINT: {config['style_guide']}
@@ -154,6 +164,10 @@ STRUCTURAL RULES:
 - Perspective: Absolute third-person. NEVER use "I", "We", "Our", or "Me".
 - Target length: {config['word_count']}+ words.
 {_AEO_STRUCTURE}"""
+
+def list_all_tones() -> list[str]:
+    """Returns merged list of all known tones (hardcoded + any runtime calibrations)."""
+    return sorted(set(list(TONE_CONFIG.keys()) + list(_RUNTIME_OVERRIDES.keys())))
 
 # Legacy export to prevent breaking existing imports
 MASTER_AEO_SYSTEM_PROMPT = get_aeo_prompt("", "informational")

@@ -61,3 +61,49 @@ export async function initializeProject(tenantName: string, targetLocation: stri
   if (!res.ok) throw new Error(data.error || `Request failed with status ${res.status}`)
   return data
 }
+
+function adminHeaders(adminKey: string): Record<string, string> {
+  return { 'Content-Type': 'application/json', 'X-Admin-Key': adminKey }
+}
+
+export async function listTones(adminKey: string) {
+  const res = await fetch(`${API_BASE}/api/tones`, { headers: { 'X-Admin-Key': adminKey } })
+  if (res.status === 403) throw new Error('forbidden')
+  return res.json()
+}
+
+export async function calibrateTone(adminKey: string, tone_name: string, reference_url: string, word_count = 650, provider = 'groq') {
+  const res = await fetch(`${API_BASE}/api/tones/calibrate`, {
+    method: 'POST',
+    headers: adminHeaders(adminKey),
+    body: JSON.stringify({ tone_name, reference_url, word_count, provider }),
+  })
+  const data = await res.json()
+  if (res.status === 403) throw new Error('forbidden')
+  if (!res.ok) throw new Error(data.detail || 'Calibration failed')
+  return data
+}
+
+export async function updateToneManually(adminKey: string, tone_name: string, style_guide: string, few_shot: string, word_count: number) {
+  const res = await fetch(`${API_BASE}/api/tones/${encodeURIComponent(tone_name)}`, {
+    method: 'PUT',
+    headers: adminHeaders(adminKey),
+    body: JSON.stringify({ style_guide, few_shot, word_count }),
+  })
+  const data = await res.json()
+  if (res.status === 403) throw new Error('forbidden')
+  if (!res.ok) throw new Error(data.detail || 'Update failed')
+  return data
+}
+
+export async function calibrateToneFromText(adminKey: string, tone_name: string, article_text: string, word_count = 650, provider = 'groq') {
+  const res = await fetch(`${API_BASE}/api/tones/calibrate-text`, {
+    method: 'POST',
+    headers: adminHeaders(adminKey),
+    body: JSON.stringify({ tone_name, article_text, word_count, provider }),
+  })
+  const data = await res.json()
+  if (res.status === 403) throw new Error('forbidden')
+  if (!res.ok) throw new Error(data.detail || 'Calibration failed')
+  return data
+}

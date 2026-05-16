@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, BackgroundTasks, Request
+from fastapi import FastAPI, HTTPException, BackgroundTasks, Request, Depends, Header
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, HttpUrl
 import sqlite3
@@ -42,6 +42,17 @@ DB_PASSWORD = os.environ.get("DB_PASSWORD")
 DB_URL = os.environ.get("DATABASE_URL")
 USE_POSTGRES = bool(DB_HOST and DB_USER and DB_PASSWORD) or bool(DB_URL)
 
+# --- Admin Auth ---
+ADMIN_API_KEY = os.environ.get("ADMIN_API_KEY", "")
+
+def require_admin(x_admin_key: str = Header(default="")):
+    """FastAPI dependency: rejects non-admin requests to tone management endpoints."""
+    if ADMIN_API_KEY and x_admin_key != ADMIN_API_KEY:
+        raise HTTPException(
+            status_code=403,
+            detail="Admin access required. Provide a valid X-Admin-Key header."
+        )
+
 def get_db_conn():
     if DB_HOST and DB_USER and DB_PASSWORD:
         return psycopg2.connect(host=DB_HOST, port=DB_PORT, dbname=DB_NAME, user=DB_USER, password=DB_PASSWORD, sslmode="require")
@@ -79,6 +90,23 @@ class ToneUpdateRequest(BaseModel):
     brief_id: int
     tone: str
 
+class CalibrateRequest(BaseModel):
+    tone_name: str
+    reference_url: str
+    word_count: int = 650
+    provider: str = "groq"
+
+class ToneManualUpdateRequest(BaseModel):
+    style_guide: str
+    few_shot: str
+    word_count: int = 650
+
+class CalibrateTextRequest(BaseModel):
+    tone_name: str
+    article_text: str
+    word_count: int = 650
+    provider: str = "groq"
+
 # --- API Endpoints ---
 
 class InitializeRequest(BaseModel):
@@ -92,6 +120,36 @@ class InitializeRequest(BaseModel):
 @app.get("/health")
 def health_check():
     return {"status": "ok", "message": "GEO Engine is online"}
+
+@app.on_event("startup")
+def restore_tone_configs_from_db():
+    """
+    On every server boot, re-apply any tone configs previously saved to the
+    tone_configs Supabase table. This makes the dashboard permanently authoritative
+    over prompts.py — saved changes survive restarts automatically.
+    """
+    if not USE_POSTGRES:
+        return
+    try:
+        from prompts import apply_runtime_override
+        engine = get_sqla_engine()
+        with engine.begin() as conn:
+            rows = conn.execute(text(
+                "SELECT tone_name, style_guide, few_shot, word_count, reference_url FROM public.tone_configs"
+            )).fetchall()
+        count = 0
+        for row in rows:
+            apply_runtime_override(row[0], {
+                "style_guide": row[1],
+                "few_shot": row[2],
+                "word_count": row[3],
+                "reference_url": row[4] or ""
+            })
+            count += 1
+        if count:
+            logging.info(f"[STARTUP] Restored {count} custom tone config(s) from Supabase.")
+    except Exception as e:
+        logging.warning(f"[STARTUP] Could not restore tone configs (table may not exist yet): {e}")
 
 @app.post("/api/initialize")
 def initialize_project(req: InitializeRequest, background_tasks: BackgroundTasks):
@@ -342,6 +400,236 @@ def set_brief_tone(req: ToneUpdateRequest):
     except Exception as e:
         logging.error(f"Set tone error: {e}")
         return {"status": "error", "message": str(e)}
+
+@app.get("/api/tones")
+def list_tones(_: None = Depends(require_admin)):
+    """Returns all tones with their effective configs.
+    source field: 'built-in' = from prompts.py, 'overridden' = modified via dashboard.
+    """
+    from prompts import list_all_tones, TONE_CONFIG, _RUNTIME_OVERRIDES
+    tones = []
+    for t in list_all_tones():
+        builtin = TONE_CONFIG.get(t, {})
+        override = _RUNTIME_OVERRIDES.get(t)
+        # Effective config: dashboard edit wins over prompts.py
+        effective = override if override else builtin
+        source = "overridden" if override else "built-in"
+        tones.append({
+            "tone": t,
+            "source": source,
+            "word_count": effective.get("word_count", 650),
+            "style_guide": effective.get("style_guide", ""),
+            "few_shot": effective.get("few_shot", ""),
+            "reference_url": effective.get("reference_url", None),
+            # Always expose the original prompts.py values so the dashboard
+            # can show both the default AND the current override side-by-side
+            "builtin_style_guide": builtin.get("style_guide", ""),
+            "builtin_few_shot": builtin.get("few_shot", ""),
+        })
+    return {"tones": tones}
+
+@app.post("/api/tones/calibrate")
+def calibrate_tone(req: CalibrateRequest, _: None = Depends(require_admin)):
+    """
+    Tone Calibration Engine:
+    1. Scrapes the reference URL to extract article text.
+    2. Sends it to the LLM with a meta-prompt to analyse the writing style.
+    3. Hot-loads the generated config into memory via apply_runtime_override().
+    4. Persists to the tone_configs table in Supabase.
+    """
+    import requests as http_requests
+    from bs4 import BeautifulSoup
+    import json as _json
+    from prompts import apply_runtime_override
+
+    # --- Step 1: Scrape the URL ---
+    try:
+        resp = http_requests.get(str(req.reference_url), timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, "html.parser")
+        # Remove nav, footer, scripts
+        for tag in soup(["script", "style", "nav", "footer", "header", "aside"]):
+            tag.decompose()
+        article_text = " ".join(soup.stripped_strings)[:4000]
+    except Exception as e:
+        logging.error(f"Calibrate scrape failed: {e}")
+        raise HTTPException(status_code=422, detail=f"Could not scrape URL: {e}")
+
+    if len(article_text) < 200:
+        raise HTTPException(status_code=422, detail="Page content too short to calibrate from. Try a longer article URL.")
+
+    # --- Step 2: LLM Style Analysis ---
+    llm = get_llm(provider=req.provider)
+    meta_prompt = """You are a writing style analyst. Your only job is to analyse writing samples and extract reusable style instructions."""
+    analysis_prompt = f"""
+Analyse the following article text and extract a writing style profile.
+
+Return ONLY a valid JSON object with these exact keys:
+- "style_guide": A 2-3 sentence instruction for a writer to reproduce this exact style. Cover: tone, vocabulary register, sentence rhythm, what to avoid.
+- "few_shot": A single representative opening sentence (50-100 words) that perfectly captures this writing style. Write it yourself — do not quote directly.
+
+ARTICLE TEXT:
+{article_text}
+
+Return only the JSON object. No markdown fences, no explanation."""
+
+    try:
+        raw = llm.generate(meta_prompt, analysis_prompt, task_type="strategize")
+        # Strip potential markdown fences
+        raw = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+        parsed = _json.loads(raw)
+        style_guide = parsed.get("style_guide", "")
+        few_shot = parsed.get("few_shot", "")
+    except Exception as e:
+        logging.error(f"Calibrate LLM analysis failed: {e}")
+        raise HTTPException(status_code=500, detail=f"LLM style analysis failed: {e}")
+
+    # --- Step 3: Hot-load into memory ---
+    new_config = {
+        "style_guide": style_guide,
+        "few_shot": few_shot,
+        "word_count": req.word_count,
+        "reference_url": str(req.reference_url)
+    }
+    apply_runtime_override(req.tone_name, new_config)
+    logging.info(f"[CALIBRATE] Tone '{req.tone_name}' hot-loaded from {req.reference_url}")
+
+    # --- Step 4: Persist to tone_configs table (Supabase) ---
+    if USE_POSTGRES:
+        try:
+            engine = get_sqla_engine()
+            with engine.begin() as conn:
+                conn.execute(text("""
+                    INSERT INTO public.tone_configs (tone_name, style_guide, few_shot, word_count, reference_url)
+                    VALUES (:name, :sg, :fs, :wc, :url)
+                    ON CONFLICT (tone_name) DO UPDATE
+                    SET style_guide = EXCLUDED.style_guide,
+                        few_shot = EXCLUDED.few_shot,
+                        word_count = EXCLUDED.word_count,
+                        reference_url = EXCLUDED.reference_url,
+                        updated_at = NOW()
+                """), {"name": req.tone_name, "sg": style_guide, "fs": few_shot, "wc": req.word_count, "url": str(req.reference_url)})
+        except Exception as e:
+            logging.warning(f"[CALIBRATE] DB persist failed (tone still live in memory): {e}")
+
+    return {
+        "status": "success",
+        "tone_name": req.tone_name,
+        "style_guide": style_guide,
+        "few_shot": few_shot,
+        "word_count": req.word_count,
+        "reference_url": str(req.reference_url),
+        "message": f"Tone '{req.tone_name}' calibrated and active. No restart required."
+    }
+
+@app.put("/api/tones/{tone_name}")
+def update_tone_manually(tone_name: str, req: ToneManualUpdateRequest, _: None = Depends(require_admin)):
+    """
+    Manual Tone Editor: Directly set style_guide, few_shot, and word_count
+    for any tone via the admin dashboard without touching prompts.py.
+    """
+    from prompts import apply_runtime_override
+    import json as _json
+
+    config = {
+        "style_guide": req.style_guide,
+        "few_shot": req.few_shot,
+        "word_count": req.word_count,
+    }
+    apply_runtime_override(tone_name, config)
+    logging.info(f"[TONE EDITOR] Tone '{tone_name}' manually updated via dashboard.")
+
+    # Persist to tone_configs table
+    if USE_POSTGRES:
+        try:
+            engine = get_sqla_engine()
+            with engine.begin() as conn:
+                conn.execute(text("""
+                    INSERT INTO public.tone_configs (tone_name, style_guide, few_shot, word_count)
+                    VALUES (:name, :sg, :fs, :wc)
+                    ON CONFLICT (tone_name) DO UPDATE
+                    SET style_guide = EXCLUDED.style_guide,
+                        few_shot = EXCLUDED.few_shot,
+                        word_count = EXCLUDED.word_count,
+                        updated_at = NOW()
+                """), {"name": tone_name, "sg": req.style_guide, "fs": req.few_shot, "wc": req.word_count})
+        except Exception as e:
+            logging.warning(f"[TONE EDITOR] DB persist failed (tone still live in memory): {e}")
+
+    return {
+        "status": "success",
+        "tone_name": tone_name,
+        "message": f"Tone '{tone_name}' updated and active. No restart required."
+    }
+
+@app.post("/api/tones/calibrate-text")
+def calibrate_tone_from_text(req: CalibrateTextRequest, _: None = Depends(require_admin)):
+    """
+    Text-based Tone Calibration:
+    Same LLM analysis as /api/tones/calibrate but accepts raw pasted article
+    text instead of a URL — no scraping step required.
+    """
+    import json as _json
+    from prompts import apply_runtime_override
+
+    if len(req.article_text.strip()) < 200:
+        raise HTTPException(status_code=422, detail="Article text too short. Paste at least 200 characters.")
+
+    article_text = req.article_text[:4000]
+
+    # LLM Style Analysis (same meta-prompt as URL calibration)
+    llm = get_llm(provider=req.provider)
+    meta_prompt = """You are a writing style analyst. Your only job is to analyse writing samples and extract reusable style instructions."""
+    analysis_prompt = f"""
+Analyse the following article text and extract a writing style profile.
+
+Return ONLY a valid JSON object with these exact keys:
+- "style_guide": A 2-3 sentence instruction for a writer to reproduce this exact style. Cover: tone, vocabulary register, sentence rhythm, what to avoid.
+- "few_shot": A single representative opening sentence (50-100 words) that perfectly captures this writing style. Write it yourself — do not quote directly.
+
+ARTICLE TEXT:
+{article_text}
+
+Return only the JSON object. No markdown fences, no explanation."""
+
+    try:
+        raw = llm.generate(meta_prompt, analysis_prompt, task_type="strategize")
+        raw = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+        parsed = _json.loads(raw)
+        style_guide = parsed.get("style_guide", "")
+        few_shot = parsed.get("few_shot", "")
+    except Exception as e:
+        logging.error(f"Calibrate-text LLM analysis failed: {e}")
+        raise HTTPException(status_code=500, detail=f"LLM style analysis failed: {e}")
+
+    new_config = {"style_guide": style_guide, "few_shot": few_shot, "word_count": req.word_count}
+    apply_runtime_override(req.tone_name, new_config)
+    logging.info(f"[CALIBRATE-TEXT] Tone '{req.tone_name}' hot-loaded from pasted text.")
+
+    if USE_POSTGRES:
+        try:
+            engine = get_sqla_engine()
+            with engine.begin() as conn:
+                conn.execute(text("""
+                    INSERT INTO public.tone_configs (tone_name, style_guide, few_shot, word_count)
+                    VALUES (:name, :sg, :fs, :wc)
+                    ON CONFLICT (tone_name) DO UPDATE
+                    SET style_guide = EXCLUDED.style_guide,
+                        few_shot = EXCLUDED.few_shot,
+                        word_count = EXCLUDED.word_count,
+                        updated_at = NOW()
+                """), {"name": req.tone_name, "sg": style_guide, "fs": few_shot, "wc": req.word_count})
+        except Exception as e:
+            logging.warning(f"[CALIBRATE-TEXT] DB persist failed: {e}")
+
+    return {
+        "status": "success",
+        "tone_name": req.tone_name,
+        "style_guide": style_guide,
+        "few_shot": few_shot,
+        "word_count": req.word_count,
+        "message": f"Tone '{req.tone_name}' calibrated from pasted text and active immediately."
+    }
 
 @app.post("/api/router/deploy")
 def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
