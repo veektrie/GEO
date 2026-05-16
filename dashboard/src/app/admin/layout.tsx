@@ -10,6 +10,7 @@ const NAV = [
   { label: 'Intelligence Monitor', href: '/admin/monitor', icon: '◈' },
   { label: 'Tenant Control',       href: '/admin/tenants',  icon: '⬡' },
   { label: 'Graph Auditor',        href: '/admin/graph',    icon: '⬢' },
+  { label: 'Tone Engine',          href: '/admin/tones',    icon: '◎' },
   { label: 'Infrastructure',       href: '/admin/infrastructure', icon: '⬟' },
   { label: 'Recruitment',          href: '/admin/recruitment',   icon: '◉' },
 ]

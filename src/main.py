@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, BackgroundTasks, Request, Depends, Header
+from fastapi import FastAPI, HTTPException, BackgroundTasks, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, HttpUrl
 import sqlite3
@@ -41,17 +41,6 @@ DB_USER = os.environ.get("DB_USER")
 DB_PASSWORD = os.environ.get("DB_PASSWORD")
 DB_URL = os.environ.get("DATABASE_URL")
 USE_POSTGRES = bool(DB_HOST and DB_USER and DB_PASSWORD) or bool(DB_URL)
-
-# --- Admin Auth ---
-ADMIN_API_KEY = os.environ.get("ADMIN_API_KEY", "")
-
-def require_admin(x_admin_key: str = Header(default="")):
-    """FastAPI dependency: rejects non-admin requests to tone management endpoints."""
-    if ADMIN_API_KEY and x_admin_key != ADMIN_API_KEY:
-        raise HTTPException(
-            status_code=403,
-            detail="Admin access required. Provide a valid X-Admin-Key header."
-        )
 
 def get_db_conn():
     if DB_HOST and DB_USER and DB_PASSWORD:
@@ -402,7 +391,7 @@ def set_brief_tone(req: ToneUpdateRequest):
         return {"status": "error", "message": str(e)}
 
 @app.get("/api/tones")
-def list_tones(_: None = Depends(require_admin)):
+def list_tones():
     """Returns all tones with their effective configs.
     source field: 'built-in' = from prompts.py, 'overridden' = modified via dashboard.
     """
@@ -429,7 +418,7 @@ def list_tones(_: None = Depends(require_admin)):
     return {"tones": tones}
 
 @app.post("/api/tones/calibrate")
-def calibrate_tone(req: CalibrateRequest, _: None = Depends(require_admin)):
+def calibrate_tone(req: CalibrateRequest):
     """
     Tone Calibration Engine:
     1. Scrapes the reference URL to extract article text.
@@ -523,7 +512,7 @@ Return only the JSON object. No markdown fences, no explanation."""
     }
 
 @app.put("/api/tones/{tone_name}")
-def update_tone_manually(tone_name: str, req: ToneManualUpdateRequest, _: None = Depends(require_admin)):
+def update_tone_manually(tone_name: str, req: ToneManualUpdateRequest):
     """
     Manual Tone Editor: Directly set style_guide, few_shot, and word_count
     for any tone via the admin dashboard without touching prompts.py.
@@ -563,7 +552,7 @@ def update_tone_manually(tone_name: str, req: ToneManualUpdateRequest, _: None =
     }
 
 @app.post("/api/tones/calibrate-text")
-def calibrate_tone_from_text(req: CalibrateTextRequest, _: None = Depends(require_admin)):
+def calibrate_tone_from_text(req: CalibrateTextRequest):
     """
     Text-based Tone Calibration:
     Same LLM analysis as /api/tones/calibrate but accepts raw pasted article
