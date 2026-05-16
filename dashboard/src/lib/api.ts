@@ -27,6 +27,15 @@ export async function deployArticles(target_cms = 'wordpress') {
   return res.json()
 }
 
+export async function setBriefTone(brief_id: number, tone: string) {
+  const res = await fetch(`${API_BASE}/api/writer/set-tone`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ brief_id, tone }),
+  })
+  return res.json()
+}
+
 export async function runVampire(target_url: string, location: string) {
   const res = await fetch(`${API_BASE}/api/vampire/analyze`, {
     method: 'POST',

@@ -48,6 +48,7 @@ CREATE TABLE public.content_briefs (
     intent TEXT NOT NULL,
     lsi_keywords TEXT,
     information_gain TEXT,
+    tone TEXT NOT NULL DEFAULT 'informational' CHECK (tone IN ('informational', 'academic', 'investigative', 'thought_leadership', 'sales', 'urgency', 'proof', 'problem_solution', 'deluxe', 'challenger', 'empathetic', 'narrative', 'conversational', 'educational', 'technical', 'clinical', 'financial', 'legal')),
     status TEXT DEFAULT 'draft',
     markdown_content TEXT,
     cms_target TEXT,

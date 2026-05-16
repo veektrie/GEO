@@ -3,7 +3,7 @@ import logging
 import argparse
 from sqlalchemy import create_engine, text
 from llm_provider import get_llm
-from prompts import MASTER_AEO_SYSTEM_PROMPT
+from prompts import get_aeo_prompt
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -17,7 +17,7 @@ def ensure_content_column(engine):
 def get_next_brief(engine):
     with engine.begin() as conn:
         result = conn.execute(text("""
-            SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain
+            SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain, tone
             FROM content_briefs
             WHERE status = 'draft'
             ORDER BY id ASC
@@ -36,7 +36,8 @@ def get_next_brief(engine):
                 'location': row[3],
                 'intent': row[4],
                 'lsi_keywords': row[5],
-                'information_gain': row[6]
+                'information_gain': row[6],
+                'tone': row[7] if len(row) > 7 and row[7] else 'informational'
             }
         return None
 
@@ -46,6 +47,9 @@ def generate_article(llm, brief):
     Engineers 'Machine-Readable Truth' to capture Zero-Click traffic.
     Now utilizes the agnostic LLMProvider for Narrative Engineering.
     """
+    tone = brief.get('tone', 'informational')
+    system_instruction = get_aeo_prompt(brief['title'], tone)
+
     user_prompt = f"""
 ARTICLE BRIEF:
 - Primary Entity: {brief['primary_entity']}
@@ -53,6 +57,7 @@ ARTICLE BRIEF:
 - High-Intent Title: {brief['title']}
 - LSI Keywords: {brief['lsi_keywords']}
 - Target Intent: {brief['intent']}
+- Tone: {tone.upper()}
 
 PROPRIETARY DATA (Must Include for Information Gain):
 {brief['information_gain'] if brief['information_gain'] else '- [No specific proprietary data provided for this brief]'}
@@ -61,7 +66,7 @@ TASK:
 Engineer the authoritative article and generate the FAQ JSON-LD block at the end.
 """
     return llm.generate(
-        system_instruction=MASTER_AEO_SYSTEM_PROMPT,
+        system_instruction=system_instruction,
         user_input=user_prompt
     )
 

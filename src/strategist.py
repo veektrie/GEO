@@ -18,9 +18,48 @@ class ContentBrief(BaseModel):
     location: str = Field(description="The specific target city or region.")
     intent: str = Field(description="Search Intent (e.g., Transactional, Informational, Local).")
     lsi_keywords: List[str] = Field(description="List of 5 semantic keywords related to the entity and location.")
+    tone: str = Field(default="informational", description="Content tone chosen from the universal 17-tone library.")
 
 class BriefQueue(BaseModel):
     briefs: List[ContentBrief] = Field(description="List of generated content briefs.")
+
+_TONE_RULES = [
+    # Category A
+    (["research", "study", "findings", "methodology", "literature", "peer"],       "academic"),
+    (["exposed", "investigation", "audit", "revealed", "uncovered", "we found"],   "investigative"),
+    (["opinion", "truth", "rethink", "wrong about", "unpopular", "contrarian"],    "thought_leadership"),
+    # Category B
+    (["buy", "price", "cost", "hire", "book", "order", "get"],                     "sales"),
+    (["limited", "deadline", "closing", "last chance", "waitlist", "seasonal"],    "urgency"),
+    (["case study", "results", "achieved", "ROI", "reduced", "grew", "client"],    "proof"),
+    (["problem", "struggle", "pain", "alternative", "instead of", "without"],      "problem_solution"),
+    # Category C
+    (["luxury", "bespoke", "artisan", "heritage", "crafted", "exclusive"],         "deluxe"),
+    (["disrupting", "unlike", "different", "new way", "broken", "rethinking"],     "challenger"),
+    (["mental health", "wellbeing", "burnout", "community", "caregiver"],          "empathetic"),
+    (["story", "origin", "history", "founder", "journey", "culture", "local"],     "narrative"),
+    (["tips", "beginner", "simple", "easy", "basics", "explained"],                "conversational"),
+    # Category D
+    (["guide", "how to", "what is", "introduction", "learn", "explained"],         "educational"),
+    (["API", "integration", "developer", "SDK", "endpoint", "deploy", "config"],   "technical"),
+    (["health", "patient", "treatment", "symptom", "clinical", "diagnosis"],       "clinical"),
+    (["investment", "yield", "portfolio", "asset", "capital", "fund", "market"],   "financial"),
+    (["legal", "compliance", "contract", "rights", "liability", "statute", "law"], "legal"),
+]
+
+def infer_tone(title: str, intent: str) -> str:
+    """Analyzes title semantics and intent to assign the optimal tone."""
+    title_lower = title.lower()
+    intent_lower = intent.lower()
+
+    if "transactional" in intent_lower:
+        return "sales"
+
+    for signals, tone in _TONE_RULES:
+        if any(sig in title_lower for sig in signals):
+            return tone
+
+    return "informational"
 
 # ---------------------------------------------------------
 # Database Operations
@@ -37,12 +76,17 @@ def setup_content_table(engine):
                 intent TEXT NOT NULL,
                 lsi_keywords TEXT,
                 information_gain TEXT,
+                tone TEXT DEFAULT 'informational',
                 status TEXT DEFAULT 'draft'
             );
         """))
         # Migration for existing databases
         try:
             conn.execute(text("ALTER TABLE content_briefs ADD COLUMN information_gain TEXT;"))
+        except Exception:
+            pass
+        try:
+            conn.execute(text("ALTER TABLE content_briefs ADD COLUMN tone TEXT DEFAULT 'informational';"))
         except Exception:
             pass
         try:
@@ -83,12 +127,16 @@ def save_briefs(engine, entity_id, facts_str, brief_queue: BriefQueue):
             selected_facts = random.sample(available_facts, min(2, len(available_facts))) if available_facts else []
             gain_text = "\n".join([f"- {f}" for f in selected_facts])
             
+            # Infer tone if LLM didn't supply one or supplied an invalid one
+            valid_tones = [rule[1] for rule in _TONE_RULES] + ["informational"]
+            tone = brief.tone if brief.tone in valid_tones else infer_tone(brief.title, brief.intent)
+            
             conn.execute(text("""
-                INSERT INTO content_briefs (primary_entity_id, title, location, intent, lsi_keywords, information_gain, status)
-                VALUES (:entity_id, :title, :location, :intent, :lsi_keywords, :gain_text, 'draft')
+                INSERT INTO content_briefs (primary_entity_id, title, location, intent, lsi_keywords, information_gain, tone, status)
+                VALUES (:entity_id, :title, :location, :intent, :lsi_keywords, :gain_text, :tone, 'draft')
             """), {
                 "entity_id": entity_id, "title": brief.title, "location": brief.location,
-                "intent": brief.intent, "lsi_keywords": lsi_json, "gain_text": gain_text
+                "intent": brief.intent, "lsi_keywords": lsi_json, "gain_text": gain_text, "tone": tone
             })
     logging.info(f"Saved {len(brief_queue.briefs)} new Content Briefs with Information Gain facts.")
 
@@ -104,7 +152,8 @@ def generate_briefs(llm, entity_name, location):
     
     Generate 3 distinct, high-intent article briefs designed to dominate local search in {location} for {entity_name}.
     Ensure the titles sound authoritative and use local context.
-    Return ONLY a valid JSON array of objects with keys: title, primary_entity, location, intent, lsi_keywords.
+    For each brief, also assign a 'tone' from: ['informational', 'academic', 'investigative', 'thought_leadership', 'sales', 'urgency', 'proof', 'problem_solution', 'deluxe', 'challenger', 'empathetic', 'narrative', 'conversational', 'educational', 'technical', 'clinical', 'financial', 'legal'].
+    Return ONLY a valid JSON array of objects with keys: title, primary_entity, location, intent, lsi_keywords, tone.
     """
     
     # Mock fallback if the user hasn't provided an API key yet
@@ -151,7 +200,8 @@ def generate_briefs(llm, entity_name, location):
                 primary_entity=b.get("primary_entity", entity_name),
                 location=b.get("location", location),
                 intent=b.get("intent", "Transactional"),
-                lsi_keywords=b.get("lsi_keywords", [])
+                lsi_keywords=b.get("lsi_keywords", []),
+                tone=b.get("tone", "informational")
             ))
         return BriefQueue(briefs=parsed_briefs)
         

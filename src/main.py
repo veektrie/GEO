@@ -75,6 +75,10 @@ class VampireRequest(BaseModel):
     target_url: HttpUrl
     location: str
 
+class ToneUpdateRequest(BaseModel):
+    brief_id: int
+    tone: str
+
 # --- API Endpoints ---
 
 class InitializeRequest(BaseModel):
@@ -181,11 +185,15 @@ def initialize_project(req: InitializeRequest, background_tasks: BackgroundTasks
 
             inserted_briefs = []
             with engine.begin() as conn:
+                from strategist import infer_tone
                 for b in briefs_list:
+                    tone = b.get("tone")
+                    if not tone:
+                        tone = infer_tone(b.get("title", ""), b.get("intent", ""))
                     eid = conn.execute(text("SELECT id FROM entities WHERE name=:n AND project_id=:p LIMIT 1"), {"n": b.get("primary_entity", req.tenant_name), "p": project_id}).scalar()
-                    bid = conn.execute(text("INSERT INTO content_briefs (project_id, primary_entity_id, title, location, intent, lsi_keywords, status) VALUES (:p,:e,:t,:l,:i,:lsi,'draft') RETURNING id"),
-                        {"p": project_id, "e": eid, "t": b.get("title"), "l": b.get("location", req.target_location), "i": b.get("intent", "Transactional"), "lsi": _json.dumps(b.get("lsi_keywords", []))}).scalar()
-                    inserted_briefs.append({"id": bid, "title": b.get("title"), "primary_entity": b.get("primary_entity", req.tenant_name), "location": b.get("location", req.target_location), "intent": b.get("intent"), "lsi_keywords": b.get("lsi_keywords", []), "information_gain": ""})
+                    bid = conn.execute(text("INSERT INTO content_briefs (project_id, primary_entity_id, title, location, intent, lsi_keywords, tone, status) VALUES (:p,:e,:t,:l,:i,:lsi,:tone,'draft') RETURNING id"),
+                        {"p": project_id, "e": eid, "t": b.get("title"), "l": b.get("location", req.target_location), "i": b.get("intent", "Transactional"), "lsi": _json.dumps(b.get("lsi_keywords", [])), "tone": tone}).scalar()
+                    inserted_briefs.append({"id": bid, "title": b.get("title"), "primary_entity": b.get("primary_entity", req.tenant_name), "location": b.get("location", req.target_location), "intent": b.get("intent"), "lsi_keywords": b.get("lsi_keywords", []), "information_gain": "", "tone": tone})
             logging.info(f"[INIT] {len(inserted_briefs)} briefs created.")
 
             # 4. Writer
@@ -276,7 +284,7 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
             # Fetch next brief using SQLAlchemy to unify dialect parameters
             with engine.begin() as sqla_conn:
                 row = sqla_conn.execute(text("""
-                    SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain
+                    SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain, tone
                     FROM content_briefs
                     WHERE status = 'draft'
                     ORDER BY id ASC
@@ -297,7 +305,8 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
                     'location': row.location,
                     'intent': row.intent,
                     'lsi_keywords': row.lsi_keywords,
-                    'information_gain': row.information_gain
+                    'information_gain': row.information_gain,
+                    'tone': getattr(row, 'tone', 'informational') or 'informational'
                 }
 
                 llm = get_llm(provider=req.provider)
@@ -322,6 +331,17 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
 
     background_tasks.add_task(run_writer)
     return {"status": "accepted", "message": f"Writer agent initiated in background using {req.provider}."}
+
+@app.post("/api/writer/set-tone")
+def set_brief_tone(req: ToneUpdateRequest):
+    engine = get_sqla_engine()
+    try:
+        with engine.begin() as conn:
+            conn.execute(text("UPDATE content_briefs SET tone = :tone WHERE id = :id"), {"tone": req.tone, "id": req.brief_id})
+        return {"status": "success", "message": f"Tone for brief {req.brief_id} updated to {req.tone}"}
+    except Exception as e:
+        logging.error(f"Set tone error: {e}")
+        return {"status": "error", "message": str(e)}
 
 @app.post("/api/router/deploy")
 def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):

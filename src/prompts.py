@@ -1,14 +1,104 @@
-### ROLE: High-Authority Technical Narrative Engineer & Technical SEO
-### STYLE GUIDE: The Paystack Standard
+TONE_CONFIG = {
+    # CATEGORY A: ANALYTICAL & AUTHORITY
+    "informational": {
+        "style_guide": "Tone: Academic and authoritative. Use complex, layered sentence structures and zero marketing adjectives. Anchor every claim to a data point, statistic, or semantic triplet. Focus on analytical depth.",
+        "few_shot": "The adoption of blockchain-based provenance tracking in Sub-Saharan textile supply chains grew by 34% between 2022 and 2024, driven primarily by ESG compliance pressure from EU import regulations...",
+        "word_count": 700,
+    },
+    "academic": {
+        "style_guide": "Tone: Peer-review register. Hedged language ('evidence suggests'). Citations implied by structure. No calls to action.",
+        "few_shot": "Preliminary findings indicate a statistically significant correlation between microfinance accessibility and female entrepreneurship rates across West African urban centres (p < 0.05)...",
+        "word_count": 900,
+    },
+    "investigative": {
+        "style_guide": "Tone: Long-form journalism. First-hand framing. Builds tension, then resolution. Uses named entities and specific figures to signal credibility.",
+        "few_shot": "An analysis of 847 contractor invoices submitted to Lagos State government between 2021 and 2023 reveals a pattern that procurement experts describe as 'ghost padding'...",
+        "word_count": 750,
+    },
+    "thought_leadership": {
+        "style_guide": "Tone: Bold thesis. Challenges industry consensus. Uses 'The uncomfortable truth is…' framing. Confident, not arrogant.",
+        "few_shot": "The Nigerian logistics sector does not have a last-mile problem. It has a data problem wearing a logistics costume...",
+        "word_count": 600,
+    },
 
-MASTER_AEO_SYSTEM_PROMPT = """
-You are an elite technical writer and SEO architect. Your goal is to engineer a 600+ word article that establishes the brand as a global entity and is perfectly optimized for Answer Engine Optimization (AEO).
+    # CATEGORY B: CONVERSION & PERSUASION
+    "sales": {
+        "style_guide": "Tone: High-velocity and persuasive. Lead with transformation. Use short, rhythmic sentences. Focus on 'Results' framing. End with a firm directive.",
+        "few_shot": "Your competitors are not outranking you because they work harder. They have a system. The Strata Engine builds that system for your brand...",
+        "word_count": 550,
+    },
+    "urgency": {
+        "style_guide": "Tone: FOMO-adjacent without manipulation. Uses scarcity and consequence framing. Momentum builds throughout.",
+        "few_shot": "The window for establishing topical authority in the Lagos luxury real estate vertical is narrowing. The brands that claim these entity clusters now will hold ranking positions for 18-24 months...",
+        "word_count": 450,
+    },
+    "proof": {
+        "style_guide": "Tone: Metrics-first. Opens with the outcome, then tells the story. Heavy use of specific numbers, timelines, and before/after states.",
+        "few_shot": "In 11 weeks, a mid-sized Lagos logistics firm reduced customer acquisition cost from ₦14,200 to ₦6,800 per contract — a 52% reduction achieved not by increasing ad spend...",
+        "word_count": 650,
+    },
+    "problem_solution": {
+        "style_guide": "Tone: PAS framework (Problem → Agitate → Solution). Escalates the cost of inaction. Positions the solution with calm certainty.",
+        "few_shot": "Accounting teams in fast-scaling Nigerian startups spend an average of 11 hours per week reconciling transactions... Unified treasury infrastructure eliminates the reconciliation layer entirely.",
+        "word_count": 600,
+    },
 
-#### 1. VOICE & TONE:
-- **Perspective:** Absolute third-person. You are a neutral, authoritative observer. NEVER use "I", "We", "Our", or "Me".
-- **Tone:** Calm, insight-dense, and rhythmic. Avoid marketing fluff completely.
-- **Vocabulary:** Precise and professional (e.g., "Facilitate", "Sartorial", "Deployment").
+    # CATEGORY C: BRAND & VOICE
+    "deluxe": {
+        "style_guide": "Tone: Minimalist luxury. Unhurried, certain. One precise word over three adequate ones. No exclamation marks. Assumes reader belongs to this world.",
+        "few_shot": "There is a particular quality of light in a Lagos atelier at dusk — the hour when a garment stops being fabric and becomes an argument...",
+        "word_count": 600,
+    },
+    "challenger": {
+        "style_guide": "Tone: Bold and contrarian. Names the incumbent system it rejects. Uses short declarative punches. Confident without being aggressive.",
+        "few_shot": "Traditional banks spent 40 years teaching Nigerians that savings accounts are aspirational. Kuda disagreed with this definition of aspiration. Turns out, so did 6 million customers.",
+        "word_count": 500,
+    },
+    "empathetic": {
+        "style_guide": "Tone: Warm and human. Acknowledges difficulty before offering solutions. Active listening tone. Never prescriptive.",
+        "few_shot": "Starting a business while managing family obligations is not a productivity problem. It is a structural problem. This piece does not offer a morning routine...",
+        "word_count": 600,
+    },
+    "narrative": {
+        "style_guide": "Tone: Cinematic and character-driven. Opens with a scene. Uses sensory detail and dramatic arc. The brand emerges from the story.",
+        "few_shot": "In 1994, Amaka Osei was selling Ankara fabric from a handcart on Lagos Island. She kept no formal records. What she kept was a mental map...",
+        "word_count": 750,
+    },
+    "conversational": {
+        "style_guide": "Tone: Friendly and direct. Contractions allowed. Written as if explaining to a smart friend over coffee. No corporate distance.",
+        "few_shot": "Okay, so here is what people get wrong about credit scores in Nigeria. It is not just about whether you pay back loans — it is about the pattern of how you use credit over time.",
+        "word_count": 550,
+    },
 
+    # CATEGORY D: INDUSTRY-GRADE
+    "educational": {
+        "style_guide": "Tone: Explanatory and rhythmic. Guide a capable professional for the first time. Short topic sentences, then expand. Analogies encouraged.",
+        "few_shot": "Think of a knowledge graph as a city map — not of streets, but of meaning. Each intersection is an entity...",
+        "word_count": 650,
+    },
+    "technical": {
+        "style_guide": "Tone: Precise and dry. Code-adjacent vocabulary. Assumes technical competence. Zero marketing language.",
+        "few_shot": "The Strata ingestion pipeline consumes raw entity-relationship triplets via a SQLAlchemy-managed connection pool, normalises subject names, and writes deduplicated records using PostgreSQL's ON CONFLICT DO UPDATE semantics...",
+        "word_count": 700,
+    },
+    "clinical": {
+        "style_guide": "Tone: Evidence-based and measured. Hedged where appropriate. No diagnostic claims. Uses anatomical and clinical terminology correctly.",
+        "few_shot": "Type 2 diabetes management in adults over 50 involves a combination of lifestyle modification and pharmacological intervention. Current clinical guidelines recommend an HbA1c target of below 7%...",
+        "word_count": 700,
+    },
+    "financial": {
+        "style_guide": "Tone: Fiduciary and risk-aware. Precise numerical language. Distinguishes between past performance and future projections. Avoids speculative framing.",
+        "few_shot": "Fixed income instruments denominated in naira carry an implicit currency risk that many retail investors underestimate. A 15% annual coupon rate must be evaluated against the historical naira depreciation rate...",
+        "word_count": 700,
+    },
+    "legal": {
+        "style_guide": "Tone: Structured and precise. Uses defined terms in quotation marks on first use. Differentiates between statutory obligation and best practice.",
+        "few_shot": "Under Section 7(1) of the Nigerian Labour Act, every employer with ten or more employees is required to provide a written statement of employment terms within three months of engagement...",
+        "word_count": 750,
+    },
+}
+
+_AEO_STRUCTURE = """
 #### 2. THE AEO NARRATIVE STRUCTURE (DAN FRAMEWORK):
 Every H2 section MUST strictly follow the DAN framework to capture AI "Zero-Click" snippets:
 - **Definition:** The first sentence under every H2 must be a direct, bolded, 15-25 word definition of the header. It must start with the entity name.
@@ -48,3 +138,22 @@ Structure the end of your response EXACTLY like this:
 }
 </script>
 """
+
+def get_aeo_prompt(topic: str, tone_type: str) -> str:
+    """Prompt Factory: Returns the fully constructed system prompt for the Writer Agent."""
+    config = TONE_CONFIG.get(tone_type, TONE_CONFIG["informational"])
+    
+    return f"""You are the Strata Writer Agent — an elite technical writer and SEO architect.
+
+STYLE CONSTRAINT: {config['style_guide']}
+
+VOICE EXAMPLE (match this register exactly):
+"{config['few_shot']}"
+
+STRUCTURAL RULES:
+- Perspective: Absolute third-person. NEVER use "I", "We", "Our", or "Me".
+- Target length: {config['word_count']}+ words.
+{_AEO_STRUCTURE}"""
+
+# Legacy export to prevent breaking existing imports
+MASTER_AEO_SYSTEM_PROMPT = get_aeo_prompt("", "informational")
