@@ -57,7 +57,13 @@ def main():
     parser.add_argument("url", help="The target URL or Sitemap URL to ingest")
     parser.add_argument("--limit", type=int, default=10, help="Number of pages to ingest")
     parser.add_argument("--output", default="raw_ingestion", help="Output directory")
-    
+    parser.add_argument(
+        "--headless",
+        action="store_true",
+        default=False,
+        help="Force Level 2 headless Playwright scraping (required for React/Next.js/Vue sites)",
+    )
+
     args = parser.parse_args()
     
     # 1. Ensure output dir exists
@@ -89,8 +95,10 @@ def main():
         
     logging.info(f"Identified {len(urls_to_process)} authoritative pages for ingestion.")
     
-    # 3. Process via Distiller
-    distiller = Distiller()
+    # 3. Process via Distiller (Level 1 auto-escalates to Level 2 if needed)
+    if args.headless:
+        logging.info("[Mode] Force Level 2: Headless Playwright enabled.")
+    distiller = Distiller(force_headless=args.headless)
     for idx, target_url in enumerate(urls_to_process):
         logging.info(f"[{idx+1}/{len(urls_to_process)}] Processing: {target_url}")
         markdown_content = distiller.process_url(target_url)
