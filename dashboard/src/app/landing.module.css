@@ -1094,9 +1094,12 @@
 
 .pricingGrid4 {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   align-items: stretch;
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .pricingCard4 {
@@ -1645,9 +1648,9 @@
   /* Case studies — 2-col stays, just reduce gap */
   .caseCard { padding: 32px; }
 
-  /* Pricing — 4-col → 2×2 */
-  .pricingGrid4 { grid-template-columns: repeat(2, 1fr); }
-  /* Most Popular first on mobile */
+  /* Pricing — 3-col → 1-col on tablet */
+  .pricingGrid4 { grid-template-columns: 1fr; max-width: 480px; }
+  /* Most Popular first on tablet */
   .pricingCard4Popular { order: -1; }
 
   /* CTA card — stacked */

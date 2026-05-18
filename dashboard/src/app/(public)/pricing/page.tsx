@@ -9,8 +9,8 @@ import styles from "./pricing.module.css";
 const PLANS = [
   {
     id: "echelon",
-    name: "The Echelon",
-    tagline: "Unlimited scale, full data privacy for large teams.",
+    name: "Master Architect",
+    tagline: "Total control. Unlimited scale. Full data privacy for large enterprises.",
     price: { monthly: null, annual: null },
     priceLabel: "Custom",
     billingNote: "Enterprise SLA",
@@ -26,8 +26,8 @@ const PLANS = [
   },
   {
     id: "authority",
-    name: "The Authority",
-    tagline: "The full AI engine for aggressive market leaders.",
+    name: "Growth Architect",
+    tagline: "The full AI engine for growth-focused market leaders.",
     price: { monthly: 3800, annual: 3040 },
     priceLabel: null,
     billingNote: null,
@@ -44,8 +44,8 @@ const PLANS = [
   },
   {
     id: "operator",
-    name: "The Operator",
-    tagline: "Core tools for focused, single-domain growth.",
+    name: "Foundation Node",
+    tagline: "Core tools for single-domain presence. A starting point.",
     price: { monthly: 3800, annual: 3040 },
     priceLabel: null,
     billingNote: null,
@@ -103,31 +103,39 @@ const TABLE_ROWS: TableRow[] = [
 const FAQS = [
   {
     q: "Why is Strata better than hiring an SEO agency?",
-    a: "Agencies charge you for slow, manual labor — strategy meetings, data aggregation, weekly status calls, and handwritten content briefs. Strata replaces all of that with an autonomous AI engine that runs 24/7. It ingests competitor sites, builds your knowledge graph, writes optimized content, deploys it to your CMS, and verifies it on the blockchain — without a single human bottleneck. A full-service agency retainer for a mid-market brand runs between $7,500 and $15,000 per month. Strata delivers superior output at $3,800.",
+    a: "Agencies charge you for slow, manual labor: strategy meetings, data aggregation, weekly status calls, and handwritten content briefs. Strata replaces all of that with an autonomous AI engine that runs 24/7. It ingests competitor sites, builds your knowledge graph, writes optimized content, deploys it to your CMS, and verifies it on the blockchain — without a single human bottleneck. A full-service agency retainer for a mid-market brand runs between $7,500 and $15,000 per month. Strata delivers superior output at $3,800.",
+  },
+  {
+    q: "Why is there no free plan?",
+    a: "The decision is a deliberate strategic move rooted in unit economics and brand integrity. Every action Strata performs — LLM inference, site extraction, graph mapping — carries a direct compute cost. A permanent free tier would force paying clients to subsidize infrastructure for non-converting users, degrading service quality for everyone. More importantly, a $0 entry point would psychologically undermine the very authority the engine is built to establish. Instead, Strata offers a time-bound or credit-bound trial so you can experience a full deployment before committing — without permanently subsidizing a tier that never converts.",
+  },
+  {
+    q: "Why are Growth Architect and Foundation Node priced the same?",
+    a: "This is intentional and strategic. Growth Architect offers 50 deployments, real-time blockchain verification, continuous Competitor Vampire Mode, and autonomous self-healing link topology. Foundation Node offers 15 deployments, monthly batch verification, and manual link audits. At the identical price point, Growth Architect is objectively the superior choice for almost every business — it is an active engine, not a passive node. Foundation Node exists for organizations with highly restricted compliance requirements or those who prefer a lighter, more controlled footprint.",
   },
   {
     q: "What exactly are Compute Credits and how do they work?",
-    a: "Every plan includes a generous monthly baseline of resources. Compute Credits are how you extend that capacity on demand. Each automated action — such as generating a long-form article, running a deep competitor crawl, or processing a large graph extraction — consumes a set number of credits. Once your monthly baseline is used, the engine pauses and you can instantly purchase additional credit blocks from your dashboard to resume. This protects your predictable monthly cost while giving you the ability to scale aggressively when you need to.",
-  },
-  {
-    q: "Why are The Authority and The Operator priced the same?",
-    a: "This is intentional. The Authority offers 50 deployments, real-time blockchain verification, continuous Competitor Vampire Mode, and autonomous self-healing link topology. The Operator offers 15 deployments, monthly batch verification, and manual link audits. For the exact same price, The Authority is objectively the better choice for almost every business. The Operator exists for organizations with highly restricted compliance requirements or those who prefer a lighter, more controlled footprint.",
+    a: "Every plan includes a generous monthly baseline of compute resources. Compute Credits are how you extend that capacity on demand. Each automated action — such as generating a long-form article, running a deep competitor crawl, or processing a large graph extraction — consumes a set number of credits. Once your monthly baseline is used, the engine pauses and you can instantly purchase additional credit blocks from your dashboard to resume. This protects your predictable monthly cost while giving you the ability to scale aggressively when you need to.",
   },
   {
     q: "What is the Competitor Vampire Mode?",
-    a: "Competitor Vampire Mode is Strata's autonomous competitive intelligence pipeline. The system uses a headless browser to continuously ingest and parse your competitors' entire domain infrastructure. This raw data is then routed through Gemini 1.5 Pro's massive context window to identify semantic content gaps, structural weaknesses, and ranking opportunities. If a competitor publishes a high-value article, Strata automatically detects it, analyzes the strategic implications, and queues a superior counter-narrative for your approval.",
+    a: "Competitor Vampire Mode is Strata's autonomous competitive intelligence pipeline. The system uses a headless browser to continuously ingest and parse your competitors' entire domain infrastructure. This raw data is routed through the latest large-context models to identify semantic content gaps, structural weaknesses, and ranking opportunities. If a competitor publishes a high-value article, Strata automatically detects it, analyzes the strategic implications, and queues a superior counter-narrative for your approval.",
   },
   {
     q: "What is Blockchain Verification and why does it matter?",
     a: "Every article deployed through Strata is cryptographically hashed and anchored to an Ethereum Layer-2 network (Base). This creates an immutable, timestamped record proving that your content existed at a specific point in time, authored by your entity. For high-stakes verticals like fintech, legal, and healthcare, this provides undeniable data provenance — a critical differentiator when regulators, partners, or search engines audit your content's origin and authenticity.",
   },
   {
-    q: "How does The Echelon's private cloud routing work?",
-    a: "Standard tiers route LLM inference through Anthropic's and Google's public APIs. The Echelon tier eliminates this by routing all AI inference through your own private, isolated infrastructure using AWS Bedrock or Google Cloud Vertex AI. Your proprietary data — competitor strategies, internal product specs, and financial projections — never touches a public API endpoint and is never used for model training. This is mandatory for GDPR-regulated enterprises, tier-one banking institutions, and any organization with strict data sovereignty requirements.",
+    q: "How does Master Architect's private cloud routing work?",
+    a: "Standard tiers route LLM inference through public APIs. The Master Architect tier eliminates this by routing all AI inference through your own private, isolated infrastructure using AWS Bedrock or Google Cloud Vertex AI. Your proprietary data — competitor strategies, internal product specs, and financial projections — never touches a public API endpoint and is never used for model training. This is mandatory for GDPR-regulated enterprises, tier-one banking institutions, and any organization with strict data sovereignty requirements.",
+  },
+  {
+    q: "What does 'Growth Architect' mean as a role?",
+    a: "The Growth Architect tier is named to identify with what you actually do: you design and execute growth strategy at a systems level. You are not buying a tool — you are deploying an engine that autonomously executes your competitive playbook. The name signals an important distinction from Foundation Node: a Node is a static point in a network. An Architect designs the network itself. At the same price, the Growth Architect tier gives you active, dynamic execution — not passive infrastructure.",
   },
   {
     q: "Can I switch plans or cancel at any time?",
-    a: "Yes. Monthly subscribers can upgrade, downgrade, or cancel at the end of any billing cycle. Annual subscribers can upgrade at any time with prorated adjustments. There are no long-term lock-ins for self-serve plans. The Echelon tier operates on a custom SLA negotiated directly with our solutions team, typically on a 12-month contract with defined service level guarantees.",
+    a: "Yes. Monthly subscribers can upgrade, downgrade, or cancel at the end of any billing cycle. Annual subscribers can upgrade at any time with prorated adjustments. There are no long-term lock-ins for self-serve plans. The Master Architect tier operates on a custom SLA negotiated directly with our solutions team, typically on a 12-month contract with defined service level guarantees.",
   },
 ];
 
@@ -423,12 +431,12 @@ export default function PricingPage() {
               <thead>
                 <tr className={styles.tableHeadRow}>
                   <th className={styles.tableHeadFeature}>Capability</th>
-                  <th className={styles.tableHeadPlan}>The Echelon</th>
+                  <th className={styles.tableHeadPlan}>Master Architect</th>
                   <th className={`${styles.tableHeadPlan} ${styles.tableHeadTarget}`}>
-                    The Authority
+                    Growth Architect
                     <span className={styles.tableHeadBadge}>Recommended</span>
                   </th>
-                  <th className={styles.tableHeadPlan}>The Operator</th>
+                  <th className={styles.tableHeadPlan}>Foundation Node</th>
                 </tr>
               </thead>
               <tbody>

@@ -611,101 +611,84 @@ export default function LandingPage() {
               <span className={`${styles.pricingToggleKnob} ${pricingAnnual ? styles.pricingToggleKnobOn : ''}`} />
             </button>
             <span className={pricingAnnual ? styles.pricingToggleActive : styles.pricingToggleLabel}>Annual</span>
-            {pricingAnnual && <span className={styles.pricingSaveBadge}>30% OFF</span>}
+            {pricingAnnual && <span className={styles.pricingSaveBadge}>Save 20%</span>}
           </motion.div>
 
           <motion.div className={styles.pricingGrid4} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
 
-            {/* STARTER */}
+            {/* MASTER ARCHITECT — Left anchor */}
             <div className={styles.pricingCard4}>
-              <div className={styles.pricingCardName}>STARTER</div>
-              <div className={styles.pricingCardCaption}>For businesses just entering the content game</div>
+              <div className={styles.pricingCardName}>MASTER ARCHITECT</div>
+              <div className={styles.pricingCardCaption}>Total control. Unlimited scale. Full data privacy for large enterprises.</div>
               <div className={styles.pricingCardPrice}>
-                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$49</span>}
-                <span className={styles.pricingCardAmount}>${pricingAnnual ? '34' : '49'}</span>
-                <span className={styles.pricingCardPer}>/mo</span>
+                <span className={styles.pricingCardAmount} style={{ fontSize: '28px' }}>Custom</span>
               </div>
-              <div className={styles.pricingCardBilling}>
-                {pricingAnnual ? 'Billed $408/yr · Save $180' : 'Billed monthly'}
-              </div>
-              <Link href="/onboarding" className={styles.pricingCardBtnGhost}>Get Started</Link>
+              <div className={styles.pricingCardBilling}>Enterprise SLA</div>
+              <Link href="/contact" className={styles.pricingCardBtnGhost}>Request Custom Review</Link>
               <div className={styles.pricingCardDivider} />
               <ul className={styles.pricingCardFeatures}>
-                {['5 verified articles/month', 'Competitor gap scan (3 rivals)', 'Auto-generated JSON-LD schema', 'Deploy to 1 site (Next.js or Webflow)', 'Internal link maintenance', 'Email support'].map(f => (
+                {[
+                  'Unlimited Autonomous Deployments',
+                  'Private Cloud Inference (AWS Bedrock / Vertex AI)',
+                  'Predictive Semantic Link Graphing',
+                  'Global Multi-Domain Competitor Tracking',
+                  'Dedicated Solutions Architect',
+                ].map(f => (
                   <li key={f}><span className={styles.pCheck}>✓</span>{f}</li>
-                ))}
-                {['Multi-model fact verification', 'Priority publishing queue', 'White-label reports', 'Revenue attribution dashboard'].map(f => (
-                  <li key={f} className={styles.pricingCardFeatureDim}><span className={styles.pCross}>✕</span>{f}</li>
                 ))}
               </ul>
             </div>
 
-            {/* GROWTH */}
-            <div className={styles.pricingCard4}>
-              <div className={styles.pricingCardName}>GROWTH <span className={styles.pricingOffBadge}>20% OFF</span></div>
-              <div className={styles.pricingCardCaption}>For consistent content-driven lead generation</div>
-              <div className={styles.pricingCardPrice}>
-                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$129</span>}
-                <span className={styles.pricingCardAmount}>${pricingAnnual ? '99' : '129'}</span>
-                <span className={styles.pricingCardPer}>/mo</span>
-              </div>
-              <div className={styles.pricingCardBilling}>
-                {pricingAnnual ? 'Billed $1,188/yr · Save $360' : 'Billed monthly'}
-              </div>
-              <Link href="/onboarding" className={styles.pricingCardBtnAccent}>Get Started</Link>
-              <div className={styles.pricingCardDivider} />
-              <ul className={styles.pricingCardFeatures}>
-                {['15 verified articles/month', 'Competitor gap scan (10 rivals)', 'Multi-model fact verification', 'Auto-generated JSON-LD schema', 'Deploy to 2 sites', 'Automatic internal link repair', 'Click-rate optimizer (title rewrites)', 'Priority email support'].map(f => (
-                  <li key={f}><span className={styles.pCheck}>✓</span>{f}</li>
-                ))}
-                {['Revenue attribution dashboard', 'White-label reports'].map(f => (
-                  <li key={f} className={styles.pricingCardFeatureDim}><span className={styles.pCross}>✕</span>{f}</li>
-                ))}
-              </ul>
-            </div>
-
-            {/* AUTHORITY — MOST POPULAR */}
+            {/* GROWTH ARCHITECT — Most popular / target */}
             <div className={`${styles.pricingCard4} ${styles.pricingCard4Popular}`}>
-              <div className={styles.pricingPopularBadge}>✦ MOST POPULAR</div>
-              <div className={styles.pricingCardName}>AUTHORITY <span className={styles.pricingOffBadge}>25% OFF</span></div>
-              <div className={styles.pricingCardCaption}>For businesses building serious search dominance</div>
+              <div className={styles.pricingPopularBadge}>✦ RECOMMENDED</div>
+              <div className={styles.pricingCardName}>GROWTH ARCHITECT</div>
+              <div className={styles.pricingCardCaption}>The full AI engine for growth-focused market leaders.</div>
               <div className={styles.pricingCardPrice}>
-                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$299</span>}
-                <span className={styles.pricingCardAmount}>${pricingAnnual ? '224' : '299'}</span>
+                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$3,800</span>}
+                <span className={styles.pricingCardAmount}>${pricingAnnual ? '3,040' : '3,800'}</span>
                 <span className={styles.pricingCardPer}>/mo</span>
               </div>
               <div className={styles.pricingCardBilling}>
-                {pricingAnnual ? 'Billed $2,688/yr · Save $900' : 'Billed monthly'}
+                {pricingAnnual ? 'Billed $36,480/yr · Save $9,120' : 'Billed monthly'}
               </div>
-              <Link href="/onboarding" className={styles.pricingCardBtnPopular}>Get Started</Link>
+              <Link href={`/onboarding?plan=authority&billing=${pricingAnnual ? 'annual' : 'monthly'}`} className={styles.pricingCardBtnPopular}>Start Scaling Now</Link>
               <div className={styles.pricingCardDivider} />
               <ul className={styles.pricingCardFeatures}>
-                {['40 verified articles/month', 'Unlimited competitor scanning', 'Multi-model fact verification', 'Location-based content variants', 'Auto-generated JSON-LD schema', 'Deploy to 5 sites', 'Automatic internal link repair', 'Click-rate optimizer', 'Revenue attribution dashboard', 'Paystack webhook integration', 'Priority support + onboarding call'].map(f => (
+                {[
+                  '50 Autonomous Deployments / mo',
+                  'Real-Time Blockchain Verification',
+                  'Autonomous Self-Healing Link Topology',
+                  'Continuous Competitor Vampire Mode',
+                  'Priority Live Support',
+                ].map(f => (
                   <li key={f}><span className={styles.pCheck}>✓</span>{f}</li>
-                ))}
-                {['White-label reports'].map(f => (
-                  <li key={f} className={styles.pricingCardFeatureDim}><span className={styles.pCross}>✕</span>{f}</li>
                 ))}
               </ul>
             </div>
 
-            {/* ENTERPRISE — BEST VALUE */}
-            <div className={`${styles.pricingCard4} ${styles.pricingCard4Enterprise}`}>
-              <div className={styles.pricingEnterpriseBadge}>★ BEST VALUE</div>
-              <div className={styles.pricingCardName}>ENTERPRISE <span className={styles.pricingOffBadge}>30% OFF</span></div>
-              <div className={styles.pricingCardCaption}>For agencies and multi-site operators</div>
+            {/* FOUNDATION NODE — Entry / decoy */}
+            <div className={styles.pricingCard4}>
+              <div className={styles.pricingCardName}>FOUNDATION NODE</div>
+              <div className={styles.pricingCardCaption}>Core tools for single-domain presence. A starting point.</div>
               <div className={styles.pricingCardPrice}>
-                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$699</span>}
-                <span className={styles.pricingCardAmount}>${pricingAnnual ? '489' : '699'}</span>
+                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$3,800</span>}
+                <span className={styles.pricingCardAmount}>${pricingAnnual ? '3,040' : '3,800'}</span>
                 <span className={styles.pricingCardPer}>/mo</span>
               </div>
               <div className={styles.pricingCardBilling}>
-                {pricingAnnual ? 'Billed $5,868/yr · Save $2,520' : 'Billed monthly'}
+                {pricingAnnual ? 'Billed $36,480/yr · Save $9,120' : 'Billed monthly'}
               </div>
-              <Link href="/contact" className={styles.pricingCardBtnEnterprise}>Contact Team</Link>
+              <Link href={`/onboarding?plan=operator&billing=${pricingAnnual ? 'annual' : 'monthly'}`} className={styles.pricingCardBtnGhost}>Get Basic Access</Link>
               <div className={styles.pricingCardDivider} />
               <ul className={styles.pricingCardFeatures}>
-                {['Unlimited verified articles', 'Unlimited competitor scanning', 'Multi-model fact verification', 'Location-based content variants', 'Deploy to unlimited sites', 'White-label reports', 'Revenue attribution dashboard', 'Custom CMS adapter integration', 'Dedicated publishing pipeline', 'Shared workspace (up to 15 seats)', 'Priority Slack channel + SLA'].map(f => (
+                {[
+                  '15 Autonomous Deployments / mo',
+                  'Monthly Batch Blockchain Verification',
+                  'Static Link Audit (Manual Review)',
+                  'Manual Competitor Gap Analysis',
+                  'Email Support',
+                ].map(f => (
                   <li key={f}><span className={styles.pCheck}>✓</span>{f}</li>
                 ))}
               </ul>
