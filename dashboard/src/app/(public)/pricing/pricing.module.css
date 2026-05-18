@@ -1,0 +1,986 @@
+/* ─── PRICING PAGE MODULE ─────────────────────────────────────────────────── */
+
+.main {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+.header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 80px;
+}
+
+.heroTitle {
+  margin-bottom: 20px;
+}
+
+.heroSub {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+
+/* Section label row */
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.sectionLabelLine {
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.sectionLabelText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ── Billing Toggle ───────────────────────────────────────────────────────── */
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.toggleLabelOn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.toggleLabelOff {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.toggleBtn {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.2s;
+}
+
+.toggleBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.toggleThumbOn {
+  transform: translateX(18px);
+  background: var(--accent);
+}
+
+.saveBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--accent);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+/* ── Pricing Grid ─────────────────────────────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 100px;
+}
+
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+}
+
+/* ── Card — matches landing page pricingCard4 exactly ─────────────────────── */
+
+.card {
+  background: #111111;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* The Authority = popular card style */
+.cardTarget {
+  border-color: rgba(212,255,0,0.35);
+  background: #111111;
+}
+
+/* Corner badge — top-right, like pricingPopularBadge */
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(212,255,0,0.12);
+  border: 1px solid rgba(212,255,0,0.3);
+  border-top: none;
+  border-right: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 0 18px 0 18px;
+}
+
+/* Plan name */
+.planName {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Tagline / caption */
+.planTagline {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Price row */
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.priceCurrency {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+
+.priceNum {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Accent price for the target card */
+.cardTarget .priceNum {
+  color: var(--accent);
+}
+
+.pricePer {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.priceCustom {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.billingNote {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  margin-bottom: 16px;
+}
+
+/* Hairline divider before features */
+.cardDivider {
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+  margin: 20px 0;
+}
+
+/* Feature list */
+.featureList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.pCheck {
+  color: var(--accent);
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pCross {
+  color: var(--text-muted);
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* CTA buttons — match landing page exactly */
+.cta {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  padding: 12px 0;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  width: 100%;
+  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  margin-bottom: 4px;
+  min-height: 44px;
+  line-height: 20px;
+}
+
+.ctaPrimary {
+  background: var(--accent);
+  color: #0a0a0a;
+  border: none;
+  box-shadow: 0 0 24px rgba(212,255,0,0.3);
+}
+.ctaPrimary:hover { opacity: 0.88; }
+
+.ctaGhost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.ctaGhost:hover { border-color: rgba(255,255,255,0.3); color: var(--text-primary); }
+
+.ctaNote {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* ── Divider ──────────────────────────────────────────────────────────────── */
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 80px 0;
+}
+
+/* ── Compute Credits ──────────────────────────────────────────────────────── */
+
+.creditsSection {
+  max-width: 680px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.creditsBody {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-top: 16px;
+  text-align: center;
+}
+
+/* ── Trust ────────────────────────────────────────────────────────────────── */
+
+.trust {
+  text-align: center;
+}
+
+.trustLabel {
+  margin-bottom: 32px;
+  justify-content: center;
+}
+
+.logoStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-muted);
+  opacity: 0.5;
+  letter-spacing: -0.02em;
+}
+
+/* ── FAQ ──────────────────────────────────────────────────────────────────── */
+
+.faqSection {
+  max-width: 760px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 32px;
+  text-align: left;
+}
+
+.faqItem {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.faqBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.faqBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.faqQ {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.faqA {
+  padding: 0 24px 20px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+/* ── Full Comparison Table ───────────────────────────────────────────────── */
+
+.tableSection {
+  width: 100%;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+/* Head row */
+.tableHeadRow {
+  border-bottom: 1px solid var(--border-mid);
+}
+
+.tableHeadFeature {
+  padding: 20px 24px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  width: 32%;
+}
+
+.tableHeadPlan {
+  padding: 20px 24px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  width: 22.6%;
+  border-left: 1px solid var(--border);
+  position: relative;
+}
+
+.tableHeadTarget {
+  color: var(--text-primary);
+  background: rgba(212, 255, 0, 0.03);
+}
+
+.tableHeadBadge {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--accent);
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-top: 6px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Category rows */
+.tableCatRow {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-mid);
+  border-bottom: 1px solid var(--border);
+}
+
+.tableCatLabel {
+  padding: 10px 24px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Data rows */
+.tableRow {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s ease;
+}
+
+.tableRow:hover {
+  background: var(--bg-elevated);
+}
+
+.tableRowHighlight {
+  background: rgba(212, 255, 0, 0.015);
+}
+
+.tableRowHighlight:hover {
+  background: rgba(212, 255, 0, 0.03);
+}
+
+.tableCellLabel {
+  padding: 16px 24px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.tableCell {
+  padding: 16px 24px;
+  text-align: center;
+  border-left: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tableCellTarget {
+  background: rgba(212, 255, 0, 0.025);
+  border-left: 1px solid rgba(212, 255, 0, 0.12);
+  border-right: 1px solid rgba(212, 255, 0, 0.12);
+}
+
+.tableCellText {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* CTA row at bottom of table */
+.tableCtaRow {
+  border-top: 1px solid var(--border-mid);
+  background: var(--bg-surface);
+}
+
+.tableCtaRow td {
+  padding: 24px;
+}
+
+.ctaSm {
+  padding: 10px 16px !important;
+  font-size: 13px !important;
+  min-height: 38px !important;
+}
+
+/* ── Compute Credit Cards ─────────────────────────────────────────────────── */
+
+.creditCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+  .creditCards { grid-template-columns: 1fr; }
+}
+
+.creditCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.creditCard:hover {
+  border-color: var(--border-mid);
+  transform: translateY(-2px);
+}
+
+.creditLabel {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.creditCost {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.creditDetail {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ── FAQ Intro ────────────────────────────────────────────────────────────── */
+
+.faqIntro {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 520px;
+}
+
+/* ── Responsive tweaks ────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .main { padding-top: 80px; padding-bottom: 80px; }
+  .header { margin-bottom: 48px; }
+  .priceNum { font-size: 36px; }
+  .priceCustom { font-size: 32px; }
+  .card { padding: 28px 24px 24px; }
+}
+
+@media (max-width: 480px) {
+  .card { padding: 24px 20px 20px; }
+}
+
+/* ── ROI Calculator ──────────────────────────────────────────────────────── */
+
+.roiSection {
+  margin-bottom: 80px;
+}
+
+.roiBody {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-top: 16px;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+.roiCard {
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media (min-width: 768px) {
+  .roiCard {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 48px;
+    align-items: center;
+  }
+}
+
+.roiControl {
+  display: flex;
+  flex-direction: column;
+}
+
+.roiSliderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.roiSliderLabel {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.roiSliderVal {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.roiSlider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--border);
+  outline: none;
+  margin-bottom: 12px;
+}
+
+.roiSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(212, 255, 0, 0.5);
+  transition: transform 0.1s ease;
+}
+
+.roiSlider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.roiSliderTicks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.roiStats {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-left: 0;
+  border-left: none;
+}
+
+@media (min-width: 768px) {
+  .roiStats {
+    padding-left: 48px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+.roiStat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roiStatLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.roiStatVal {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.roiStatHighlight {
+  background: rgba(212, 255, 0, 0.03);
+  border: 1px dashed rgba(212, 255, 0, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.roiStatLabelHighlight {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.roiStatValHighlight {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.roiStatSub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ── Centering Utilities ─────────────────────────────────────────────────── */
+
+.centered {
+  justify-content: center;
+}
+
+.centeredText {
+  text-align: center;
+}
+
+.centeredBlock {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Engine Architecture ─────────────────────────────────────────────────── */
+
+.archSection {
+  margin-bottom: 80px;
+}
+
+.archBody {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-top: 16px;
+  margin-bottom: 40px;
+  max-width: 680px;
+}
+
+.archGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .archGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+}
+
+.archCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.archStep {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 12px;
+  background: rgba(212, 255, 0, 0.05);
+  padding: 4px 8px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.archTitle {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.archDesc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .archConnector {
+    position: absolute;
+    top: 50%;
+    right: -16px;
+    width: 16px;
+    height: 1px;
+    background: var(--border-mid);
+    z-index: 0;
+  }
+}
+
+/* ── Data Sovereignty ─────────────────────────────────────────────────────── */
+
+.sovereigntySection {
+  margin-bottom: 80px;
+}
+
+.sovereigntyBody {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-top: 16px;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+.sovGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .sovGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sovCard {
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sovCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 255, 0, 0.2);
+}
+
+.sovIcon {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.sovTitle {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.sovDesc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
