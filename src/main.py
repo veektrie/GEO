@@ -86,6 +86,20 @@ def ensure_project_settings_table():
 # Run it
 ensure_project_settings_table()
 
+def ensure_project_columns():
+    engine = get_sqla_engine()
+    try:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS brand_voice TEXT;"))
+            conn.execute(text("ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS buyer_persona TEXT;"))
+            conn.execute(text("ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS negative_keywords TEXT;"))
+            conn.execute(text("ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS cms_token TEXT;"))
+            conn.execute(text("ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS competitors JSONB;"))
+    except Exception as e:
+        logging.warning(f"Could not add user settings columns to projects table: {e}")
+
+ensure_project_columns()
+
 # --- Pydantic Models ---
 class StrategyRequest(BaseModel):
     location: str
@@ -575,12 +589,25 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
             if not USE_POSTGRES:
                 strategist.setup_content_table(engine)
             
-            power_nodes = strategist.get_power_nodes(engine)
+            # Fetch latest project settings to override defaults
+            with engine.begin() as conn:
+                project_id = conn.execute(text("SELECT id FROM projects ORDER BY created_at DESC LIMIT 1")).scalar()
+                settings = conn.execute(text("SELECT * FROM project_settings WHERE project_id = :p LIMIT 1"), {"p": project_id}).fetchone() if project_id else None
+
+            vampire_depth = settings.vampire_depth if settings and getattr(settings, 'vampire_depth', None) else 3
+            default_llm = settings.default_llm if settings and getattr(settings, 'default_llm', None) else req.provider
+            
+            if settings:
+                if getattr(settings, 'openai_api_key', None): os.environ["OPENAI_API_KEY"] = settings.openai_api_key
+                if getattr(settings, 'gemini_api_key', None): os.environ["GEMINI_API_KEY"] = settings.gemini_api_key
+                if getattr(settings, 'groq_api_key', None): os.environ["GROQ_API_KEY"] = settings.groq_api_key
+
+            power_nodes = strategist.get_power_nodes(engine, limit=vampire_depth)
             if not power_nodes:
                 logging.warning("No entities found in the graph.")
                 return
 
-            llm = get_llm(provider=req.provider)
+            llm = get_llm(provider=default_llm)
 
             for node_id, node_name, degree, facts in power_nodes:
                 if node_name.lower() == req.location.lower():
@@ -672,7 +699,20 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
                     'tone': getattr(row, 'tone', 'informational') or 'informational'
                 }
 
-                llm = get_llm(provider=req.provider)
+                # Fetch settings for writer
+                project_id = sqla_conn.execute(text("SELECT id FROM projects ORDER BY created_at DESC LIMIT 1")).scalar()
+                settings = sqla_conn.execute(text("SELECT * FROM project_settings WHERE project_id = :p LIMIT 1"), {"p": project_id}).fetchone() if project_id else None
+                
+                default_llm = settings.default_llm if settings and getattr(settings, 'default_llm', None) else req.provider
+                auto_deploy = settings.auto_deploy if settings and hasattr(settings, 'auto_deploy') else False
+                min_acc = settings.min_accuracy_threshold if settings and hasattr(settings, 'min_accuracy_threshold') else 85
+                
+                if settings:
+                    if getattr(settings, 'openai_api_key', None): os.environ["OPENAI_API_KEY"] = settings.openai_api_key
+                    if getattr(settings, 'gemini_api_key', None): os.environ["GEMINI_API_KEY"] = settings.gemini_api_key
+                    if getattr(settings, 'groq_api_key', None): os.environ["GROQ_API_KEY"] = settings.groq_api_key
+
+                llm = get_llm(provider=default_llm)
                 article_content = writer.generate_article(llm, brief)
                 
                 if article_content:
@@ -683,13 +723,15 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
                     h2_count = len(article_content.split("## ")) - 1
                     info_gain = min(50, h2_count * 4)
 
+                    final_status = 'published' if (auto_deploy and accuracy >= min_acc) else 'completed'
+
                     try:
-                        sqla_conn.execute(text("UPDATE content_briefs SET status = 'completed', markdown_content = :content, certainty_score = :cs, info_gain = :ig WHERE id = :id"), 
-                            {"content": article_content, "id": brief['id'], "cs": accuracy, "ig": info_gain})
+                        sqla_conn.execute(text("UPDATE content_briefs SET status = :status, markdown_content = :content, certainty_score = :cs, info_gain = :ig WHERE id = :id"), 
+                            {"status": final_status, "content": article_content, "id": brief['id'], "cs": accuracy, "ig": info_gain})
                     except Exception as e:
                         logging.warning(f"Failed to update with scores, falling back: {e}")
-                        sqla_conn.execute(text("UPDATE content_briefs SET status = 'completed', markdown_content = :content WHERE id = :id"), 
-                            {"content": article_content, "id": brief['id']})
+                        sqla_conn.execute(text("UPDATE content_briefs SET status = :status, markdown_content = :content WHERE id = :id"), 
+                            {"status": final_status, "content": article_content, "id": brief['id']})
                     
                     # We could also save to disk as before
                     os.makedirs("published", exist_ok=True)
