@@ -614,7 +614,7 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
                     continue
                 
                 # generate_briefs now uses the LLMProvider directly for cross-model compatibility
-                brief_queue = strategist.generate_briefs(llm, node_name, req.location)
+                brief_queue = strategist.generate_briefs(llm, node_name, req.location, buyer_persona=buyer_persona)
                 if brief_queue:
                     # Use SQLAlchemy to unify placeholders and prevent SQL injection
                     import json
@@ -713,7 +713,12 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
                     if getattr(settings, 'groq_api_key', None): os.environ["GROQ_API_KEY"] = settings.groq_api_key
 
                 llm = get_llm(provider=default_llm)
-                article_content = writer.generate_article(llm, brief)
+                article_content = writer.generate_article(
+                    llm, 
+                    brief, 
+                    brand_voice=brand_voice, 
+                    negative_keywords=negative_keywords
+                )
                 
                 if article_content:
                     import random

@@ -30,9 +30,13 @@ def get_completed_briefs(engine):
     """Fetches articles that the Writer Agent has completed but haven't been deployed."""
     with engine.begin() as conn:
         result = conn.execute(text("""
-            SELECT id, title, markdown_content, cms_target, cms_credentials, project_id
-            FROM content_briefs
-            WHERE status = 'completed'
+            SELECT b.id, b.title, b.markdown_content, 
+                   COALESCE(p.cms_type, b.cms_target) as cms_target, 
+                   json_object('url', p.site_url, 'app_password', p.cms_token, 'token', p.cms_token) as cms_credentials, 
+                   b.project_id
+            FROM content_briefs b
+            LEFT JOIN projects p ON b.project_id = p.id
+            WHERE b.status = 'approved' OR b.status = 'published' OR (b.status = 'completed' AND b.cms_target IS NOT NULL)
         """))
         return result.fetchall()
 

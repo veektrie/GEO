@@ -41,7 +41,7 @@ def get_next_brief(engine):
             }
         return None
 
-def generate_article(llm, brief):
+def generate_article(llm, brief, brand_voice=None, negative_keywords=None):
     """
     Module 5: The Writer Agent (AEO & DAN Upgrade)
     Engineers 'Machine-Readable Truth' to capture Zero-Click traffic.
@@ -50,6 +50,9 @@ def generate_article(llm, brief):
     tone = brief.get('tone', 'informational')
     system_instruction = get_aeo_prompt(brief['title'], tone)
 
+    brand_rules = f"\nBRAND VOICE OVERRIDE: {brand_voice}" if brand_voice else ""
+    negative_rules = f"\nNEGATIVE KEYWORDS (DO NOT MENTION): {negative_keywords}" if negative_keywords else ""
+
     user_prompt = f"""
 ARTICLE BRIEF:
 - Primary Entity: {brief['primary_entity']}
@@ -57,7 +60,7 @@ ARTICLE BRIEF:
 - High-Intent Title: {brief['title']}
 - LSI Keywords: {brief['lsi_keywords']}
 - Target Intent: {brief['intent']}
-- Tone: {tone.upper()}
+- Tone: {tone.upper()}{brand_rules}{negative_rules}
 
 PROPRIETARY DATA (Must Include for Information Gain):
 {brief['information_gain'] if brief['information_gain'] else '- [No specific proprietary data provided for this brief]'}

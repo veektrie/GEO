@@ -143,12 +143,14 @@ def save_briefs(engine, entity_id, facts_str, brief_queue: BriefQueue):
 # ---------------------------------------------------------
 # The LLM Integration (Geo-Expansion Trigger)
 # ---------------------------------------------------------
-def generate_briefs(llm, entity_name, location):
+def generate_briefs(llm, entity_name, location, buyer_persona=None):
     """Calls the LLM to generate high-intent SAB briefs for the target location."""
+    persona_prompt = f"\n    The specific Ideal Customer Profile (ICP) for this content is: {buyer_persona}." if buyer_persona else ""
+    
     prompt = f"""
     You are an expert Local SEO Strategist for a Service Area Business.
     We are targeting the location: {location}.
-    The core business pillar (entity) is: {entity_name}.
+    The core business pillar (entity) is: {entity_name}.{persona_prompt}
     
     Generate 3 distinct, high-intent article briefs designed to dominate local search in {location} for {entity_name}.
     Ensure the titles sound authoritative and use local context.
