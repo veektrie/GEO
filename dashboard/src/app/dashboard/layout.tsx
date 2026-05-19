@@ -12,6 +12,7 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
   const navItems = [
     { label: 'Overview', href: '/dashboard' },
     { label: 'Content Queue', href: '/dashboard/queue' },
+    { label: 'CMS Connect', href: '/dashboard/connect' },
     { label: 'Tone Calibrator', href: '/dashboard/tones' },
     { label: 'Settings', href: '/dashboard/settings' },
   ]

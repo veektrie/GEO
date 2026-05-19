@@ -69,7 +69,20 @@ class WriterRequest(BaseModel):
     provider: str = "mistral" # Route to mistral/gemini for complex logic
 
 class RouterRequest(BaseModel):
-    target_cms: str = "wordpress"
+    target_cms: str = "wordpress"  # wordpress | webflow | sanity | tina
+
+class TenantOnboardRequest(BaseModel):
+    business_name: str
+    site_url: str
+    target_location: str
+    cms_type: str = "wordpress"  # wordpress | webflow | sanity | tina
+    cms_credentials: dict = {}
+    provider: str = "groq"
+
+class TenantCMSUpdateRequest(BaseModel):
+    tenant_id: str
+    cms_type: str
+    cms_credentials: dict
 
 class VampireRequest(BaseModel):
     target_url: HttpUrl
@@ -109,6 +122,186 @@ class InitializeRequest(BaseModel):
 @app.get("/health")
 def health_check():
     return {"status": "ok", "message": "GEO Engine is online"}
+
+
+# ─── PHASE 1: TENANT ONBOARDING ────────────────────────────────────────────
+
+@app.post("/api/tenants/onboard")
+def onboard_tenant(req: TenantOnboardRequest, background_tasks: BackgroundTasks):
+    """
+    The Knowledge Extraction Handshake.
+    Creates a tenant + project, runs deep crawl extraction,
+    builds semantic triplets into the knowledge graph.
+    """
+    import json as _json
+    import re as _re
+    import requests as _requests
+    from bs4 import BeautifulSoup
+
+    def run_extraction(project_id, tenant_id):
+        engine = get_sqla_engine()
+        llm = get_llm(provider=req.provider)
+
+        def extract_json_array(text):
+            start = text.find('[')
+            if start == -1:
+                return None
+            depth = 0
+            for i, ch in enumerate(text[start:], start):
+                if ch == '[': depth += 1
+                elif ch == ']':
+                    depth -= 1
+                    if depth == 0:
+                        return text[start:i+1]
+            return None
+
+        try:
+            # Step 1: Deep crawl the business site
+            try:
+                resp = _requests.get(str(req.site_url), timeout=8,
+                                     headers={"User-Agent": "Mozilla/5.0 (Strata-Engine/1.0)"})
+                soup = BeautifulSoup(resp.text, 'html.parser')
+                for tag in soup(["script", "style", "nav", "footer", "header"]):
+                    tag.decompose()
+                text_chunk = ' '.join(soup.stripped_strings)[:3000]
+            except Exception as crawl_err:
+                logging.warning(f"[ONBOARD] Crawl fallback: {crawl_err}")
+                text_chunk = f"{req.business_name} provides premium services in {req.target_location}."
+
+            # Step 2: Generate Semantic Triplets
+            raw = llm.generate(
+                "You are a semantic knowledge graph engineer. Return only valid JSON.",
+                f"""Extract 6-10 semantic triplets from this business website text.
+Return a JSON array of objects with keys: subject, predicate, object, weight (0.0-1.0).
+Focus on: services offered, geographic markets, unique differentiators, fleet/capacity, pricing signals.
+Text: {text_chunk}""",
+                task_type="extract", project_id=str(project_id)
+            )
+            triplets = []
+            try:
+                js = extract_json_array(raw)
+                if js:
+                    triplets = _json.loads(js)
+            except Exception:
+                pass
+
+            if not triplets:
+                triplets = [
+                    {"subject": req.business_name, "predicate": "provides_service", "object": "Premium Service", "weight": 0.9},
+                    {"subject": req.business_name, "predicate": "located_in", "object": req.target_location, "weight": 1.0},
+                ]
+
+            with engine.begin() as conn:
+                for t in triplets:
+                    subj = t.get('subject', req.business_name)
+                    obj  = t.get('object', 'Service')
+                    pred = t.get('predicate', 'provides')
+                    wt   = t.get('weight', 1.0)
+                    sid = conn.execute(text(
+                        "INSERT INTO entities (project_id, name) VALUES (:p,:n) "
+                        "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
+                    ), {"p": project_id, "n": subj}).scalar()
+                    oid = conn.execute(text(
+                        "INSERT INTO entities (project_id, name) VALUES (:p,:n) "
+                        "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
+                    ), {"p": project_id, "n": obj}).scalar()
+                    conn.execute(text(
+                        "INSERT INTO relationships (project_id, subject_id, predicate, object_id, weight) "
+                        "VALUES (:p,:s,:pr,:o,:w) ON CONFLICT DO NOTHING"
+                    ), {"p": project_id, "s": sid, "pr": pred, "o": oid, "w": wt})
+
+                # Mark tenant as extraction complete
+                conn.execute(text(
+                    "UPDATE public.tenants SET updated_at=NOW() WHERE id=:tid"
+                ), {"tid": tenant_id})
+
+            logging.info(f"[ONBOARD] Extraction complete: {len(triplets)} triplets for tenant {tenant_id}")
+
+        except Exception as e:
+            logging.error(f"[ONBOARD] Extraction failed for tenant {tenant_id}: {e}")
+
+    if not USE_POSTGRES:
+        return {"status": "error", "message": "Tenant onboarding requires Supabase (PostgreSQL)."}
+
+    try:
+        engine = get_sqla_engine()
+        import json as _json
+        with engine.begin() as conn:
+            # Create project
+            project_id = conn.execute(text(
+                "INSERT INTO projects (name, target_location) VALUES (:name, :loc) RETURNING id"
+            ), {"name": req.business_name, "loc": req.target_location}).scalar()
+
+            # Create tenant record
+            creds_json = _json.dumps(req.cms_credentials) if req.cms_credentials else None
+            tenant_id = conn.execute(text(
+                """INSERT INTO public.tenants
+                   (project_id, business_name, site_url, target_location, cms_type, cms_credentials)
+                   VALUES (:pid, :bname, :url, :loc, :cms, :creds::jsonb)
+                   RETURNING id"""
+            ), {
+                "pid": project_id, "bname": req.business_name,
+                "url": str(req.site_url), "loc": req.target_location,
+                "cms": req.cms_type, "creds": creds_json
+            }).scalar()
+
+        background_tasks.add_task(run_extraction, project_id, tenant_id)
+        return {
+            "status": "accepted",
+            "tenant_id": str(tenant_id),
+            "project_id": str(project_id),
+            "message": f"Onboarding '{req.business_name}' started. Extraction running in background."
+        }
+    except Exception as e:
+        logging.error(f"[ONBOARD] Failed to create tenant: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/tenants")
+def list_tenants():
+    """Returns all onboarded tenants for the dashboard CMS connection view."""
+    if not USE_POSTGRES:
+        return {"tenants": []}
+    try:
+        engine = get_sqla_engine()
+        import json as _json
+        with engine.begin() as conn:
+            rows = conn.execute(text(
+                """SELECT id, business_name, site_url, target_location,
+                          cms_type, gsc_connected, created_at
+                   FROM public.tenants
+                   ORDER BY created_at DESC"""
+            )).fetchall()
+        return {"tenants": [
+            {
+                "id": str(r[0]), "business_name": r[1], "site_url": r[2],
+                "target_location": r[3], "cms_type": r[4],
+                "gsc_connected": r[5], "created_at": str(r[6])
+            } for r in rows
+        ]}
+    except Exception as e:
+        logging.error(f"[TENANTS] List failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.put("/api/tenants/{tenant_id}/cms")
+def update_tenant_cms(tenant_id: str, req: TenantCMSUpdateRequest):
+    """Update or add CMS credentials for an existing tenant."""
+    if not USE_POSTGRES:
+        return {"status": "error", "message": "Requires Supabase."}
+    try:
+        import json as _json
+        engine = get_sqla_engine()
+        with engine.begin() as conn:
+            conn.execute(text(
+                """UPDATE public.tenants
+                   SET cms_type=:cms, cms_credentials=:creds::jsonb, updated_at=NOW()
+                   WHERE id=:tid"""
+            ), {"cms": req.cms_type, "creds": _json.dumps(req.cms_credentials), "tid": tenant_id})
+        return {"status": "success", "message": f"CMS credentials updated for tenant {tenant_id}."}
+    except Exception as e:
+        logging.error(f"[TENANTS] CMS update failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.on_event("startup")
 def restore_tone_configs_from_db():
@@ -645,10 +838,14 @@ def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
                 
             from adapters.wordpress import WordPressAdapter
             from adapters.webflow import WebflowAdapter
-            
+            from adapters.sanity import SanityAdapter
+            from adapters.tina import TinaCMSAdapter
+
             adapters = {
                 'wordpress': WordPressAdapter(),
-                'webflow': WebflowAdapter()
+                'webflow': WebflowAdapter(),
+                'sanity': SanityAdapter(),
+                'tina': TinaCMSAdapter(),
             }
             
             with engine.begin() as sqla_conn:
