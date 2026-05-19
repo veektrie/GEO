@@ -70,6 +70,7 @@ def setup_content_table(engine):
         conn.execute(text("""
             CREATE TABLE IF NOT EXISTS content_briefs (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id INTEGER,
                 primary_entity_id INTEGER REFERENCES entities(id),
                 title TEXT NOT NULL,
                 location TEXT NOT NULL,
@@ -81,6 +82,10 @@ def setup_content_table(engine):
             );
         """))
         # Migration for existing databases
+        try:
+            conn.execute(text("ALTER TABLE content_briefs ADD COLUMN project_id INTEGER;"))
+        except Exception:
+            pass
         try:
             conn.execute(text("ALTER TABLE content_briefs ADD COLUMN information_gain TEXT;"))
         except Exception:
