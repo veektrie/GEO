@@ -14,6 +14,7 @@ import hashlib
 from unittest.mock import MagicMock, patch
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
+from sqlalchemy.pool import StaticPool
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from main import app
@@ -27,7 +28,11 @@ client = TestClient(app, raise_server_exceptions=False)
 @pytest.fixture
 def in_memory_db():
     """Full in-memory SQLite schema that mirrors Supabase production tables."""
-    engine = create_engine("sqlite:///:memory:")
+    engine = create_engine(
+        "sqlite://", 
+        connect_args={"check_same_thread": False}, 
+        poolclass=StaticPool
+    )
     with engine.begin() as conn:
         conn.execute(text("""
             CREATE TABLE projects (
