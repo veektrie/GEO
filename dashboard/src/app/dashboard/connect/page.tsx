@@ -1,5 +1,5 @@
 'use client'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabaseClient'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -90,7 +90,7 @@ function SecretInput({ field, value, onChange }: { field: { key: string; label: 
   )
 }
 
-export default function ConnectPage() {
+function ConnectPageContent() {
   const [tenants, setTenants] = useState<Tenant[]>([])
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<'tenants' | 'onboard'>('tenants')
@@ -399,5 +399,17 @@ export default function ConnectPage() {
         )}
       </AnimatePresence>
     </div>
+  )
+}
+
+export default function ConnectPage() {
+  return (
+    <Suspense fallback={
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '300px', background: '#050505', color: '#fff' }}>
+        <span className="spinner" />
+      </div>
+    }>
+      <ConnectPageContent />
+    </Suspense>
   )
 }
