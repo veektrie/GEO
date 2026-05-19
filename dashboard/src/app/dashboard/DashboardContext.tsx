@@ -65,11 +65,7 @@ const DashboardContext = createContext<DashboardContextType | undefined>(undefin
 export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [engineOnline, setEngineOnline] = useState<boolean | null>(null)
   const [credits, setCredits] = useState(10)
-  const [logs, setLogs] = useState<LogEntry[]>([
-    mkLog('System ready.', 'info'),
-    mkLog('Lagos content map loaded.', 'success'),
-    mkLog('Tracking 3 competitor sites.', 'vampire'),
-  ])
+  const [logs, setLogs] = useState<LogEntry[]>([])
   const [articles, setArticles] = useState<Article[]>(MOCK_ARTICLES)
   const [realMetrics, setRealMetrics] = useState<MetricsData | null>(null)
   const [graphStats, setGraphStats] = useState<GraphStats | null>(null)
@@ -86,6 +82,30 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     async function fetchSupabase() {
       const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
 
+      // ── 0. Seed Activity Log from real DB history ────────────────────────────────
+      const levelMap: Record<string, LogLevel> = {
+        'info': 'info', 'success': 'success', 'warning': 'warning',
+        'error': 'error', 'vampire': 'vampire', 'gsc': 'gsc',
+      }
+      const { data: historyLogs } = await supabase
+        .from('admin_activity_log')
+        .select('message, severity, created_at')
+        .order('created_at', { ascending: false })
+        .limit(10)
+
+      if (historyLogs && historyLogs.length > 0) {
+        const seedLogs: LogEntry[] = historyLogs.map((row: any) => ({
+          id: Date.now() + Math.random(),
+          time: new Date(row.created_at).toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+          message: row.message,
+          level: levelMap[row.severity?.toLowerCase()] || 'info'
+        }))
+        setLogs(seedLogs)
+      } else {
+        // First-time user — show a welcoming default entry
+        setLogs([mkLog('System ready. Connect your first site to begin.', 'info')])
+      }
+
       // ── 1. Revenue & Conversions ────────────────────────────────────────────
       const { data: pubs } = await supabase.from('published_articles').select('total_revenue, published_at')
       const rev = (pubs || []).reduce((sum, a) => sum + (Number(a.total_revenue) || 0), 0)
@@ -96,7 +116,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       const revDelta = recentRev > 0 ? `+₦${(recentRev / 1000).toFixed(1)}K this week` : 'No new revenue'
 
       // ── 2. Content Briefs (all + last week for delta) ───────────────────────
-      const { data: allBriefs } = await supabase.from('content_briefs').select('id, created_at, status, markdown_content, title, location, intent, tone')
+      const { data: allBriefs } = await supabase.from('content_briefs').select('id, created_at, status, markdown_content, title, location, intent, tone, certainty_score, info_gain')
       const briefCount = (allBriefs || []).length
       const lastWeekBriefs = (allBriefs || []).filter(b => b.created_at > weekAgo).length
       const briefDelta = lastWeekBriefs > 0 ? `+${lastWeekBriefs} this week` : 'No new briefs'
@@ -108,8 +128,8 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
           status: b.status === 'published' ? 'deployed' : (b.status === 'completed' ? 'approved' : 'pending'),
           location: b.location,
           intent: b.intent,
-          certaintyScore: b.status === 'completed' ? 98 : 68,
-          infoGain: b.status === 'completed' ? 24 : 12,
+          certaintyScore: b.certainty_score ?? (b.status === 'completed' ? 98 : 68),
+          infoGain: b.info_gain ?? (b.status === 'completed' ? 24 : 12),
           models: 3,
           sources: 42,
           markdownContent: b.markdown_content,
@@ -127,9 +147,13 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
 
       // ── 4. Relationships (Internal Links graph edges) ────────────────────────
       const { count: relCountNow } = await supabase.from('relationships').select('id', { count: 'exact', head: true })
-      const { count: relCountOld } = await supabase.from('relationships').select('id', { count: 'exact', head: true }).lt('created_at', weekAgo).throwOnError()
+      // Delta query: safe — falls back to 0 if created_at column doesn't exist yet
+      let relOld = 0
+      try {
+        const { count } = await supabase.from('relationships').select('id', { count: 'exact', head: true }).lt('created_at', weekAgo)
+        relOld = count || 0
+      } catch { /* created_at column not yet added — delta shows as 0 */ }
       const relNow = relCountNow || 0
-      const relOld = relCountOld || 0
       const relDiff = relNow - relOld
       const linksDelta = relDiff > 0 ? `+${relDiff} this week` : relNow > 0 ? 'Graph stable' : 'No graph data yet'
 
@@ -182,7 +206,8 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         tenantStatus,
         topEntities: (topEntitiesData || []).map((e: any) => e.name)
       })
-    
+    } // end fetchSupabase
+
     fetchSupabase()
 
     // 3. Listen for live engine activity logs

@@ -9,11 +9,11 @@ export async function generateStrategy(location: string, provider = 'groq') {
   return res.json()
 }
 
-export async function generateArticle(provider = 'gemini') {
+export async function generateArticle(provider = 'gemini', brief_id?: number) {
   const res = await fetch(`${API_BASE}/api/writer/generate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ provider }),
+    body: JSON.stringify({ provider, brief_id }),
   })
   return res.json()
 }
@@ -32,6 +32,13 @@ export async function setBriefTone(brief_id: number, tone: string) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ brief_id, tone }),
+  })
+  return res.json()
+}
+
+export async function rejectBrief(id: number) {
+  const res = await fetch(`${API_BASE}/api/briefs/${id}`, {
+    method: 'DELETE',
   })
   return res.json()
 }

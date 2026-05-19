@@ -24,25 +24,33 @@ export default function OverviewPage() {
   const [gapFindings, setGapFindings] = useState<GapFinding[]>([])
   const [vampireError, setVampireError] = useState('')
 
-  // Autofill location from the user's active project
+  // Autofill location (Vampire panel) + initForm (Modal) from latest project
   useEffect(() => {
     supabase
       .from('projects')
-      .select('target_location')
+      .select('name, target_location, site_url')
       .order('created_at', { ascending: false })
       .limit(1)
       .single()
       .then(({ data }) => {
-        if (data?.target_location && data.target_location !== 'Global') {
+        if (!data) return
+        setLatestProject(data)
+        if (data.target_location && data.target_location !== 'Global') {
           setLocation(data.target_location)
         }
+        setInitForm({
+          tenantName: data.name || '',
+          targetLocation: data.target_location !== 'Global' ? (data.target_location || '') : '',
+          targetDomain: data.site_url || ''
+        })
       })
   }, [])
 
   // Initialize Project modal
   const [showInitModal, setShowInitModal] = useState(false)
   const [initLoading, setInitLoading] = useState(false)
-  const [initForm, setInitForm] = useState({ tenantName: '', targetLocation: 'Lagos', targetDomain: '' })
+  const [latestProject, setLatestProject] = useState<{ name: string; target_location: string; site_url: string } | null>(null)
+  const [initForm, setInitForm] = useState({ tenantName: '', targetLocation: '', targetDomain: '' })
 
   async function handleInitialize() {
     if (!initForm.tenantName || !initForm.targetLocation) return
@@ -52,7 +60,12 @@ export default function OverviewPage() {
       const res = await initializeProject(initForm.tenantName, initForm.targetLocation, initForm.targetDomain || 'https://example.com')
       addLog(res.message || 'Initialization started. Articles will appear in queue shortly.', 'success')
       setShowInitModal(false)
-      setInitForm({ tenantName: '', targetLocation: 'Lagos', targetDomain: '' })
+      // Restore defaults from latest project (not blank)
+      setInitForm({
+        tenantName: latestProject?.name || '',
+        targetLocation: latestProject?.target_location !== 'Global' ? (latestProject?.target_location || '') : '',
+        targetDomain: latestProject?.site_url || ''
+      })
     } catch (err: any) {
       addLog(`Initialization failed: ${err.message}`, 'error')
     }
@@ -370,9 +383,14 @@ export default function OverviewPage() {
             >
               <div style={{ marginBottom: 28 }}>
                 <div className="label-upper" style={{ color: 'var(--accent)', marginBottom: 8, fontSize: 11 }}>STRATA ENGINE</div>
-                <h2 style={{ fontSize: 22, fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>Initialize New Project</h2>
+                <h2 style={{ fontSize: 22, fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+                  {latestProject ? `Re-Initialize ${latestProject.name}` : 'Initialize New Project'}
+                </h2>
                 <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 8 }}>
-                  This will run the full autonomous loop — extraction, strategy, and article generation — and populate your queue.
+                  {latestProject
+                    ? 'This will re-run the full autonomous loop for this project — extraction, strategy, and article generation.'
+                    : 'This will run the full autonomous loop — extraction, strategy, and article generation — and populate your queue.'
+                  }
                 </p>
               </div>
 

@@ -1,9 +1,12 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import { useDashboard, Article } from '../DashboardContext'
-import { generateStrategy, generateArticle, deployArticles, setBriefTone } from '@/lib/api'
+import { generateStrategy, generateArticle, deployArticles, setBriefTone, rejectBrief } from '@/lib/api'
 import { ToneBadge, TONES } from '@/components/ToneBadge'
+import { supabase } from '@/lib/supabaseClient'
 import styles from '../dashboard.module.css'
 
 export default function QueuePage() {
@@ -11,9 +14,27 @@ export default function QueuePage() {
   const [previewArticle, setPreviewArticle] = useState<Article | null>(null)
   const [writerLoading, setWriterLoading] = useState<number | null>(null)
   
-  const [location, setLocation] = useState('Lagos')
+  const [location, setLocation] = useState('')
   const [strategyLoading, setStrategyLoading] = useState(false)
   const [toneFilter, setToneFilter] = useState<string>('all')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [sortBy, setSortBy] = useState('newest')
+  const [latestProject, setLatestProject] = useState<{ name: string; site_url: string } | null>(null)
+
+  useEffect(() => {
+    supabase
+      .from('projects')
+      .select('name, site_url, target_location')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single()
+      .then(({ data }) => {
+        if (data) setLatestProject(data)
+        if (data?.target_location && data.target_location !== 'Global') {
+          setLocation(data.target_location)
+        }
+      })
+  }, [])
 
   async function handleToneChange(id: number, newTone: string) {
     try {
@@ -25,7 +46,19 @@ export default function QueuePage() {
     }
   }
 
-  const filteredArticles = articles.filter(a => toneFilter === 'all' || (a as any).tone === toneFilter)
+  const filteredArticles = articles
+    .filter(a => toneFilter === 'all' || (a as any).tone === toneFilter)
+    .filter(a => !searchQuery || a.title.toLowerCase().includes(searchQuery.toLowerCase()))
+    .sort((a, b) => {
+      if (sortBy === 'accuracy') return b.certaintyScore - a.certaintyScore
+      if (sortBy === 'location') return a.location.localeCompare(b.location)
+      if (sortBy === 'oldest') return a.id - b.id
+      return b.id - a.id
+    })
+
+  const pendingCount = articles.filter(a => a.status === 'pending').length
+  const readyCount = articles.filter(a => a.status === 'approved').length
+  const deployedCount = articles.filter(a => a.status === 'deployed').length
 
   async function handleGenerateStrategy() {
     setStrategyLoading(true)
@@ -42,7 +75,7 @@ export default function QueuePage() {
     setWriterLoading(id)
     addLog(`Writing article: "${title.slice(0, 30)}…"`, 'info')
     try {
-      await generateArticle('gemini')
+      await generateArticle('gemini', id)
       addLog('Article ready. Publishing now...', 'info')
       await deployArticles()
       addLog('Article published successfully. ✓', 'success')
@@ -50,6 +83,16 @@ export default function QueuePage() {
       setCredits(c => c - 1)
     } catch { addLog('Publish failed. Trying again...', 'warning') }
     setWriterLoading(null)
+  }
+
+  async function handleReject(id: number, title: string) {
+    addLog(`Rejecting brief: "${title.slice(0, 30)}…"`, 'warning')
+    try {
+      await rejectBrief(id)
+      setArticles(prev => prev.filter(a => a.id !== id))
+    } catch {
+      addLog('Failed to reject brief.', 'error')
+    }
   }
 
   return (
@@ -61,7 +104,7 @@ export default function QueuePage() {
         <div className={styles.panelBody}>
           <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 16 }}>Enter a city or region to find topics you should be writing about.</p>
           <div className={styles.inputRow} style={{ display: 'flex', gap: 12 }}>
-            <input className="input" style={{ flex: 1 }} placeholder="City or region (e.g., Lagos)..." value={location} onChange={e => setLocation(e.target.value)} />
+            <input id="location-input" className="input" style={{ flex: 1 }} placeholder="City or region (e.g., Lagos)..." value={location} onChange={e => setLocation(e.target.value)} />
             <button className="btn btn-primary" onClick={handleGenerateStrategy} disabled={strategyLoading}>
               {strategyLoading ? <span className="spinner dark" /> : 'Find Gaps'}
             </button>
@@ -72,7 +115,21 @@ export default function QueuePage() {
       <div className={styles.panel}>
         <div className={styles.panelHeader}>
           <div className={styles.panelTitle}>[ CONTENT QUEUE ]</div>
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: 12, marginRight: 16 }}>
+              <span className="label-upper" style={{ color: 'var(--text-secondary)', fontSize: 10 }}>{pendingCount} PENDING</span>
+              <span className="label-upper" style={{ color: 'var(--amber)', fontSize: 10 }}>{readyCount} READY</span>
+              <span className="label-upper" style={{ color: 'var(--accent)', fontSize: 10 }}>{deployedCount} DEPLOYED</span>
+            </div>
+            
+            <input 
+              className="input" 
+              style={{ padding: '4px 8px', fontSize: 12, width: 200 }} 
+              placeholder="Search titles..." 
+              value={searchQuery} 
+              onChange={e => setSearchQuery(e.target.value)} 
+            />
+            
             <select 
               className="input" 
               style={{ padding: '4px 8px', fontSize: 12 }}
@@ -82,13 +139,45 @@ export default function QueuePage() {
               <option value="all">All Tones</option>
               {TONES.map(t => <option key={t} value={t}>{t.replace('_', ' ')}</option>)}
             </select>
-            <div className="label-upper" style={{ color: 'var(--accent)' }}>{filteredArticles.filter(a => a.status === 'pending').length} PENDING</div>
+            
+            <select 
+              className="input" 
+              style={{ padding: '4px 8px', fontSize: 12 }}
+              value={sortBy}
+              onChange={e => setSortBy(e.target.value)}
+            >
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="accuracy">Highest Accuracy</option>
+              <option value="location">Location</option>
+            </select>
           </div>
         </div>
         <div className={styles.panelBody}>
-          <div className={styles.articleList}>
-            {filteredArticles.map(article => {
-              const scoreClass = article.certaintyScore >= 85
+          {filteredArticles.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-secondary)' }}>
+              <div style={{ fontSize: 32, marginBottom: 16 }}>📭</div>
+              <h3 style={{ color: 'var(--text-primary)', marginBottom: 8, fontSize: 18, fontWeight: 600 }}>Your Queue is Empty</h3>
+              <p style={{ fontSize: 13, marginBottom: 24, maxWidth: 400, margin: '0 auto 24px' }}>
+                Run the Strategy Engine above to analyze market gaps and automatically generate a queue of content briefs.
+              </p>
+              <button 
+                className="btn btn-ghost" 
+                onClick={() => {
+                  const input = document.getElementById('location-input')
+                  if (input) {
+                    input.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                    input.focus()
+                  }
+                }}
+              >
+                Generate Content Strategy →
+              </button>
+            </div>
+          ) : (
+            <div className={styles.articleList}>
+              {filteredArticles.map(article => {
+                const scoreClass = article.certaintyScore >= 85
                 ? styles.scoreHigh
                 : article.certaintyScore >= 65
                 ? styles.scoreMid
@@ -96,7 +185,7 @@ export default function QueuePage() {
               return (
                 <div key={article.id} className={styles.articleCard}>
                   {/* Row 1: Status + Intent + Location */}
-                  <div className={styles.articleMeta}>
+                  <div className={styles.articleMeta} style={{ position: 'relative' }}>
                     <span className={`${styles.statusBadge} ${styles[article.status]}`}>
                       {article.status === 'deployed' ? 'DEPLOYED 200 OK' : 
                        article.status === 'approved' ? 'READY TO DEPLOY' : 
@@ -105,6 +194,19 @@ export default function QueuePage() {
                     <span className={styles.intentBadge}>{article.intent}</span>
                     <ToneBadge tone={(article as any).tone} />
                     <span className={styles.locMeta}>⌖ {article.location}</span>
+                    
+                    {article.status === 'pending' && (
+                      <button 
+                        className={styles.rejectBtn}
+                        title="Reject this brief"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          handleReject(article.id, article.title)
+                        }}
+                      >
+                        ✕
+                      </button>
+                    )}
                   </div>
 
                   {/* Row 2: Accuracy + Uniqueness badges */}
@@ -169,8 +271,9 @@ export default function QueuePage() {
                   )}
                 </div>
               )
-            })}
-          </div>
+              })}
+            </div>
+          )}
         </div>
       </div>
 
@@ -211,9 +314,9 @@ export default function QueuePage() {
                 <div className={styles.proseBlock}>
                   <h3>Technical Prose (Markdown)</h3>
                   {previewArticle.markdownContent ? (
-                    <div style={{ whiteSpace: 'pre-wrap', fontFamily: 'var(--font-sans)', fontSize: 14, lineHeight: 1.7, color: 'var(--text-secondary)' }}>
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
                       {previewArticle.markdownContent}
-                    </div>
+                    </ReactMarkdown>
                   ) : (
                     <p>
                       <strong># {previewArticle.title}</strong><br/><br/>
@@ -232,11 +335,12 @@ export default function QueuePage() {
   "headline": "${previewArticle.title}",
   "about": {
     "@type": "Thing",
-    "name": "Corporate Tailoring ${previewArticle.location}"
+    "name": "${(previewArticle as any).primary_entity || previewArticle.title} ${previewArticle.location}"
   },
   "author": {
     "@type": "Organization",
-    "name": "Vee Clothing Co."
+    "name": "${latestProject?.name || 'Strata Network'}",
+    "url": "${latestProject?.site_url || 'https://strata.inc'}"
   }
 }`}</pre>
                 </div>
