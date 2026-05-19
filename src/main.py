@@ -72,6 +72,7 @@ class RouterRequest(BaseModel):
     target_cms: str = "wordpress"  # wordpress | webflow | sanity | tina
 
 class TenantOnboardRequest(BaseModel):
+    project_id: str | None = None
     business_name: str
     site_url: str
     target_location: str
@@ -212,32 +213,51 @@ Text: {text_chunk}""",
 
                 # Mark tenant as extraction complete
                 conn.execute(text(
-                    "UPDATE public.tenants SET updated_at=NOW() WHERE id=:tid"
+                    "UPDATE public.tenants SET status='ready', updated_at=NOW() WHERE id=:tid"
                 ), {"tid": tenant_id})
 
             logging.info(f"[ONBOARD] Extraction complete: {len(triplets)} triplets for tenant {tenant_id}")
 
         except Exception as e:
             logging.error(f"[ONBOARD] Extraction failed for tenant {tenant_id}: {e}")
+            try:
+                engine = get_sqla_engine()
+                with engine.begin() as conn:
+                    conn.execute(text("UPDATE public.tenants SET status='failed' WHERE id=:tid"), {"tid": tenant_id})
+            except Exception:
+                pass
 
     if not USE_POSTGRES:
         return {"status": "error", "message": "Tenant onboarding requires Supabase (PostgreSQL)."}
 
     try:
+        if req.cms_type == 'wordpress' and req.cms_credentials:
+            from adapters.wordpress import WordPressAdapter
+            wp = WordPressAdapter()
+            if not wp.test_connection(req.cms_credentials):
+                raise HTTPException(status_code=400, detail="Invalid WordPress credentials. Connection failed.")
+        
         engine = get_sqla_engine()
         import json as _json
         with engine.begin() as conn:
-            # Create project
-            project_id = conn.execute(text(
-                "INSERT INTO projects (name, target_location) VALUES (:name, :loc) RETURNING id"
-            ), {"name": req.business_name, "loc": req.target_location}).scalar()
+            # Create project if it wasn't passed in from the frontend onboarding
+            if req.project_id:
+                project_id = req.project_id
+                # Update location on the project if provided
+                conn.execute(text(
+                    "UPDATE projects SET target_location = :loc WHERE id = :pid"
+                ), {"loc": req.target_location, "pid": project_id})
+            else:
+                project_id = conn.execute(text(
+                    "INSERT INTO projects (name, target_location) VALUES (:name, :loc) RETURNING id"
+                ), {"name": req.business_name, "loc": req.target_location}).scalar()
 
             # Create tenant record
             creds_json = _json.dumps(req.cms_credentials) if req.cms_credentials else None
             tenant_id = conn.execute(text(
                 """INSERT INTO public.tenants
-                   (project_id, business_name, site_url, target_location, cms_type, cms_credentials)
-                   VALUES (:pid, :bname, :url, :loc, :cms, :creds::jsonb)
+                   (project_id, business_name, site_url, target_location, cms_type, cms_credentials, status)
+                   VALUES (:pid, :bname, :url, :loc, :cms, :creds::jsonb, 'extracting')
                    RETURNING id"""
             ), {
                 "pid": project_id, "bname": req.business_name,
@@ -268,7 +288,7 @@ def list_tenants():
         with engine.begin() as conn:
             rows = conn.execute(text(
                 """SELECT id, business_name, site_url, target_location,
-                          cms_type, gsc_connected, created_at
+                          cms_type, gsc_connected, created_at, COALESCE(status, 'ready') as status
                    FROM public.tenants
                    ORDER BY created_at DESC"""
             )).fetchall()
@@ -276,7 +296,8 @@ def list_tenants():
             {
                 "id": str(r[0]), "business_name": r[1], "site_url": r[2],
                 "target_location": r[3], "cms_type": r[4],
-                "gsc_connected": r[5], "created_at": str(r[6])
+                "gsc_connected": r[5], "created_at": str(r[6]),
+                "status": r[7]
             } for r in rows
         ]}
     except Exception as e:
@@ -290,6 +311,12 @@ def update_tenant_cms(tenant_id: str, req: TenantCMSUpdateRequest):
     if not USE_POSTGRES:
         return {"status": "error", "message": "Requires Supabase."}
     try:
+        if req.cms_type == 'wordpress' and req.cms_credentials:
+            from adapters.wordpress import WordPressAdapter
+            wp = WordPressAdapter()
+            if not wp.test_connection(req.cms_credentials):
+                raise HTTPException(status_code=400, detail="Invalid WordPress credentials. Connection failed.")
+
         import json as _json
         engine = get_sqla_engine()
         with engine.begin() as conn:

@@ -98,7 +98,9 @@ function OnboardingInner() {
         .insert([{
           user_id: authData.user.id,
           name: domain.replace(/https?:\/\//, ''),
-          target_location: 'Global' // Default
+          target_location: 'Global', // Default
+          cms_type: cms,
+          site_url: domain
         }])
         .select()
         .single()

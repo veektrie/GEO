@@ -14,6 +14,29 @@ class WordPressAdapter(BaseAdapter):
     def __init__(self):
         self.last_published_url = None
 
+    def test_connection(self, credentials: dict) -> bool:
+        """
+        Performs an authenticated GET request to the WordPress API.
+        Returns True if successful, False if unauthorized or unreachable.
+        """
+        wp_url = credentials.get('url')
+        username = credentials.get('username')
+        app_password = credentials.get('app_password')
+
+        if not all([wp_url, username, app_password]):
+            return False
+
+        endpoint = f"{wp_url.rstrip('/')}/wp-json/wp/v2/users/me"
+        try:
+            response = requests.get(
+                endpoint,
+                auth=(username, app_password),
+                timeout=10
+            )
+            return response.status_code == 200
+        except requests.exceptions.RequestException:
+            return False
+
     def deploy(self, payload: dict, credentials: dict) -> bool:
         wp_url = credentials.get('url')
         username = credentials.get('username')

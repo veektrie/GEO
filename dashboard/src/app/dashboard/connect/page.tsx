@@ -1,7 +1,10 @@
 'use client'
 import React, { useState, useEffect } from 'react'
+import { useSearchParams, useRouter } from 'next/navigation'
+import { supabase } from '@/lib/supabaseClient'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Lock, Eye, EyeOff, ShieldCheck, CheckCircle2, AlertCircle } from 'lucide-react'
+import toast, { Toaster } from 'react-hot-toast'
 import styles from './connect.module.css'
 
 const ENGINE_URL = process.env.NEXT_PUBLIC_ENGINE_URL || 'http://localhost:8000'
@@ -9,7 +12,7 @@ type CMSType = 'wordpress' | 'webflow' | 'sanity' | 'tina'
 
 interface Tenant {
   id: string; business_name: string; site_url: string
-  target_location: string; cms_type: string; gsc_connected: boolean; created_at: string
+  target_location: string; cms_type: string; gsc_connected: boolean; created_at: string; status: string
 }
 
 // SVG Logos for each CMS
@@ -93,6 +96,7 @@ export default function ConnectPage() {
   const [activeTab, setActiveTab] = useState<'tenants' | 'onboard'>('tenants')
   const [businessName, setBusinessName] = useState('')
   const [siteUrl, setSiteUrl] = useState('')
+  const [projectId, setProjectId] = useState<string | null>(null)
   const [location, setLocation] = useState('')
   const [selectedCMS, setSelectedCMS] = useState<CMSType>('wordpress')
   const [cmsFields, setCmsFields] = useState<Record<string, string>>({})
@@ -101,8 +105,28 @@ export default function ConnectPage() {
   const [updatingTenant, setUpdatingTenant] = useState<string | null>(null)
   const [updateCMS, setUpdateCMS] = useState<CMSType>('wordpress')
   const [updateFields, setUpdateFields] = useState<Record<string, string>>({})
+  
+  const searchParams = useSearchParams()
+  const router = useRouter()
 
-  useEffect(() => { fetchTenants() }, [])
+  useEffect(() => {
+    fetchTenants()
+    fetchLatestProject()
+    
+    // Check for GSC OAuth redirects
+    if (searchParams.has('gsc_success')) {
+      toast.success('Intelligence Link Established. Search Console Connected.', {
+        style: { background: '#111', color: '#fff', border: '1px solid rgba(212,255,0,0.5)' },
+        iconTheme: { primary: '#d4ff00', secondary: '#000' }
+      })
+      router.replace('/dashboard/connect')
+    } else if (searchParams.has('gsc_error')) {
+      toast.error('Search Console connection failed or was denied.', {
+        style: { background: '#111', color: '#fff', border: '1px solid #ff4444' }
+      })
+      router.replace('/dashboard/connect')
+    }
+  }, [searchParams, router])
 
   async function fetchTenants() {
     try {
@@ -111,12 +135,29 @@ export default function ConnectPage() {
     } catch { setTenants([]) } finally { setLoading(false) }
   }
 
+  async function fetchLatestProject() {
+    const { data } = await supabase
+      .from('projects')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single()
+    
+    if (data) {
+      setProjectId(data.id)
+      setBusinessName(data.name || '')
+      setSiteUrl(data.site_url || data.name || '')
+      setLocation(data.target_location || '')
+      if (data.cms_type) setSelectedCMS(data.cms_type as CMSType)
+    }
+  }
+
   async function handleOnboard(e: React.FormEvent) {
     e.preventDefault(); setSubmitting(true); setResult(null)
     try {
       const res = await fetch(`${ENGINE_URL}/api/tenants/onboard`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ business_name: businessName, site_url: siteUrl, target_location: location, cms_type: selectedCMS, cms_credentials: cmsFields, provider: 'groq' }),
+        body: JSON.stringify({ project_id: projectId, business_name: businessName, site_url: siteUrl, target_location: location, cms_type: selectedCMS, cms_credentials: cmsFields, provider: 'groq' }),
       })
       const data = await res.json(); setResult(data)
       if (data.status === 'accepted') { setBusinessName(''); setSiteUrl(''); setLocation(''); setCmsFields({}); fetchTenants(); setActiveTab('tenants') }
@@ -160,6 +201,7 @@ export default function ConnectPage() {
 
   return (
     <div className={styles.page}>
+      <Toaster position="top-right" />
       <div className={styles.header}>
         <div>
           <h1 className={styles.title}>Connect Your Website</h1>
@@ -193,8 +235,8 @@ export default function ConnectPage() {
             ) : tenants.length === 0 ? (
               <div className={styles.emptyState}>
                 <ShieldCheck size={40} style={{ color: 'var(--text-muted)', marginBottom: '1rem' }} />
-                <p>You have not connected a site yet.</p>
-                <button className="btn btn-primary" onClick={() => setActiveTab('onboard')}>Connect Your First Site</button>
+                <p>We're ready to initialize <strong>{siteUrl || 'your site'}</strong>. Just provide your deployment keys to begin.</p>
+                <button className="btn btn-primary" onClick={() => setActiveTab('onboard')}>Connect Keys</button>
               </div>
             ) : (
               <div className={styles.tenantGrid}>
@@ -212,6 +254,9 @@ export default function ConnectPage() {
                     </div>
                     <div className={styles.tenantMeta}>
                       <span className={styles.metaItem}>📍 {t.target_location}</span>
+                      <span className={`${styles.metaItem} ${t.status === 'ready' ? styles.metaGreen : styles.metaGray}`} style={t.status === 'extracting' ? {color: '#f0e68c'} : t.status === 'failed' ? {color: '#ff4444'} : {}}>
+                        {t.status === 'extracting' ? '🔄 Building Knowledge Graph...' : t.status === 'failed' ? '❌ Extraction Failed' : '✓ Knowledge Graph Armed'}
+                      </span>
                       <span className={`${styles.metaItem} ${t.gsc_connected ? styles.metaGreen : styles.metaGray}`}>
                         {t.gsc_connected ? '✓ Search Console Connected' : '○ Search Console Not Connected'}
                       </span>
