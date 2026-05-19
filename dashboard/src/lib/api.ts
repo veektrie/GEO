@@ -1,37 +1,37 @@
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'
 
-export async function generateStrategy(location: string, provider = 'groq') {
+export async function generateStrategy(location: string, provider = 'groq', project_id?: number) {
   const res = await fetch(`${API_BASE}/api/strategy/generate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ location, provider }),
+    body: JSON.stringify({ location, provider, project_id }),
   })
   return res.json()
 }
 
-export async function generateArticle(provider = 'gemini', brief_id?: number) {
+export async function generateArticle(provider = 'gemini', brief_id?: number, project_id?: number) {
   const res = await fetch(`${API_BASE}/api/writer/generate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ provider, brief_id }),
+    body: JSON.stringify({ provider, brief_id, project_id }),
   })
   return res.json()
 }
 
-export async function deployArticles(target_cms = 'wordpress') {
+export async function deployArticles(target_cms = 'wordpress', project_id?: number) {
   const res = await fetch(`${API_BASE}/api/router/deploy`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ target_cms }),
+    body: JSON.stringify({ target_cms, project_id }),
   })
   return res.json()
 }
 
-export async function setBriefTone(brief_id: number, tone: string) {
+export async function setBriefTone(brief_id: number, tone: string, project_id?: number) {
   const res = await fetch(`${API_BASE}/api/writer/set-tone`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ brief_id, tone }),
+    body: JSON.stringify({ brief_id, tone, project_id }),
   })
   return res.json()
 }

@@ -26,19 +26,47 @@ def ensure_cms_columns(engine):
         except Exception:
             pass # Columns already exist
 
-def get_completed_briefs(engine):
+def get_completed_briefs(engine, project_id=None):
     """Fetches articles that the Writer Agent has completed but haven't been deployed."""
     with engine.begin() as conn:
-        result = conn.execute(text("""
-            SELECT b.id, b.title, b.markdown_content, 
-                   COALESCE(p.cms_type, b.cms_target) as cms_target, 
-                   json_object('url', p.site_url, 'app_password', p.cms_token, 'token', p.cms_token) as cms_credentials, 
-                   b.project_id
-            FROM content_briefs b
-            LEFT JOIN projects p ON b.project_id = p.id
-            WHERE b.status = 'approved' OR b.status = 'published' OR (b.status = 'completed' AND b.cms_target IS NOT NULL)
-        """))
-        return result.fetchall()
+        if project_id:
+            result = conn.execute(text("""
+                SELECT b.id, b.title, b.markdown_content, 
+                       COALESCE(p.cms_type, b.cms_target) as cms_target, 
+                       p.site_url, p.cms_token, b.cms_credentials, b.project_id
+                FROM content_briefs b
+                LEFT JOIN projects p ON b.project_id = p.id
+                WHERE (b.status = 'approved' OR b.status = 'published' OR (b.status = 'completed' AND b.cms_target IS NOT NULL))
+                  AND b.project_id = :p
+            """), {"p": project_id})
+        else:
+            result = conn.execute(text("""
+                SELECT b.id, b.title, b.markdown_content, 
+                       COALESCE(p.cms_type, b.cms_target) as cms_target, 
+                       p.site_url, p.cms_token, b.cms_credentials, b.project_id
+                FROM content_briefs b
+                LEFT JOIN projects p ON b.project_id = p.id
+                WHERE b.status = 'approved' OR b.status = 'published' OR (b.status = 'completed' AND b.cms_target IS NOT NULL)
+            """))
+        
+        parsed_results = []
+        for row in result.fetchall():
+            # If the user settings exist, construct the credentials manually in Python
+            if row.site_url or row.cms_token:
+                creds = json.dumps({"url": row.site_url, "app_password": row.cms_token, "token": row.cms_token})
+            else:
+                creds = row.cms_credentials
+                
+            parsed_results.append((
+                row.id,
+                row.title,
+                row.markdown_content,
+                row.cms_target,
+                creds,
+                row.project_id
+            ))
+            
+        return parsed_results
 
 def split_aeo_payload(raw_markdown):
     """

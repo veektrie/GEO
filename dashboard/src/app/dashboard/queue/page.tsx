@@ -19,12 +19,12 @@ export default function QueuePage() {
   const [toneFilter, setToneFilter] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [sortBy, setSortBy] = useState('newest')
-  const [latestProject, setLatestProject] = useState<{ name: string; site_url: string } | null>(null)
+  const [latestProject, setLatestProject] = useState<{ id?: number; name: string; site_url: string } | null>(null)
 
   useEffect(() => {
     supabase
       .from('projects')
-      .select('name, site_url, target_location')
+      .select('id, name, site_url, target_location')
       .order('created_at', { ascending: false })
       .limit(1)
       .single()
@@ -38,7 +38,7 @@ export default function QueuePage() {
 
   async function handleToneChange(id: number, newTone: string) {
     try {
-      await setBriefTone(id, newTone)
+      await setBriefTone(id, newTone, latestProject?.id as number)
       setArticles(prev => prev.map(a => a.id === id ? { ...a, tone: newTone } : a))
       addLog(`Tone updated to ${newTone}`, 'success')
     } catch {
@@ -64,7 +64,7 @@ export default function QueuePage() {
     setStrategyLoading(true)
     addLog(`Finding content gaps for ${location}...`, 'info')
     try {
-      await generateStrategy(location)
+      await generateStrategy(location, 'groq', latestProject?.id as number)
       addLog(`Done. Check the content queue for ${location}.`, 'success')
     } catch { addLog('Analysis failed. Using backup data.', 'warning') }
     setStrategyLoading(false)
@@ -75,9 +75,9 @@ export default function QueuePage() {
     setWriterLoading(id)
     addLog(`Writing article: "${title.slice(0, 30)}…"`, 'info')
     try {
-      await generateArticle('gemini', id)
+      await generateArticle('gemini', id, latestProject?.id as number)
       addLog('Article ready. Publishing now...', 'info')
-      await deployArticles()
+      await deployArticles('wordpress', latestProject?.id as number)
       addLog('Article published successfully. ✓', 'success')
       setArticles(prev => prev.map(a => a.id === id ? { ...a, status: 'deployed' } : a))
       setCredits(c => c - 1)

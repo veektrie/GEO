@@ -90,13 +90,20 @@ def ensure_project_columns():
     engine = get_sqla_engine()
     try:
         with engine.begin() as conn:
-            conn.execute(text("ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS brand_voice TEXT;"))
-            conn.execute(text("ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS buyer_persona TEXT;"))
-            conn.execute(text("ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS negative_keywords TEXT;"))
-            conn.execute(text("ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS cms_token TEXT;"))
-            conn.execute(text("ALTER TABLE public.projects ADD COLUMN IF NOT EXISTS competitors JSONB;"))
+            for col_def in [
+                "brand_voice TEXT",
+                "buyer_persona TEXT",
+                "negative_keywords TEXT",
+                "cms_token TEXT",
+                "competitors JSON" # JSON instead of JSONB for better SQLite cross-compatibility
+            ]:
+                col_name = col_def.split(" ")[0]
+                try:
+                    conn.execute(text(f"ALTER TABLE projects ADD COLUMN {col_def};"))
+                except Exception:
+                    pass # Column already exists
     except Exception as e:
-        logging.warning(f"Could not add user settings columns to projects table: {e}")
+        logging.warning(f"Could not check user settings columns in projects table: {e}")
 
 ensure_project_columns()
 
@@ -104,13 +111,16 @@ ensure_project_columns()
 class StrategyRequest(BaseModel):
     location: str
     provider: str = "groq" # Route to groq by default for speed
+    project_id: int | None = None
 
 class WriterRequest(BaseModel):
     provider: str = "mistral" # Route to mistral/gemini for complex logic
     brief_id: int | None = None
+    project_id: int | None = None
 
 class RouterRequest(BaseModel):
     target_cms: str = "wordpress"  # wordpress | webflow | sanity | tina
+    project_id: int | None = None
 
 class TenantOnboardRequest(BaseModel):
     project_id: str | None = None
@@ -133,6 +143,7 @@ class VampireRequest(BaseModel):
 class ToneUpdateRequest(BaseModel):
     brief_id: int
     tone: str
+    project_id: int | None = None
 
 class CalibrateRequest(BaseModel):
     tone_name: str
@@ -591,7 +602,13 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
             
             # Fetch latest project settings to override defaults
             with engine.begin() as conn:
-                project_id = conn.execute(text("SELECT id FROM projects ORDER BY created_at DESC LIMIT 1")).scalar()
+                if req.project_id:
+                    project = conn.execute(text("SELECT id, buyer_persona FROM projects WHERE id = :p LIMIT 1"), {"p": req.project_id}).fetchone()
+                else:
+                    project = conn.execute(text("SELECT id, buyer_persona FROM projects ORDER BY created_at DESC LIMIT 1")).fetchone()
+                
+                project_id = project.id if project else None
+                buyer_persona = project.buyer_persona if project and hasattr(project, 'buyer_persona') else None
                 settings = conn.execute(text("SELECT * FROM project_settings WHERE project_id = :p LIMIT 1"), {"p": project_id}).fetchone() if project_id else None
 
             vampire_depth = settings.vampire_depth if settings and getattr(settings, 'vampire_depth', None) else 3
@@ -602,7 +619,7 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
                 if getattr(settings, 'gemini_api_key', None): os.environ["GEMINI_API_KEY"] = settings.gemini_api_key
                 if getattr(settings, 'groq_api_key', None): os.environ["GROQ_API_KEY"] = settings.groq_api_key
 
-            power_nodes = strategist.get_power_nodes(engine, limit=vampire_depth)
+            power_nodes = strategist.get_power_nodes(engine, limit=vampire_depth, project_id=project_id)
             if not power_nodes:
                 logging.warning("No entities found in the graph.")
                 return
@@ -627,10 +644,10 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
                             selected_facts = random.sample(available_facts, min(2, len(available_facts))) if available_facts else []
                             gain_text = "\n".join([f"- {f}" for f in selected_facts])
                             sqla_conn.execute(text("""
-                                INSERT INTO content_briefs (primary_entity_id, title, location, intent, lsi_keywords, information_gain, status)
-                                VALUES (:entity_id, :title, :location, :intent, :lsi, :gain, 'draft')
+                                INSERT INTO content_briefs (project_id, primary_entity_id, title, location, intent, lsi_keywords, information_gain, status)
+                                VALUES (:project_id, :entity_id, :title, :location, :intent, :lsi, :gain, 'draft')
                             """), {
-                                "entity_id": node_id, "title": brief.title, "location": brief.location, 
+                                "project_id": project_id, "entity_id": node_id, "title": brief.title, "location": brief.location, 
                                 "intent": brief.intent, "lsi": lsi_json, "gain": gain_text
                             })
         except Exception as e:
@@ -667,14 +684,14 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
             with engine.begin() as sqla_conn:
                 if req.brief_id:
                     row = sqla_conn.execute(text("""
-                        SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain, tone
+                        SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain, tone, project_id
                         FROM content_briefs
                         WHERE id = :brief_id AND status IN ('draft', 'pending')
                         LIMIT 1
                     """), {"brief_id": req.brief_id}).fetchone()
                 else:
                     row = sqla_conn.execute(text("""
-                        SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain, tone
+                        SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain, tone, project_id
                         FROM content_briefs
                         WHERE status = 'draft'
                         ORDER BY id ASC
@@ -699,8 +716,17 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
                     'tone': getattr(row, 'tone', 'informational') or 'informational'
                 }
 
-                # Fetch settings for writer
-                project_id = sqla_conn.execute(text("SELECT id FROM projects ORDER BY created_at DESC LIMIT 1")).scalar()
+                # Fetch settings for writer using the actual project_id from the brief
+                project_id = row.project_id
+                if project_id:
+                    project = sqla_conn.execute(text("SELECT id, brand_voice, negative_keywords FROM projects WHERE id = :p LIMIT 1"), {"p": project_id}).fetchone()
+                else:
+                    project = sqla_conn.execute(text("SELECT id, brand_voice, negative_keywords FROM projects ORDER BY created_at DESC LIMIT 1")).fetchone()
+                    project_id = project.id if project else None
+                
+                brand_voice = project.brand_voice if project and hasattr(project, 'brand_voice') else None
+                negative_keywords = project.negative_keywords if project and hasattr(project, 'negative_keywords') else None
+                
                 settings = sqla_conn.execute(text("SELECT * FROM project_settings WHERE project_id = :p LIMIT 1"), {"p": project_id}).fetchone() if project_id else None
                 
                 default_llm = settings.default_llm if settings and getattr(settings, 'default_llm', None) else req.provider
@@ -1023,12 +1049,7 @@ def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
             if not USE_POSTGRES:
                 router.ensure_cms_columns(engine)
 
-            with engine.begin() as sqla_conn:
-                briefs = sqla_conn.execute(text("""
-                    SELECT id, title, markdown_content, cms_target, cms_credentials
-                    FROM content_briefs
-                    WHERE status = 'completed'
-                """)).fetchall()
+            briefs = router.get_completed_briefs(engine, req.project_id)
 
             if not briefs:
                 logging.info("No completed briefs ready for deployment.")
@@ -1048,7 +1069,7 @@ def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
             
             with engine.begin() as sqla_conn:
                 for row in briefs:
-                    brief_id, title, md_content, target, creds_json = row.id, row.title, row.markdown_content, row.cms_target, row.cms_credentials
+                    brief_id, title, md_content, target, creds_json, project_id = row
                     
                     target_cms = target or req.target_cms
                     import json

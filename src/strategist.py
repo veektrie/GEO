@@ -94,20 +94,31 @@ def setup_content_table(engine):
         except Exception:
             pass
 
-def get_power_nodes(engine, limit=3):
+def get_power_nodes(engine, limit=3, project_id=None):
     """
     Identifies the 'Pillars' via Degree Centrality.
     Now also fetches proprietary facts for Information Gain.
     """
     with engine.begin() as conn:
-        result = conn.execute(text("""
-            SELECT e.id, e.name, COUNT(r.id) as degree, e.proprietary_facts
-            FROM entities e
-            LEFT JOIN relationships r ON e.id = r.subject_id OR e.id = r.object_id
-            GROUP BY e.id, e.name
-            ORDER BY degree DESC
-            LIMIT :limit
-        """), {"limit": limit})
+        if project_id:
+            result = conn.execute(text("""
+                SELECT e.id, e.name, COUNT(r.id) as degree, e.proprietary_facts
+                FROM entities e
+                LEFT JOIN relationships r ON e.id = r.subject_id OR e.id = r.object_id
+                WHERE e.project_id = :p
+                GROUP BY e.id, e.name
+                ORDER BY degree DESC
+                LIMIT :limit
+            """), {"limit": limit, "p": project_id})
+        else:
+            result = conn.execute(text("""
+                SELECT e.id, e.name, COUNT(r.id) as degree, e.proprietary_facts
+                FROM entities e
+                LEFT JOIN relationships r ON e.id = r.subject_id OR e.id = r.object_id
+                GROUP BY e.id, e.name
+                ORDER BY degree DESC
+                LIMIT :limit
+            """), {"limit": limit})
         return result.fetchall()
 
 def save_briefs(engine, entity_id, facts_str, brief_queue: BriefQueue):
