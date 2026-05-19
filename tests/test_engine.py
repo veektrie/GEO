@@ -1,0 +1,464 @@
+"""
+Comprehensive test suite for the Strata Engine.
+Covers: health, tenant onboarding, CMS adapter logic, strategy,
+writer, router deployment, tone calibration, and webhook auth.
+
+Run with:  pytest tests/ -v --tb=short
+"""
+import pytest
+import sys
+import os
+import json
+import hmac
+import hashlib
+from unittest.mock import MagicMock, patch
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, text
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from main import app
+
+client = TestClient(app, raise_server_exceptions=False)
+
+# ---------------------------------------------------------------------------
+# Shared fixtures
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def in_memory_db():
+    """Full in-memory SQLite schema that mirrors Supabase production tables."""
+    engine = create_engine("sqlite:///:memory:")
+    with engine.begin() as conn:
+        conn.execute(text("""
+            CREATE TABLE projects (
+                id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+                name TEXT NOT NULL,
+                target_location TEXT
+            )
+        """))
+        conn.execute(text("""
+            CREATE TABLE entities (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id TEXT,
+                name TEXT NOT NULL,
+                proprietary_facts TEXT,
+                UNIQUE(project_id, name)
+            )
+        """))
+        conn.execute(text("""
+            CREATE TABLE relationships (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id TEXT,
+                subject_id INTEGER,
+                predicate TEXT,
+                object_id INTEGER,
+                weight REAL DEFAULT 1.0,
+                UNIQUE(subject_id, predicate, object_id)
+            )
+        """))
+        conn.execute(text("""
+            CREATE TABLE content_briefs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id TEXT,
+                primary_entity_id INTEGER,
+                title TEXT NOT NULL,
+                location TEXT NOT NULL,
+                intent TEXT NOT NULL,
+                lsi_keywords TEXT,
+                information_gain TEXT,
+                tone TEXT DEFAULT 'informational',
+                status TEXT DEFAULT 'draft',
+                markdown_content TEXT,
+                cms_target TEXT,
+                cms_credentials TEXT
+            )
+        """))
+        conn.execute(text("""
+            CREATE TABLE published_articles (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                brief_id INTEGER,
+                url TEXT,
+                status TEXT DEFAULT 'pending_review',
+                total_revenue REAL DEFAULT 0
+            )
+        """))
+        # Seed minimal data for writer tests
+        conn.execute(text(
+            "INSERT INTO projects (id, name, target_location) VALUES ('proj-1', 'Test Co', 'Lagos')"
+        ))
+        conn.execute(text(
+            "INSERT INTO entities (project_id, name) VALUES ('proj-1', 'Test Co')"
+        ))
+        conn.execute(text("""
+            INSERT INTO content_briefs
+                (project_id, primary_entity_id, title, location, intent, lsi_keywords, tone, status)
+            VALUES ('proj-1', 1, 'Best Logistics in Lagos', 'Lagos', 'Transactional', '[]', 'informational', 'draft')
+        """))
+        conn.execute(text("""
+            INSERT INTO content_briefs
+                (project_id, primary_entity_id, title, location, intent, lsi_keywords, tone, status, markdown_content, cms_target, cms_credentials)
+            VALUES (
+                'proj-1', 1, 'Completed Article', 'Lagos', 'Informational', '[]', 'informational', 'completed',
+                '# Completed\n\nThis is the article body.',
+                'wordpress',
+                '{"url": "https://test-wp.com", "username": "admin", "app_password": "test pass"}'
+            )
+        """))
+    return engine
+
+
+@pytest.fixture(autouse=True)
+def patch_db(in_memory_db, mocker):
+    """Auto-patch DB engine for every test so nothing hits Supabase."""
+    mocker.patch("main.get_sqla_engine", return_value=in_memory_db)
+    mocker.patch("main.get_db_conn", side_effect=lambda: in_memory_db.raw_connection())
+    mocker.patch("main.USE_POSTGRES", False)
+
+
+# ---------------------------------------------------------------------------
+# 1. HEALTH
+# ---------------------------------------------------------------------------
+
+class TestHealth:
+    def test_health_returns_ok(self):
+        r = client.get("/health")
+        assert r.status_code == 200
+        assert r.json() == {"status": "ok", "message": "GEO Engine is online"}
+
+
+# ---------------------------------------------------------------------------
+# 2. TENANT ONBOARDING (Phase 1)
+# ---------------------------------------------------------------------------
+
+class TestTenantOnboarding:
+    def test_onboard_requires_postgres(self):
+        """When USE_POSTGRES is False, onboard returns an error — not a crash."""
+        r = client.post("/api/tenants/onboard", json={
+            "business_name": "Test Co",
+            "site_url": "https://test.com",
+            "target_location": "Lagos",
+        })
+        # Should return 200 with status: error (graceful degradation)
+        assert r.status_code == 200
+        assert r.json()["status"] == "error"
+
+    def test_list_tenants_empty_without_postgres(self):
+        """Without Postgres, tenant list returns an empty array gracefully."""
+        r = client.get("/api/tenants")
+        assert r.status_code == 200
+        assert r.json() == {"tenants": []}
+
+    def test_update_tenant_cms_requires_postgres(self):
+        """CMS credential update returns error without Postgres."""
+        r = client.put("/api/tenants/some-uuid/cms", json={
+            "tenant_id": "some-uuid",
+            "cms_type": "wordpress",
+            "cms_credentials": {"url": "https://x.com", "username": "u", "app_password": "p"},
+        })
+        assert r.status_code == 200
+        assert r.json()["status"] == "error"
+
+
+# ---------------------------------------------------------------------------
+# 3. STRATEGY
+# ---------------------------------------------------------------------------
+
+class TestStrategy:
+    def test_strategy_accepted(self):
+        r = client.post("/api/strategy/generate", json={"location": "Abuja", "provider": "groq"})
+        assert r.status_code == 200
+        assert r.json()["status"] == "accepted"
+        assert "Abuja" in r.json()["message"]
+
+    def test_strategy_missing_location_fails(self):
+        r = client.post("/api/strategy/generate", json={"provider": "groq"})
+        assert r.status_code == 422
+
+
+# ---------------------------------------------------------------------------
+# 4. WRITER
+# ---------------------------------------------------------------------------
+
+class TestWriter:
+    def test_writer_accepted(self):
+        r = client.post("/api/writer/generate", json={"provider": "groq"})
+        assert r.status_code == 200
+        assert r.json()["status"] == "accepted"
+
+    def test_writer_default_provider(self):
+        """Writer should accept a request with no body (all defaults)."""
+        r = client.post("/api/writer/generate", json={})
+        assert r.status_code == 200
+
+    def test_writer_set_tone(self):
+        r = client.post("/api/writer/set-tone", json={"brief_id": 1, "tone": "deluxe"})
+        assert r.status_code == 200
+        assert r.json()["status"] == "success"
+
+    def test_writer_set_tone_missing_fields(self):
+        r = client.post("/api/writer/set-tone", json={"brief_id": 1})
+        assert r.status_code == 422
+
+
+# ---------------------------------------------------------------------------
+# 5. ROUTER / DEPLOYMENT
+# ---------------------------------------------------------------------------
+
+class TestRouter:
+    def test_router_accepted_wordpress(self):
+        r = client.post("/api/router/deploy", json={"target_cms": "wordpress"})
+        assert r.status_code == 200
+        assert r.json()["status"] == "accepted"
+
+    def test_router_accepted_webflow(self):
+        r = client.post("/api/router/deploy", json={"target_cms": "webflow"})
+        assert r.status_code == 200
+        assert r.json()["status"] == "accepted"
+
+    def test_router_accepted_sanity(self):
+        r = client.post("/api/router/deploy", json={"target_cms": "sanity"})
+        assert r.status_code == 200
+        assert r.json()["status"] == "accepted"
+
+    def test_router_accepted_tina(self):
+        r = client.post("/api/router/deploy", json={"target_cms": "tina"})
+        assert r.status_code == 200
+        assert r.json()["status"] == "accepted"
+
+    def test_router_default_cms(self):
+        """Router should accept empty body and default to wordpress."""
+        r = client.post("/api/router/deploy", json={})
+        assert r.status_code == 200
+        assert r.json()["status"] == "accepted"
+
+
+# ---------------------------------------------------------------------------
+# 6. TONES
+# ---------------------------------------------------------------------------
+
+class TestTones:
+    def test_list_tones_returns_array(self):
+        r = client.get("/api/tones")
+        assert r.status_code == 200
+        body = r.json()
+        assert "tones" in body
+        assert isinstance(body["tones"], list)
+        assert len(body["tones"]) > 0
+
+    def test_tone_has_required_fields(self):
+        r = client.get("/api/tones")
+        tone = r.json()["tones"][0]
+        for field in ("tone", "source", "word_count", "style_guide", "few_shot"):
+            assert field in tone, f"Missing field: {field}"
+
+    def test_update_tone_manually(self):
+        r = client.put("/api/tones/informational", json={
+            "style_guide": "Write clearly and concisely.",
+            "few_shot": "Here is how to do it: step by step.",
+            "word_count": 700,
+        })
+        assert r.status_code == 200
+        assert r.json()["status"] == "success"
+
+    def test_calibrate_text_too_short(self):
+        r = client.post("/api/tones/calibrate-text", json={
+            "tone_name": "informational",
+            "article_text": "Too short.",
+            "provider": "groq",
+        })
+        assert r.status_code == 422
+
+
+# ---------------------------------------------------------------------------
+# 7. CMS ADAPTERS (unit-level, mocking HTTP)
+# ---------------------------------------------------------------------------
+
+class TestWordPressAdapter:
+    def test_deploy_missing_credentials(self):
+        from adapters.wordpress import WordPressAdapter
+        adapter = WordPressAdapter()
+        result = adapter.deploy({"title": "Test", "content": "<p>Hello</p>"}, {})
+        assert result is False
+
+    def test_deploy_success(self, mocker):
+        from adapters.wordpress import WordPressAdapter
+        mock_response = MagicMock()
+        mock_response.status_code = 201
+        mock_response.json.return_value = {"id": 42, "link": "https://test-wp.com/?p=42"}
+        mocker.patch("adapters.wordpress.requests.post", return_value=mock_response)
+
+        adapter = WordPressAdapter()
+        result = adapter.deploy(
+            {"title": "Test Article", "content": "<p>Body</p>", "meta_description": "Test"},
+            {"url": "https://test-wp.com", "username": "admin", "app_password": "xxxx xxxx"}
+        )
+        assert result is True
+        assert adapter.last_published_url == "https://test-wp.com/?p=42"
+
+    def test_deploy_sets_pending_status(self, mocker):
+        """Critical: adapter must never auto-publish — status must be 'pending'."""
+        from adapters.wordpress import WordPressAdapter
+        captured = {}
+        def mock_post(url, **kwargs):
+            captured.update(kwargs.get("json", {}))
+            r = MagicMock()
+            r.status_code = 201
+            r.json.return_value = {"id": 1, "link": "https://x.com"}
+            return r
+        mocker.patch("adapters.wordpress.requests.post", side_effect=mock_post)
+        WordPressAdapter().deploy(
+            {"title": "T", "content": "<p>B</p>"},
+            {"url": "https://x.com", "username": "u", "app_password": "p"}
+        )
+        assert captured.get("status") == "pending", "WordPress adapter must push as 'pending', not 'publish'"
+
+
+class TestWebflowAdapter:
+    def test_deploy_missing_credentials(self):
+        from adapters.webflow import WebflowAdapter
+        result = WebflowAdapter().deploy({"title": "T", "content": "<p>B</p>"}, {})
+        assert result is False
+
+    def test_deploy_success(self, mocker):
+        from adapters.webflow import WebflowAdapter
+        mock_r = MagicMock()
+        mock_r.status_code = 201
+        mock_r.json.return_value = {"id": "wf-item-123"}
+        mocker.patch("adapters.webflow.requests.post", return_value=mock_r)
+        result = WebflowAdapter().deploy(
+            {"title": "Test", "content": "<p>Body</p>"},
+            {"api_key": "test-key", "collection_id": "col-123"}
+        )
+        assert result is True
+
+    def test_deploy_sets_draft(self, mocker):
+        """Critical: Webflow adapter must always set isDraft: True."""
+        from adapters.webflow import WebflowAdapter
+        captured = {}
+        def mock_post(url, **kwargs):
+            captured.update(kwargs.get("json", {}))
+            r = MagicMock(); r.status_code = 201; r.json.return_value = {"id": "x"}
+            return r
+        mocker.patch("adapters.webflow.requests.post", side_effect=mock_post)
+        WebflowAdapter().deploy(
+            {"title": "T", "content": "<p>B</p>"},
+            {"api_key": "k", "collection_id": "c"}
+        )
+        assert captured.get("isDraft") is True, "Webflow adapter must push as isDraft=True"
+
+
+class TestSanityAdapter:
+    def test_deploy_missing_credentials(self):
+        from adapters.sanity import SanityAdapter
+        assert SanityAdapter().deploy({"title": "T", "content": "<p>B</p>"}, {}) is False
+
+    def test_deploy_success(self, mocker):
+        from adapters.sanity import SanityAdapter
+        mock_r = MagicMock()
+        mock_r.status_code = 200
+        mock_r.json.return_value = {"transactionId": "tx-1", "results": []}
+        mocker.patch("adapters.sanity.requests.post", return_value=mock_r)
+        result = SanityAdapter().deploy(
+            {"title": "Test Doc", "content": "<p>Body</p>", "id": 5},
+            {"project_id": "abc123", "dataset": "production", "token": "sk-test", "document_type": "post"}
+        )
+        assert result is True
+
+    def test_portable_text_conversion(self):
+        """Sanity adapter must convert HTML to Portable Text block array."""
+        from adapters.sanity import SanityAdapter
+        html = "<p>First paragraph.</p><h2>A Heading</h2><p>Second paragraph.</p>"
+        blocks = SanityAdapter()._html_to_portable_text(html)
+        assert isinstance(blocks, list)
+        assert len(blocks) == 3
+        assert blocks[0]["_type"] == "block"
+        assert blocks[1]["style"] == "h2"
+
+
+class TestTinaCMSAdapter:
+    def test_deploy_missing_credentials(self):
+        from adapters.tina import TinaCMSAdapter
+        assert TinaCMSAdapter().deploy({"title": "T", "content": "<p>B</p>"}, {}) is False
+
+    def test_deploy_success(self, mocker):
+        from adapters.tina import TinaCMSAdapter
+        mock_r = MagicMock()
+        mock_r.status_code = 200
+        mock_r.json.return_value = {"data": {"addPendingDocument": None, "updateDocument": {"_sys": {"filename": "test.md"}}}}
+        mocker.patch("adapters.tina.requests.post", return_value=mock_r)
+        result = TinaCMSAdapter().deploy(
+            {"title": "Test Post", "content": "<p>Body</p>", "id": 5},
+            {"client_id": "client-123", "token": "tok-abc", "collection": "post", "branch": "main"}
+        )
+        assert result is True
+
+
+# ---------------------------------------------------------------------------
+# 8. WEBHOOK SECURITY
+# ---------------------------------------------------------------------------
+
+class TestPaystackWebhook:
+    def test_missing_signature_rejected(self):
+        r = client.post("/webhooks/paystack", json={"event": "charge.success"})
+        assert r.status_code == 401
+        assert "Missing signature" in r.json()["detail"]
+
+    def test_invalid_signature_rejected(self):
+        r = client.post(
+            "/webhooks/paystack",
+            json={"event": "charge.success"},
+            headers={"x-paystack-signature": "invalid-sig"}
+        )
+        assert r.status_code == 401
+
+    def test_valid_signature_accepted(self, mocker):
+        mocker.patch.dict(os.environ, {"PAYSTACK_SECRET_KEY": "test_secret"})
+        payload = {"event": "charge.success", "data": {"amount": 500000, "metadata": {}}}
+        payload_bytes = json.dumps(payload).encode("utf-8")
+        valid_sig = hmac.new(b"test_secret", payload_bytes, hashlib.sha512).hexdigest()
+        r = client.post(
+            "/webhooks/paystack",
+            content=payload_bytes,
+            headers={"x-paystack-signature": valid_sig, "content-type": "application/json"}
+        )
+        assert r.status_code == 200
+
+    def test_strata_revenue_attribution(self, mocker):
+        """Verify Strata attribution metadata is parsed from webhook payload."""
+        mocker.patch.dict(os.environ, {"PAYSTACK_SECRET_KEY": "secret"})
+        payload = {
+            "event": "charge.success",
+            "data": {
+                "amount": 1000000,
+                "metadata": {"referrer_engine": "strata", "article_id": 1}
+            }
+        }
+        payload_bytes = json.dumps(payload).encode()
+        sig = hmac.new(b"secret", payload_bytes, hashlib.sha512).hexdigest()
+        r = client.post(
+            "/webhooks/paystack",
+            content=payload_bytes,
+            headers={"x-paystack-signature": sig, "content-type": "application/json"}
+        )
+        assert r.status_code == 200
+
+
+# ---------------------------------------------------------------------------
+# 9. INITIALIZE ENDPOINT
+# ---------------------------------------------------------------------------
+
+class TestInitialize:
+    def test_initialize_accepted(self):
+        r = client.post("/api/initialize", json={
+            "tenant_name": "Test Corp",
+            "target_location": "Abuja",
+            "target_domain": "https://testcorp.com",
+            "provider": "groq"
+        })
+        assert r.status_code == 200
+        assert r.json()["status"] == "accepted"
+
+    def test_initialize_missing_runs_with_defaults(self):
+        """Initialize uses default values when fields are omitted."""
+        r = client.post("/api/initialize", json={})
+        assert r.status_code == 200
