@@ -132,6 +132,30 @@ export default function ConnectPage() {
     if ((await res.json()).status === 'success') { setUpdatingTenant(null); fetchTenants() }
   }
 
+  async function handleConnectGSC(tenantId: string) {
+    try {
+      const res = await fetch(`${ENGINE_URL}/api/tenants/${tenantId}/gsc/auth`)
+      const data = await res.json()
+      if (data.auth_url) window.location.href = data.auth_url
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
+  async function handleTriggerHeal(tenantId: string) {
+    setSubmitting(true)
+    try {
+      const res = await fetch(`${ENGINE_URL}/api/tenants/${tenantId}/heal`, { method: 'POST' })
+      const data = await res.json()
+      alert(data.message || 'Self-healing triggered.')
+    } catch (err) {
+      console.error(err)
+      alert('Failed to trigger healing loop.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
   const cmsColor: Record<CMSType, string> = { wordpress: '#0073aa', webflow: '#4353ff', sanity: '#f03e2f', tina: '#ec4815' }
 
   return (
@@ -196,6 +220,16 @@ export default function ConnectPage() {
                       <button className="btn btn-ghost btn-sm" onClick={() => { setUpdatingTenant(updatingTenant === t.id ? null : t.id); setUpdateCMS(t.cms_type as CMSType); setUpdateFields({}) }}>
                         <Lock size={14} /> {updatingTenant === t.id ? 'Cancel' : 'Update CMS Credentials'}
                       </button>
+                      
+                      {!t.gsc_connected ? (
+                        <button className="btn btn-outline btn-sm" style={{borderColor: 'var(--green)', color: 'var(--green)'}} onClick={() => handleConnectGSC(t.id)}>
+                           Connect Search Console
+                        </button>
+                      ) : (
+                        <button className="btn btn-primary btn-sm" onClick={() => handleTriggerHeal(t.id)} disabled={submitting}>
+                           Trigger Self-Healing Loop
+                        </button>
+                      )}
                     </div>
                     {updatingTenant === t.id && (
                       <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className={styles.updatePanel}>

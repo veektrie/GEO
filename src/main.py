@@ -303,6 +303,60 @@ def update_tenant_cms(tenant_id: str, req: TenantCMSUpdateRequest):
         logging.error(f"[TENANTS] CMS update failed: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+# ─── PHASE 3: SEARCH CONSOLE OAUTH & SELF-HEALING ──────────────────────────
+
+from fastapi.responses import RedirectResponse
+from gsc import generate_auth_url, exchange_code
+
+@app.get("/api/tenants/{tenant_id}/gsc/auth")
+def gsc_auth(tenant_id: str):
+    """Generates the OAuth2 consent URL for the tenant."""
+    try:
+        url = generate_auth_url(tenant_id)
+        return {"auth_url": url}
+    except Exception as e:
+        logging.error(f"[GSC] Auth generation failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/tenants/gsc/callback")
+def gsc_callback(state: str, code: str, background_tasks: BackgroundTasks):
+    """
+    Receives the OAuth callback.
+    'state' contains the tenant_id.
+    """
+    if not USE_POSTGRES:
+        return {"status": "error", "message": "Supabase required."}
+    try:
+        tenant_id = state
+        credentials_dict = exchange_code(code)
+        
+        import json as _json
+        engine = get_sqla_engine()
+        with engine.begin() as conn:
+            conn.execute(text(
+                """UPDATE public.tenants
+                   SET gsc_connected=TRUE, gsc_credentials=:creds::jsonb, updated_at=NOW()
+                   WHERE id=:tid"""
+            ), {"creds": _json.dumps(credentials_dict), "tid": tenant_id})
+            
+        return RedirectResponse(url=f"http://localhost:3000/dashboard/connect?gsc_success=true")
+    except Exception as e:
+        logging.error(f"[GSC] Callback failed: {e}")
+        return RedirectResponse(url=f"http://localhost:3000/dashboard/connect?gsc_error=true")
+
+@app.post("/api/tenants/{tenant_id}/heal")
+def trigger_self_healing(tenant_id: str, background_tasks: BackgroundTasks):
+    """
+    Manually triggers the Self-Healing Loop for a tenant.
+    This fetches GSC data, finds low-CTR articles, rewrites meta descriptions, and updates them to draft status.
+    """
+    from tasks import self_healing_gsc
+    background_tasks.add_task(self_healing_gsc, tenant_id)
+    return {
+        "status": "accepted",
+        "message": f"Self-Healing Loop triggered in the background for tenant {tenant_id}."
+    }
+
 @app.on_event("startup")
 def restore_tone_configs_from_db():
     """

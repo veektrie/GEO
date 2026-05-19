@@ -247,3 +247,98 @@ def heal_link_graph(project_id=None):
         )
     finally:
         conn.close()
+
+@app.task
+def self_healing_gsc(tenant_id: str):
+    """
+    Search Console Self-Healing Loop:
+    1. Fetches underperforming articles (Rank <= 10, CTR < 2%)
+    2. Rewrites the meta description using LLM
+    3. Triggers redeployment to CMS
+    """
+    logging.info(f"Initiating Self-Healing Loop for tenant {tenant_id}...")
+    if not USE_POSTGRES:
+        logging.warning("GSC Self-Healing requires Supabase PostgreSQL.")
+        return
+
+    conn = get_db_conn()
+    try:
+        cur = conn.cursor()
+        # Get tenant credentials
+        cur.execute(
+            "SELECT site_url, gsc_credentials FROM public.tenants WHERE id = %s",
+            (tenant_id,)
+        )
+        row = cur.fetchone()
+        if not row or not row[1]:
+            logging.error(f"Tenant {tenant_id} has no GSC credentials.")
+            return
+
+        site_url, creds_dict = row[0], row[1]
+        
+        from gsc import fetch_underperforming_articles
+        underperforming = fetch_underperforming_articles(creds_dict, site_url)
+        
+        if not underperforming:
+            logging.info(f"No underperforming articles found for {site_url}.")
+            return
+
+        llm = get_llm(provider="groq")
+        
+        for item in underperforming:
+            url = item['url']
+            logging.info(f"Healing underperforming URL: {url} (CTR: {item['ctr']})")
+            
+            # Find the brief associated with this URL
+            cur.execute(
+                "SELECT brief_id FROM published_articles WHERE url = %s", (url,)
+            )
+            b_row = cur.fetchone()
+            if not b_row:
+                continue
+                
+            brief_id = b_row[0]
+            
+            # Get the brief content
+            cur.execute(
+                "SELECT title, meta_description, markdown_content FROM content_briefs WHERE id = %s",
+                (brief_id,)
+            )
+            brief_data = cur.fetchone()
+            if not brief_data:
+                continue
+                
+            title, old_meta, content = brief_data
+            
+            # Use LLM to rewrite the meta description
+            prompt = f"The following article (Title: {title}) ranks well but has a low click-through rate. Write a much more compelling, click-driving meta description (max 155 characters) to replace the old one: '{old_meta}'. Return ONLY the new meta description, no quotes or prefix."
+            
+            new_meta = llm.generate("You are an expert SEO copywriter. Return only the requested text.", prompt, task_type="rewrite", project_id=tenant_id).strip().strip('"').strip("'")
+            
+            logging.info(f"New meta description for {url}: {new_meta}")
+            
+            # Update the brief
+            cur.execute(
+                "UPDATE content_briefs SET meta_description = %s, status = 'draft' WHERE id = %s",
+                (new_meta, brief_id)
+            )
+            
+            log_activity(
+                "HEAL",
+                f"Autonomous Rewrite: Updated meta for {url} (Old CTR: {item['ctr']:.2f})",
+                project_id=tenant_id,
+                payload={"url": url, "old_meta": old_meta, "new_meta": new_meta}
+            )
+            
+        conn.commit()
+        logging.info(f"Self-Healing Loop complete for tenant {tenant_id}.")
+        
+    except Exception as e:
+        logging.error(f"Self-Healing Loop failed for tenant {tenant_id}: {e}")
+        log_activity(
+            "ERROR",
+            f"Self-Healing failed for {tenant_id}: {e}",
+            severity="error", project_id=tenant_id
+        )
+    finally:
+        conn.close()
