@@ -27,10 +27,25 @@ export function mkLog(message: string, level: LogLevel = 'info'): LogEntry {
 const MOCK_ARTICLES: Article[] = []
 export type MetricsData = {
   coverage: string
+  coverageDelta: string
+  coveragePositive: boolean
   depth: string
+  depthDelta: string
+  depthPositive: boolean
   links: string
+  linksDelta: string
+  linksPositive: boolean
   conversions: number
+  conversionsDelta: string
   revenue: number
+  revenueDelta: string
+}
+
+export type GraphStats = {
+  entities: number
+  relationships: number
+  tenantStatus: 'extracting' | 'ready' | 'failed' | 'none'
+  topEntities: string[]
 }
 
 type DashboardContextType = {
@@ -42,6 +57,7 @@ type DashboardContextType = {
   articles: Article[]
   setArticles: React.Dispatch<React.SetStateAction<Article[]>>
   realMetrics: MetricsData | null
+  graphStats: GraphStats | null
 }
 
 const DashboardContext = createContext<DashboardContextType | undefined>(undefined)
@@ -56,6 +72,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   ])
   const [articles, setArticles] = useState<Article[]>(MOCK_ARTICLES)
   const [realMetrics, setRealMetrics] = useState<MetricsData | null>(null)
+  const [graphStats, setGraphStats] = useState<GraphStats | null>(null)
 
   const addLog = useCallback((message: string, level: LogLevel = 'info') => {
     setLogs(prev => [mkLog(message, level), ...prev].slice(0, 50))
@@ -67,18 +84,25 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       .catch(() => { setEngineOnline(false); addLog('Engine offline — execute uvicorn src.main:app.', 'error') })
 
     async function fetchSupabase() {
-      // 1. Fetch Revenue
-      const { data: pubs } = await supabase.from('published_articles').select('total_revenue')
-      if (pubs) {
-        const rev = pubs.reduce((sum, a) => sum + (Number(a.total_revenue) || 0), 0)
-        const conv = pubs.filter(a => Number(a.total_revenue) > 0).length
-        setRealMetrics({ coverage: '68%', depth: '14', links: '82', conversions: conv, revenue: rev })
-      }
+      const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
 
-      // 2. Fetch Briefs
-      const { data: briefs } = await supabase.from('content_briefs').select('*').order('id', { ascending: false }).limit(20)
-      if (briefs && briefs.length > 0) {
-        const mapped: Article[] = briefs.map((b: any) => ({
+      // ── 1. Revenue & Conversions ────────────────────────────────────────────
+      const { data: pubs } = await supabase.from('published_articles').select('total_revenue, published_at')
+      const rev = (pubs || []).reduce((sum, a) => sum + (Number(a.total_revenue) || 0), 0)
+      const conv = (pubs || []).filter(a => Number(a.total_revenue) > 0).length
+      const recentConv = (pubs || []).filter(a => Number(a.total_revenue) > 0 && a.published_at > weekAgo).length
+      const convDelta = recentConv > 0 ? `+${recentConv} this week` : 'No new conversions'
+      const recentRev = (pubs || []).filter(a => a.published_at > weekAgo).reduce((s, a) => s + (Number(a.total_revenue) || 0), 0)
+      const revDelta = recentRev > 0 ? `+₦${(recentRev / 1000).toFixed(1)}K this week` : 'No new revenue'
+
+      // ── 2. Content Briefs (all + last week for delta) ───────────────────────
+      const { data: allBriefs } = await supabase.from('content_briefs').select('id, created_at, status, markdown_content, title, location, intent, tone')
+      const briefCount = (allBriefs || []).length
+      const lastWeekBriefs = (allBriefs || []).filter(b => b.created_at > weekAgo).length
+      const briefDelta = lastWeekBriefs > 0 ? `+${lastWeekBriefs} this week` : 'No new briefs'
+
+      if (allBriefs && allBriefs.length > 0) {
+        const mapped: Article[] = allBriefs.slice(0, 20).map((b: any) => ({
           id: b.id,
           title: b.title,
           status: b.status === 'published' ? 'deployed' : (b.status === 'completed' ? 'approved' : 'pending'),
@@ -88,11 +112,76 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
           infoGain: b.status === 'completed' ? 24 : 12,
           models: 3,
           sources: 42,
-          markdownContent: b.markdown_content
+          markdownContent: b.markdown_content,
+          tone: b.tone
         }))
         setArticles(mapped)
       }
-    }
+
+      // ── 3. Entities (for Coverage %) ────────────────────────────────────────
+      const { count: entityCount } = await supabase.from('entities').select('id', { count: 'exact', head: true })
+      const coveragePct = entityCount && entityCount > 0
+        ? Math.min(100, Math.round((briefCount / entityCount) * 100))
+        : 0
+      const coverageDelta = coveragePct > 0 ? `${briefCount} briefs / ${entityCount} entities` : 'No entities yet'
+
+      // ── 4. Relationships (Internal Links graph edges) ────────────────────────
+      const { count: relCountNow } = await supabase.from('relationships').select('id', { count: 'exact', head: true })
+      const { count: relCountOld } = await supabase.from('relationships').select('id', { count: 'exact', head: true }).lt('created_at', weekAgo).throwOnError()
+      const relNow = relCountNow || 0
+      const relOld = relCountOld || 0
+      const relDiff = relNow - relOld
+      const linksDelta = relDiff > 0 ? `+${relDiff} this week` : relNow > 0 ? 'Graph stable' : 'No graph data yet'
+
+      // ── 5. Topic Depth (avg H2 count across completed articles) ─────────────
+      const completedArticles = (allBriefs || []).filter(b => b.status === 'completed' && b.markdown_content)
+      let avgDepth = 0
+      if (completedArticles.length > 0) {
+        const h2counts = completedArticles.map(b =>
+          (b.markdown_content.match(/^## /gm) || []).length
+        )
+        avgDepth = Math.round(h2counts.reduce((s, n) => s + n, 0) / h2counts.length)
+      }
+      const lastWeekCompleted = completedArticles.filter(b => b.created_at > weekAgo).length
+      const depthDelta = lastWeekCompleted > 0 ? `+${lastWeekCompleted} completed this week` : 'No new completions'
+
+      // ── 6. Set all metrics ──────────────────────────────────────────────────
+      setRealMetrics({
+        coverage: `${coveragePct}%`,
+        coverageDelta,
+        coveragePositive: coveragePct > 0,
+        depth: avgDepth > 0 ? avgDepth.toString() : '—',
+        depthDelta,
+        depthPositive: lastWeekCompleted > 0,
+        links: relNow.toString(),
+        linksDelta,
+        linksPositive: relDiff > 0,
+        conversions: conv,
+        conversionsDelta: convDelta,
+        revenue: rev,
+        revenueDelta: revDelta,
+      })
+
+      // ── 7. Graph Stats (for Link Map panel) ────────────────────────────────
+      const { data: tenantRow } = await supabase
+        .from('tenants')
+        .select('status')
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .single()
+
+      const { data: topEntitiesData } = await supabase
+        .from('entities')
+        .select('name')
+        .limit(5)
+
+      const tenantStatus = (tenantRow?.status as GraphStats['tenantStatus']) || 'none'
+      setGraphStats({
+        entities: entityCount || 0,
+        relationships: relNow,
+        tenantStatus,
+        topEntities: (topEntitiesData || []).map((e: any) => e.name)
+      })
     
     fetchSupabase()
 
@@ -117,7 +206,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   }, [addLog])
 
   return (
-    <DashboardContext.Provider value={{ engineOnline, credits, setCredits, logs, addLog, articles, setArticles, realMetrics }}>
+    <DashboardContext.Provider value={{ engineOnline, credits, setCredits, logs, addLog, articles, setArticles, realMetrics, graphStats }}>
       {children}
     </DashboardContext.Provider>
   )

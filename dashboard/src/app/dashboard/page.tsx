@@ -1,26 +1,43 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useDashboard } from './DashboardContext'
 import { runVampire, initializeProject } from '@/lib/api'
+import { supabase } from '@/lib/supabaseClient'
 import styles from './dashboard.module.css'
 
 const DEFAULT_METRICS = [
-  { label: 'CONTENT COVERAGE', value: '68%', delta: '+12.4%', positive: true, subLabel: 'Mapped entity clusters' },
-  { label: 'TOPIC DEPTH', value: '14', delta: '+3.0', positive: true, subLabel: 'Avg. H2s per asset' },
-  { label: 'INTERNAL LINKS', value: '82', delta: '+9.1%', positive: true, subLabel: 'Graph connectivity' },
-  { label: 'INTENT CONVERSIONS', value: '12', delta: '+2', positive: true, subLabel: 'Consultation bookings attributed to AEO assets' },
-  { label: 'REVENUE ATTRIBUTED', value: '₦480K', delta: '+₦120K', positive: true, subLabel: 'Verified via Paystack webhook' },
+  { label: 'CONTENT COVERAGE', value: '—', delta: 'Loading...', positive: false, subLabel: 'Mapped entity clusters' },
+  { label: 'TOPIC DEPTH', value: '—', delta: 'Loading...', positive: false, subLabel: 'Avg. H2s per asset' },
+  { label: 'INTERNAL LINKS', value: '—', delta: 'Loading...', positive: false, subLabel: 'Graph connectivity' },
+  { label: 'INTENT CONVERSIONS', value: '—', delta: 'Loading...', positive: false, subLabel: 'Consultation bookings attributed to AEO assets' },
+  { label: 'REVENUE ATTRIBUTED', value: '—', delta: 'Loading...', positive: false, subLabel: 'Verified via Paystack webhook' },
 ]
 
 type GapFinding = { id: number; entity: string; description: string }
 
 export default function OverviewPage() {
-  const { logs, addLog, realMetrics, articles } = useDashboard()
+  const { logs, addLog, realMetrics, articles, graphStats } = useDashboard()
   const [vampireUrl, setVampireUrl] = useState('')
-  const [location, setLocation] = useState('Lagos')
+  const [location, setLocation] = useState('')
   const [vampireLoading, setVampireLoading] = useState(false)
   const [gapFindings, setGapFindings] = useState<GapFinding[]>([])
+  const [vampireError, setVampireError] = useState('')
+
+  // Autofill location from the user's active project
+  useEffect(() => {
+    supabase
+      .from('projects')
+      .select('target_location')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single()
+      .then(({ data }) => {
+        if (data?.target_location && data.target_location !== 'Global') {
+          setLocation(data.target_location)
+        }
+      })
+  }, [])
 
   // Initialize Project modal
   const [showInitModal, setShowInitModal] = useState(false)
@@ -46,18 +63,28 @@ export default function OverviewPage() {
     if (!vampireUrl) return
     setVampireLoading(true)
     setGapFindings([])
+    setVampireError('')
     addLog(`Scanning ${vampireUrl}...`, 'vampire')
     try {
-      await runVampire(vampireUrl, location)
-      addLog('Scan complete. Entity gaps identified.', 'success')
-      setGapFindings([
-        { id: 1, entity: 'Sustainable Silk Sourcing', description: 'Competitor dominates. 4 briefs queued.' },
-        { id: 2, entity: 'Abuja Wedding Agbada', description: '0 indexed pages. Zero-click opportunity.' },
-        { id: 3, entity: 'Corporate Ankara Lagos', description: 'Competitor schema richer by 12 triplets.' }
-      ])
-      setVampireUrl('')
-    } catch { 
-      addLog('Scan failed. Running demo mode.', 'warning')
+      const res = await runVampire(vampireUrl, location)
+      if (res.status === 'success' && res.gaps?.length > 0) {
+        addLog(res.message || 'Scan complete. Entity gaps identified.', 'success')
+        setGapFindings(res.gaps)
+        setVampireUrl('')
+      } else if (res.status === 'error') {
+        setVampireError(res.message || 'Scan failed. Check that the target URL is reachable.')
+        addLog(res.message || 'Vampire scan failed.', 'error')
+      } else {
+        // Accepted/async — show placeholder while briefs generate in background
+        addLog('Analysis queued. Entity gaps will populate shortly.', 'info')
+        setGapFindings([
+          { id: 1, entity: 'Analysis Running...', description: 'The engine is processing. Check the Activity Log for live updates.' }
+        ])
+        setVampireUrl('')
+      }
+    } catch {
+      addLog('Engine offline. Running demo mode.', 'warning')
+      setVampireError('')
       setGapFindings([
         { id: 1, entity: 'Sustainable Silk Sourcing', description: 'Competitor dominates. 4 briefs queued.' },
         { id: 2, entity: 'Abuja Wedding Agbada', description: '0 indexed pages. Zero-click opportunity.' }
@@ -67,11 +94,11 @@ export default function OverviewPage() {
   }
 
   const displayMetrics = realMetrics ? [
-    { label: 'CONTENT COVERAGE', value: realMetrics.coverage, delta: '+12.4%', positive: true, subLabel: 'Mapped entity clusters' },
-    { label: 'TOPIC DEPTH', value: realMetrics.depth, delta: '+3.0', positive: true, subLabel: 'Avg. H2s per asset' },
-    { label: 'INTERNAL LINKS', value: realMetrics.links, delta: '+9.1%', positive: true, subLabel: 'Graph connectivity' },
-    { label: 'INTENT CONVERSIONS', value: realMetrics.conversions.toString(), delta: '+2', positive: true, subLabel: 'Consultation bookings attributed to AEO assets' },
-    { label: 'REVENUE ATTRIBUTED', value: `₦${(realMetrics.revenue / 1000).toFixed(1)}K`, delta: '+₦120K', positive: true, subLabel: 'Verified via Paystack webhook' },
+    { label: 'CONTENT COVERAGE', value: realMetrics.coverage, delta: realMetrics.coverageDelta, positive: realMetrics.coveragePositive, subLabel: 'Mapped entity clusters' },
+    { label: 'TOPIC DEPTH', value: realMetrics.depth, delta: realMetrics.depthDelta, positive: realMetrics.depthPositive, subLabel: 'Avg. H2s per asset' },
+    { label: 'INTERNAL LINKS', value: realMetrics.links, delta: realMetrics.linksDelta, positive: realMetrics.linksPositive, subLabel: 'Graph connectivity' },
+    { label: 'INTENT CONVERSIONS', value: realMetrics.conversions.toString(), delta: realMetrics.conversionsDelta, positive: realMetrics.conversions > 0, subLabel: 'Consultation bookings attributed to AEO assets' },
+    { label: 'REVENUE ATTRIBUTED', value: realMetrics.revenue > 0 ? `₦${(realMetrics.revenue / 1000).toFixed(1)}K` : '₦0', delta: realMetrics.revenueDelta, positive: realMetrics.revenue > 0, subLabel: 'Verified via Paystack webhook' },
   ] : DEFAULT_METRICS
 
   return (
@@ -155,15 +182,80 @@ export default function OverviewPage() {
           <div className={styles.panel}>
             <div className={styles.panelHeader}>
               <div className={styles.panelTitle}>[ LINK MAP ]</div>
+              {graphStats?.tenantStatus === 'ready' && (
+                <div style={{ fontSize: 10, color: 'var(--accent)', fontFamily: 'var(--font-mono)', letterSpacing: '0.1em' }}>ARMED</div>
+              )}
             </div>
             <div className={styles.panelBody}>
-              <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 16 }}>
-                The internal semantic graph is currently mapping your domain structure. 
-                Once completed, the graph visualizer will appear here to show the shortest path relationships between your cornerstone assets and cluster topics.
-              </p>
-              <div style={{ width: '100%', height: 300, background: 'rgba(212,255,0,0.02)', border: '1px dashed rgba(212,255,0,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontSize: 12 }}>
-                <span className="spinner dark" style={{ marginRight: 12 }} /> COMPUTING GRAPH TOPOLOGY
-              </div>
+
+              {/* STATE 1: No tenant yet — fresh account */}
+              {(!graphStats || graphStats.tenantStatus === 'none') && (
+                <>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 16 }}>
+                    Connect your first site to begin building your semantic authority graph.
+                  </p>
+                  <div style={{ width: '100%', height: 260, background: 'rgba(212,255,0,0.02)', border: '1px dashed rgba(212,255,0,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.2)', fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+                    AWAITING FIRST EXTRACTION
+                  </div>
+                </>
+              )}
+
+              {/* STATE 2: Extracting — show pulsing progress indicator */}
+              {graphStats?.tenantStatus === 'extracting' && (
+                <>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 16 }}>
+                    The Extraction Agent is mapping your domain structure. This takes approximately 60 seconds.
+                  </p>
+                  <div style={{ width: '100%', height: 260, background: 'rgba(212,255,0,0.02)', border: '1px dashed rgba(212,255,0,0.1)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+                    <span className="spinner dark" style={{ width: 24, height: 24 }} />
+                    COMPUTING GRAPH TOPOLOGY
+                    <span style={{ fontSize: 10, color: 'rgba(212,255,0,0.4)' }}>WATCH ACTIVITY LOG FOR LIVE UPDATES</span>
+                  </div>
+                </>
+              )}
+
+              {/* STATE 3: Ready — show live graph stats */}
+              {graphStats?.tenantStatus === 'ready' && (
+                <>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 20 }}>
+                    <div style={{ background: 'rgba(212,255,0,0.04)', border: '1px solid rgba(212,255,0,0.12)', borderRadius: 8, padding: '16px 20px' }}>
+                      <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', marginBottom: 6 }}>ENTITY NODES</div>
+                      <div style={{ fontSize: 32, fontWeight: 700, color: 'var(--accent)', letterSpacing: '-0.02em' }}>{graphStats.entities}</div>
+                    </div>
+                    <div style={{ background: 'rgba(212,255,0,0.04)', border: '1px solid rgba(212,255,0,0.12)', borderRadius: 8, padding: '16px 20px' }}>
+                      <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', marginBottom: 6 }}>GRAPH EDGES</div>
+                      <div style={{ fontSize: 32, fontWeight: 700, color: 'var(--accent)', letterSpacing: '-0.02em' }}>{graphStats.relationships}</div>
+                    </div>
+                  </div>
+                  {graphStats.topEntities.length > 0 && (
+                    <>
+                      <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', marginBottom: 10, letterSpacing: '0.08em' }}>TOP ENTITY CLUSTERS</div>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                        {graphStats.topEntities.map((e, i) => (
+                          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                            <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--accent)', flexShrink: 0 }} />
+                            <span style={{ fontSize: 13, color: 'var(--text-primary)' }}>{e}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </>
+              )}
+
+              {/* STATE 4: Failed — show recovery CTA */}
+              {graphStats?.tenantStatus === 'failed' && (
+                <>
+                  <p style={{ color: '#ff6b6b', fontSize: 13, marginBottom: 16 }}>
+                    ❌ Knowledge Graph extraction failed. Your graph is empty.
+                  </p>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: 12, marginBottom: 20 }}>
+                    This is usually caused by a site crawl timeout or an invalid URL. Re-run the extraction from the Connect page.
+                  </p>
+                  <a href="/dashboard/connect" className="btn btn-ghost" style={{ display: 'inline-flex' }}>Go to Connect →</a>
+                </>
+              )}
+
             </div>
           </div>
         </div>
@@ -181,9 +273,15 @@ export default function OverviewPage() {
                 <input className="input" style={{ flex: 1 }} placeholder="Target region (e.g., Lagos)" value={location} onChange={e => setLocation(e.target.value)} />
                 <input className="input" style={{ flex: 2 }} placeholder="https://competitor.com" value={vampireUrl} onChange={e => setVampireUrl(e.target.value)} />
               </div>
-              <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} onClick={handleVampire} disabled={vampireLoading}>
-                {vampireLoading ? <span className="spinner dark" /> : 'Scan Competitor'}
+              <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} onClick={handleVampire} disabled={vampireLoading || !vampireUrl}>
+                {vampireLoading ? <><span className="spinner dark" style={{ marginRight: 8 }} /> Extracting Gaps...</> : 'Scan Competitor'}
               </button>
+
+              {vampireError && (
+                <p style={{ marginTop: 10, fontSize: 12, color: '#ff6b6b', fontFamily: 'var(--font-mono)' }}>
+                  ✕ {vampireError}
+                </p>
+              )}
 
               <AnimatePresence>
                 {gapFindings.length > 0 && (
