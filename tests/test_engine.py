@@ -114,10 +114,26 @@ def in_memory_db():
 
 @pytest.fixture(autouse=True)
 def patch_db(in_memory_db, mocker):
-    """Auto-patch DB engine for every test so nothing hits Supabase."""
+    """Auto-patch DB engine and external APIs for every test so nothing hits network/Supabase."""
     mocker.patch("main.get_sqla_engine", return_value=in_memory_db)
     mocker.patch("main.get_db_conn", side_effect=lambda: in_memory_db.raw_connection())
     mocker.patch("main.USE_POSTGRES", False)
+    
+    # Mock requests.get globally to avoid hanging on internet requests
+    mock_get = mocker.patch("requests.get")
+    mock_get.return_value.text = "Mocked web content"
+    mock_get.return_value.status_code = 200
+
+    # Mock LLMProvider.generate to avoid making real LLM calls
+    def mocked_generate(self, system_instruction, user_input, task_type="unknown", project_id=None):
+        if task_type == "extract":
+            return '[{"subject": "Mock Subject", "predicate": "Mock Predicate", "object": "Mock Object", "weight": 1.0}]'
+        elif task_type == "strategize":
+            return '[{"title": "Mock Title", "primary_entity": "Mock Subject", "location": "Lagos", "intent": "Transactional", "lsi_keywords": []}]'
+        return "# Mocked Article Content\n\nThis is a mocked article."
+
+    mocker.patch("llm_provider.LLMProvider.generate", mocked_generate)
+
 
 
 # ---------------------------------------------------------------------------
