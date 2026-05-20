@@ -27,7 +27,13 @@ USE_POSTGRES = bool(DB_URL)
 def get_db_conn():
     if USE_POSTGRES:
         return psycopg2.connect(DB_URL)
-    return sqlite3.connect(os.path.join(os.path.dirname(__file__), "..", "graph.db"))
+    import sqlite3 as _sqlite3
+    conn = _sqlite3.connect(os.path.join(os.path.dirname(__file__), "..", "graph.db"))
+    try:
+        conn.execute("PRAGMA journal_mode=WAL;")
+    except Exception:
+        pass
+    return conn
 
 @app.task
 def vampire_pipeline(target_url, location, project_id=None):

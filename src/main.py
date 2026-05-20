@@ -47,18 +47,43 @@ def get_db_conn():
         return psycopg2.connect(host=DB_HOST, port=DB_PORT, dbname=DB_NAME, user=DB_USER, password=DB_PASSWORD, sslmode="require")
     if DB_URL:
         return psycopg2.connect(DB_URL)
-    return sqlite3.connect(os.path.join(os.path.dirname(__file__), "..", "graph.db"))
+    conn = sqlite3.connect(os.path.join(os.path.dirname(__file__), "..", "graph.db"))
+    try:
+        conn.execute("PRAGMA journal_mode=WAL;")
+    except Exception:
+        pass
+    return conn
 
 def get_sqla_engine():
-    from sqlalchemy.pool import NullPool
     if DB_HOST and DB_USER and DB_PASSWORD:
         def creator():
             return psycopg2.connect(host=DB_HOST, port=DB_PORT, dbname=DB_NAME, user=DB_USER, password=DB_PASSWORD, sslmode="require")
-        return create_engine("postgresql+psycopg2://", creator=creator, poolclass=NullPool)
+        return create_engine(
+            "postgresql+psycopg2://",
+            creator=creator,
+            pool_size=20,
+            max_overflow=10,
+            pool_recycle=1800
+        )
     if DB_URL:
-        return create_engine(DB_URL)
+        return create_engine(
+            DB_URL,
+            pool_size=20,
+            max_overflow=10,
+            pool_recycle=1800
+        )
     db_path = os.path.join(os.path.dirname(__file__), "..", "graph.db")
-    return create_engine(f"sqlite:///{db_path}")
+    engine = create_engine(f"sqlite:///{db_path}")
+    from sqlalchemy import event
+    @event.listens_for(engine, "connect")
+    def set_sqlite_pragma(dbapi_connection, connection_record):
+        cursor = dbapi_connection.cursor()
+        try:
+            cursor.execute("PRAGMA journal_mode=WAL;")
+        except Exception:
+            pass
+        cursor.close()
+    return engine
 
 def ensure_project_settings_table():
     engine = get_sqla_engine()

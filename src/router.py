@@ -114,6 +114,15 @@ def main():
         return
         
     engine = create_engine(f"sqlite:///{args.db_path}")
+    from sqlalchemy import event
+    @event.listens_for(engine, "connect")
+    def set_sqlite_pragma(dbapi_connection, connection_record):
+        cursor = dbapi_connection.cursor()
+        try:
+            cursor.execute("PRAGMA journal_mode=WAL;")
+        except Exception:
+            pass
+        cursor.close()
     ensure_cms_columns(engine)
     
     # ---------------------------------------------------------

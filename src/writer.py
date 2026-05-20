@@ -93,6 +93,10 @@ def main():
         return
         
     conn = sqlite3.connect(args.db_path)
+    try:
+        conn.execute("PRAGMA journal_mode=WAL;")
+    except Exception:
+        pass
     ensure_content_column(conn)
     brief = get_next_brief(conn)
     if not brief:
