@@ -107,24 +107,43 @@ def get_power_nodes(engine, limit=3, project_id=None):
     with engine.begin() as conn:
         if project_id:
             result = conn.execute(text("""
-                SELECT e.id, e.name, COUNT(r.id) as degree, e.proprietary_facts
+                SELECT e.id, e.name, (COALESCE(sub_deg.cnt, 0) + COALESCE(obj_deg.cnt, 0)) AS degree, e.proprietary_facts
                 FROM entities e
-                LEFT JOIN relationships r ON e.id = r.subject_id OR e.id = r.object_id
+                LEFT JOIN (
+                    SELECT subject_id, COUNT(*) AS cnt 
+                    FROM relationships 
+                    WHERE project_id = :p
+                    GROUP BY subject_id
+                ) sub_deg ON e.id = sub_deg.subject_id
+                LEFT JOIN (
+                    SELECT object_id, COUNT(*) AS cnt 
+                    FROM relationships 
+                    WHERE project_id = :p
+                    GROUP BY object_id
+                ) obj_deg ON e.id = obj_deg.object_id
                 WHERE e.project_id = :p
-                GROUP BY e.id, e.name
                 ORDER BY degree DESC
                 LIMIT :limit
             """), {"limit": limit, "p": project_id})
         else:
             result = conn.execute(text("""
-                SELECT e.id, e.name, COUNT(r.id) as degree, e.proprietary_facts
+                SELECT e.id, e.name, (COALESCE(sub_deg.cnt, 0) + COALESCE(obj_deg.cnt, 0)) AS degree, e.proprietary_facts
                 FROM entities e
-                LEFT JOIN relationships r ON e.id = r.subject_id OR e.id = r.object_id
-                GROUP BY e.id, e.name
+                LEFT JOIN (
+                    SELECT subject_id, COUNT(*) AS cnt 
+                    FROM relationships 
+                    GROUP BY subject_id
+                ) sub_deg ON e.id = sub_deg.subject_id
+                LEFT JOIN (
+                    SELECT object_id, COUNT(*) AS cnt 
+                    FROM relationships 
+                    GROUP BY object_id
+                ) obj_deg ON e.id = obj_deg.object_id
                 ORDER BY degree DESC
                 LIMIT :limit
             """), {"limit": limit})
         return result.fetchall()
+
 
 def save_briefs(engine, entity_id, facts_str, brief_queue: BriefQueue):
     """Saves the generated briefs and injects random proprietary facts."""
