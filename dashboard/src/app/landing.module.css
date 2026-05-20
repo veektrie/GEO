@@ -1952,3 +1952,329 @@
   .navMobileSheetLogo { font-size: 18px; margin-bottom: 32px; }
 }
 
+/* ==========================================================================
+   ECHELON WAITLIST FUNNEL MODAL & INTERACTIVE INITIALIZATION SEQUENCE
+   ========================================================================== */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modalBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 4, 4, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.modalCard {
+  background: #0B0B0B;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  max-width: 580px;
+  width: 100%;
+  padding: 40px;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9), 0 0 80px rgba(212, 255, 0, 0.02);
+  overflow: hidden;
+  z-index: 1010;
+}
+
+.modalClose {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.modalClose:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.modalHeader {
+  margin-bottom: 28px;
+}
+
+.modalEyebrow {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.modalTitle {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.modalSub {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modalFormRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.modalLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.modalInput {
+  width: 100%;
+  padding: 12px 14px;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-family: var(--font-mono);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.modalInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(212, 255, 0, 0.08);
+}
+
+.modalSelect {
+  width: 100%;
+  padding: 12px 14px;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: var(--font-mono);
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  transition: border-color 0.15s ease;
+  cursor: pointer;
+}
+.modalSelect:focus {
+  border-color: var(--accent);
+}
+
+.modalSelect option {
+  background: #111;
+  color: var(--text-primary);
+}
+
+.modalError {
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  background: rgba(255, 59, 48, 0.06);
+  border: 1px solid rgba(255, 59, 48, 0.15);
+  border-radius: 4px;
+  padding: 10px 14px;
+  letter-spacing: -0.01em;
+}
+
+.modalBtn {
+  background: var(--accent);
+  color: #050505;
+  border: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(212, 255, 0, 0.15);
+  text-align: center;
+}
+.modalBtn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(212, 255, 0, 0.25);
+}
+.modalBtn:active {
+  transform: translateY(0);
+}
+
+/* Simulated terminal scanning panel */
+.terminalScan {
+  background: #060606;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 24px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  letter-spacing: -0.01em;
+}
+
+.terminalLine {
+  display: flex;
+  align-items: center;
+}
+
+.terminalLineOk {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.terminalLineActive {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.terminalCursor {
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  background: var(--accent);
+  margin-left: 4px;
+  animation: cursorBlink 0.8s infinite steps(2);
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Success briefing styling */
+.successReport {
+  background: #080808;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.01);
+}
+
+.successReportHeader {
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 10px 16px;
+}
+
+.successReportBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.successReportBody {
+  padding: 24px;
+}
+
+.successMetaGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.successMetaGrid > div {
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.successMetaLabel {
+  color: var(--text-muted);
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.successMetaVal {
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.successReportDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  margin: 18px 0;
+}
+
+.successReportText {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.successReportText strong {
+  color: var(--text-primary);
+}
+
+.successReportAlert {
+  background: rgba(212, 255, 0, 0.04);
+  border: 1px solid rgba(212, 255, 0, 0.15);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin-top: 18px;
+  letter-spacing: -0.01em;
+}
+.successReportAlert strong {
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .modalCard {
+    padding: 28px 24px;
+  }
+  .modalFormRow {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+

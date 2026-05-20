@@ -1,10 +1,12 @@
 'use client'
-import Link from 'next/link'
-import { useState, useEffect, useRef } from 'react'
+
+import { useState, useEffect, useRef, Suspense } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
+import { useSearchParams } from 'next/navigation'
 import styles from './landing.module.css'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
+import EchelonWaitlistModal from '@/components/EchelonWaitlistModal'
 
 const TERMINAL_SEQUENCE = [
   { text: '$ strata init --target https://example.com', type: 'cmd' },
@@ -37,29 +39,6 @@ const PIPELINE = [
     desc: 'Finished articles (complete with the structured data Google and AI tools need) are pushed straight to your Next.js or Webflow site. No copy-pasting.',
     code: `publish(article, schema=jsonld)\n  .to(target="nextjs") # 200 OK`,
   },
-]
-
-const CASE_STUDIES = [
-  {
-    industry: 'Logistics & Freight',
-    title: 'Tariff Search Authority',
-    metrics: [{ val: '20', label: 'Articles' }, { val: '14', label: 'Days' }],
-    report: 'A Lagos logistics firm needed to rank for cross-border tariff queries. We published 20 articles in 14 days and captured the <mark>top Google result</mark> for their most searched terms.',
-  },
-  {
-    industry: 'Bespoke Retail',
-    title: 'Executive Tailoring Visibility',
-    metrics: [{ val: '100%', label: 'Intent Match' }, { val: 'Auto', label: 'Updates' }],
-    report: 'Built location-specific content for an executive tailor. The engine found the right search terms and published articles that <mark>automatically updated</mark> as search trends shifted.',
-  },
-]
-
-const PRICING_LIMITS = [
-  { label: 'Competitor scans / mo', val: 'Unlimited' },
-  { label: 'Articles written & published', val: '15 / mo' },
-  { label: 'Structured data (schema)', val: 'Auto-generated' },
-  { label: 'Link checks / mo', val: 'Continuous' },
-  { label: 'Supported platforms', val: 'Next.js, Webflow' },
 ]
 
 const fadeUp = {
@@ -179,7 +158,7 @@ function PipelineSection() {
             </p>
           </div>
 
-          {/* Divider — hidden on mobile via CSS */}
+          {/* Divider */}
           <div className={styles.synthesisDivider} />
 
           {/* Right: numbered steps */}
@@ -370,11 +349,18 @@ function FeatureSection() {
   )
 }
 
-export default function LandingPage() {
+function LandingPageContent() {
+  const searchParams = useSearchParams()
   const [url, setUrl] = useState('')
   const [termIdx, setTermIdx] = useState(0)
   const [shownLines, setShownLines] = useState<typeof TERMINAL_SEQUENCE>([])
   const [pricingAnnual, setPricingAnnual] = useState(false)
+  
+  // Echelon Waitlist Modal states
+  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false)
+  const [waitlistPrefillUrl, setWaitlistPrefillUrl] = useState('')
+  const [waitlistPrefillEmail, setWaitlistPrefillEmail] = useState('')
+
   const heroRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: heroRef })
   const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
@@ -390,19 +376,33 @@ export default function LandingPage() {
     return () => clearTimeout(t)
   }, [termIdx])
 
+  // Trigger modal open if waitlist is in URL query parameters
+  useEffect(() => {
+    if (searchParams.get('waitlist') === 'true') {
+      setIsWaitlistOpen(true)
+      const domain = searchParams.get('domain') || ''
+      const email = searchParams.get('email') || ''
+      if (domain) setWaitlistPrefillUrl(domain)
+      if (email) setWaitlistPrefillEmail(email)
+    }
+  }, [searchParams])
+
   const paradigmRef = useRef<HTMLDivElement>(null)
   const paradigmInView = useInView(paradigmRef, { once: true, margin: '-80px' })
-  const caseRef = useRef<HTMLDivElement>(null)
-  const caseInView = useInView(caseRef, { once: true, margin: '-80px' })
   const pricingRef = useRef<HTMLDivElement>(null)
   const pricingInView = useInView(pricingRef, { once: true, margin: '-80px' })
   const finalRef = useRef<HTMLDivElement>(null)
   const finalInView = useInView(finalRef, { once: true, margin: '-80px' })
 
+  const triggerWaitlist = (prefillDomain: string = '') => {
+    setWaitlistPrefillUrl(prefillDomain)
+    setIsWaitlistOpen(true)
+  }
+
   return (
     <main className={styles.main}>
       {/* NAV */}
-      <SiteNav />
+      <SiteNav onOpenWaitlist={() => triggerWaitlist()} />
 
       {/* 1. HERO */}
       <section className={styles.hero} ref={heroRef}>
@@ -422,16 +422,20 @@ export default function LandingPage() {
               <motion.div className={styles.heroActions} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4, ease: 'linear' }}>
                 <div className={styles.heroInputRow}>
                   <input type="url" placeholder="https://yourdomain.com" value={url} onChange={e => setUrl(e.target.value)} />
-                  <Link href={`/onboarding${url ? `?url=${encodeURIComponent(url)}` : ''}`} className="btn btn-primary">
+                  <button 
+                    type="button" 
+                    onClick={() => triggerWaitlist(url)} 
+                    className="btn btn-primary"
+                  >
                     Scan My Site ↗
-                  </Link>
+                  </button>
                 </div>
                 <div className={styles.heroNote}>
-                  <span>No credit card required</span>
+                  <span>Exclusive bandwidth</span>
                   <span style={{ color: 'var(--border-light)' }}>·</span>
-                  <span>First extraction free</span>
+                  <span>Interactive terminal audit</span>
                   <span style={{ color: 'var(--border-light)' }}>·</span>
-                  <span>Deploy in 72 hours</span>
+                  <span>Onboarding by selection</span>
                 </div>
               </motion.div>
             </div>
@@ -518,7 +522,6 @@ export default function LandingPage() {
       <div className={styles.sectionDivider} />
 
       {/* 5b. TRUST / LOGOS */}
-
       <section id="proof" className={styles.trustSection}>
         <div className="container" style={{ textAlign: 'center' }}>
           <div className={styles.trustLabel}>
@@ -624,7 +627,13 @@ export default function LandingPage() {
                 <span className={styles.pricingCardAmount} style={{ fontSize: '28px' }}>Custom</span>
               </div>
               <div className={styles.pricingCardBilling}>Enterprise SLA</div>
-              <Link href="/contact" className={styles.pricingCardBtnGhost}>Request Custom Review</Link>
+              <button 
+                type="button" 
+                onClick={() => triggerWaitlist()} 
+                className={styles.pricingCardBtnGhost}
+              >
+                Request Custom Review
+              </button>
               <div className={styles.pricingCardDivider} />
               <ul className={styles.pricingCardFeatures}>
                 {[
@@ -652,7 +661,13 @@ export default function LandingPage() {
               <div className={styles.pricingCardBilling}>
                 {pricingAnnual ? 'Billed $36,480/yr · Save $9,120' : 'Billed monthly'}
               </div>
-              <Link href={`/onboarding?plan=authority&billing=${pricingAnnual ? 'annual' : 'monthly'}`} className={styles.pricingCardBtnPopular}>Start Scaling Now</Link>
+              <button 
+                type="button" 
+                onClick={() => triggerWaitlist()} 
+                className={styles.pricingCardBtnPopular}
+              >
+                Start Scaling Now
+              </button>
               <div className={styles.pricingCardDivider} />
               <ul className={styles.pricingCardFeatures}>
                 {[
@@ -679,7 +694,13 @@ export default function LandingPage() {
               <div className={styles.pricingCardBilling}>
                 {pricingAnnual ? 'Billed $36,480/yr · Save $9,120' : 'Billed monthly'}
               </div>
-              <Link href={`/onboarding?plan=operator&billing=${pricingAnnual ? 'annual' : 'monthly'}`} className={styles.pricingCardBtnGhost}>Get Basic Access</Link>
+              <button 
+                type="button" 
+                onClick={() => triggerWaitlist()} 
+                className={styles.pricingCardBtnGhost}
+              >
+                Get Basic Access
+              </button>
               <div className={styles.pricingCardDivider} />
               <ul className={styles.pricingCardFeatures}>
                 {[
@@ -722,12 +743,20 @@ export default function LandingPage() {
               writing verified articles, and publishing directly to your site every month.
             </p>
             <div className={styles.ctaActions}>
-              <Link href="/onboarding" className={styles.ctaPrimaryBtn}>
+              <button 
+                type="button" 
+                onClick={() => triggerWaitlist()} 
+                className={styles.ctaPrimaryBtn}
+              >
                 Get Started ↗
-              </Link>
-              <Link href="/login" className={styles.ctaSecondaryBtn}>
+              </button>
+              <button 
+                type="button" 
+                onClick={() => triggerWaitlist()} 
+                className={styles.ctaSecondaryBtn}
+              >
                 Sign In
-              </Link>
+              </button>
             </div>
             <div className={styles.ctaTags}>
               {['Next.js', 'Webflow', 'WordPress', 'JSON-LD', 'Schema.org'].map(t => (
@@ -758,9 +787,27 @@ export default function LandingPage() {
       </section>
 
       {/* FOOTER */}
-      <SiteFooter />
+      <SiteFooter onOpenWaitlist={() => triggerWaitlist()} />
 
-
+      {/* Echelon Modal */}
+      <EchelonWaitlistModal 
+        isOpen={isWaitlistOpen} 
+        onClose={() => setIsWaitlistOpen(false)} 
+        prefilledDomain={waitlistPrefillUrl}
+        prefilledEmail={waitlistPrefillEmail}
+      />
     </main>
+  )
+}
+
+export default function LandingPage() {
+  return (
+    <Suspense fallback={
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)' }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'rgba(212,255,0,0.5)', letterSpacing: '0.15em' }}>LOADING STRATA ENGINE...</div>
+      </div>
+    }>
+      <LandingPageContent />
+    </Suspense>
   )
 }

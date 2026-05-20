@@ -1,9 +1,15 @@
+'use client'
+
 import Link from 'next/link'
 import styles from '@/app/landing.module.css'
 
 const SOCIALS = ['𝕏', 'in', '◎', '▶']
 
-export default function SiteFooter() {
+interface SiteFooterProps {
+  onOpenWaitlist?: () => void
+}
+
+export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
   return (
     <footer className={styles.newFooter}>
       <div className={`container ${styles.newFooterInner}`}>
@@ -31,7 +37,18 @@ export default function SiteFooter() {
           <Link href="/proof"              className={styles.newFooterLink}>Proof</Link>
           <Link href="/proof/case-studies" className={styles.newFooterLink}>Case Studies</Link>
           <Link href="/pricing"            className={styles.newFooterLink}>Pricing</Link>
-          <Link href="/onboarding"         className={styles.newFooterLink}>Get Started</Link>
+          <Link 
+            href="/onboarding"         
+            className={styles.newFooterLink}
+            onClick={(e) => {
+              if (onOpenWaitlist) {
+                e.preventDefault()
+                onOpenWaitlist()
+              }
+            }}
+          >
+            Get Started
+          </Link>
         </div>
 
         {/* Col 3 — Legal & Support */}
@@ -40,7 +57,18 @@ export default function SiteFooter() {
           <Link href="/terms"   className={styles.newFooterLink}>Terms of Service</Link>
           <Link href="/privacy" className={styles.newFooterLink}>Privacy Policy</Link>
           <Link href="/docs" className={styles.newFooterLink}>Documentation</Link>
-          <Link href="/login"   className={styles.newFooterLink}>Sign In</Link>
+          <Link 
+            href="/login"   
+            className={styles.newFooterLink}
+            onClick={(e) => {
+              if (onOpenWaitlist) {
+                e.preventDefault()
+                onOpenWaitlist()
+              }
+            }}
+          >
+            Sign In
+          </Link>
         </div>
 
         {/* Col 4 — Contact */}

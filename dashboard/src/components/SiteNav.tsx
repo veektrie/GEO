@@ -12,7 +12,11 @@ const NAV_ITEMS = [
   { label: 'Pricing',  href: '/pricing'  },
 ]
 
-export default function SiteNav() {
+interface SiteNavProps {
+  onOpenWaitlist?: () => void
+}
+
+export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -41,8 +45,30 @@ export default function SiteNav() {
 
           {/* Desktop right CTAs */}
           <div className={`${styles.glassNavTopRight} ${styles.navDesktopOnly}`}>
-            <Link href="/login"      className={styles.glassCtaLink}>Sign In</Link>
-            <Link href="/onboarding" className={styles.glassCtaPrimary}>Initialize Engine</Link>
+            <Link 
+              href="/login"      
+              className={styles.glassCtaLink}
+              onClick={(e) => {
+                if (onOpenWaitlist) {
+                  e.preventDefault()
+                  onOpenWaitlist()
+                }
+              }}
+            >
+              Sign In
+            </Link>
+            <Link 
+              href="/onboarding" 
+              className={styles.glassCtaPrimary}
+              onClick={(e) => {
+                if (onOpenWaitlist) {
+                  e.preventDefault()
+                  onOpenWaitlist()
+                }
+              }}
+            >
+              Initialize Engine
+            </Link>
           </div>
 
           {/* Mobile: hamburger / close button */}
@@ -72,7 +98,7 @@ export default function SiteNav() {
         </div>
       </div>
 
-      {/* ── Mobile sheet — rendered at root level, outside the pill wrapper ── */}
+      {/* ── Mobile sheet ── */}
       {menuOpen && (
         <div className={styles.navMobileSheet}>
           {/* Close button fixed top-right */}
@@ -104,8 +130,32 @@ export default function SiteNav() {
           </nav>
 
           <div className={styles.navMobileFooter}>
-            <Link href="/login"      className={styles.navMobileBtn} onClick={() => setMenuOpen(false)}>Sign In</Link>
-            <Link href="/onboarding" className={`${styles.navMobileBtn} ${styles.navMobileBtnPrimary}`} onClick={() => setMenuOpen(false)}>Initialize Engine ↗</Link>
+            <Link 
+              href="/login"      
+              className={styles.navMobileBtn} 
+              onClick={(e) => {
+                setMenuOpen(false)
+                if (onOpenWaitlist) {
+                  e.preventDefault()
+                  onOpenWaitlist()
+                }
+              }}
+            >
+              Sign In
+            </Link>
+            <Link 
+              href="/onboarding" 
+              className={`${styles.navMobileBtn} ${styles.navMobileBtnPrimary}`} 
+              onClick={(e) => {
+                setMenuOpen(false)
+                if (onOpenWaitlist) {
+                  e.preventDefault()
+                  onOpenWaitlist()
+                }
+              }}
+            >
+              Initialize Engine ↗
+            </Link>
           </div>
         </div>
       )}
