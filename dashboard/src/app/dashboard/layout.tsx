@@ -3,11 +3,17 @@ import React from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { DashboardProvider, useDashboard } from './DashboardContext'
+import { supabase } from '@/lib/supabaseClient'
 import styles from './dashboard.module.css'
 
 function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
   const { engineOnline, credits, tenantInfo } = useDashboard()
   const pathname = usePathname()
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut()
+    window.location.href = '/'
+  }
 
   const navItems = [
     { label: 'Overview', href: '/dashboard' },
@@ -60,7 +66,7 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
             <span className="label-upper" style={{ color: 'var(--accent)' }}>[PAYSTACK WEBHOOK ACTIVE]</span>
             <span className="label-upper" style={{ border: '1px solid var(--border)', padding: '6px 12px', borderRadius: '4px' }}>Operator Plan</span>
-            <button className="btn btn-ghost btn-sm">Sign Out</button>
+            <button className="btn btn-ghost btn-sm" onClick={handleSignOut}>Sign Out</button>
           </div>
         </header>
 
