@@ -350,6 +350,140 @@ function FeatureSection() {
   )
 }
 
+const TESTIMONIALS = [
+  {
+    quote: 'Our organic pipeline was completely flat until we deployed Strata. By automating competitor gap analysis and instantly shipping fact-verified semantic hubs, our organic traffic increased by 147% in one quarter.',
+    name: 'Sarah Jenkins',
+    role: 'VP of Growth, Linear',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Linear',
+  },
+  {
+    quote: 'I was highly skeptical of automated content, but Strata\'s multi-model fact-checking is incredibly precise. The location-based content adaptation has dramatically improved our conversion rates across West Africa.',
+    name: 'Victory Adugbo',
+    role: 'Head of Growth, Vee Clothing Co.',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Vee',
+  },
+  {
+    quote: 'Most AI content tools are a serious brand liability. Strata\'s multi-model triangulation consensus engine ensures every single claim is fully backed by credible sources, protecting our dev reputation.',
+    name: 'Marcus Thorne',
+    role: 'Director of SEO, Vercel',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Vercel',
+  },
+  {
+    quote: 'The competitor scan alone saved us months of manual research. Strata runs the entire loop autonomously, and we now rank #1 for high-intent logistics search terms in Abuja and Lagos.',
+    name: 'Kola Adeyemi',
+    role: 'Founder, Abuja Freight Specialists',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Abuja',
+  },
+  {
+    quote: 'In fintech, precision and compliance are non-negotiable. Strata replaced our high-end agency retainer and delivered 10x the velocity. The cryptographic blockchain anchoring provides absolute proof of originality.',
+    name: 'Elena Rostova',
+    role: 'Head of Marketing, Stripe',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Stripe',
+  },
+]
+
+function TestimonialSection() {
+  const [activeIdx, setActiveIdx] = useState(0)
+
+  const next = () => setActiveIdx(i => (i + 1) % TESTIMONIALS.length)
+  const prev = () => setActiveIdx(i => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
+
+  // Map 5 testimonials into a 3x3 grid (9 slots). We'll leave some slots empty for aesthetic layout.
+  // Slot layout: [ 0: T0, 1: Empty, 2: T1, 3: Empty, 4: T2, 5: Empty, 6: T3, 7: Empty, 8: T4 ]
+  const gridMapping = [0, null, 1, null, 2, null, 3, null, 4]
+
+  return (
+    <section className={styles.testoNewSection}>
+      <div className="container">
+        <div className={styles.testoNewWrapper}>
+          
+          {/* Left: Avatar Grid */}
+          <div className={styles.testoNewLeft}>
+            {gridMapping.map((tIdx, slot) => {
+              if (tIdx === null) {
+                return <div key={slot} className={styles.testoGridItemEmpty} />
+              }
+              const isActive = activeIdx === tIdx
+              const t = TESTIMONIALS[tIdx]
+              return (
+                <div 
+                  key={slot} 
+                  className={`${styles.testoGridItem} ${styles.testoGridItemClickable} ${isActive ? styles.testoGridItemActive : ''}`}
+                  onClick={() => setActiveIdx(tIdx)}
+                >
+                  <img src={t.image} alt={t.name} className={styles.testoAvatar} />
+                </div>
+              )
+            })}
+          </div>
+
+          {/* Right: Testimonial Content */}
+          <div className={styles.testoNewRight}>
+            <div className={styles.testoQuoteIcon}>“</div>
+            <p className={styles.testoText}>{TESTIMONIALS[activeIdx].quote}</p>
+            <div className={styles.testoAuthorWrap}>
+              <div className={styles.testoName}>{TESTIMONIALS[activeIdx].name}</div>
+              <div className={styles.testoRole}>{TESTIMONIALS[activeIdx].role}</div>
+            </div>
+            <div className={styles.testoNav}>
+              <button className={styles.testoNavBtn} onClick={prev}>←</button>
+              <button className={styles.testoNavBtn} onClick={next}>→</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function WhyChooseUsSection() {
+  return (
+    <section className={styles.section} style={{ paddingBottom: '20px' }}>
+      <div className="container">
+        <div className={styles.sectionHead}>
+          <div className={styles.sectionLabel}>
+            <div className={styles.sectionLabelLine} />
+            <span className={styles.sectionLabelText}>Why Choose Us</span>
+          </div>
+          <h2 className={`display-xl ${styles.displayTitle}`}>Architecture That Drives Growth.</h2>
+          <p className={styles.sectionSubtext}>
+            We combine high-density AI modeling, strategic gap analysis, and autonomous publishing to help businesses build unassailable search authority.
+          </p>
+        </div>
+        
+        <div className={styles.whyGrid}>
+          <div>
+            <div className={styles.featureBentoTitle}>Strategic SEO Approach</div>
+            <p className={styles.featureBentoDesc}>We go beyond keywords and focus on semantic authority. Every article is engineered to strengthen your brand, improve topical coverage, and support your business goals.</p>
+          </div>
+          <div>
+            <div className={styles.featureBentoTitle}>End-to-End Content Partner</div>
+            <p className={styles.featureBentoDesc}>From competitor gap analysis to multi-model generation and direct deployment, we handle everything in one engine. This ensures absolute consistency across all your search touchpoints.</p>
+          </div>
+          <div>
+            <div className={styles.featureBentoTitle}>Fast & Reliable Deployment</div>
+            <p className={styles.featureBentoDesc}>We understand the pace of modern search landscapes. Our automated pipeline ensures high-quality, verified content is deployed instantly without ever compromising factual accuracy.</p>
+          </div>
+          <div>
+            <div className={styles.featureBentoTitle}>Fact-Verified Precision</div>
+            <p className={styles.featureBentoDesc}>Our generation engine triangulates claims across multiple LLMs to eliminate hallucinations. The result is content that reads flawlessly, scales effortlessly, and is built to dominate competitive markets.</p>
+          </div>
+          <div>
+            <div className={styles.featureBentoTitle}>Architecture That Supports Growth</div>
+            <p className={styles.featureBentoDesc}>We deploy with purpose. Every brand asset, internal link, or schema component is crafted to help you capture zero-click answers, attract targeted customers, and scale your pipeline.</p>
+          </div>
+          <div>
+            <div className={styles.featureBentoTitle}>Seamless Integration Partner</div>
+            <p className={styles.featureBentoDesc}>We work directly with your existing stack. Whether you use Next.js, Webflow, or WordPress, your existing vision, feedback, and staging rules are always respected during the publishing process.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function LandingPageContent() {
   const searchParams = useSearchParams()
   const [url, setUrl] = useState('')
@@ -518,67 +652,9 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-
-
-      {/* 5c. TESTIMONIALS */}
-      <section className={styles.section}>
-        <div className="container">
-          <div className={styles.testimonialHeader}>
-            <span className={styles.testimonialQuoteMark}>““</span>
-            <div>
-              <div className={styles.trustLabel} style={{ justifyContent: 'center' }}>»  TESTIMONIALS  «</div>
-              <h2 className={styles.testimonialTitle}>Don’t take our word for it.<br />Hear it from our clients.</h2>
-            </div>
-            <span className={styles.testimonialQuoteMark} style={{ color: 'rgba(212,255,0,0.15)', alignSelf: 'flex-end' }}>””</span>
-          </div>
-          <div className={styles.testimonialGrid}>
-            {[
-              {
-                quote: 'Our organic pipeline was completely flat until we deployed Strata. By automating competitor gap analysis and instantly shipping fact-verified semantic hubs, our organic traffic increased by 147% in one quarter.',
-                name: 'Sarah Jenkins',
-                role: 'VP of Growth, Linear',
-                initials: 'SJ',
-              },
-              {
-                quote: 'I was highly skeptical of automated content, but Strata\'s multi-model fact-checking is incredibly precise. The location-based content adaptation has dramatically improved our conversion rates across West Africa.',
-                name: 'Victory Adugbo',
-                role: 'Head of Growth, Vee Clothing Co.',
-                initials: 'VA',
-              },
-              {
-                quote: 'Most AI content tools are a serious brand liability. Strata\'s multi-model triangulation consensus engine ensures every single claim is fully backed by credible sources, protecting our dev reputation.',
-                name: 'Marcus Thorne',
-                role: 'Director of SEO, Vercel',
-                initials: 'MT',
-              },
-              {
-                quote: 'The competitor scan alone saved us months of manual research. Strata runs the entire loop autonomously, and we now rank #1 for high-intent logistics search terms in Abuja and Lagos.',
-                name: 'Kola Adeyemi',
-                role: 'Founder, Abuja Freight Specialists',
-                initials: 'KA',
-              },
-              {
-                quote: 'In fintech, precision and compliance are non-negotiable. Strata replaced our high-end agency retainer and delivered 10x the velocity. The cryptographic blockchain anchoring provides absolute proof of originality.',
-                name: 'Elena Rostova',
-                role: 'Head of Marketing, Stripe',
-                initials: 'ER',
-              },
-            ].map((t) => (
-              <div key={t.name} className={styles.testimonialCard}>
-                <div className={styles.testimonialCardQuote}>“{t.quote}”</div>
-                <div className={styles.testimonialCardAuthor}>
-                  <div className={styles.testimonialAvatar}>{t.initials}</div>
-                  <div>
-                    <div className={styles.testimonialName}>{t.name}</div>
-                    <div className={styles.testimonialRole}>{t.role}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      {/* 5. WHY CHOOSE US & TESTIMONIALS */}
+      <WhyChooseUsSection />
+      <TestimonialSection />
       <div className={styles.sectionDivider} />
 
       {/* 6. PRICING */}
