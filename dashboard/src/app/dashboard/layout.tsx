@@ -6,7 +6,7 @@ import { DashboardProvider, useDashboard } from './DashboardContext'
 import styles from './dashboard.module.css'
 
 function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
-  const { engineOnline, credits } = useDashboard()
+  const { engineOnline, credits, tenantInfo } = useDashboard()
   const pathname = usePathname()
 
   const navItems = [
@@ -52,7 +52,9 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
       <main className={styles.main}>
         <header className={styles.topBar}>
           <div>
-            <div className={styles.topBarSub}>Vee Clothing Co · Lagos</div>
+            <div className={styles.topBarSub}>
+              welcome : {tenantInfo?.name || 'Vee Clothing Co'} · {tenantInfo?.location || 'Lagos'}
+            </div>
             <h1 className={styles.topBarTitle}>Dashboard</h1>
           </div>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>

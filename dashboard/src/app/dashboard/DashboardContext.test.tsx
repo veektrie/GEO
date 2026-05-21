@@ -9,7 +9,11 @@ vi.mock('@/lib/supabaseClient', () => ({
     from: vi.fn().mockReturnValue({
       select: vi.fn().mockReturnThis(),
       order: vi.fn().mockReturnThis(),
-      limit: vi.fn().mockResolvedValue({ data: [] })
+      limit: vi.fn().mockImplementation(() => {
+        const p = Promise.resolve({ data: [] }) as any
+        p.single = vi.fn().mockResolvedValue({ data: { business_name: 'Vee Clothing Co', target_location: 'Lagos', status: 'ready' } })
+        return p
+      })
     }),
     channel: vi.fn().mockReturnValue({
       on: vi.fn().mockReturnThis(),

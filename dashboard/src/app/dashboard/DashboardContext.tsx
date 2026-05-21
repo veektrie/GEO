@@ -48,6 +48,11 @@ export type GraphStats = {
   topEntities: string[]
 }
 
+export type TenantInfo = {
+  name: string
+  location: string
+}
+
 type DashboardContextType = {
   engineOnline: boolean | null
   credits: number
@@ -58,6 +63,7 @@ type DashboardContextType = {
   setArticles: React.Dispatch<React.SetStateAction<Article[]>>
   realMetrics: MetricsData | null
   graphStats: GraphStats | null
+  tenantInfo: TenantInfo | null
 }
 
 const DashboardContext = createContext<DashboardContextType | undefined>(undefined)
@@ -69,6 +75,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [articles, setArticles] = useState<Article[]>(MOCK_ARTICLES)
   const [realMetrics, setRealMetrics] = useState<MetricsData | null>(null)
   const [graphStats, setGraphStats] = useState<GraphStats | null>(null)
+  const [tenantInfo, setTenantInfo] = useState<TenantInfo | null>(null)
 
   const addLog = useCallback((message: string, level: LogLevel = 'info') => {
     setLogs(prev => [mkLog(message, level), ...prev].slice(0, 50))
@@ -189,7 +196,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       // ── 7. Graph Stats (for Link Map panel) ────────────────────────────────
       const { data: tenantRow } = await supabase
         .from('tenants')
-        .select('status')
+        .select('business_name, target_location, status')
         .order('created_at', { ascending: false })
         .limit(1)
         .single()
@@ -198,6 +205,18 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         .from('entities')
         .select('name')
         .limit(5)
+
+      if (tenantRow) {
+        setTenantInfo({
+          name: tenantRow.business_name || 'Vee Clothing Co',
+          location: tenantRow.target_location || 'Lagos'
+        })
+      } else {
+        setTenantInfo({
+          name: 'Vee Clothing Co',
+          location: 'Lagos'
+        })
+      }
 
       const tenantStatus = (tenantRow?.status as GraphStats['tenantStatus']) || 'none'
       setGraphStats({
@@ -231,7 +250,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   }, [addLog])
 
   return (
-    <DashboardContext.Provider value={{ engineOnline, credits, setCredits, logs, addLog, articles, setArticles, realMetrics, graphStats }}>
+    <DashboardContext.Provider value={{ engineOnline, credits, setCredits, logs, addLog, articles, setArticles, realMetrics, graphStats, tenantInfo }}>
       {children}
     </DashboardContext.Provider>
   )
