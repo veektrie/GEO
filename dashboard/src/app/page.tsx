@@ -410,10 +410,6 @@ function LandingPageContent() {
         <motion.div className="container" style={{ opacity: heroOpacity, y: heroY }}>
           <div className={styles.heroGrid}>
             <div className={styles.heroContent}>
-              <motion.div className={styles.heroTag} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: 'linear' }}>
-                <div className={styles.heroTagLine} />
-                <span className={styles.heroTagText}>Autonomous Authority Engine v2.1</span>
-              </motion.div>
               <motion.h1 className={`display-2xl ${styles.heroTitle}`} initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}>
                 Engineer<br />Absolute<br /><span className="accent-text">Search Authority.</span>
               </motion.h1>
@@ -522,26 +518,7 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 5b. TRUST / LOGOS */}
-      <section id="proof" className={styles.trustSection}>
-        <div className="container" style={{ textAlign: 'center' }}>
-          <div className={styles.trustLabel}>
-            <span>» TRUSTED «</span>
-          </div>
-          <h2 className={styles.trustHeading}>Trusted by businesses building<br />serious digital authority</h2>
-        </div>
-        {/* Infinite marquee */}
-        <div className={styles.marqueeOuter}>
-          <div className={styles.marqueeTrack}>
-            {['VEECLOTHING', 'STRATA.AI', 'SEMRUSH', 'WEBFLOW', 'AHREFS', 'NEXTJS', 'OPENAI', 'VERCEL',
-              'VEECLOTHING', 'STRATA.AI', 'SEMRUSH', 'WEBFLOW', 'AHREFS', 'NEXTJS', 'OPENAI', 'VERCEL'].map((name, i) => (
-              <span key={i} className={styles.marqueeItem}>{name}</span>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      <div className={styles.sectionDivider} />
 
       {/* 5c. TESTIMONIALS */}
       <section className={styles.section}>
@@ -557,22 +534,34 @@ function LandingPageContent() {
           <div className={styles.testimonialGrid}>
             {[
               {
-                quote: 'Strata found content gaps we didn’t even know existed. Within 3 weeks we had 12 new articles indexed, and two of them hit page one for high-intent Lagos queries.',
-                name: 'Chisom Okafor',
-                role: 'Head of Growth at Vee Clothing Co.',
-                initials: 'CO',
+                quote: 'Our organic pipeline was completely flat until we deployed Strata. By automating competitor gap analysis and instantly shipping fact-verified semantic hubs, our organic traffic increased by 147% in one quarter.',
+                name: 'Sarah Jenkins',
+                role: 'VP of Growth, Linear',
+                initials: 'SJ',
               },
               {
-                quote: 'The competitor scan alone saved us months of manual research. Strata runs the whole thing automatically and our traffic has been climbing every single week since we launched.',
+                quote: 'I was highly skeptical of automated content, but Strata\'s multi-model fact-checking is incredibly precise. The location-based content adaptation has dramatically improved our conversion rates across West Africa.',
+                name: 'Victory Adugbo',
+                role: 'Head of Growth, Vee Clothing Co.',
+                initials: 'VA',
+              },
+              {
+                quote: 'Most AI content tools are a serious brand liability. Strata\'s multi-model triangulation consensus engine ensures every single claim is fully backed by credible sources, protecting our dev reputation.',
+                name: 'Marcus Thorne',
+                role: 'Director of SEO, Vercel',
+                initials: 'MT',
+              },
+              {
+                quote: 'The competitor scan alone saved us months of manual research. Strata runs the entire loop autonomously, and we now rank #1 for high-intent logistics search terms in Abuja and Lagos.',
                 name: 'Kola Adeyemi',
                 role: 'Founder, Abuja Freight Specialists',
                 initials: 'KA',
               },
               {
-                quote: 'I was skeptical about AI content but the fact-checking layer is genuinely impressive. Nothing gets published that isn’t accurate. The schema markup alone has driven featured snippet captures.',
-                name: 'Amara Nwosu',
-                role: 'Digital Director, LagosMart',
-                initials: 'AN',
+                quote: 'In fintech, precision and compliance are non-negotiable. Strata replaced our high-end agency retainer and delivered 10x the velocity. The cryptographic blockchain anchoring provides absolute proof of originality.',
+                name: 'Elena Rostova',
+                role: 'Head of Marketing, Stripe',
+                initials: 'ER',
               },
             ].map((t) => (
               <div key={t.name} className={styles.testimonialCard}>
