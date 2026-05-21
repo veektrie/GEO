@@ -46,9 +46,9 @@ function LoginContent() {
             .single()
             .then(({ data: userData }) => {
               if (userData?.role === 'admin') {
-                router.replace('/admin')
+                window.location.href = '/admin'
               } else {
-                router.replace('/dashboard')
+                window.location.href = '/dashboard'
               }
             })
         }
@@ -82,9 +82,9 @@ function LoginContent() {
           .single()
 
         if (userData?.role === 'admin') {
-          router.push('/admin')
+          window.location.href = '/admin'
         } else {
-          router.push('/dashboard')
+          window.location.href = '/dashboard'
         }
       }
     } catch {
