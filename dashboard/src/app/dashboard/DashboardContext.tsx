@@ -55,6 +55,7 @@ export type TenantInfo = {
 
 type DashboardContextType = {
   engineOnline: boolean | null
+  backendStatus: 'checking' | 'online' | 'offline'
   credits: number
   setCredits: React.Dispatch<React.SetStateAction<number>>
   logs: LogEntry[]
@@ -70,6 +71,7 @@ const DashboardContext = createContext<DashboardContextType | undefined>(undefin
 
 export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [engineOnline, setEngineOnline] = useState<boolean | null>(null)
+  const [backendStatus, setBackendStatus] = useState<'checking' | 'online' | 'offline'>('checking')
   const [credits, setCredits] = useState(10)
   const [logs, setLogs] = useState<LogEntry[]>([])
   const [articles, setArticles] = useState<Article[]>(MOCK_ARTICLES)
@@ -81,10 +83,26 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     setLogs(prev => [mkLog(message, level), ...prev].slice(0, 50))
   }, [])
 
+  const pollHealth = useCallback(async () => {
+    try {
+      await healthCheck()
+      setEngineOnline(true)
+      setBackendStatus('online')
+    } catch {
+      setEngineOnline(false)
+      setBackendStatus('offline')
+    }
+  }, [])
+
   useEffect(() => {
-    healthCheck()
-      .then(() => { setEngineOnline(true); addLog('Python Engine connected via REST Bridge.', 'success') })
-      .catch(() => { setEngineOnline(false); addLog('Engine offline — execute uvicorn src.main:app.', 'error') })
+    setBackendStatus('checking')
+    pollHealth().then(() => addLog('Python Engine connected via REST Bridge.', 'success')).catch(() => addLog('Engine offline — backend unreachable.', 'error'))
+    const healthTimer = setInterval(pollHealth, 30_000)
+    return () => clearInterval(healthTimer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pollHealth])
+
+  useEffect(() => {
 
     async function fetchSupabase() {
       const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
@@ -250,7 +268,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   }, [addLog])
 
   return (
-    <DashboardContext.Provider value={{ engineOnline, credits, setCredits, logs, addLog, articles, setArticles, realMetrics, graphStats, tenantInfo }}>
+    <DashboardContext.Provider value={{ engineOnline, backendStatus, credits, setCredits, logs, addLog, articles, setArticles, realMetrics, graphStats, tenantInfo }}>
       {children}
     </DashboardContext.Provider>
   )

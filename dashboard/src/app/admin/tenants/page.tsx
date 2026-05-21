@@ -192,6 +192,7 @@ export default function TenantsPage() {
   const [vampireTarget, setVampireTarget] = useState<Tenant | null>(null)
   const [vampireLoading, setVampireLoading] = useState(false)
   const [toasts, setToasts] = useState<{ id: number; msg: string; type: 'success' | 'error' }[]>([])
+  const [bulkConfirm, setBulkConfirm] = useState<{ provider: string } | null>(null)
 
   const addToast = (msg: string, type: 'success' | 'error') => {
     const id = Date.now()
@@ -274,6 +275,29 @@ export default function TenantsPage() {
     }
   }
 
+  // Bulk LLM switch with real API calls
+  async function handleBulkLlmSwitch(provider: string) {
+    setBulkConfirm(null)
+    const selectedArr = Array.from(selected)
+    setTenants(prev => prev.map(t => selected.has(t.id) ? { ...t, llmProvider: provider } : t))
+    const results = await Promise.allSettled(
+      selectedArr.map(id =>
+        fetch(`/api/admin/tenants/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ llmProvider: provider }),
+        })
+      )
+    )
+    const failures = results.filter(r => r.status === 'rejected').length
+    if (failures === 0) {
+      addToast(`Switched ${selectedArr.length} tenant${selectedArr.length !== 1 ? 's' : ''} to ${provider}`, 'success')
+    } else {
+      addToast(`${selectedArr.length - failures} switched, ${failures} failed`, 'error')
+    }
+    setSelected(new Set())
+  }
+
   // Vampire trigger
   async function handleVampireConfirm() {
     if (!vampireTarget) return
@@ -333,15 +357,35 @@ export default function TenantsPage() {
       {selectedArr.length > 0 && (
         <div className={styles.bulkBar}>
           <span className={styles.bulkBarLabel}>◈ {selectedArr.length} selected</span>
-          <button className={styles.bulkBtn} onClick={() => addToast(`Switched ${selectedArr.length} tenants to Groq`, 'success')}>
+          <button className={styles.bulkBtn} onClick={() => setBulkConfirm({ provider: 'groq' })}>
             ⚡ Move to Groq (save cost)
           </button>
-          <button className={styles.bulkBtn} onClick={() => addToast(`Switched ${selectedArr.length} tenants to Claude`, 'success')}>
-            🧠 Move to Claude (quality)
+          <button className={styles.bulkBtn} onClick={() => setBulkConfirm({ provider: 'openai' })}>
+            🧠 Move to GPT-4o (quality)
           </button>
           <button className={`${styles.bulkBtn} ${styles.bulkBtnDanger}`} onClick={() => setSelected(new Set())}>
             ✕ Clear selection
           </button>
+        </div>
+      )}
+
+      {/* ── Bulk Confirm Dialog ── */}
+      {bulkConfirm && (
+        <div className={styles.modalOverlay} onClick={() => setBulkConfirm(null)}>
+          <div className={styles.modal} onClick={e => e.stopPropagation()}>
+            <div className={styles.modalIcon}>⚡</div>
+            <div className={styles.modalTitle}>Confirm Bulk Switch</div>
+            <div className={styles.modalBody}>
+              Switch <strong>{Array.from(selected).length} tenant{Array.from(selected).length !== 1 ? 's' : ''}</strong> to <strong>{bulkConfirm.provider}</strong>?<br /><br />
+              This will update the LLM provider for all selected tenants immediately.
+            </div>
+            <div className={styles.modalActions}>
+              <button className={styles.modalCancel} onClick={() => setBulkConfirm(null)}>Cancel</button>
+              <button className={styles.modalConfirm} onClick={() => handleBulkLlmSwitch(bulkConfirm.provider)}>
+                Confirm Switch
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

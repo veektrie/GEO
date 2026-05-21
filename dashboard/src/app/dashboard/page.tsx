@@ -18,12 +18,13 @@ const DEFAULT_METRICS = [
 type GapFinding = { id: number; entity: string; description: string }
 
 export default function OverviewPage() {
-  const { logs, addLog, realMetrics, articles, graphStats } = useDashboard()
+  const { logs, addLog, realMetrics, articles, graphStats, backendStatus } = useDashboard()
   const [vampireUrl, setVampireUrl] = useState('')
   const [location, setLocation] = useState('')
   const [vampireLoading, setVampireLoading] = useState(false)
   const [gapFindings, setGapFindings] = useState<GapFinding[]>([])
   const [vampireError, setVampireError] = useState('')
+  const [offlineDismissed, setOfflineDismissed] = useState(false)
 
   // Autofill location (Vampire panel) + initForm (Modal) from latest project
   useEffect(() => {
@@ -96,13 +97,19 @@ export default function OverviewPage() {
         ])
         setVampireUrl('')
       }
-    } catch {
-      addLog('Engine offline. Running demo mode.', 'warning')
-      setVampireError('')
-      setGapFindings([
-        { id: 1, entity: 'Sustainable Silk Sourcing', description: 'Competitor dominates. 4 briefs queued.' },
-        { id: 2, entity: 'Abuja Wedding Agbada', description: '0 indexed pages. Zero-click opportunity.' }
-      ])
+    } catch (err: any) {
+      const isNetworkError = err?.message?.toLowerCase().includes('network')
+      if (isNetworkError) {
+        addLog('Engine offline. Running demo mode.', 'warning')
+        setVampireError('')
+        setGapFindings([
+          { id: 1, entity: 'Sustainable Silk Sourcing', description: 'Competitor dominates. 4 briefs queued.' },
+          { id: 2, entity: 'Abuja Wedding Agbada', description: '0 indexed pages. Zero-click opportunity.' }
+        ])
+      } else {
+        setVampireError(err?.message || 'Scan failed. Check that the target URL is reachable.')
+        addLog(`Scan error: ${err?.message || 'Unknown error'}`, 'error')
+      }
     }
     setVampireLoading(false)
   }
@@ -117,6 +124,32 @@ export default function OverviewPage() {
 
   return (
     <>
+    {/* Engine Offline Banner */}
+    {backendStatus === 'offline' && !offlineDismissed && (
+      <div style={{
+        background: 'rgba(245,158,11,0.08)',
+        border: '1px solid rgba(245,158,11,0.3)',
+        borderRadius: 8,
+        padding: '10px 16px',
+        marginBottom: 24,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 12,
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span style={{ color: '#F59E0B', fontSize: 14 }}>⚠</span>
+          <span style={{ fontSize: 12, color: '#F59E0B', fontFamily: 'var(--font-mono)' }}>
+            ENGINE OFFLINE — Backend unreachable. Some features will run in demo mode. Check your Render deployment.
+          </span>
+        </div>
+        <button
+          onClick={() => setOfflineDismissed(true)}
+          style={{ background: 'none', border: 'none', color: 'rgba(245,158,11,0.6)', cursor: 'pointer', fontSize: 16, lineHeight: 1 }}
+          aria-label="Dismiss"
+        >✕</button>
+      </div>
+    )}
     <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
       {/* Metrics */}
       <div className={styles.metricGrid}>

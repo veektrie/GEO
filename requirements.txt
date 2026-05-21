@@ -17,3 +17,5 @@ playwright
 google-auth
 google-auth-oauthlib
 google-api-python-client
+
+sentry-sdk==2.0.0

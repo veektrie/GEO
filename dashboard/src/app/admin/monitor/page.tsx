@@ -125,6 +125,7 @@ export default function IntelligenceMonitor() {
   const [haltLoading, setHaltLoading] = useState(false)
   const [feedPaused, setFeedPaused] = useState(false)
   const [clock, setClock] = useState('')
+  const [workerCount, setWorkerCount] = useState<number | null>(null)
   const feedRef = useRef<HTMLDivElement>(null)
 
   // ── Live clock ────────────────────────────────────────────────────────
@@ -164,6 +165,23 @@ export default function IntelligenceMonitor() {
     const feedTimer = setInterval(fetchActivity, 5_000)   // refresh every 5s
     return () => { clearInterval(kpiTimer); clearInterval(feedTimer) }
   }, [fetchKpis, fetchActivity])
+
+  // ── Fetch Celery worker count ─────────────────────────────────────────
+  const fetchWorkers = useCallback(async () => {
+    try {
+      const res = await fetch('/api/admin/workers')
+      if (res.ok) {
+        const data = await res.json()
+        setWorkerCount(typeof data.workerCount === 'number' ? data.workerCount : null)
+      }
+    } catch {}
+  }, [])
+
+  useEffect(() => {
+    fetchWorkers()
+    const workerTimer = setInterval(fetchWorkers, 30_000)
+    return () => clearInterval(workerTimer)
+  }, [fetchWorkers])
 
   // ── Supabase Realtime subscription for the live feed ─────────────────
   useEffect(() => {
@@ -272,7 +290,9 @@ export default function IntelligenceMonitor() {
 
         <div className={`${styles.kpiCard} ${styles.kpiInfo}`}>
           <div className={styles.kpiLabel}>Active Workers</div>
-          <div className={styles.kpiValue}>—</div>
+          <div className={styles.kpiValue}>
+            {workerCount === null ? '—' : workerCount}
+          </div>
           <div className={styles.kpiDelta}>Celery cluster</div>
         </div>
       </div>

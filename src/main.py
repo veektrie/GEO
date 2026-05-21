@@ -10,7 +10,18 @@ import hmac
 import hashlib
 from dotenv import load_dotenv
 import sys
+import sentry_sdk
+
 sys.path.insert(0, os.path.dirname(__file__))
+
+# Initialize Sentry for backend error monitoring (only if DSN is set)
+sentry_dsn = os.environ.get("SENTRY_DSN")
+if sentry_dsn:
+    sentry_sdk.init(
+        dsn=sentry_dsn,
+        traces_sample_rate=1.0,
+        profiles_sample_rate=1.0,
+    )
 
 # Import modules from our engine
 import strategist
