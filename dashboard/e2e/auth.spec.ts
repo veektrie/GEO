@@ -9,7 +9,7 @@ test.describe('Auth Guard & Login Flow', () => {
   });
 
   test('shows error on invalid credentials', async ({ page }) => {
-    await page.goto('/login');
+    await page.goto('/login?bypass=true');
     
     // Fill the login form
     await page.fill('input[type="email"]', 'fake@strata.ai');

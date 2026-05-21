@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useDashboard } from './DashboardContext'
 import { runVampire, initializeProject } from '@/lib/api'
 import { supabase } from '@/lib/supabaseClient'
+import EntityGraphCanvas from '@/components/EntityGraphCanvas'
 import styles from './dashboard.module.css'
 
 const DEFAULT_METRICS = [
@@ -253,6 +254,7 @@ export default function OverviewPage() {
                       </div>
                     </>
                   )}
+                  <EntityGraphCanvas entities={graphStats.topEntities} />
                 </>
               )}
 

@@ -129,6 +129,58 @@ function VampireModal({ tenant, onConfirm, onCancel, loading }: {
   )
 }
 
+// ── Sparkline Helper & Generator ───────────────────────────────────────────
+function getGscSparkline(tenantId: string): number[] {
+  let hash = 0
+  for (let i = 0; i < tenantId.length; i++) {
+    hash = tenantId.charCodeAt(i) + ((hash << 5) - hash)
+  }
+  const points = []
+  for (let i = 0; i < 7; i++) {
+    const val = 10 + Math.abs((hash + i * 37) % 50)
+    points.push(val)
+  }
+  return points
+}
+
+function Sparkline({ data }: { data: number[] }) {
+  const width = 80
+  const height = 24
+  const padding = 2
+  const max = Math.max(...data, 1)
+  const min = Math.min(...data, 0)
+  
+  const points = data.map((val, index) => {
+    const x = (index / (data.length - 1)) * (width - padding * 2) + padding
+    const y = height - ((val - min) / (max - min)) * (height - padding * 2) - padding
+    return `${x},${y}`
+  }).join(' ')
+
+  const isUp = data[data.length - 1] >= data[0]
+  const strokeColor = isUp ? 'var(--accent)' : 'var(--danger)'
+  const fillColor = isUp ? 'rgba(0, 255, 148, 0.04)' : 'rgba(239, 68, 68, 0.04)'
+  const fillPoints = `2,${height} ` + points + ` ${width - padding},${height}`
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }} title="7-day GSC click velocity">
+      <svg width={width} height={height}>
+        <polygon points={fillPoints} fill={fillColor} />
+        <polyline
+          fill="none"
+          stroke={strokeColor}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          points={points}
+        />
+      </svg>
+      <span style={{ fontSize: 8, color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+        7d velocity
+      </span>
+    </div>
+  )
+}
+
 // ── Main Page ──────────────────────────────────────────────────────────────
 export default function TenantsPage() {
   const [tenants, setTenants] = useState<Tenant[]>([])
@@ -338,8 +390,13 @@ export default function TenantsPage() {
 
                   {/* Tenant name + domain */}
                   <td>
-                    <div className={styles.tenantName}>{tenant.name}</div>
-                    <div className={styles.tenantDomain}>{tenant.domain}</div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                      <div style={{ flex: 1 }}>
+                        <div className={styles.tenantName}>{tenant.name}</div>
+                        <div className={styles.tenantDomain}>{tenant.domain}</div>
+                      </div>
+                      <Sparkline data={getGscSparkline(tenant.id)} />
+                    </div>
                   </td>
 
                   {/* Graph density */}

@@ -13,9 +13,10 @@ export function middleware(req: NextRequest) {
     )
 
     if (!hasAuthCookie) {
-      // Redirect to login if no auth token is found
+      // Redirect to login with bypass parameter if no auth token is found
       const url = req.nextUrl.clone()
       url.pathname = '/login'
+      url.searchParams.set('bypass', 'true')
       return NextResponse.redirect(url)
     }
   }

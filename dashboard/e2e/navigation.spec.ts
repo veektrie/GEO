@@ -43,6 +43,10 @@ test.describe('Navigation & Command Palette', () => {
         user: { id: 'mock-user-id', role: 'authenticated', aud: 'authenticated' }
       }));
     });
+
+    // Capture browser console logs and errors in Node terminal
+    page.on('console', msg => console.log(`BROWSER CONSOLE: [${msg.type()}] ${msg.text()}`));
+    page.on('pageerror', err => console.log(`BROWSER ERROR: ${err.message}`));
   });
 
   test('Cmd+K palette searches and navigates', async ({ page }) => {
@@ -51,6 +55,10 @@ test.describe('Navigation & Command Palette', () => {
     
     // Ensure page loaded
     await expect(page.locator('text=Intelligence Monitor').first()).toBeVisible();
+
+    // Focus the page and wait for Fast Refresh compilation/hot-reload to fully settle down
+    await page.locator('body').click();
+    await page.waitForTimeout(6000);
 
     // Trigger Command Palette (Ctrl+k for Windows/Linux, Meta+k for Mac)
     // Using lowercase 'k' because the component explicitly checks `e.key === 'k'`

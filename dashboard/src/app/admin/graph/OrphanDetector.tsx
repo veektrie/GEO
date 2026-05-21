@@ -97,8 +97,30 @@ export default function OrphanDetector({
 
       <div className={styles.orphanGrid}>
         {orphans.map(o => (
-          <div key={o.id} className={styles.orphanCard}>
-            <div className={styles.orphanType}>{o.type || 'ENTITY'}</div>
+          <div
+            key={o.id}
+            className={styles.orphanCard}
+            style={{
+              boxShadow: '0 0 16px rgba(239, 68, 68, 0.12), inset 0 0 8px rgba(239, 68, 68, 0.04)',
+              borderColor: 'rgba(239, 68, 68, 0.3)'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+              <div className={styles.orphanType}>{o.type || 'ENTITY'}</div>
+              <div style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 9,
+                fontWeight: 600,
+                color: '#ff6b6b',
+                background: 'rgba(255, 107, 107, 0.08)',
+                padding: '2px 6px',
+                borderRadius: 2,
+                border: '1px solid rgba(255, 107, 107, 0.2)',
+                letterSpacing: '0.05em'
+              }}>
+                0 DEGREE CENTRALITY
+              </div>
+            </div>
             <div className={styles.orphanName}>{o.name}</div>
             <div className={styles.orphanMeta}>
               {o.projects?.name || '—'} · #{o.id} · {relTime(o.created_at)}
