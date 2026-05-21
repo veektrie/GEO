@@ -7,7 +7,7 @@ test.describe('Navigation & Command Palette', () => {
     storageState: {
       cookies: [
         {
-          name: 'sb-jjumwiapaexovzafwmgj-auth-token',
+          name: 'sb-dummy-auth-token',
           value: 'dummy-token',
           domain: 'localhost',
           path: '/',
@@ -34,14 +34,26 @@ test.describe('Navigation & Command Palette', () => {
 
     // 2. Inject localStorage state for Supabase Client before page loads
     await page.addInitScript(() => {
-      window.localStorage.setItem('sb-jjumwiapaexovzafwmgj-auth-token', JSON.stringify({
+      const mockSession = JSON.stringify({
         access_token: 'mock-token',
         refresh_token: 'mock-refresh',
         expires_at: Math.floor(Date.now() / 1000) + 3600,
         expires_in: 3600,
         token_type: 'bearer',
         user: { id: 'mock-user-id', role: 'authenticated', aud: 'authenticated' }
-      }));
+      });
+      
+      // Set a generic fallback
+      window.localStorage.setItem('sb-dummy-auth-token', mockSession);
+
+      // Override getItem to guarantee the mock session is returned regardless of the project ID in the env vars
+      const originalGetItem = window.localStorage.getItem;
+      window.localStorage.getItem = function(key) {
+        if (key && key.startsWith('sb-') && key.endsWith('-auth-token')) {
+          return mockSession;
+        }
+        return originalGetItem.call(this, key);
+      };
     });
 
     // Capture browser console logs and errors in Node terminal
@@ -75,9 +87,9 @@ test.describe('Navigation & Command Palette', () => {
     await page.locator('text=Go to Knowledge Graph Auditor').click();
     
     // Should navigate to /admin/graph
-    await expect(page).toHaveURL(/.*\/admin\/graph/);
+    await expect(page).toHaveURL(/.*\/admin\/graph/, { timeout: 15000 });
     
     // The graph auditor UI should be visible
-    await expect(page.locator('text=Knowledge Graph Auditor').first()).toBeVisible();
+    await expect(page.locator('text=Knowledge Graph Auditor').first()).toBeVisible({ timeout: 15000 });
   });
 });

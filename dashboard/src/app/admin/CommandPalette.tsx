@@ -1,12 +1,11 @@
 'use client'
 import React, { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import styles from './admin.module.css'
 
 export default function CommandPalette() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const router = useRouter()
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -26,11 +25,11 @@ export default function CommandPalette() {
   if (!open) return null
 
   const items = [
-    { label: 'Go to Intelligence Monitor', action: () => router.push('/admin/monitor') },
-    { label: 'Go to Tenant Command', action: () => router.push('/admin/tenants') },
-    { label: 'Go to Knowledge Graph Auditor', action: () => router.push('/admin/graph') },
-    { label: 'Go to Infrastructure & Security', action: () => router.push('/admin/infrastructure') },
-    { label: 'Go to Recruitment Pipeline', action: () => router.push('/admin/recruitment') },
+    { label: 'Go to Intelligence Monitor', href: '/admin/monitor' },
+    { label: 'Go to Tenant Command', href: '/admin/tenants' },
+    { label: 'Go to Knowledge Graph Auditor', href: '/admin/graph' },
+    { label: 'Go to Infrastructure & Security', href: '/admin/infrastructure' },
+    { label: 'Go to Recruitment Pipeline', href: '/admin/recruitment' },
     { label: 'Trigger Emergency Stop', action: () => { alert('Emergency Stop Triggered'); setOpen(false) }, danger: true },
   ]
 
@@ -65,21 +64,29 @@ export default function CommandPalette() {
           {filtered.length === 0 ? (
             <div style={{ padding: 16, color: 'var(--text-muted)', textAlign: 'center', fontSize: 13 }}>No results found.</div>
           ) : (
-            filtered.map((item, i) => (
-              <div 
-                key={i}
-                onClick={() => { item.action(); setOpen(false) }}
-                style={{
-                  padding: '12px 16px', cursor: 'pointer', borderRadius: 4,
-                  fontSize: 13, display: 'flex', alignItems: 'center', gap: 12,
-                  color: item.danger ? 'var(--danger)' : 'var(--text-primary)'
-                }}
-                onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-elevated)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-              >
-                <span style={{ opacity: 0.5 }}>⌘</span> {item.label}
-              </div>
-            ))
+            filtered.map((item, i) => {
+              const ItemWrapper = item.href ? Link : 'div'
+              return (
+                <ItemWrapper 
+                  key={i}
+                  href={item.href || '#'}
+                  onClick={() => {
+                    if (item.action) item.action();
+                    setOpen(false);
+                  }}
+                  style={{
+                    padding: '12px 16px', cursor: 'pointer', borderRadius: 4,
+                    fontSize: 13, display: 'flex', alignItems: 'center', gap: 12,
+                    color: item.danger ? 'var(--danger)' : 'var(--text-primary)',
+                    textDecoration: 'none'
+                  }}
+                  onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-elevated)'}
+                  onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                >
+                  <span style={{ opacity: 0.5 }}>⌘</span> {item.label}
+                </ItemWrapper>
+              )
+            })
           )}
         </div>
         <div style={{ padding: '8px 16px', background: 'var(--bg-elevated)', borderTop: '1px solid var(--border)', fontSize: 11, color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between' }}>

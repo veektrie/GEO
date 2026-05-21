@@ -9,6 +9,12 @@ test.describe('Auth Guard & Login Flow', () => {
   });
 
   test('shows error on invalid credentials', async ({ page }) => {
+    // Mock Supabase Auth to always return 400 Invalid login credentials
+    await page.route('**/auth/v1/token?grant_type=password', route => route.fulfill({
+      status: 400,
+      json: { error: 'invalid_grant', error_description: 'Invalid login credentials' }
+    }));
+
     await page.goto('/login?bypass=true');
     
     // Fill the login form
