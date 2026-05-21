@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, Suspense } from 'react'
+import Link from 'next/link'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { useSearchParams } from 'next/navigation'
 import styles from './landing.module.css'
@@ -750,13 +751,13 @@ function LandingPageContent() {
               >
                 Get Started ↗
               </button>
-              <button 
-                type="button" 
-                onClick={() => triggerWaitlist()} 
+              <Link 
+                href="/login?bypass=true" 
                 className={styles.ctaSecondaryBtn}
+                style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
               >
                 Sign In
-              </button>
+              </Link>
             </div>
             <div className={styles.ctaTags}>
               {['Next.js', 'Webflow', 'WordPress', 'JSON-LD', 'Schema.org'].map(t => (

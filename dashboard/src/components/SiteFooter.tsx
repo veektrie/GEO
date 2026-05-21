@@ -58,14 +58,8 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           <Link href="/privacy" className={styles.newFooterLink}>Privacy Policy</Link>
           <Link href="/docs" className={styles.newFooterLink}>Documentation</Link>
           <Link 
-            href="/login"   
+            href="/login?bypass=true"   
             className={styles.newFooterLink}
-            onClick={(e) => {
-              if (onOpenWaitlist) {
-                e.preventDefault()
-                onOpenWaitlist()
-              }
-            }}
           >
             Sign In
           </Link>

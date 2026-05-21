@@ -35,6 +35,24 @@ function LoginContent() {
   useEffect(() => {
     if (!bypass) {
       router.replace('/?waitlist=true&source=login')
+    } else {
+      // Auto-redirect if they already have an active session
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        if (session) {
+          supabase
+            .from('users')
+            .select('role')
+            .eq('id', session.user.id)
+            .single()
+            .then(({ data: userData }) => {
+              if (userData?.role === 'admin') {
+                router.replace('/admin')
+              } else {
+                router.replace('/dashboard')
+              }
+            })
+        }
+      })
     }
   }, [bypass, router])
 
@@ -56,7 +74,18 @@ function LoginContent() {
       if (error) {
         setError(error.message)
       } else if (data.session) {
-        router.push('/dashboard')
+        // Fetch user's role to determine correct redirect target
+        const { data: userData } = await supabase
+          .from('users')
+          .select('role')
+          .eq('id', data.session.user.id)
+          .single()
+
+        if (userData?.role === 'admin') {
+          router.push('/admin')
+        } else {
+          router.push('/dashboard')
+        }
       }
     } catch {
       setError('An unexpected error occurred. Please try again.')

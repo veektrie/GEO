@@ -46,14 +46,8 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
           {/* Desktop right CTAs */}
           <div className={`${styles.glassNavTopRight} ${styles.navDesktopOnly}`}>
             <Link 
-              href="/login"      
+              href="/login?bypass=true"      
               className={styles.glassCtaLink}
-              onClick={(e) => {
-                if (onOpenWaitlist) {
-                  e.preventDefault()
-                  onOpenWaitlist()
-                }
-              }}
             >
               Sign In
             </Link>
@@ -131,15 +125,9 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
 
           <div className={styles.navMobileFooter}>
             <Link 
-              href="/login"      
+              href="/login?bypass=true"      
               className={styles.navMobileBtn} 
-              onClick={(e) => {
-                setMenuOpen(false)
-                if (onOpenWaitlist) {
-                  e.preventDefault()
-                  onOpenWaitlist()
-                }
-              }}
+              onClick={() => setMenuOpen(false)}
             >
               Sign In
             </Link>
