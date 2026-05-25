@@ -154,6 +154,7 @@ Every H2 section MUST strictly follow the DAN framework to capture AI "Zero-Clic
 #### 3. INFORMATION GAIN & INTERNAL LINKS:
 - Naturally weave in the Primary Entity and LSI keywords provided.
 - You MUST include any "Proprietary Data" provided in the brief to establish Information Gain. 
+- If VERIFIED SOURCES are provided in the brief, you MUST hyper-link them naturally inline within the text as data references (e.g. [Anchor text](https://source-url.com)).
 - Identify key business entities mentioned in the text and wrap them in bracket placeholders [Entity Name] so the Linker Agent can process them later.
 
 #### 4. THE FAQ SCHEMA GENERATION (MANDATORY):

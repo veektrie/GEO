@@ -11,6 +11,7 @@ import re
 from llm_provider import get_llm
 import strategist
 import linker
+from deep_research import _triplet_hash
 from celery_app import app
 
 # Admin instrumentation — fire-and-forget, safe to import-fail
@@ -108,6 +109,33 @@ def vampire_pipeline(target_url, location, project_id=None):
             project_id=project_id,
             payload={"gaps": gap_topics, "source": target_url}
         )
+
+        # 3.5 Competitor Differential Graph
+        # Inject the gap topic as a competitive alternative back into our graph
+        if USE_POSTGRES:
+            try:
+                with conn:
+                    with conn.cursor() as cur:
+                        for gap in gap_topics[:3]:
+                            # Fetch the host's primary entity id based on project_id
+                            cur.execute("SELECT id FROM entities WHERE project_id = %s ORDER BY id ASC LIMIT 1", (project_id,))
+                            host_row = cur.fetchone()
+                            if not host_row:
+                                continue
+                            host_sid = host_row[0]
+                            
+                            cur.execute("INSERT INTO entities (project_id, name) VALUES (%s, %s) ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id", (project_id, gap))
+                            gap_oid_row = cur.fetchone()
+                            if gap_oid_row:
+                                gap_oid = gap_oid_row[0]
+                                h = _triplet_hash("host_business_placeholder", "competitive_alternative_to", gap) # The exact subject string doesn't strictly matter for the hash if we just need uniqueness
+                                cur.execute("""
+                                    INSERT INTO relationships (project_id, subject_id, predicate, object_id, weight, source, confidence, dedup_hash)
+                                    VALUES (%s, %s, 'competitive_alternative_to', %s, 0.7, 'vampire', 0.7, %s)
+                                    ON CONFLICT (project_id, dedup_hash) DO NOTHING
+                                """, (project_id, host_sid, gap_oid, h))
+            except Exception as e:
+                logging.error(f"Vampire Differential Graph insert failed: {e}")
 
         # 4. Generate Content Briefs for the gaps and inject into DB
         for topic in gap_topics[:3]:

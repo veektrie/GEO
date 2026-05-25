@@ -950,14 +950,30 @@ def generate_strategy(req: StrategyRequest, background_tasks: BackgroundTasks):
                 if brief_queue:
                     # Use SQLAlchemy to unify placeholders and prevent SQL injection
                     import json
-                    import random
-                    available_facts = [f.strip() for f in (facts or "").split(";") if f.strip()]
                     engine = get_sqla_engine()
                     with engine.begin() as sqla_conn:
                         for brief in brief_queue.briefs:
                             lsi_json = json.dumps(brief.lsi_keywords)
-                            selected_facts = random.sample(available_facts, min(2, len(available_facts))) if available_facts else []
-                            gain_text = "\n".join([f"- {f}" for f in selected_facts])
+                            
+                            # Query relationships for this specific node
+                            facts_query = """
+                                SELECT e_obj.name, r.predicate, r.confidence, r.source
+                                FROM relationships r
+                                JOIN entities e_obj ON e_obj.id = r.object_id
+                                WHERE r.subject_id = :sid AND (r.project_id = :pid OR :pid IS NULL)
+                                ORDER BY r.confidence DESC
+                                LIMIT 8
+                            """
+                            node_facts = sqla_conn.execute(text(facts_query), {"sid": node_id, "pid": project_id}).fetchall()
+                            
+                            gain_lines = []
+                            for obj_name, pred, conf, source in node_facts:
+                                prefix = "[VERIFIED] " if source == "multi_source" or (conf and conf >= 0.9) else ""
+                                conf_val = conf if conf else 0.0
+                                gain_lines.append(f"- {prefix}{pred}: {obj_name} (confidence: {conf_val:.0%})")
+                            
+                            gain_text = "\n".join(gain_lines)
+                            
                             sqla_conn.execute(text("""
                                 INSERT INTO content_briefs (project_id, primary_entity_id, title, location, intent, lsi_keywords, information_gain, status)
                                 VALUES (:project_id, :entity_id, :title, :location, :intent, :lsi, :gain, 'draft')
@@ -1052,6 +1068,20 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
                     if getattr(settings, 'openai_api_key', None): os.environ["OPENAI_API_KEY"] = settings.openai_api_key
                     if getattr(settings, 'gemini_api_key', None): os.environ["GEMINI_API_KEY"] = settings.gemini_api_key
                     if getattr(settings, 'groq_api_key', None): os.environ["GROQ_API_KEY"] = settings.groq_api_key
+
+                # Fetch source URLs for attribution
+                try:
+                    sources = sqla_conn.execute(text(
+                        "SELECT source_url FROM research_source_cache "
+                        "WHERE project_id=:p AND source_url IS NOT NULL "
+                        "ORDER BY fetched_at DESC LIMIT 3"
+                    ), {"p": project_id}).fetchall()
+                    source_attribution = "\n".join([f"- {row[0]}" for row in sources if row[0]])
+                    if source_attribution:
+                        brief['information_gain'] = (brief.get('information_gain') or '') + \
+                            f"\n\nVERIFIED SOURCES (cite inline as data references):\n{source_attribution}"
+                except Exception as e:
+                    logging.warning(f"Failed to fetch source attribution: {e}")
 
                 llm = get_llm(provider=default_llm)
                 article_content = writer.generate_article(
