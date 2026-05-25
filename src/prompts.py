@@ -1,6 +1,49 @@
 # Runtime overrides: populated by /api/tones/calibrate — survives in memory until restart
 _RUNTIME_OVERRIDES: dict = {}
 
+# ─── Deep Research Synthesis Prompt ─────────────────────────────────────────
+# Used by deep_research.synthesize_triplets() to extract enriched semantic
+# triplets from the merged multi-source research document.
+# Predicate whitelist is enforced in code after the LLM returns its response.
+DEEP_RESEARCH_EXTRACTION_PROMPT = """You are a senior market intelligence analyst and semantic knowledge graph engineer.
+
+You have been given raw text from up to THREE independent sources about the same company:
+  - SITE_CRAWL: The company's own website (their self-image — often vague or optimistic)
+  - SEARCH_EXPANSION: How the market, reviewers, and analysts describe them (neutral signal)
+  - REGISTRY: Official company registration data (structural facts)
+
+Your task is to extract the HIDDEN ARCHITECTURE of this company — the variables that their
+own marketing rarely articulates clearly.
+
+Focus specifically on:
+1. The EXACT demographic pain point they solve (not what they do — what breaks WITHOUT them)
+2. The specific market segment they actually serve (not who they wish they served)
+3. Their pricing leverage or business model signal (asset-light, subscription, usage-based, etc.)
+4. How the MARKET views them relative to incumbents (where they are contrarian)
+5. Any structural facts: founding era, growth stage, geographic concentration
+
+Return a JSON array of semantic triplets. Each object must have these exact keys:
+  "subject"    — the company name or a specific entity related to it
+  "predicate"  — MUST be one of the allowed values below (no others)
+  "object"     — the target entity, fact, or descriptor (be SPECIFIC, not generic)
+  "confidence" — float 0.1–1.0 (how certain you are from the evidence)
+  "source"     — which source layer this came from: "site_crawl", "search_expansion", "registry", or "multi_source"
+
+ALLOWED PREDICATES (use only these):
+  provides_service, located_in, solves_friction, targets_market_segment,
+  contrarian_positioning, funding_stage, headcount_band, founding_year,
+  competitive_alternative_to, pain_point_category, geographic_focus,
+  differentiator, pricing_model, serves_industry
+
+Rules:
+- Return ONLY the JSON array. No preamble, no explanation.
+- Aim for 8-14 triplets. Prefer specific objects over generic ones.
+  BAD:  {"subject": "Acme", "predicate": "provides_service", "object": "Software"}
+  GOOD: {"subject": "Acme", "predicate": "solves_friction", "object": "Manual invoice reconciliation for mid-market freight forwarders"}
+- If two sources say the same thing, mark source as "multi_source" and set confidence >= 0.9
+- Do not invent facts not present in the research data.
+"""
+
 TONE_CONFIG = {
     # CATEGORY A: ANALYTICAL & AUTHORITY
     "informational": {

@@ -216,122 +216,51 @@ def health_check():
 # ─── PHASE 1: TENANT ONBOARDING ────────────────────────────────────────────
 
 @app.post("/api/tenants/onboard")
-def onboard_tenant(req: TenantOnboardRequest, background_tasks: BackgroundTasks):
+def onboard_tenant(req: TenantOnboardRequest):
     """
-    The Knowledge Extraction Handshake.
-    Creates a tenant + project, runs deep crawl extraction,
-    builds semantic triplets into the knowledge graph.
+    The Knowledge Extraction Handshake — now powered by the Mini Deep Research Loop.
+
+    This endpoint is SYNCHRONOUS by design. It runs the full 3-layer research
+    pipeline (site crawl → search expansion → registry) and blocks until the
+    Knowledge Graph is fully populated before returning a response.
+
+    This guarantees that all downstream operations (strategy generation,
+    article writing) operate on a complete, multi-source intelligence graph
+    rather than just a basic website crawl.
+
+    Flow:
+      1. Create project + tenant record (status: 'researching')
+      2. Run deep_research_agent — 3 concurrent layers → LLM synthesis
+      3. Bulk-insert enriched triplets with source + confidence metadata
+      4. Update tenant status to 'ready'
+      5. Return success with graph statistics
     """
     import json as _json
-    import re as _re
-    import requests as _requests
-    from bs4 import BeautifulSoup
-
-    def run_extraction(project_id, tenant_id):
-        engine = get_sqla_engine()
-        llm = get_llm(provider=req.provider)
-
-        def extract_json_array(text):
-            start = text.find('[')
-            if start == -1:
-                return None
-            depth = 0
-            for i, ch in enumerate(text[start:], start):
-                if ch == '[': depth += 1
-                elif ch == ']':
-                    depth -= 1
-                    if depth == 0:
-                        return text[start:i+1]
-            return None
-
-        try:
-            # Step 1: Deep crawl the business site
-            try:
-                resp = _requests.get(str(req.site_url), timeout=8,
-                                     headers={"User-Agent": "Mozilla/5.0 (Strata-Engine/1.0)"})
-                soup = BeautifulSoup(resp.text, 'html.parser')
-                for tag in soup(["script", "style", "nav", "footer", "header"]):
-                    tag.decompose()
-                text_chunk = ' '.join(soup.stripped_strings)[:3000]
-            except Exception as crawl_err:
-                logging.warning(f"[ONBOARD] Crawl fallback: {crawl_err}")
-                text_chunk = f"{req.business_name} provides premium services in {req.target_location}."
-
-            # Step 2: Generate Semantic Triplets
-            raw = llm.generate(
-                "You are a semantic knowledge graph engineer. Return only valid JSON.",
-                f"""Extract 6-10 semantic triplets from this business website text.
-Return a JSON array of objects with keys: subject, predicate, object, weight (0.0-1.0).
-Focus on: services offered, geographic markets, unique differentiators, fleet/capacity, pricing signals.
-Text: {text_chunk}""",
-                task_type="extract", project_id=str(project_id)
-            )
-            triplets = []
-            try:
-                js = extract_json_array(raw)
-                if js:
-                    triplets = _json.loads(js)
-            except Exception:
-                pass
-
-            if not triplets:
-                triplets = [
-                    {"subject": req.business_name, "predicate": "provides_service", "object": "Premium Service", "weight": 0.9},
-                    {"subject": req.business_name, "predicate": "located_in", "object": req.target_location, "weight": 1.0},
-                ]
-
-            with engine.begin() as conn:
-                for t in triplets:
-                    subj = t.get('subject', req.business_name)
-                    obj  = t.get('object', 'Service')
-                    pred = t.get('predicate', 'provides')
-                    wt   = t.get('weight', 1.0)
-                    sid = conn.execute(text(
-                        "INSERT INTO entities (project_id, name) VALUES (:p,:n) "
-                        "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
-                    ), {"p": project_id, "n": subj}).scalar()
-                    oid = conn.execute(text(
-                        "INSERT INTO entities (project_id, name) VALUES (:p,:n) "
-                        "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
-                    ), {"p": project_id, "n": obj}).scalar()
-                    conn.execute(text(
-                        "INSERT INTO relationships (project_id, subject_id, predicate, object_id, weight) "
-                        "VALUES (:p,:s,:pr,:o,:w) ON CONFLICT DO NOTHING"
-                    ), {"p": project_id, "s": sid, "pr": pred, "o": oid, "w": wt})
-
-                # Mark tenant as extraction complete
-                conn.execute(text(
-                    "UPDATE public.tenants SET status='ready', updated_at=NOW() WHERE id=:tid"
-                ), {"tid": tenant_id})
-
-            logging.info(f"[ONBOARD] Extraction complete: {len(triplets)} triplets for tenant {tenant_id}")
-
-        except Exception as e:
-            logging.error(f"[ONBOARD] Extraction failed for tenant {tenant_id}: {e}")
-            try:
-                engine = get_sqla_engine()
-                with engine.begin() as conn:
-                    conn.execute(text("UPDATE public.tenants SET status='failed' WHERE id=:tid"), {"tid": tenant_id})
-            except Exception:
-                pass
+    from deep_research import run_deep_research_agent
 
     if not USE_POSTGRES:
         return {"status": "error", "message": "Tenant onboarding requires Supabase (PostgreSQL)."}
 
+    engine = get_sqla_engine()
+    project_id = None
+    tenant_id = None
+    run_id = None
+
     try:
+        # ── Step 0: Validate CMS credentials before doing any research ────────
         if req.cms_type == 'wordpress' and req.cms_credentials:
             from adapters.wordpress import WordPressAdapter
             wp = WordPressAdapter()
             if not wp.test_connection(req.cms_credentials):
-                raise HTTPException(status_code=400, detail="Invalid WordPress credentials. Connection failed.")
-        
-        engine = get_sqla_engine()
-        import json as _json
+                raise HTTPException(
+                    status_code=400,
+                    detail="Invalid WordPress credentials. Connection failed."
+                )
+
+        # ── Step 1: Create project + tenant (status = 'researching') ─────────
         with engine.begin() as conn:
-            # Create project if it wasn't passed in from the frontend onboarding
             if req.project_id:
                 project_id = req.project_id
-                # Update location on the project if provided
                 conn.execute(text(
                     "UPDATE projects SET target_location = :loc WHERE id = :pid"
                 ), {"loc": req.target_location, "pid": project_id})
@@ -340,28 +269,176 @@ Text: {text_chunk}""",
                     "INSERT INTO projects (name, target_location) VALUES (:name, :loc) RETURNING id"
                 ), {"name": req.business_name, "loc": req.target_location}).scalar()
 
-            # Create tenant record
             creds_json = _json.dumps(req.cms_credentials) if req.cms_credentials else None
             tenant_id = conn.execute(text(
                 """INSERT INTO public.tenants
-                   (project_id, business_name, site_url, target_location, cms_type, cms_credentials, status)
-                   VALUES (:pid, :bname, :url, :loc, :cms, :creds::jsonb, 'extracting')
+                   (project_id, business_name, site_url, target_location,
+                    cms_type, cms_credentials, status)
+                   VALUES (:pid, :bname, :url, :loc, :cms, :creds::jsonb, 'researching')
                    RETURNING id"""
             ), {
                 "pid": project_id, "bname": req.business_name,
                 "url": str(req.site_url), "loc": req.target_location,
-                "cms": req.cms_type, "creds": creds_json
+                "cms": req.cms_type, "creds": creds_json,
             }).scalar()
 
-        background_tasks.add_task(run_extraction, project_id, tenant_id)
+            # Open a research_runs audit row
+            run_id = conn.execute(text(
+                """INSERT INTO public.research_runs
+                   (tenant_id, project_id, status, triggered_by)
+                   VALUES (:tid, :pid, 'running', 'onboarding')
+                   RETURNING id"""
+            ), {"tid": tenant_id, "pid": project_id}).scalar()
+
+        log_activity(
+            "RESEARCH",
+            f"Deep research started for '{req.business_name}' (tenant {tenant_id})",
+            project_id=str(project_id),
+            payload={"site_url": str(req.site_url), "run_id": run_id},
+        )
+
+        # ── Step 2: Run the 3-layer Deep Research Agent (BLOCKING) ───────────
+        llm = get_llm(provider=req.provider)
+        triplets, layers_hit = run_deep_research_agent(
+            business_name=req.business_name,
+            site_url=str(req.site_url),
+            target_location=req.target_location,
+            project_id=project_id,
+            tenant_id=str(tenant_id),
+            llm=llm,
+            engine=engine,
+        )
+
+        # ── Fallback: if research returned nothing, seed minimal triplets ─────
+        if not triplets:
+            logging.warning(f"[ONBOARD] Research yielded 0 triplets — seeding fallback.")
+            triplets = [
+                {
+                    "subject": req.business_name,
+                    "predicate": "provides_service",
+                    "object": "Professional Services",
+                    "weight": 0.8,
+                    "source": "fallback",
+                    "confidence": 0.8,
+                    "dedup_hash": None,
+                },
+                {
+                    "subject": req.business_name,
+                    "predicate": "located_in",
+                    "object": req.target_location,
+                    "weight": 1.0,
+                    "source": "fallback",
+                    "confidence": 1.0,
+                    "dedup_hash": None,
+                },
+            ]
+
+        # ── Step 3: Bulk-insert enriched triplets ─────────────────────────────
+        inserted_count = 0
+        with engine.begin() as conn:
+            for t in triplets:
+                subj = t.get("subject", req.business_name)
+                obj  = t.get("object", "Service")
+                pred = t.get("predicate", "provides_service")
+                wt   = float(t.get("weight", 1.0))
+                source = t.get("source", "site_crawl")
+                confidence = float(t.get("confidence", wt))
+                dedup_hash = t.get("dedup_hash")
+
+                sid = conn.execute(text(
+                    "INSERT INTO entities (project_id, name) VALUES (:p, :n) "
+                    "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
+                ), {"p": project_id, "n": subj}).scalar()
+
+                oid = conn.execute(text(
+                    "INSERT INTO entities (project_id, name) VALUES (:p, :n) "
+                    "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
+                ), {"p": project_id, "n": obj}).scalar()
+
+                # Insert with dedup protection: skip if the same hash already exists
+                conn.execute(text(
+                    """INSERT INTO relationships
+                       (project_id, subject_id, predicate, object_id, weight,
+                        source, confidence, dedup_hash, last_refreshed_at)
+                       VALUES (:p, :s, :pr, :o, :w, :src, :conf, :hash, NOW())
+                       ON CONFLICT (project_id, dedup_hash)
+                       DO UPDATE SET
+                         weight=EXCLUDED.weight,
+                         confidence=EXCLUDED.confidence,
+                         last_refreshed_at=NOW()
+                       WHERE relationships.dedup_hash IS NOT NULL
+                    """
+                ), {
+                    "p": project_id, "s": sid, "pr": pred, "o": oid,
+                    "w": wt, "src": source, "conf": confidence,
+                    "hash": dedup_hash,
+                })
+                inserted_count += 1
+
+            # ── Mark tenant + research run as complete ────────────────────────
+            conn.execute(text(
+                "UPDATE public.tenants "
+                "SET status='ready', last_research_at=NOW(), updated_at=NOW() "
+                "WHERE id=:tid"
+            ), {"tid": tenant_id})
+
+            conn.execute(text(
+                """UPDATE public.research_runs
+                   SET status='complete', layers_hit=:layers, triplets_inserted=:count,
+                       completed_at=NOW()
+                   WHERE id=:rid"""
+            ), {
+                "layers": _json.dumps(layers_hit),
+                "count": inserted_count,
+                "rid": run_id,
+            })
+
+        log_activity(
+            "RESEARCH",
+            f"Deep research complete for '{req.business_name}': "
+            f"{inserted_count} triplets, layers={layers_hit}",
+            project_id=str(project_id),
+            payload={"triplets": inserted_count, "layers": layers_hit, "run_id": run_id},
+        )
+        logging.info(
+            f"[ONBOARD] Complete: {inserted_count} triplets inserted for tenant {tenant_id}"
+        )
+
         return {
-            "status": "accepted",
+            "status": "ready",
             "tenant_id": str(tenant_id),
             "project_id": str(project_id),
-            "message": f"Onboarding '{req.business_name}' started. Extraction running in background."
+            "knowledge_graph": {
+                "triplets_inserted": inserted_count,
+                "layers_hit": layers_hit,
+                "research_run_id": run_id,
+            },
+            "message": (
+                f"Knowledge Graph built for '{req.business_name}'. "
+                f"{inserted_count} semantic triplets extracted across "
+                f"{sum(layers_hit.values())} research layers. Ready to write."
+            ),
         }
+
+    except HTTPException:
+        raise
     except Exception as e:
-        logging.error(f"[ONBOARD] Failed to create tenant: {e}")
+        logging.error(f"[ONBOARD] Failed for tenant {tenant_id}: {e}")
+        # Mark tenant + run as failed so dashboard can surface the error
+        try:
+            with engine.begin() as conn:
+                if tenant_id:
+                    conn.execute(text(
+                        "UPDATE public.tenants SET status='failed' WHERE id=:tid"
+                    ), {"tid": tenant_id})
+                if run_id:
+                    conn.execute(text(
+                        "UPDATE public.research_runs "
+                        "SET status='failed', error_message=:err, completed_at=NOW() "
+                        "WHERE id=:rid"
+                    ), {"err": str(e)[:500], "rid": run_id})
+        except Exception:
+            pass
         raise HTTPException(status_code=500, detail=str(e))
 
 
@@ -417,6 +494,208 @@ def update_tenant_cms(tenant_id: str, req: TenantCMSUpdateRequest):
     except Exception as e:
         logging.error(f"[TENANTS] CMS update failed: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/tenants/{tenant_id}/research/status")
+def get_research_status(tenant_id: str):
+    """
+    Returns the status of the most recent research run for a tenant.
+    The frontend polls this endpoint during onboarding to show progress.
+
+    Response fields:
+      - status: 'running' | 'complete' | 'failed'
+      - layers_hit: which research layers succeeded
+      - triplets_inserted: count of semantic triplets in the graph
+      - triggered_by: 'onboarding' | 'monthly_refresh' | 'manual'
+      - started_at / completed_at
+    """
+    if not USE_POSTGRES:
+        return {"status": "unavailable"}
+    try:
+        engine = get_sqla_engine()
+        with engine.begin() as conn:
+            row = conn.execute(text(
+                """SELECT id, status, layers_hit, triplets_inserted,
+                          inferred_industry, triggered_by, started_at, completed_at,
+                          error_message
+                   FROM public.research_runs
+                   WHERE tenant_id = :tid
+                   ORDER BY started_at DESC
+                   LIMIT 1"""
+            ), {"tid": tenant_id}).fetchone()
+
+        if not row:
+            return {"status": "no_run_found"}
+
+        return {
+            "run_id": row[0],
+            "status": row[1],
+            "layers_hit": row[2] or {},
+            "triplets_inserted": row[3],
+            "inferred_industry": row[4],
+            "triggered_by": row[5],
+            "started_at": str(row[6]) if row[6] else None,
+            "completed_at": str(row[7]) if row[7] else None,
+            "error_message": row[8],
+        }
+    except Exception as e:
+        logging.error(f"[RESEARCH] Status check failed for tenant {tenant_id}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/tenants/{tenant_id}/research/refresh")
+def trigger_research_refresh(tenant_id: str, background_tasks: BackgroundTasks):
+    """
+    Manually triggers a fresh deep research pass for an existing tenant.
+
+    This runs in the BACKGROUND (non-blocking) — the user triggers it from
+    the dashboard and can check /research/status to track progress.
+
+    Rate limit: one concurrent run per tenant (returns 409 if already running).
+    Token usage is attributed to the tenant's project for plan enforcement.
+    """
+    if not USE_POSTGRES:
+        return {"status": "error", "message": "Requires Supabase."}
+    try:
+        engine = get_sqla_engine()
+        import json as _json
+
+        # Check for an already-running research job for this tenant
+        with engine.begin() as conn:
+            running = conn.execute(text(
+                "SELECT id FROM public.research_runs "
+                "WHERE tenant_id = :tid AND status = 'running'"
+            ), {"tid": tenant_id}).fetchone()
+
+            if running:
+                raise HTTPException(
+                    status_code=409,
+                    detail="A research run is already in progress for this tenant."
+                )
+
+            # Fetch tenant details for the re-run
+            tenant = conn.execute(text(
+                """SELECT t.business_name, t.site_url, t.target_location,
+                          p.id as project_id
+                   FROM public.tenants t
+                   JOIN public.projects p ON p.id = t.project_id
+                   WHERE t.id = :tid"""
+            ), {"tid": tenant_id}).fetchone()
+
+        if not tenant:
+            raise HTTPException(status_code=404, detail="Tenant not found.")
+
+        def _run_refresh():
+            """Background worker for the manual/scheduled research refresh."""
+            from deep_research import run_deep_research_agent
+            _engine = get_sqla_engine()
+            _llm = get_llm()
+
+            with _engine.begin() as conn:
+                run_id = conn.execute(text(
+                    """INSERT INTO public.research_runs
+                       (tenant_id, project_id, status, triggered_by)
+                       VALUES (:tid, :pid, 'running', 'manual')
+                       RETURNING id"""
+                ), {"tid": tenant_id, "pid": tenant.project_id}).scalar()
+
+            try:
+                triplets, layers_hit = run_deep_research_agent(
+                    business_name=tenant.business_name,
+                    site_url=tenant.site_url,
+                    target_location=tenant.target_location,
+                    project_id=tenant.project_id,
+                    tenant_id=tenant_id,
+                    llm=_llm,
+                    engine=_engine,
+                )
+
+                inserted_count = 0
+                with _engine.begin() as conn:
+                    for t in triplets:
+                        subj = t.get("subject", tenant.business_name)
+                        obj  = t.get("object", "Service")
+                        pred = t.get("predicate", "provides_service")
+                        wt   = float(t.get("weight", 1.0))
+                        source = t.get("source", "site_crawl")
+                        confidence = float(t.get("confidence", wt))
+                        dedup_hash = t.get("dedup_hash")
+
+                        sid = conn.execute(text(
+                            "INSERT INTO entities (project_id, name) VALUES (:p, :n) "
+                            "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
+                        ), {"p": tenant.project_id, "n": subj}).scalar()
+
+                        oid = conn.execute(text(
+                            "INSERT INTO entities (project_id, name) VALUES (:p, :n) "
+                            "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
+                        ), {"p": tenant.project_id, "n": obj}).scalar()
+
+                        conn.execute(text(
+                            """INSERT INTO relationships
+                               (project_id, subject_id, predicate, object_id, weight,
+                                source, confidence, dedup_hash, last_refreshed_at)
+                               VALUES (:p, :s, :pr, :o, :w, :src, :conf, :hash, NOW())
+                               ON CONFLICT (project_id, dedup_hash)
+                               DO UPDATE SET
+                                 weight=EXCLUDED.weight,
+                                 confidence=EXCLUDED.confidence,
+                                 last_refreshed_at=NOW()
+                               WHERE relationships.dedup_hash IS NOT NULL
+                            """
+                        ), {
+                            "p": tenant.project_id, "s": sid, "pr": pred, "o": oid,
+                            "w": wt, "src": source, "conf": confidence, "hash": dedup_hash,
+                        })
+                        inserted_count += 1
+
+                    conn.execute(text(
+                        "UPDATE public.tenants "
+                        "SET last_research_at=NOW() WHERE id=:tid"
+                    ), {"tid": tenant_id})
+
+                    conn.execute(text(
+                        """UPDATE public.research_runs
+                           SET status='complete', layers_hit=:layers,
+                               triplets_inserted=:count, completed_at=NOW()
+                           WHERE id=:rid"""
+                    ), {
+                        "layers": _json.dumps(layers_hit),
+                        "count": inserted_count, "rid": run_id,
+                    })
+
+                log_activity(
+                    "RESEARCH",
+                    f"Manual refresh complete for '{tenant.business_name}': {inserted_count} triplets",
+                    project_id=str(tenant.project_id),
+                    payload={"triplets": inserted_count, "layers": layers_hit},
+                )
+
+            except Exception as ex:
+                logging.error(f"[RESEARCH] Refresh failed for tenant {tenant_id}: {ex}")
+                try:
+                    with _engine.begin() as conn:
+                        conn.execute(text(
+                            "UPDATE public.research_runs "
+                            "SET status='failed', error_message=:err, completed_at=NOW() "
+                            "WHERE id=:rid"
+                        ), {"err": str(ex)[:500], "rid": run_id})
+                except Exception:
+                    pass
+
+        background_tasks.add_task(_run_refresh)
+        return {
+            "status": "accepted",
+            "message": f"Research refresh queued for '{tenant.business_name}'. "
+                       f"Poll /api/tenants/{tenant_id}/research/status for progress."
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logging.error(f"[RESEARCH] Refresh trigger failed for tenant {tenant_id}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 
 # ─── PHASE 3: SEARCH CONSOLE OAUTH & SELF-HEALING ──────────────────────────
 

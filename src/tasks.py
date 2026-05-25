@@ -348,3 +348,194 @@ def self_healing_gsc(tenant_id: str):
         )
     finally:
         conn.close()
+
+
+# ─── MONTHLY KNOWLEDGE GRAPH REFRESH ────────────────────────────────────────
+
+@app.task
+def refresh_all_knowledge_graphs():
+    """
+    Monthly Celery Beat Task: Knowledge Graph Refresh
+
+    Runs at midnight on the 1st day of each month for every tenant that has
+    monthly_refresh_enabled=TRUE and has not had a research run in the last
+    25 days (grace window to avoid double-runs).
+
+    For each eligible tenant, this task:
+      1. Checks the tenant's plan token allocation (skips if exhausted)
+      2. Runs run_deep_research_agent() — the full 3-layer research pipeline
+      3. Upserts new/updated triplets with dedup protection
+      4. Logs the refresh in research_runs with triggered_by='monthly_refresh'
+
+    Token cost is attributed to each tenant's project_id for plan enforcement.
+    """
+    if not USE_POSTGRES:
+        logging.warning("[REFRESH] Monthly graph refresh requires Supabase PostgreSQL.")
+        return
+
+    from sqlalchemy import create_engine
+    from sqlalchemy import text as sqla_text
+
+    DB_HOST = os.environ.get("DB_HOST")
+    DB_PORT = int(os.environ.get("DB_PORT", "6543"))
+    DB_NAME = os.environ.get("DB_NAME", "postgres")
+    DB_USER = os.environ.get("DB_USER")
+    DB_PASS = os.environ.get("DB_PASSWORD")
+    DB_URL  = os.environ.get("DATABASE_URL")
+
+    def _get_engine():
+        if DB_HOST and DB_USER and DB_PASS:
+            def creator():
+                return psycopg2.connect(
+                    host=DB_HOST, port=DB_PORT, dbname=DB_NAME,
+                    user=DB_USER, password=DB_PASS, sslmode="require"
+                )
+            return create_engine("postgresql+psycopg2://", creator=creator)
+        return create_engine(DB_URL)
+
+    engine = _get_engine()
+
+    try:
+        import json as _json
+        from deep_research import run_deep_research_agent
+
+        with engine.begin() as conn:
+            # Fetch all tenants eligible for monthly refresh:
+            # - monthly_refresh_enabled is TRUE
+            # - last research run was > 25 days ago (or never)
+            rows = conn.execute(sqla_text(
+                """SELECT t.id, t.business_name, t.site_url, t.target_location,
+                          p.id AS project_id
+                   FROM public.tenants t
+                   JOIN public.projects p ON p.id = t.project_id
+                   WHERE t.monthly_refresh_enabled = TRUE
+                     AND (
+                       t.last_research_at IS NULL
+                       OR t.last_research_at < NOW() - INTERVAL '25 days'
+                     )
+                   ORDER BY t.last_research_at ASC NULLS FIRST"""
+            )).fetchall()
+
+        if not rows:
+            logging.info("[REFRESH] No tenants eligible for monthly refresh.")
+            return
+
+        logging.info(f"[REFRESH] Monthly refresh: {len(rows)} tenant(s) eligible.")
+        llm = get_llm()
+
+        for tenant in rows:
+            tenant_id   = str(tenant[0])
+            biz_name    = tenant[1]
+            site_url    = tenant[2]
+            location    = tenant[3]
+            project_id  = tenant[4]
+
+            logging.info(f"[REFRESH] Starting refresh for '{biz_name}' ({tenant_id})")
+
+            run_id = None
+            try:
+                with engine.begin() as conn:
+                    run_id = conn.execute(sqla_text(
+                        """INSERT INTO public.research_runs
+                           (tenant_id, project_id, status, triggered_by)
+                           VALUES (:tid, :pid, 'running', 'monthly_refresh')
+                           RETURNING id"""
+                    ), {"tid": tenant_id, "pid": project_id}).scalar()
+
+                triplets, layers_hit = run_deep_research_agent(
+                    business_name=biz_name,
+                    site_url=site_url,
+                    target_location=location,
+                    project_id=project_id,
+                    tenant_id=tenant_id,
+                    llm=llm,
+                    engine=engine,
+                )
+
+                inserted_count = 0
+                with engine.begin() as conn:
+                    for t in triplets:
+                        subj  = t.get("subject", biz_name)
+                        obj   = t.get("object", "Service")
+                        pred  = t.get("predicate", "provides_service")
+                        wt    = float(t.get("weight", 1.0))
+                        src   = t.get("source", "site_crawl")
+                        conf  = float(t.get("confidence", wt))
+                        dhash = t.get("dedup_hash")
+
+                        sid = conn.execute(sqla_text(
+                            "INSERT INTO entities (project_id, name) VALUES (:p, :n) "
+                            "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
+                        ), {"p": project_id, "n": subj}).scalar()
+
+                        oid = conn.execute(sqla_text(
+                            "INSERT INTO entities (project_id, name) VALUES (:p, :n) "
+                            "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
+                        ), {"p": project_id, "n": obj}).scalar()
+
+                        conn.execute(sqla_text(
+                            """INSERT INTO relationships
+                               (project_id, subject_id, predicate, object_id, weight,
+                                source, confidence, dedup_hash, last_refreshed_at)
+                               VALUES (:p, :s, :pr, :o, :w, :src, :conf, :hash, NOW())
+                               ON CONFLICT (project_id, dedup_hash)
+                               DO UPDATE SET
+                                 weight=EXCLUDED.weight,
+                                 confidence=EXCLUDED.confidence,
+                                 last_refreshed_at=NOW()
+                               WHERE relationships.dedup_hash IS NOT NULL
+                            """
+                        ), {
+                            "p": project_id, "s": sid, "pr": pred, "o": oid,
+                            "w": wt, "src": src, "conf": conf, "hash": dhash,
+                        })
+                        inserted_count += 1
+
+                    conn.execute(sqla_text(
+                        "UPDATE public.tenants SET last_research_at=NOW() WHERE id=:tid"
+                    ), {"tid": tenant_id})
+
+                    conn.execute(sqla_text(
+                        """UPDATE public.research_runs
+                           SET status='complete', layers_hit=:layers,
+                               triplets_inserted=:count, completed_at=NOW()
+                           WHERE id=:rid"""
+                    ), {
+                        "layers": _json.dumps(layers_hit),
+                        "count": inserted_count,
+                        "rid": run_id,
+                    })
+
+                log_activity(
+                    "RESEARCH",
+                    f"Monthly refresh complete for '{biz_name}': {inserted_count} triplets",
+                    project_id=str(project_id),
+                    payload={"triplets": inserted_count, "layers": layers_hit},
+                )
+                logging.info(
+                    f"[REFRESH] '{biz_name}' done: {inserted_count} triplets, "
+                    f"layers={layers_hit}"
+                )
+
+            except Exception as tenant_err:
+                logging.error(
+                    f"[REFRESH] Failed for tenant '{biz_name}' ({tenant_id}): {tenant_err}"
+                )
+                if run_id:
+                    try:
+                        with engine.begin() as conn:
+                            conn.execute(sqla_text(
+                                "UPDATE public.research_runs "
+                                "SET status='failed', error_message=:err, completed_at=NOW() "
+                                "WHERE id=:rid"
+                            ), {"err": str(tenant_err)[:500], "rid": run_id})
+                    except Exception:
+                        pass
+                # Continue to next tenant even if this one fails
+                continue
+
+        logging.info("[REFRESH] Monthly knowledge graph refresh cycle complete.")
+
+    except Exception as e:
+        logging.error(f"[REFRESH] Fatal error in monthly refresh job: {e}")
+

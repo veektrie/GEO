@@ -1,0 +1,550 @@
+"""
+Mini Deep Research Loop — Autonomous Market Intelligence Agent
+
+Orchestrates a 3-layer concurrent research pipeline to build a rich
+Knowledge Graph from external, neutral sources rather than relying solely
+on the company's own website.
+
+Layers:
+  1. Site Crawl       — Company's self-image across multiple pages (baseline)
+  2. Search Expansion — Market perception via Google CSE / DuckDuckGo fallback
+  3. Registry Crawl   — Funding, headcount, official SIC via OpenCorporates
+
+Design decisions:
+  - Site crawl runs FIRST (blocking) so we can infer the company's industry.
+    This industry context enriches the search queries for Layer 2, which is
+    critical when the company is obscure and bare queries return noise.
+  - Layers 2 & 3 run CONCURRENTLY via ThreadPoolExecutor after the crawl.
+  - The synthesis step merges all layers into a single enriched LLM call.
+  - Triplets are deduplication-hashed before DB insertion to prevent graph
+    inflation on monthly re-runs.
+  - If DEEP_RESEARCH_ENABLED=false, falls back to basic single-crawl mode.
+"""
+
+import os
+import json
+import logging
+import hashlib
+import time
+import re
+from dataclasses import dataclass, field
+from typing import Optional
+from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError
+
+import requests
+from bs4 import BeautifulSoup
+
+logger = logging.getLogger(__name__)
+
+# ─── Configuration ──────────────────────────────────────────────────────────
+
+GOOGLE_CSE_API_KEY = os.environ.get("GOOGLE_CSE_API_KEY", "")
+GOOGLE_CSE_CX = os.environ.get("GOOGLE_CSE_CX", "")
+OPENCORPORATES_API_KEY = os.environ.get("OPENCORPORATES_API_KEY", "")
+DEEP_RESEARCH_ENABLED = os.environ.get("DEEP_RESEARCH_ENABLED", "true").lower() == "true"
+MAX_SEARCH_RESULTS = int(os.environ.get("DEEP_RESEARCH_MAX_SEARCH_RESULTS", "5"))
+
+# Canonical predicate whitelist — controls what the synthesis LLM can emit.
+# Whitelisting prevents hallucinated or inconsistent predicate naming.
+ALLOWED_PREDICATES = [
+    "provides_service",
+    "located_in",
+    "solves_friction",
+    "targets_market_segment",
+    "contrarian_positioning",
+    "funding_stage",
+    "headcount_band",
+    "founding_year",
+    "competitive_alternative_to",
+    "pain_point_category",
+    "geographic_focus",
+    "differentiator",
+    "pricing_model",
+    "serves_industry",
+]
+
+_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; Strata-Engine/2.0; Research-Agent)"
+}
+
+
+# ─── Data Structures ────────────────────────────────────────────────────────
+
+@dataclass
+class RawResearchResult:
+    layer: str         # 'site_crawl' | 'search_expansion' | 'registry'
+    success: bool
+    raw_text: str
+    source_urls: list = field(default_factory=list)
+    metadata: dict = field(default_factory=dict)
+
+
+def _triplet_hash(subject: str, predicate: str, obj: str) -> str:
+    """
+    Generates a short deterministic deduplication key for a triplet.
+    Used to prevent duplicate rows when the knowledge graph is refreshed.
+    """
+    key = f"{subject.lower().strip()}|{predicate.lower().strip()}|{obj.lower().strip()}"
+    return hashlib.sha256(key.encode()).hexdigest()[:16]
+
+
+# ─── Layer 1: Site Crawl ────────────────────────────────────────────────────
+
+def layer1_site_crawl(site_url: str) -> RawResearchResult:
+    """
+    Crawls the company's primary domain to establish baseline self-positioning.
+
+    Strategy: crawl homepage + common high-signal paths (/about, /services,
+    /product, /solutions). Strips navigation chrome. Collects up to 2000
+    chars per page, 6000 chars total.
+    """
+    from urllib.parse import urlparse, urljoin
+
+    parsed = urlparse(site_url)
+    base = f"{parsed.scheme}://{parsed.netloc}"
+    priority_paths = [
+        "", "/about", "/about-us", "/services",
+        "/product", "/solutions", "/platform", "/how-it-works",
+    ]
+
+    collected_text = []
+    source_urls = []
+
+    for path in priority_paths:
+        target = urljoin(base, path)
+        try:
+            resp = requests.get(target, timeout=8, headers=_HEADERS)
+            if resp.status_code == 200:
+                soup = BeautifulSoup(resp.text, "html.parser")
+                # Strip noise tags
+                for tag in soup(["script", "style", "nav", "footer",
+                                  "header", "aside", "form"]):
+                    tag.decompose()
+                text = " ".join(soup.stripped_strings)
+                if len(text) > 150:
+                    collected_text.append(text[:2000])
+                    source_urls.append(target)
+        except Exception:
+            pass  # Silently skip unreachable paths
+
+    combined = "\n\n---\n\n".join(collected_text)[:6000]
+    logger.info(
+        f"[RESEARCH] Layer 1 crawled {len(source_urls)} pages "
+        f"({len(combined)} chars)"
+    )
+    return RawResearchResult(
+        layer="site_crawl",
+        success=bool(combined),
+        raw_text=combined,
+        source_urls=source_urls,
+    )
+
+
+# ─── Layer 2: Search Expansion ──────────────────────────────────────────────
+
+def layer2_search_expansion(
+    business_name: str,
+    target_location: str,
+    inferred_industry: Optional[str] = None,
+) -> RawResearchResult:
+    """
+    Fires 3 targeted search queries to surface market perception, competitive
+    positioning, and external problem-language.
+
+    Query design:
+      - Problem/pain framing  — what problem does the market say they solve?
+      - Competitor framing    — how does the market compare them to alternatives?
+      - Value proposition     — what do reviewers / analysts say their core value is?
+
+    If inferred_industry is provided (derived from the site crawl), it is
+    injected into queries so that bare company names with no search footprint
+    still return industry-relevant results.
+
+    Primary source: Google Custom Search API (if GOOGLE_CSE_API_KEY + GOOGLE_CSE_CX set).
+    Graceful fallback: DuckDuckGo HTML endpoint (no API key required).
+    """
+    industry_suffix = f" {inferred_industry}" if inferred_industry else ""
+    location_suffix = f" {target_location}" if target_location else ""
+
+    queries = [
+        f'"{business_name}"{industry_suffix} problem solved pain point customer',
+        f'"{business_name}" vs alternatives competitors{location_suffix}',
+        f'"{business_name}" value proposition{location_suffix}',
+    ]
+
+    collected_snippets = []
+    source_urls = []
+
+    def _google_cse_search(query: str) -> list:
+        resp = requests.get(
+            "https://www.googleapis.com/customsearch/v1",
+            params={
+                "key": GOOGLE_CSE_API_KEY,
+                "cx": GOOGLE_CSE_CX,
+                "q": query,
+                "num": MAX_SEARCH_RESULTS,
+            },
+            timeout=10,
+        )
+        data = resp.json()
+        snippets = []
+        for item in data.get("items", []):
+            snippet = item.get("snippet", "")
+            title = item.get("title", "")
+            link = item.get("link", "")
+            if snippet:
+                snippets.append((f"[{title}] {snippet}", link))
+        return snippets
+
+    def _ddg_fallback_search(query: str) -> list:
+        resp = requests.get(
+            "https://html.duckduckgo.com/html/",
+            params={"q": query},
+            headers=_HEADERS,
+            timeout=10,
+        )
+        soup = BeautifulSoup(resp.text, "html.parser")
+        snippets = []
+        for r in soup.select(".result__snippet")[:3]:
+            snippets.append((r.get_text(strip=True), ""))
+        return snippets
+
+    use_google = bool(GOOGLE_CSE_API_KEY and GOOGLE_CSE_CX)
+
+    for query in queries:
+        try:
+            if use_google:
+                results = _google_cse_search(query)
+            else:
+                results = _ddg_fallback_search(query)
+
+            for text, url in results:
+                collected_snippets.append(text)
+                if url:
+                    source_urls.append(url)
+
+            time.sleep(0.3)  # Respect rate limits
+        except Exception as e:
+            logger.warning(f"[RESEARCH] Search query failed: {e}")
+            # If Google fails, attempt DDG fallback even if we were using Google
+            if use_google:
+                try:
+                    results = _ddg_fallback_search(query)
+                    for text, url in results:
+                        collected_snippets.append(text)
+                except Exception:
+                    pass
+
+    combined = "\n".join(collected_snippets)[:5000]
+    logger.info(
+        f"[RESEARCH] Layer 2 collected {len(collected_snippets)} snippets "
+        f"via {'Google CSE' if use_google else 'DuckDuckGo'}"
+    )
+    return RawResearchResult(
+        layer="search_expansion",
+        success=bool(combined),
+        raw_text=combined,
+        source_urls=source_urls,
+    )
+
+
+# ─── Layer 3: Registry Crawl ────────────────────────────────────────────────
+
+def layer3_registry_crawl(
+    business_name: str,
+    target_location: str,
+) -> RawResearchResult:
+    """
+    Queries OpenCorporates for official company registration data:
+    founding year, jurisdiction, company type, current status.
+
+    Uses authenticated API if OPENCORPORATES_API_KEY is set (higher rate limits).
+    Falls back to free public search endpoint otherwise.
+
+    Failure is non-fatal — registry data enriches the graph but is not required.
+    """
+    try:
+        params = {
+            "q": business_name,
+            "per_page": 3,
+        }
+        if OPENCORPORATES_API_KEY:
+            params["api_token"] = OPENCORPORATES_API_KEY
+
+        resp = requests.get(
+            "https://api.opencorporates.com/v0.4/companies/search",
+            params=params,
+            timeout=12,
+            headers=_HEADERS,
+        )
+        data = resp.json()
+        companies = data.get("results", {}).get("companies", [])
+
+        if not companies:
+            return RawResearchResult(
+                layer="registry",
+                success=False,
+                raw_text="",
+                metadata={"reason": "no_match"},
+            )
+
+        # Pick the first (best) match
+        company = companies[0].get("company", {})
+
+        facts = [f"Official registry data for {business_name}:"]
+        if company.get("incorporation_date"):
+            facts.append(f"Incorporated: {company['incorporation_date']}")
+        if company.get("company_type"):
+            facts.append(f"Company type: {company['company_type']}")
+        if company.get("jurisdiction_code"):
+            facts.append(f"Jurisdiction: {company['jurisdiction_code']}")
+        if company.get("current_status"):
+            facts.append(f"Status: {company['current_status']}")
+
+        raw_text = "\n".join(facts)
+        logger.info(f"[RESEARCH] Layer 3 retrieved registry data for '{business_name}'")
+        return RawResearchResult(
+            layer="registry",
+            success=True,
+            raw_text=raw_text,
+            source_urls=[company.get("opencorporates_url", "")],
+            metadata=company,
+        )
+
+    except Exception as e:
+        logger.warning(f"[RESEARCH] Registry crawl failed for '{business_name}': {e}")
+        return RawResearchResult(
+            layer="registry",
+            success=False,
+            raw_text="",
+            metadata={"error": str(e)},
+        )
+
+
+# ─── Industry Inference ─────────────────────────────────────────────────────
+
+def _infer_industry(crawl_text: str, business_name: str, llm) -> str:
+    """
+    Single fast LLM call to extract a 3-5 word industry label from the
+    site crawl text. This label is injected into Layer 2 search queries to
+    improve signal quality for companies with low search footprint.
+
+    Returns empty string on failure — graceful degradation.
+    """
+    if not crawl_text:
+        return ""
+    try:
+        result = llm.generate(
+            "You are a business analyst. Return ONLY a 3-5 word industry label. "
+            "No punctuation, no explanation.",
+            f"Based on this text about '{business_name}', what industry are they in?\n\n"
+            f"{crawl_text[:600]}",
+            task_type="extract",
+        )
+        label = result.strip().split("\n")[0][:80]
+        return label
+    except Exception:
+        return ""
+
+
+# ─── Synthesis ──────────────────────────────────────────────────────────────
+
+def synthesize_triplets(
+    results: list,
+    business_name: str,
+    target_location: str,
+    llm,
+    project_id,
+) -> list:
+    """
+    Merges raw text from all three research layers into a single composite
+    document, then calls the synthesis LLM to extract enriched semantic
+    triplets with source attribution and confidence scores.
+
+    Triplets are validated against the ALLOWED_PREDICATES whitelist and
+    deduplicated via hash before being returned for DB insertion.
+    """
+    from prompts import DEEP_RESEARCH_EXTRACTION_PROMPT
+
+    sections = []
+    for r in results:
+        if r.success and r.raw_text:
+            sections.append(f"=== SOURCE: {r.layer.upper()} ===\n{r.raw_text}")
+
+    if not sections:
+        logger.warning(
+            f"[RESEARCH] No successful research layers — returning empty triplet list."
+        )
+        return []
+
+    combined_doc = "\n\n".join(sections)
+
+    user_prompt = (
+        f"Company: {business_name}\n"
+        f"Location: {target_location}\n\n"
+        f"Research Data:\n{combined_doc[:8000]}"
+    )
+
+    try:
+        raw_response = llm.generate(
+            DEEP_RESEARCH_EXTRACTION_PROMPT,
+            user_prompt,
+            task_type="deep_research",
+            project_id=str(project_id),
+        )
+
+        # Robust JSON array extraction
+        start = raw_response.find("[")
+        end = raw_response.rfind("]")
+        if start == -1 or end == -1:
+            logger.warning("[RESEARCH] Synthesis returned no JSON array.")
+            return []
+
+        triplets_raw = json.loads(raw_response[start : end + 1])
+
+        # Validate, normalize, and deduplicate
+        validated = []
+        seen_hashes = set()
+
+        for t in triplets_raw:
+            subj = str(t.get("subject", business_name)).strip()
+            pred = str(t.get("predicate", "provides_service")).strip()
+            obj  = str(t.get("object", "")).strip()
+            confidence = float(t.get("confidence", t.get("weight", 0.8)))
+            source = str(t.get("source", "research")).strip()
+
+            if not obj:
+                continue
+
+            # Enforce predicate whitelist
+            if pred not in ALLOWED_PREDICATES:
+                pred = "provides_service"
+
+            h = _triplet_hash(subj, pred, obj)
+            if h in seen_hashes:
+                continue
+            seen_hashes.add(h)
+
+            validated.append({
+                "subject": subj,
+                "predicate": pred,
+                "object": obj,
+                "weight": min(1.0, max(0.1, confidence)),
+                "source": source,
+                "confidence": min(1.0, max(0.1, confidence)),
+                "dedup_hash": h,
+            })
+
+        logger.info(
+            f"[RESEARCH] Synthesis complete: {len(validated)} unique triplets extracted."
+        )
+        return validated
+
+    except Exception as e:
+        logger.error(f"[RESEARCH] Synthesis failed: {e}")
+        return []
+
+
+# ─── Main Entry Point ───────────────────────────────────────────────────────
+
+def run_deep_research_agent(
+    business_name: str,
+    site_url: str,
+    target_location: str,
+    project_id,
+    tenant_id: str,
+    llm,
+    engine,
+) -> tuple:
+    """
+    Orchestrates the full 3-layer research pipeline and returns:
+        (triplets: list[dict], layers_hit: dict)
+
+    Execution order:
+      1. Site crawl (blocking)     — establishes baseline + infers industry
+      2. Search + Registry crawl   — run concurrently with ThreadPoolExecutor
+      3. Synthesis                 — all layers merged → LLM → triplet list
+
+    This function is SYNCHRONOUS by design. The onboarding endpoint waits
+    for it to complete so that the Knowledge Graph is fully populated before
+    any strategy generation or article writing can begin.
+
+    If DEEP_RESEARCH_ENABLED=false, bypasses Layers 2 & 3 and runs the
+    basic single-crawl synthesis path for backward compatibility.
+    """
+    if not DEEP_RESEARCH_ENABLED:
+        logger.info("[RESEARCH] DEEP_RESEARCH_ENABLED=false — basic crawl only.")
+        r = layer1_site_crawl(site_url)
+        triplets = synthesize_triplets(
+            [r], business_name, target_location, llm, project_id
+        )
+        return triplets, {
+            "site_crawl": r.success,
+            "search_expansion": False,
+            "registry": False,
+        }
+
+    logger.info(f"[RESEARCH] ── Deep research starting for '{business_name}' ──")
+
+    # ── Step 1: Site crawl (blocking — needed for industry inference) ────────
+    crawl_result = layer1_site_crawl(site_url)
+
+    inferred_industry = ""
+    if crawl_result.success:
+        inferred_industry = _infer_industry(
+            crawl_result.raw_text, business_name, llm
+        )
+        if inferred_industry:
+            logger.info(f"[RESEARCH] Inferred industry: '{inferred_industry}'")
+
+    layers_hit = {
+        "site_crawl": crawl_result.success,
+        "search_expansion": False,
+        "registry": False,
+    }
+
+    # ── Step 2: Fire search + registry concurrently ──────────────────────────
+    results = [crawl_result]
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        future_search = executor.submit(
+            layer2_search_expansion,
+            business_name,
+            target_location,
+            inferred_industry,
+        )
+        future_registry = executor.submit(
+            layer3_registry_crawl,
+            business_name,
+            target_location,
+        )
+
+        for future in as_completed(
+            [future_search, future_registry], timeout=30
+        ):
+            try:
+                result = future.result()
+                results.append(result)
+                layers_hit[result.layer] = result.success
+                logger.info(
+                    f"[RESEARCH] Layer '{result.layer}' done "
+                    f"— success={result.success}"
+                )
+            except TimeoutError:
+                logger.warning("[RESEARCH] A research layer timed out (30s).")
+            except Exception as e:
+                logger.error(f"[RESEARCH] Layer raised exception: {e}")
+
+    # ── Step 3: Synthesize all results into triplets ─────────────────────────
+    logger.info(
+        f"[RESEARCH] Synthesizing {len(results)} layer(s) "
+        f"— layers_hit={layers_hit}"
+    )
+    triplets = synthesize_triplets(
+        results, business_name, target_location, llm, project_id
+    )
+
+    logger.info(
+        f"[RESEARCH] ── Complete: {len(triplets)} triplets for '{business_name}' ──"
+    )
+    return triplets, layers_hit

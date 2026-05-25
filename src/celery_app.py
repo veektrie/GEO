@@ -24,12 +24,18 @@ app.conf.update(
     result_expires=3600,
 )
 
-# Configure periodic tasks (Monthly CRON job for the Link Graph)
+# Configure periodic tasks
 app.conf.beat_schedule = {
     'self-healing-link-graph-monthly': {
         'task': 'tasks.heal_link_graph',
         # Runs at midnight on the 1st day of every month
-        'schedule': crontab(day_of_month='1', hour='0', minute='0'), 
+        'schedule': crontab(day_of_month='1', hour='0', minute='0'),
+    },
+    'knowledge-graph-refresh-monthly': {
+        'task': 'tasks.refresh_all_knowledge_graphs',
+        # Runs at 02:00 on the 1st day of every month
+        # (2h offset from link-graph heal to avoid DB contention)
+        'schedule': crontab(day_of_month='1', hour='2', minute='0'),
     },
 }
 app.conf.timezone = 'UTC'
