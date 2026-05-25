@@ -33,6 +33,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError
 
 import requests
 from bs4 import BeautifulSoup
+from sqlalchemy import text
 
 logger = logging.getLogger(__name__)
 
@@ -445,6 +446,35 @@ def synthesize_triplets(
         return []
 
 
+def _apply_uniqueness_scores(triplets: list, engine) -> list:
+    """
+    Post-processing pass that penalizes the confidence score of generic triplets
+    (e.g., 'provides_service: IT consulting') that exist across many tenants.
+    """
+    try:
+        with engine.begin() as conn:
+            for t in triplets:
+                # Only penalize if we actually have an object and predicate
+                if not t.get("object") or not t.get("predicate"):
+                    continue
+                
+                # Query our SQL function
+                uniqueness_val = conn.execute(
+                    text("SELECT get_triplet_uniqueness(:obj, :pred)"), 
+                    {"obj": t["object"], "pred": t["predicate"]}
+                ).scalar()
+                
+                if uniqueness_val is not None:
+                    # Blend the original LLM confidence with the uniqueness score
+                    # For example: 70% LLM confidence + 30% uniqueness
+                    orig_conf = t.get("confidence", 0.8)
+                    new_conf = (orig_conf * 0.7) + (uniqueness_val * 0.3)
+                    t["confidence"] = min(1.0, max(0.1, new_conf))
+    except Exception as e:
+        logger.warning(f"[RESEARCH] Failed to apply uniqueness scores: {e}")
+        
+    return triplets
+
 # ─── Main Entry Point ───────────────────────────────────────────────────────
 
 def run_deep_research_agent(
@@ -543,6 +573,10 @@ def run_deep_research_agent(
     triplets = synthesize_triplets(
         results, business_name, target_location, llm, project_id
     )
+    
+    # ── Step 4: Apply uniqueness multiplier ──────────────────────────────────
+    if DEEP_RESEARCH_ENABLED:
+        triplets = _apply_uniqueness_scores(triplets, engine)
 
     logger.info(
         f"[RESEARCH] ── Complete: {len(triplets)} triplets for '{business_name}' ──"

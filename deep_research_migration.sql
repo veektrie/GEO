@@ -96,3 +96,35 @@ INSERT INTO public.predicate_taxonomy (predicate, canonical_form) VALUES
     ('pricing_model',              'pricing_model'),
     ('serves_industry',            'serves_industry')
 ON CONFLICT (predicate) DO NOTHING;
+
+-- ── 7. Graph Health View
+CREATE OR REPLACE VIEW public.graph_health AS
+SELECT
+  project_id,
+  COUNT(*) AS total_triplets,
+  COUNT(*) FILTER (WHERE last_refreshed_at > NOW() - INTERVAL '90 days') AS fresh_triplets,
+  ROUND(
+    100.0 * COUNT(*) FILTER (WHERE last_refreshed_at > NOW() - INTERVAL '90 days') / NULLIF(COUNT(*),0)
+  ) AS freshness_pct
+FROM public.relationships
+GROUP BY project_id;
+
+-- ── 8. Triplet Uniqueness Score Function
+CREATE OR REPLACE FUNCTION get_triplet_uniqueness(p_object TEXT, p_predicate TEXT)
+RETURNS FLOAT AS $$
+DECLARE
+  total_projects INT;
+  projects_with_triplet INT;
+BEGIN
+  SELECT COUNT(DISTINCT project_id) INTO total_projects FROM public.relationships;
+  
+  SELECT COUNT(DISTINCT r.project_id) INTO projects_with_triplet
+  FROM public.relationships r
+  JOIN public.entities e ON e.id = r.object_id
+  WHERE r.predicate = p_predicate AND e.name = p_object;
+  
+  IF total_projects = 0 THEN RETURN 1.0; END IF;
+  
+  RETURN 1.0 - (projects_with_triplet::FLOAT / total_projects);
+END;
+$$ LANGUAGE plpgsql;

@@ -696,6 +696,44 @@ def trigger_research_refresh(tenant_id: str, background_tasks: BackgroundTasks):
         logging.error(f"[RESEARCH] Refresh trigger failed for tenant {tenant_id}: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+@app.get("/api/tenants/{tenant_id}/graph/summary")
+def get_graph_summary(tenant_id: str):
+    """
+    Returns high-level Knowledge Graph health statistics for the dashboard.
+    Uses the graph_health view.
+    """
+    if not USE_POSTGRES:
+        return {"status": "unavailable"}
+    try:
+        engine = get_sqla_engine()
+        with engine.begin() as conn:
+            # Get project_id from tenant
+            project_id = conn.execute(text("SELECT project_id FROM public.tenants WHERE id = :tid"), {"tid": tenant_id}).scalar()
+            if not project_id:
+                raise HTTPException(status_code=404, detail="Tenant not found.")
+                
+            row = conn.execute(text(
+                "SELECT total_triplets, fresh_triplets, freshness_pct "
+                "FROM public.graph_health "
+                "WHERE project_id = :pid"
+            ), {"pid": project_id}).fetchone()
+
+        if not row:
+            return {
+                "total_triplets": 0,
+                "fresh_triplets": 0,
+                "freshness_pct": 0.0
+            }
+
+        return {
+            "total_triplets": row[0],
+            "fresh_triplets": row[1],
+            "freshness_pct": float(row[2]) if row[2] else 0.0
+        }
+    except Exception as e:
+        logging.error(f"[GRAPH] Summary check failed for tenant {tenant_id}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 
 # ─── PHASE 3: SEARCH CONSOLE OAUTH & SELF-HEALING ──────────────────────────
 

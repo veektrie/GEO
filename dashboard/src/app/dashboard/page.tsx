@@ -18,7 +18,7 @@ const DEFAULT_METRICS = [
 type GapFinding = { id: number; entity: string; description: string }
 
 export default function OverviewPage() {
-  const { logs, addLog, realMetrics, articles, graphStats, backendStatus } = useDashboard()
+  const { logs, addLog, realMetrics, articles, graphStats, graphHealth, backendStatus } = useDashboard()
   const [vampireUrl, setVampireUrl] = useState('')
   const [location, setLocation] = useState('')
   const [vampireLoading, setVampireLoading] = useState(false)
@@ -306,6 +306,38 @@ export default function OverviewPage() {
 
             </div>
           </div>
+          
+          <div className={styles.panel}>
+            <div className={styles.panelHeader}>
+              <div className={styles.panelTitle}>[ GRAPH HEALTH ]</div>
+            </div>
+            <div className={styles.panelBody}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 16 }}>
+                Real-time freshness score of your localized knowledge graph triplets.
+              </p>
+              <div style={{ display: 'flex', gap: 12 }}>
+                <div style={{ flex: 1, background: 'rgba(212,255,0,0.04)', border: '1px solid rgba(212,255,0,0.12)', borderRadius: 8, padding: '16px 20px' }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', marginBottom: 6 }}>FRESHNESS PCT</div>
+                  <div style={{ fontSize: 32, fontWeight: 700, color: 'var(--accent)', letterSpacing: '-0.02em' }}>
+                    {graphHealth?.freshness_pct ?? 0}%
+                  </div>
+                </div>
+                <div style={{ flex: 1, background: 'rgba(212,255,0,0.04)', border: '1px solid rgba(212,255,0,0.12)', borderRadius: 8, padding: '16px 20px' }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', marginBottom: 6 }}>FRESH TRIPLETS</div>
+                  <div style={{ fontSize: 32, fontWeight: 700, color: 'var(--accent)', letterSpacing: '-0.02em' }}>
+                    {graphHealth?.fresh_triplets ?? 0}
+                  </div>
+                </div>
+                <div style={{ flex: 1, background: 'rgba(212,255,0,0.04)', border: '1px solid rgba(212,255,0,0.12)', borderRadius: 8, padding: '16px 20px' }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', marginBottom: 6 }}>TOTAL TRIPLETS</div>
+                  <div style={{ fontSize: 32, fontWeight: 700, color: 'var(--accent)', letterSpacing: '-0.02em' }}>
+                    {graphHealth?.total_triplets ?? 0}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
         </div>
 
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 40 }}>

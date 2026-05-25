@@ -48,6 +48,12 @@ export type GraphStats = {
   topEntities: string[]
 }
 
+export type GraphHealth = {
+  total_triplets: number
+  fresh_triplets: number
+  freshness_pct: number
+}
+
 export type TenantInfo = {
   name: string
   location: string
@@ -64,6 +70,7 @@ type DashboardContextType = {
   setArticles: React.Dispatch<React.SetStateAction<Article[]>>
   realMetrics: MetricsData | null
   graphStats: GraphStats | null
+  graphHealth: GraphHealth | null
   tenantInfo: TenantInfo | null
 }
 
@@ -77,6 +84,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [articles, setArticles] = useState<Article[]>(MOCK_ARTICLES)
   const [realMetrics, setRealMetrics] = useState<MetricsData | null>(null)
   const [graphStats, setGraphStats] = useState<GraphStats | null>(null)
+  const [graphHealth, setGraphHealth] = useState<GraphHealth | null>(null)
   const [tenantInfo, setTenantInfo] = useState<TenantInfo | null>(null)
 
   const addLog = useCallback((message: string, level: LogLevel = 'info') => {
@@ -243,6 +251,20 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         tenantStatus,
         topEntities: (topEntitiesData || []).map((e: any) => e.name)
       })
+
+      // ── 8. Graph Health (Freshness) ────────────────────────────────────────
+      try {
+        const { data: healthData } = await supabase.from('graph_health').select('*').limit(1).maybeSingle();
+        if (healthData) {
+          setGraphHealth({
+            total_triplets: healthData.total_triplets || 0,
+            fresh_triplets: healthData.fresh_triplets || 0,
+            freshness_pct: healthData.freshness_pct || 0
+          })
+        }
+      } catch (err) {
+        console.warn('Could not load graph_health', err)
+      }
     } // end fetchSupabase
 
     fetchSupabase()
@@ -268,7 +290,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   }, [addLog])
 
   return (
-    <DashboardContext.Provider value={{ engineOnline, backendStatus, credits, setCredits, logs, addLog, articles, setArticles, realMetrics, graphStats, tenantInfo }}>
+    <DashboardContext.Provider value={{ engineOnline, backendStatus, credits, setCredits, logs, addLog, articles, setArticles, realMetrics, graphStats, graphHealth, tenantInfo }}>
       {children}
     </DashboardContext.Provider>
   )
