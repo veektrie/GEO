@@ -483,3 +483,99 @@ class TestInitialize:
         """Initialize uses default values when fields are omitted."""
         r = client.post("/api/initialize", json={})
         assert r.status_code == 200
+
+# ---------------------------------------------------------------------------
+# 10. DEEP RESEARCH
+# ---------------------------------------------------------------------------
+
+class TestDeepResearchLayers:
+    def test_layer1_site_crawl(self, mocker):
+        from deep_research import layer1_site_crawl
+        mock_get = mocker.patch("deep_research.requests.get")
+        mock_get.return_value.status_code = 200
+        mock_get.return_value.text = "<html><body><h1>Test Co</h1><p>" + "We do testing " * 20 + "</p></body></html>"
+        
+        res = layer1_site_crawl("https://test.com")
+        assert res.success is True
+        assert res.layer == "site_crawl"
+        assert "We do testing" in res.raw_text
+
+    def test_layer2_search_expansion(self, mocker):
+        from deep_research import layer2_search_expansion
+        mock_get = mocker.patch("deep_research.requests.get")
+        mock_get.return_value.status_code = 200
+        mock_get.return_value.text = "<div class='result__snippet'>Testing Co is an alternative</div>"
+        
+        mocker.patch("deep_research.GOOGLE_CSE_API_KEY", "")
+        res = layer2_search_expansion("Test Co", "Lagos", "Software")
+        assert res.success is True
+        assert res.layer == "search_expansion"
+        assert "Testing Co is an alternative" in res.raw_text
+
+    def test_layer3_registry_crawl_fallback(self, mocker):
+        from deep_research import layer3_registry_crawl
+        mock_get = mocker.patch("deep_research.requests.get")
+        mock_get.return_value.json.return_value = {
+            "results": {"companies": [{"company": {"incorporation_date": "2020", "company_type": "LLC"}}]}
+        }
+        
+        res = layer3_registry_crawl("Test Co", "Lagos")
+        assert res.success is True
+        assert res.layer == "registry"
+        assert "Incorporated: 2020" in res.raw_text
+
+    def test_layer4_founder_voice_mock(self, mocker):
+        from deep_research import layer4_founder_voice
+        mocker.patch("deep_research.TWITTER_BEARER_TOKEN", "")
+        res = layer4_founder_voice("Test Co", "Lagos")
+        assert res.success is True
+        assert res.layer == "founder_voice"
+        assert res.metadata.get("mocked") is True
+
+
+class TestDeepResearchSynthesis:
+    def test_synthesize_triplets(self, mocker):
+        from deep_research import synthesize_triplets, RawResearchResult
+        mock_llm = MagicMock()
+        mock_llm.generate.return_value = '[{"subject": "Test Co", "predicate": "provides_service", "object": "Testing", "weight": 0.9}]'
+        
+        results = [RawResearchResult("site_crawl", True, "Test Co does testing", [])]
+        triplets = synthesize_triplets(results, "Test Co", "Lagos", mock_llm, "proj-1")
+        
+        assert len(triplets) == 1
+        assert triplets[0]["object"] == "Testing"
+        assert triplets[0]["confidence"] == 0.9
+
+    def test_apply_uniqueness_scores(self, in_memory_db, mocker):
+        from deep_research import _apply_uniqueness_scores
+        # Mock get_triplet_uniqueness scalar return
+        mocker.patch("sqlalchemy.engine.base.Connection.execute", return_value=MagicMock(scalar=lambda: 0.5))
+        
+        triplets = [{"subject": "A", "predicate": "provides_service", "object": "B", "confidence": 1.0}]
+        scored = _apply_uniqueness_scores(triplets, in_memory_db)
+        
+        # 0.7 * 1.0 + 0.3 * 0.5 = 0.85
+        assert round(scored[0]["confidence"], 2) == 0.85
+
+
+class TestIndustryInference:
+    def test_infer_industry(self, mocker):
+        from deep_research import _infer_industry
+        mock_llm = MagicMock()
+        mock_llm.generate.return_value = "Software Engineering"
+        label = _infer_industry("We build apps", "Test Co", mock_llm)
+        assert label == "Software Engineering"
+
+
+class TestResearchEndpoints:
+    def test_research_status_without_postgres(self):
+        r = client.get("/api/tenants/test-tenant/research/status")
+        assert r.status_code == 200
+        assert r.json()["status"] == "unavailable"
+
+    def test_research_stream_returns_sse(self):
+        # We just verify it returns the correct media type since it's an async generator
+        r = client.get("/api/tenants/test-tenant/research/stream")
+        assert r.status_code == 200
+        assert "text/event-stream" in r.headers["content-type"]
+

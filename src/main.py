@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Request
+from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, HttpUrl
 import sqlite3
@@ -541,6 +542,60 @@ def get_research_status(tenant_id: str):
     except Exception as e:
         logging.error(f"[RESEARCH] Status check failed for tenant {tenant_id}: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/tenants/{tenant_id}/research/stream")
+async def stream_research_progress(tenant_id: str, request: Request):
+    """
+    SSE stream that polls the research_runs table for updates.
+    Yields Server-Sent Events to the frontend to animate the onboarding UI.
+    """
+    import asyncio
+    import json
+
+    async def event_generator():
+        try:
+            # Poll every 1 second until complete or failed
+            engine = get_sqla_engine()
+            last_status = None
+            
+            while True:
+                # If client disconnects, stop polling
+                if await request.is_disconnected():
+                    break
+                    
+                with engine.begin() as conn:
+                    row = conn.execute(text(
+                        """SELECT status, layers_hit, triplets_inserted, error_message
+                           FROM public.research_runs
+                           WHERE tenant_id = :tid
+                           ORDER BY started_at DESC
+                           LIMIT 1"""
+                    ), {"tid": tenant_id}).fetchone()
+                
+                if not row:
+                    yield f"data: {json.dumps({'status': 'waiting', 'message': 'Waiting for research run to begin...'})}\n\n"
+                else:
+                    status, layers, triplets, err = row
+                    current_state = {
+                        "status": status,
+                        "layers_hit": layers or {},
+                        "triplets_inserted": triplets or 0,
+                        "error_message": err
+                    }
+                    
+                    yield f"data: {json.dumps(current_state)}\n\n"
+                    
+                    if status in ('complete', 'failed'):
+                        break
+                        
+                await asyncio.sleep(1.0)
+                
+        except Exception as e:
+            logging.error(f"[STREAM] SSE Error for tenant {tenant_id}: {e}")
+            yield f"data: {json.dumps({'status': 'failed', 'error_message': str(e)})}\n\n"
+
+    return StreamingResponse(event_generator(), media_type="text/event-stream")
 
 
 @app.post("/api/tenants/{tenant_id}/research/refresh")

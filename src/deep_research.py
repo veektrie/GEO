@@ -617,6 +617,19 @@ def run_deep_research_agent(
         "founder_voice": False,
     }
 
+    # Helper to push intermediate state to DB for the SSE stream
+    def _flush_progress():
+        import json as _json
+        try:
+            with engine.begin() as conn:
+                conn.execute(text(
+                    "UPDATE public.research_runs SET layers_hit = :lh WHERE tenant_id = :tid AND status = 'running'"
+                ), {"lh": _json.dumps(layers_hit), "tid": tenant_id})
+        except Exception:
+            pass
+
+    _flush_progress()
+
     # ── Step 2: Fire search, registry, and founder voice concurrently ────────
     results = [crawl_result]
 
@@ -649,6 +662,7 @@ def run_deep_research_agent(
                     f"[RESEARCH] Layer '{result.layer}' done "
                     f"— success={result.success}"
                 )
+                _flush_progress()
             except TimeoutError:
                 logger.warning("[RESEARCH] A research layer timed out (30s).")
             except Exception as e:

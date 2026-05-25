@@ -106,6 +106,10 @@ function ConnectPageContent() {
   const [updateCMS, setUpdateCMS] = useState<CMSType>('wordpress')
   const [updateFields, setUpdateFields] = useState<Record<string, string>>({})
   
+  // Progress Stream State
+  const [streamData, setStreamData] = useState<{ status: string; layers_hit: any; triplets: number; msg: string } | null>(null)
+  const [eventSource, setEventSource] = useState<EventSource | null>(null)
+  
   const searchParams = useSearchParams()
   const router = useRouter()
 
@@ -153,16 +157,65 @@ function ConnectPageContent() {
   }
 
   async function handleOnboard(e: React.FormEvent) {
-    e.preventDefault(); setSubmitting(true); setResult(null)
+    e.preventDefault(); setSubmitting(true); setResult(null); setStreamData({ status: 'starting', layers_hit: {}, triplets: 0, msg: 'Initializing research engine...' });
+    
+    // Start polling for tenant_id so we can connect to the stream
+    let foundTenantId: string | null = null;
+    const pollInterval = setInterval(async () => {
+      if (foundTenantId) return;
+      try {
+        const res = await fetch(`${ENGINE_URL}/api/tenants`);
+        const data = await res.json();
+        const tenant = data.tenants?.find((t: any) => t.site_url === siteUrl && (t.status === 'researching' || t.status === 'ready'));
+        if (tenant) {
+          foundTenantId = tenant.id;
+          clearInterval(pollInterval);
+          
+          // Connect to SSE stream
+          const es = new EventSource(`${ENGINE_URL}/api/tenants/${tenant.id}/research/stream`);
+          setEventSource(es);
+          
+          es.onmessage = (event) => {
+            try {
+              const parsed = JSON.parse(event.data);
+              setStreamData({
+                status: parsed.status,
+                layers_hit: parsed.layers_hit || {},
+                triplets: parsed.triplets_inserted || 0,
+                msg: parsed.message || 'Gathering market intelligence...'
+              });
+              if (parsed.status === 'complete' || parsed.status === 'failed') {
+                es.close();
+              }
+            } catch (e) {}
+          };
+          
+          es.onerror = () => {
+            es.close();
+          };
+        }
+      } catch (err) {}
+    }, 1000);
+
     try {
       const res = await fetch(`${ENGINE_URL}/api/tenants/onboard`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ project_id: projectId, business_name: businessName, site_url: siteUrl, target_location: location, cms_type: selectedCMS, cms_credentials: cmsFields, provider: 'groq' }),
       })
       const data = await res.json(); setResult(data)
-      if (data.status === 'accepted') { setBusinessName(''); setSiteUrl(''); setLocation(''); setCmsFields({}); fetchTenants(); setActiveTab('tenants') }
+      if (data.status === 'ready') { 
+        setBusinessName(''); setSiteUrl(''); setLocation(''); setCmsFields({}); fetchTenants(); 
+        setTimeout(() => { setActiveTab('tenants'); setStreamData(null); }, 2000);
+      }
     } catch (err: any) { setResult({ status: 'error', message: err.message }) }
-    finally { setSubmitting(false) }
+    finally { 
+      setSubmitting(false);
+      clearInterval(pollInterval);
+      if (eventSource) {
+        eventSource.close();
+        setEventSource(null);
+      }
+    }
   }
 
   async function handleUpdateCMS(tenantId: string) {
@@ -385,14 +438,49 @@ function ConnectPageContent() {
               </div>
 
               {result && (
-                <div className={result.status === 'accepted' ? styles.successBanner : styles.errorBanner}>
-                  {result.status === 'accepted' ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
+                <div className={result.status === 'ready' ? styles.successBanner : styles.errorBanner}>
+                  {result.status === 'ready' ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
                   {result.message}
                 </div>
               )}
 
+              {submitting && streamData && (
+                <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className={styles.streamContainer}>
+                  <div className={styles.streamHeader}>
+                    <div className="spinner" style={{ width: 16, height: 16, borderWidth: 2 }} />
+                    <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--accent)' }}>
+                      Autonomous Research in Progress...
+                    </span>
+                  </div>
+                  
+                  <div className={styles.streamProgress}>
+                    <div className={styles.streamLayer}>
+                      <span>1. Site Crawl & Extraction</span>
+                      {streamData.layers_hit?.site_crawl ? <CheckCircle2 size={14} color="var(--green)" /> : <span className={styles.pendingDot} />}
+                    </div>
+                    <div className={styles.streamLayer}>
+                      <span>2. Market Perception (Google/DDG)</span>
+                      {streamData.layers_hit?.search_expansion ? <CheckCircle2 size={14} color="var(--green)" /> : <span className={styles.pendingDot} />}
+                    </div>
+                    <div className={styles.streamLayer}>
+                      <span>3. Registry Data (OpenCorporates)</span>
+                      {streamData.layers_hit?.registry ? <CheckCircle2 size={14} color="var(--green)" /> : <span className={styles.pendingDot} />}
+                    </div>
+                    <div className={styles.streamLayer}>
+                      <span>4. Founder Voice (Twitter/X)</span>
+                      {streamData.layers_hit?.founder_voice ? <CheckCircle2 size={14} color="var(--green)" /> : <span className={styles.pendingDot} />}
+                    </div>
+                  </div>
+                  
+                  <div className={styles.streamStats}>
+                    <div>Knowledge Graph Entities Extracted: <strong>{streamData.triplets}</strong></div>
+                    <div style={{ color: 'var(--text-muted)' }}>{streamData.status === 'complete' ? 'Synthesis Complete.' : streamData.msg}</div>
+                  </div>
+                </motion.div>
+              )}
+
               <button type="submit" className="btn btn-primary btn-lg" disabled={submitting}>
-                {submitting ? 'Connecting your site...' : 'Connect My Site'}
+                {submitting ? 'Connecting and Researching...' : 'Connect My Site'}
               </button>
             </form>
           </motion.div>

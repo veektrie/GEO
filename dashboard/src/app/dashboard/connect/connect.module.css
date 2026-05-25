@@ -430,3 +430,63 @@
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
 }
+
+/* Stream Progress Container */
+.streamContainer {
+  background: rgba(212, 255, 0, 0.03);
+  border: 1px solid rgba(212, 255, 0, 0.15);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow: hidden;
+}
+
+.streamHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.streamProgress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.streamLayer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.pendingDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-muted);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.streamStats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  border-top: 1px solid rgba(212, 255, 0, 0.1);
+  padding-top: 1rem;
+}
