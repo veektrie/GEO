@@ -87,6 +87,17 @@ def in_memory_db():
                 total_revenue REAL DEFAULT 0
             )
         """))
+        conn.execute(text("""
+            CREATE TABLE blockchain_anchors (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                article_id INTEGER,
+                content_hash TEXT,
+                tx_hash TEXT,
+                network TEXT,
+                anchored_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                status TEXT
+            )
+        """))
         # Seed minimal data for writer tests
         conn.execute(text(
             "INSERT INTO projects (id, name, target_location) VALUES ('proj-1', 'Test Co', 'Lagos')"
@@ -578,4 +589,51 @@ class TestResearchEndpoints:
         r = client.get("/api/tenants/test-tenant/research/stream")
         assert r.status_code == 200
         assert "text/event-stream" in r.headers["content-type"]
+
+# ---------------------------------------------------------------------------
+# 11. BLOCKCHAIN ANCHORING
+# ---------------------------------------------------------------------------
+
+class TestBlockchainAdapter:
+    def test_blockchain_anchor_success(self, in_memory_db, mocker):
+        from adapters.blockchain import BlockchainAdapter
+        mocker.patch.dict(os.environ, {
+            "BASE_RPC_URL": "https://test.base.org",
+            "STRATA_WALLET_PRIVATE_KEY": "0x" + "1" * 64
+        })
+        
+        adapter = BlockchainAdapter()
+        # Mock web3
+        mock_w3 = MagicMock()
+        mock_w3.eth.account.from_key.return_value.address = "0xTestAddress"
+        mock_w3.eth.get_transaction_count.return_value = 1
+        mock_w3.eth.gas_price = 1000000000
+        mock_w3.eth.chain_id = 8453
+        mock_w3.eth.estimate_gas.return_value = 21000
+        
+        mock_signed_tx = MagicMock()
+        mock_signed_tx.raw_transaction = b"signed"
+        mock_w3.eth.account.sign_transaction.return_value = mock_signed_tx
+        mock_w3.eth.send_raw_transaction.return_value = b"tx_hash_123"
+        mock_w3.to_hex.return_value = "0xtx_hash_123"
+        
+        adapter.w3 = mock_w3
+        adapter.account = mock_w3.eth.account.from_key()
+        adapter.enabled = True
+        
+        success = adapter.anchor_content(1, "Test Article Content", in_memory_db)
+        
+        assert success is True
+        mock_w3.eth.send_raw_transaction.assert_called_once_with(b"signed")
+
+    def test_blockchain_anchor_disabled_when_missing_env(self, in_memory_db, mocker):
+        from adapters.blockchain import BlockchainAdapter
+        mocker.patch.dict(os.environ, {
+            "BASE_RPC_URL": "",
+            "STRATA_WALLET_PRIVATE_KEY": ""
+        })
+        adapter = BlockchainAdapter()
+        success = adapter.anchor_content(1, "Test Article Content", in_memory_db)
+        assert success is False
+
 

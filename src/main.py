@@ -1533,6 +1533,11 @@ def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
                         success = adapter.deploy(payload, credentials)
                         if success:
                             sqla_conn.execute(text("UPDATE content_briefs SET status = 'published' WHERE id = :id"), {"id": brief_id})
+                            
+                            # Trigger Web3 anchoring in background thread
+                            from adapters.blockchain import anchor_content_task
+                            import threading
+                            threading.Thread(target=anchor_content_task, args=(brief_id, html_body, engine)).start()
                     else:
                         logging.error(f"No adapter found for target: {target_cms}")
         except Exception as e:
