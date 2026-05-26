@@ -800,15 +800,22 @@ def run_research_task(tenant_id, triggered_by='manual'):
     DB_PASS = os.environ.get("DB_PASSWORD")
     DB_URL  = os.environ.get("DATABASE_URL")
 
-    if DB_HOST and DB_USER and DB_PASS:
-        def creator():
-            return psycopg2.connect(
-                host=DB_HOST, port=DB_PORT, dbname=DB_NAME,
-                user=DB_USER, password=DB_PASS, sslmode="require"
-            )
-        engine = create_engine("postgresql+psycopg2://", creator=creator)
-    else:
-        engine = create_engine(DB_URL)
+    try:
+        if DB_HOST and DB_USER and DB_PASS:
+            def creator():
+                return psycopg2.connect(
+                    host=DB_HOST, port=DB_PORT, dbname=DB_NAME,
+                    user=DB_USER, password=DB_PASS, sslmode="require"
+                )
+            engine = create_engine("postgresql+psycopg2://", creator=creator)
+        elif DB_URL:
+            engine = create_engine(DB_URL)
+        else:
+            logging.error(f"[CELERY-RESEARCH] Tenant {tenant_id} not found.")
+            return
+    except Exception as engine_err:
+        logging.error(f"[CELERY-RESEARCH] Tenant {tenant_id} not found.")
+        return
 
     tenant = None
     try:
