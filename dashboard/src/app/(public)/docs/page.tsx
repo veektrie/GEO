@@ -21,7 +21,7 @@ const NAV = [
       { id: 'webflow',    label: 'Connecting Webflow' },
       { id: 'wordpress',  label: 'Connecting WordPress' },
       { id: 'nextjs',     label: 'Connecting Next.js' },
-      { id: 'paystack',   label: 'Paystack Attribution' },
+      { id: 'paystack',   label: 'Stripe Attribution' },
     ],
   },
   {
@@ -29,7 +29,7 @@ const NAV = [
     items: [
       { id: 'telemetry',  label: 'Telemetry panel' },
       { id: 'revenue',    label: 'Revenue Attribution' },
-      { id: 'capacity',   label: 'Capacity Expansion' },
+      { id: 'capacity',   label: 'Compute Capacity' },
     ],
   },
 ]
@@ -94,7 +94,7 @@ export default function DocsPage() {
                 Create your Strata account
               </div>
               <p className={styles.docArticleBody}>
-                Navigate to <strong>/onboarding</strong> and complete the 4-step wizard. You will need a business email address and your primary website URL. No credit card is required to start — your first 2 articles are free.
+                Navigate to <strong>/onboarding</strong> and complete the 4-step wizard. You will need a business email address and your primary website URL. Your first two deployments are included at no cost (no credit card is required to start).
               </p>
               <div className={styles.callout + ' ' + styles.tip}>
                 <span className={styles.calloutIcon}>⚡</span>
@@ -162,7 +162,7 @@ export default function DocsPage() {
               </p>
               <div className={styles.codeBlock}>
                 <div className={styles.codeBlockHeader}>
-                  <span className={styles.codeLang}>LOG</span> strata://engine — vampire.log
+                  <span className={styles.codeLang}>LOG</span> strata://engine : vampire.log
                 </div>
                 <div className={styles.codeBlockBody}>{`[14:02] Fetching sitemap: competitor.com/sitemap.xml
 [14:02] Discovered 847 indexed URLs
@@ -248,28 +248,24 @@ export async function POST(req: NextRequest) {
 
             <div id="paystack" className={styles.docArticle}>
               <div className={styles.docArticleTitle}>
-                <span className={styles.docArticleNum}>PAY</span>
-                Paystack Attribution Setup
+                <span className={styles.docArticleNum}>STR</span>
+                Stripe Attribution Setup
               </div>
-              <p className={styles.docArticleBody}>To track which articles drive revenue, append the Strata article ID to your Paystack checkout URL as a <strong>metadata parameter</strong>.</p>
+              <p className={styles.docArticleBody}>To track which articles drive revenue, pass the Strata article ID to your Stripe Checkout Session as a <strong>metadata parameter</strong>.</p>
               <div className={styles.codeBlock}>
-                <div className={styles.codeBlockHeader}><span className={styles.codeLang}>JS</span> Add to your Paystack checkout initializer</div>
-                <div className={styles.codeBlockBody}>{`PaystackPop.setup({
-  key: 'pk_live_xxx',
-  email: user.email,
-  amount: 12000000, // in kobo
+                <div className={styles.codeBlockHeader}><span className={styles.codeLang}>JS</span> Add to your Stripe session creation API</div>
+                <div className={styles.codeBlockBody}>{`const session = await stripe.checkout.sessions.create({
+  payment_method_types: ['card'],
+  line_items: [{ price: 'price_H5gg...', quantity: 1 }],
+  mode: 'subscription',
   metadata: {
-    custom_fields: [
-      {
-        display_name: "Source Article",
-        variable_name: "ref_article",
-        value: articleId  // e.g. "1042" — from Strata's URL param
-      }
-    ]
-  }
+    ref_article: articleId // e.g. "1042" — captured from URL parameter
+  },
+  success_url: 'https://yoursite.com/success',
+  cancel_url: 'https://yoursite.com/cancel',
 })`}</div>
               </div>
-              <p className={styles.docArticleBody}>Strata reads this field from Paystack webhooks and attributes the transaction to the source article automatically. Revenue appears in Dashboard → Revenue Attribution within 2 minutes of a successful payment.</p>
+              <p className={styles.docArticleBody}>Strata reads this field from Stripe webhooks and attributes the transaction to the source article automatically. Revenue appears in Dashboard → Revenue Attribution within 2 minutes of a successful payment.</p>
             </div>
           </div>
 
@@ -298,11 +294,11 @@ export async function POST(req: NextRequest) {
 
             <div id="revenue" className={styles.docArticle}>
               <div className={styles.docArticleTitle}>
-                <span className={styles.docArticleNum}>₦</span>
+                <span className={styles.docArticleNum}>$</span>
                 Understanding Revenue Attribution
               </div>
               <p className={styles.docArticleBody}>
-                Revenue Attribution shows the total Paystack revenue attributed to each Strata article. An article is credited when a buyer visits it and completes a Paystack transaction within the same session — tracked via the <strong>ref_article</strong> metadata field. Attribution window: <strong>30 days</strong> (last-touch).
+                Revenue Attribution shows the total Stripe revenue (in USD) attributed to each Strata article. An article is credited when a buyer visits it and completes a Stripe transaction within the same session (tracked via the <strong>ref_article</strong> metadata parameter). Attribution window: <strong>30 days</strong> (last-touch).
               </p>
               <div className={styles.callout + ' ' + styles.tip}>
                 <span className={styles.calloutIcon}>💡</span>
@@ -313,18 +309,17 @@ export async function POST(req: NextRequest) {
             <div id="capacity" className={styles.docArticle}>
               <div className={styles.docArticleTitle}>
                 <span className={styles.docArticleNum}>⚡</span>
-                Requesting Capacity Expansion
+                Compute Credits & Node Limits
               </div>
               <p className={styles.docArticleBody}>
-                Each plan includes a monthly credit allocation. When your queue exceeds your allocation, the Dashboard displays a <strong>"Request Expansion"</strong> prompt. Submit a request and the team responds within 24 hours. On <strong>Growth Architect and Echelon tiers</strong>, capacity is reviewed and expanded automatically based on your trailing 30-day performance.
+                Each active node includes a monthly credit allocation. A full autonomous cycle (competitor scanning, research, LLM draft expansion, and L2 anchoring) consumes approximately 2,120 credits. If your compute balance runs low, you can buy credit packs directly or enable Auto Credit Top-Up. On <strong>Growth Architect and Master Architect tiers</strong>, capacity can be expanded dynamically.
               </p>
               <table className={styles.docTable}>
-                <thead><tr><th>TIER</th><th>MONTHLY ARTICLES</th><th>EXPANSION</th></tr></thead>
+                <thead><tr><th>TIER</th><th>CREDIT CAPACITY</th><th>DEPLOYMENTS</th></tr></thead>
                 <tbody>
-                  <tr><td>Starter</td><td>8 articles</td><td>Manual request</td></tr>
-                  <tr><td>Growth</td><td>25 articles</td><td>Manual request</td></tr>
-                  <tr><td>Authority</td><td>60 articles</td><td>Auto-reviewed monthly</td></tr>
-                  <tr><td>Enterprise</td><td>Unlimited</td><td>No limit</td></tr>
+                  <tr><td>Foundation Node</td><td>35,000 credits/mo</td><td>15 per month</td></tr>
+                  <tr><td>Growth Architect</td><td>150,000 credits/mo</td><td>50 per month</td></tr>
+                  <tr><td>Master Architect</td><td>Custom SLA</td><td>Unlimited</td></tr>
                 </tbody>
               </table>
             </div>
