@@ -71,7 +71,7 @@ export default function QueuePage() {
   }
 
   async function handleApprove(id: number, title: string) {
-    if (credits <= 0) { addLog('No credits left. Top up to continue.', 'error'); return }
+    if (credits < 2120) { addLog('Sufficient credits required. You need at least 2,120 credits to execute a full autonomous run.', 'error'); return }
     setWriterLoading(id)
     addLog(`Writing article: "${title.slice(0, 30)}…"`, 'info')
     try {
@@ -80,7 +80,7 @@ export default function QueuePage() {
       await deployArticles('wordpress', latestProject?.id as number)
       addLog('Article published successfully. ✓', 'success')
       setArticles(prev => prev.map(a => a.id === id ? { ...a, status: 'deployed' } : a))
-      setCredits(c => c - 1)
+      setCredits(c => c - 2120)
     } catch { addLog('Publish failed. Trying again...', 'warning') }
     setWriterLoading(null)
   }
@@ -104,7 +104,7 @@ export default function QueuePage() {
         <div className={styles.panelBody}>
           <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 16 }}>Enter a city or region to find topics you should be writing about.</p>
           <div className={styles.inputRow} style={{ display: 'flex', gap: 12 }}>
-            <input id="location-input" className="input" style={{ flex: 1 }} placeholder="City or region (e.g., Lagos)..." value={location} onChange={e => setLocation(e.target.value)} />
+            <input id="location-input" className="input" style={{ flex: 1 }} placeholder="Target compliance or region (e.g., Delaware)..." value={location} onChange={e => setLocation(e.target.value)} />
             <button className="btn btn-primary" onClick={handleGenerateStrategy} disabled={strategyLoading}>
               {strategyLoading ? <span className="spinner dark" /> : 'Find Gaps'}
             </button>
@@ -265,7 +265,7 @@ export default function QueuePage() {
                           ? <><span className="spinner dark" /> Publishing...</>
                           : article.certaintyScore < 65
                           ? 'Being Verified'
-                          : 'Publish (uses 1 credit)'}
+                          : 'Publish (uses 2,120 credits)'}
                       </button>
                     </>
                   )}
@@ -357,7 +357,7 @@ export default function QueuePage() {
                   }}
                   disabled={previewArticle.certaintyScore < 65 || writerLoading === previewArticle.id}
                 >
-                  {previewArticle.certaintyScore < 65 ? 'Needs Verification' : 'Publish (uses 1 credit)'}
+                  {previewArticle.certaintyScore < 65 ? 'Needs Verification' : 'Publish (uses 2,120 credits)'}
                 </button>
               </div>
             </motion.div>

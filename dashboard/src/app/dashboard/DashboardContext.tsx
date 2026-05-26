@@ -79,7 +79,7 @@ const DashboardContext = createContext<DashboardContextType | undefined>(undefin
 export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [engineOnline, setEngineOnline] = useState<boolean | null>(null)
   const [backendStatus, setBackendStatus] = useState<'checking' | 'online' | 'offline'>('checking')
-  const [credits, setCredits] = useState(10)
+  const [credits, setCredits] = useState(35000)
   const [logs, setLogs] = useState<LogEntry[]>([])
   const [articles, setArticles] = useState<Article[]>(MOCK_ARTICLES)
   const [realMetrics, setRealMetrics] = useState<MetricsData | null>(null)
@@ -146,7 +146,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       const recentConv = (pubs || []).filter(a => Number(a.total_revenue) > 0 && a.published_at > weekAgo).length
       const convDelta = recentConv > 0 ? `+${recentConv} this week` : 'No new conversions'
       const recentRev = (pubs || []).filter(a => a.published_at > weekAgo).reduce((s, a) => s + (Number(a.total_revenue) || 0), 0)
-      const revDelta = recentRev > 0 ? `+₦${(recentRev / 1000).toFixed(1)}K this week` : 'No new revenue'
+      const revDelta = recentRev > 0 ? `+$${(recentRev / 1000).toFixed(1)}K this week` : 'No new revenue'
 
       // ── 2. Content Briefs (all + last week for delta) ───────────────────────
       const { data: allBriefs } = await supabase.from('content_briefs').select('id, created_at, status, markdown_content, title, location, intent, tone, certainty_score, info_gain')
@@ -234,13 +234,13 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
 
       if (tenantRow) {
         setTenantInfo({
-          name: tenantRow.business_name || 'Vee Clothing Co',
-          location: tenantRow.target_location || 'Lagos'
+          name: tenantRow.business_name || 'Sovereign RWA',
+          location: tenantRow.target_location || 'Delaware'
         })
       } else {
         setTenantInfo({
-          name: 'Vee Clothing Co',
-          location: 'Lagos'
+          name: 'Sovereign RWA',
+          location: 'Delaware'
         })
       }
 

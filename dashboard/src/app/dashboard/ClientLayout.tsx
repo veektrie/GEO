@@ -19,27 +19,27 @@ interface Tier {
 
 const BILLING_TIERS: Tier[] = [
   {
-    name: 'Operator Allocation',
-    credits: 50,
-    price: '₦15,000',
-    priceNum: 15000,
-    description: 'Perfect for single brand authority extraction and topic seeding.',
+    name: 'Standard Compute Refill',
+    credits: 2500,
+    price: '$25',
+    priceNum: 25,
+    description: 'Covers 1 additional full autonomous cycle (competitor scanning, RAG vector generation, and L2 anchoring).',
     accent: false
   },
   {
-    name: 'Echelon Integration',
-    credits: 100,
-    price: '₦25,000',
-    priceNum: 25000,
-    description: 'High-scale funnel injection. Dynamic intent targeting and monitoring.',
+    name: 'Performance Refill',
+    credits: 25000,
+    price: '$200',
+    priceNum: 200,
+    description: 'Provides 25,000 compute credits. Recommended for active sitemap sweeps and continuous Vampire Mode crawls.',
     accent: true
   },
   {
-    name: 'Sovereign Infrastructure',
-    credits: 500,
-    price: '₦100,000',
-    priceNum: 100000,
-    description: 'Multi-tenant networks. Maximum throughput with zero concurrency caps.',
+    name: 'Enterprise Refill',
+    credits: 100000,
+    price: '$750',
+    priceNum: 750,
+    description: 'Generates 100,000 compute credits. Ideal for high-density, multi-domain authority graphing.',
     accent: false
   }
 ]
@@ -90,7 +90,7 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
     setTimeout(() => {
       if (!selectedTier) return
       setCredits(prev => prev + selectedTier.credits)
-      addLog(`Paystack checkout verified: +${selectedTier.credits} articles allocated to Echelon pool.`, 'success')
+      addLog(`Stripe checkout verified: +${selectedTier.credits.toLocaleString()} compute credits allocated to wallet.`, 'success')
       setCheckoutStep('success')
     }, 2000)
   }
@@ -116,8 +116,9 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
         </div>
         
         <div className={styles.capacityCard}>
-          <div className={styles.capacityLabel}>Credits Left</div>
-          <div className={styles.capacityValue}>{credits}<span className={styles.capacityUnit}>articles</span></div>
+          <div className={styles.capacityLabel}>Compute Credits</div>
+          <div className={styles.capacityValue}>{credits.toLocaleString()}<span className={styles.capacityUnit}>credits</span></div>
+          <div style={{ fontSize: 9, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', marginTop: 6, opacity: 0.85 }}>~{Math.floor(credits / 2120)} runs remaining</div>
           <button 
             className="btn btn-ghost btn-sm" 
             style={{ width: '100%', marginTop: 16 }}
@@ -149,15 +150,15 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
         <header className={styles.topBar}>
           <div>
             <div className={styles.topBarSub}>
-              welcome : {tenantInfo?.name || 'Vee Clothing Co'} · {tenantInfo?.location || 'Lagos'}
+              welcome : {tenantInfo?.name || 'Sovereign RWA'} · {tenantInfo?.location || 'Delaware'}
             </div>
             <h1 className={styles.topBarTitle}>Dashboard</h1>
           </div>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
             <span className="label-upper" style={{ color: 'var(--accent)', cursor: 'pointer' }} onClick={handleOpenBilling}>
-              [PAYSTACK WEBHOOK ACTIVE]
+              [STRIPE GATEWAY ACTIVE]
             </span>
-            <span className="label-upper" style={{ border: '1px solid var(--border)', padding: '6px 12px', borderRadius: '4px' }}>Operator Plan</span>
+            <span className="label-upper" style={{ border: '1px solid var(--border)', padding: '6px 12px', borderRadius: '4px' }}>Foundation Plan</span>
             <button className="btn btn-ghost btn-sm" onClick={handleSignOut}>Sign Out</button>
           </div>
         </header>
@@ -205,9 +206,9 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
               {checkoutStep === 'select' && (
                 <div>
                   <div style={{ marginBottom: 24, textAlign: 'center' }}>
-                    <div style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 4 }}>ECHELON ALLOCATION INVENTORY</div>
-                    <h2 style={{ fontSize: 24, fontWeight: 700, margin: 0, color: 'var(--text-primary)' }}>Scale Up Capacity</h2>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 6 }}>Secure high-value article tokens instantly via secure Paystack processing.</p>
+                    <div style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 4 }}>STRATA COMPUTE CREDITS</div>
+                    <h2 style={{ fontSize: 24, fontWeight: 700, margin: 0, color: 'var(--text-primary)' }}>Refill Compute Credits</h2>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 6 }}>Purchase high-value compute refills instantly via secure Stripe processing.</p>
                   </div>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 28 }}>
@@ -236,7 +237,7 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
                           </div>
                           <div style={{ textAlign: 'right' }}>
                             <div style={{ fontSize: 18, fontWeight: 700, color: isSelected ? 'var(--accent)' : 'var(--text-primary)' }}>{tier.price}</div>
-                            <div style={{ fontSize: 10, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', marginTop: 2 }}>+{tier.credits} CREDITS</div>
+                            <div style={{ fontSize: 10, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', marginTop: 2 }}>+{tier.credits.toLocaleString()} TOKENS</div>
                           </div>
                         </div>
                       )
@@ -261,7 +262,7 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
               {checkoutStep === 'securing' && (
                 <div style={{ minHeight: 280, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent)', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    <div>[01/03] ESTABLISHING ENCRYPTED SESSION WITH PAYSTACK GATEWAY...</div>
+                    <div>[01/03] ESTABLISHING ENCRYPTED SESSION WITH STRIPE GATEWAY...</div>
                     {securingProgress >= 25 && <div>[02/03] GENERATING SECURE AUTHENTICATION HANDSHAKES...</div>}
                     {securingProgress >= 50 && <div>[03/03] CONFIGURING SINGLE-USE TOKENIZED DEPOSIT SCHEMAS...</div>}
                     {securingProgress >= 75 && <div>✓ SYSTEM HANDSHAKE SUCCESSFUL. DISPATCHING PAYPORTAL INTERFACE...</div>}
@@ -280,11 +281,11 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
                   <div style={{ marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border)', paddingBottom: 16 }}>
                     <div>
                       <div style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)', fontSize: 9, letterSpacing: '0.1em' }}>SECURE TRANSACTION</div>
-                      <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--text-primary)', marginTop: 4 }}>Paystack Secure Payment</h3>
+                      <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--text-primary)', marginTop: 4 }}>Stripe Secure Checkout</h3>
                     </div>
                     <div style={{ textAlign: 'right' }}>
                       <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--accent)' }}>{selectedTier.price}</div>
-                      <div style={{ fontSize: 9, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>{selectedTier.credits} CREDITS</div>
+                      <div style={{ fontSize: 9, color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>{selectedTier.credits.toLocaleString()} TOKENS</div>
                     </div>
                   </div>
 
@@ -389,23 +390,23 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
                       </svg>
                     </div>
 
-                    <div style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)', fontSize: 9, letterSpacing: '0.25em', marginBottom: 4 }}>WEBHOOK VERIFIED SUCCESSFULLY</div>
+                    <div style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)', fontSize: 9, letterSpacing: '0.25em', marginBottom: 4 }}>STRIPE WEBHOOK VERIFIED SUCCESSFULLY</div>
                     <h2 style={{ fontSize: 22, fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>Allocation Added</h2>
                     
                     <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 12, maxWidth: '85%', margin: '12px auto 0', lineHeight: 1.5 }}>
-                      We've successfully verified your deposit of <strong>{selectedTier.price}</strong> via Paystack webhook. 
-                      Your Echelon allocation has been immediately updated.
+                      We've successfully verified your deposit of <strong>{selectedTier.price}</strong> via Stripe webhook. 
+                      Your compute allocation has been immediately updated.
                     </p>
-
+ 
                     <div style={{ 
                       background: 'rgba(212,255,0,0.03)', border: '1px solid rgba(212,255,0,0.1)',
                       borderRadius: 8, padding: '12px 16px', maxWidth: 280, margin: '24px auto 0',
                       display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 11
                     }}>
                       <span style={{ color: 'var(--text-secondary)' }}>PREVIOUS BALANCE:</span>
-                      <span style={{ color: 'var(--text-primary)' }}>{credits - selectedTier.credits}</span>
+                      <span style={{ color: 'var(--text-primary)' }}>{(credits - selectedTier.credits).toLocaleString()}</span>
                       <span style={{ color: 'var(--accent)', fontWeight: 600 }}>→</span>
-                      <span style={{ color: 'var(--accent)', fontWeight: 700 }}>{credits}</span>
+                      <span style={{ color: 'var(--accent)', fontWeight: 700 }}>{credits.toLocaleString()}</span>
                     </div>
                   </div>
 
