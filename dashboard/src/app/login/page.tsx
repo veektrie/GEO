@@ -39,6 +39,8 @@ function LoginContent() {
       // Auto-redirect if they already have an active session
       supabase.auth.getSession().then(({ data: { session } }) => {
         if (session) {
+          // Set cookie manually in case it is missing on server-side requests
+          document.cookie = 'sb-auth-token=' + encodeURIComponent(JSON.stringify(session)) + '; path=/; max-age=604800; SameSite=Lax; Secure'
           supabase
             .from('users')
             .select('role')
@@ -74,6 +76,9 @@ function LoginContent() {
       if (error) {
         setError(error.message)
       } else if (data.session) {
+        // Set cookie manually in case it is missing on server-side requests
+        document.cookie = 'sb-auth-token=' + encodeURIComponent(JSON.stringify(data.session)) + '; path=/; max-age=604800; SameSite=Lax; Secure'
+        
         // Fetch user's role to determine correct redirect target
         const { data: userData } = await supabase
           .from('users')
