@@ -14,7 +14,7 @@ export default function TermsPage() {
         <div className={styles.legalHeader}>
           <div className={styles.legalBadge}>LEGAL DOCUMENT</div>
           <h1 className={styles.legalTitle}>Terms of Service</h1>
-          <p className={styles.legalMeta}>Effective Date: 13 May 2026 · Last Updated: 13 May 2026</p>
+          <p className={styles.legalMeta}>Effective Date: 13 May 2026 · Last Updated: 26 May 2026</p>
           <p className={styles.legalLead}>
             These Terms of Service ("Terms") govern your access to and use of the Strata platform. By activating an account or connecting your domain, you agree to these Terms in full.
           </p>
@@ -32,7 +32,7 @@ export default function TermsPage() {
               {[
                 ['"Operator"', 'A subscribing user who has connected a domain and activated the Strata engine.'],
                 ['"Engine"', 'The Strata autonomous system including Competitor Vampire Extraction, Semantic Triangulation, article writing, JSON-LD schema generation, and CMS deployment.'],
-                ['"Allocated Capacity"', 'The number of verified articles, competitor scans, and CMS deployments included in an Operator\'s active subscription tier per billing cycle.'],
+                ['"Allocated Capacity"', 'The volume of compute credits, competitor scans, and CMS deployments included in an Operator\'s active subscription tier per billing cycle.'],
                 ['"Published Content"', 'Any article, structured data, or linked asset deployed by the Engine to an Operator\'s domain or CMS.'],
                 ['"Capacity Expansion"', 'A request to increase an Operator\'s Allocated Capacity beyond their current subscription tier, subject to additional charges.'],
               ].map(([k, v]) => (
@@ -61,13 +61,12 @@ export default function TermsPage() {
           <section className={styles.legalSection}>
             <div className={styles.legalSectionNum}>03</div>
             <h2 className={styles.legalSectionTitle}>Subscription & Allocated Capacity</h2>
-            <p>Each subscription tier provides an Allocated Capacity per monthly billing cycle:</p>
+            <p>Each active subscription node allocates a specific volume of compute credits and autonomous deployments per billing cycle:</p>
             <div className={styles.legalTable}>
               {[
-                ['Starter : $49/mo', '5 verified articles · 3 competitor scans · 1 site deployment'],
-                ['Growth : $129/mo', '15 verified articles · 10 competitor scans · 2 site deployments'],
-                ['Authority : $299/mo', '40 verified articles · Unlimited scans · 5 site deployments'],
-                ['Enterprise : $699/mo', 'Unlimited articles · Unlimited scans · Unlimited deployments · Up to 15 workspace seats'],
+                ['Foundation Node : $1,500/mo', '35,000 credits · 15 deployments · 500 pages topology'],
+                ['Growth Architect : $3,800/mo', '150,000 credits · 50 deployments · 10,000 pages topology · Continuous competitor scans'],
+                ['Master Architect : Custom', 'Unlimited Compute · Dedicated SLA · Custom deployments · Private cloud isolation'],
               ].map(([k, v]) => (
                 <div key={k} className={styles.legalTableRow}>
                   <div className={styles.legalTableKey}>{k}</div>
@@ -75,15 +74,16 @@ export default function TermsPage() {
                 </div>
               ))}
             </div>
-            <p className={styles.legalNote}>Unused capacity does not roll over to the next billing cycle. Capacity Expansion requests are subject to approval and additional charges at the applicable rate.</p>
+            <p className={styles.legalNote}>Each full autonomous cycle (including competitor scanning, research parsing, editor review, and cryptographic anchoring) consumes approximately 2,120 credits. Standard limits refresh monthly. Unused credits do not roll over to the next billing cycle.</p>
           </section>
 
           <section className={styles.legalSection}>
             <div className={styles.legalSectionNum}>04</div>
             <h2 className={styles.legalSectionTitle}>Payment & Billing</h2>
             <ul className={styles.legalList}>
-              <li>All payments are processed by <strong>Paystack</strong>. By subscribing, you also agree to Paystack&apos;s Terms of Service.</li>
+              <li>All payments are processed securely by <strong>Stripe</strong>. By subscribing, you also agree to Stripe&apos;s Terms of Service.</li>
               <li>Subscriptions renew automatically on the same day each month (monthly) or each year (annual) unless cancelled before the renewal date.</li>
+              <li>Under the Growth Architect tier, Auto Credit Top-Up may be enabled (which automatically processes a USD transaction when your compute balance falls below 10%).</li>
               <li>Annual subscriptions are non-refundable after the 14-day cancellation window from the initial purchase date.</li>
               <li>Monthly subscriptions may be cancelled at any time; access continues until the end of the current billing period.</li>
               <li>Strata reserves the right to change pricing with 30 days&apos; written notice. Existing subscribers are protected from price increases until their next renewal date.</li>
@@ -147,7 +147,7 @@ export default function TermsPage() {
           <section className={styles.legalSection}>
             <div className={styles.legalSectionNum}>10</div>
             <h2 className={styles.legalSectionTitle}>Governing Law</h2>
-            <p>These Terms are governed by the laws of the Federal Republic of Nigeria. Any disputes arising under these Terms shall be resolved by binding arbitration in Lagos, Nigeria, except where prohibited by applicable law.</p>
+            <p>These Terms are governed by the laws of the State of Delaware, United States. Any disputes arising under these Terms shall be resolved by binding arbitration in Wilmington, Delaware, except where prohibited by applicable law.</p>
           </section>
 
           <section className={styles.legalSection}>
