@@ -753,12 +753,12 @@ function LandingPageContent() {
               <div className={styles.pricingCardName}>FOUNDATION NODE</div>
               <div className={styles.pricingCardCaption}>Core tools for single-domain presence. A starting point.</div>
               <div className={styles.pricingCardPrice}>
-                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$3,800</span>}
-                <span className={styles.pricingCardAmount}>${pricingAnnual ? '3,040' : '3,800'}</span>
+                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$1,500</span>}
+                <span className={styles.pricingCardAmount}>${pricingAnnual ? '1,200' : '1,500'}</span>
                 <span className={styles.pricingCardPer}>/mo</span>
               </div>
               <div className={styles.pricingCardBilling}>
-                {pricingAnnual ? 'Billed $36,480/yr · Save $9,120' : 'Billed monthly'}
+                {pricingAnnual ? 'Billed $14,400/yr · Save $3,600' : 'Billed monthly'}
               </div>
               <button 
                 type="button" 
