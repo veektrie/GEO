@@ -182,9 +182,9 @@ export default function ProofPage() {
 
   const tabs = [
     { id: 'all', label: 'ALL VERTICALS' },
-    { id: 'logistics', label: 'LOGISTICS' },
-    { id: 'retail', label: 'RETAIL' },
-    { id: 'professional', label: 'PROFESSIONAL' },
+    { id: 'devops', label: 'DEVOPS / SAAS' },
+    { id: 'web3', label: 'WEB3 / DEFI' },
+    { id: 'professional', label: 'DEEP TECH / META' },
   ]
 
   const visibleSnippets = activeTab === 'all'
@@ -401,9 +401,9 @@ export default function ProofPage() {
         <div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--text-muted)', marginBottom: 10 }}>NEXT · CASE STUDIES</div>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>
-            The Apapa Takeover. The Bespoke Blueprint. Ghost to Authority.
+            The API Security Conquest. The RWA Blueprint. Ghost to Edge Authority. The Self-Generated Receipt.
           </div>
-          <div style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.6 }}>Four detailed teardowns of market positioning. Every metric traces back to a log or a Paystack webhook receipt.</div>
+          <div style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.6 }}>Four detailed teardowns of market positioning. Every metric traces back to a log or a Stripe webhook receipt.</div>
         </div>
         <div style={{ display: 'flex', gap: 12 }}>
           <Link href="/proof/case-studies" style={{ display: 'inline-block', padding: '12px 24px', borderRadius: 10, border: '1px solid rgba(212,255,0,0.3)', color: 'var(--accent)', textDecoration: 'none', fontSize: 14, fontWeight: 600, fontFamily: 'var(--font-display)', background: 'rgba(212,255,0,0.05)' }}>Read Case Studies →</Link>
@@ -628,29 +628,29 @@ function KnowledgeGraph() {
 // ══════════════════════════════════════════════════════
 
 const COMPETITOR_LINES = [
-  'Importing computer equipment under HS Code 8471 into Nigeria requires compliance with import regulations and proper documentation.',
-  'You will need to file a Form M and pay applicable duties at the relevant customs office.',
-  'Working with a licensed clearing agent is recommended to navigate the port clearance process.',
-  'NAFDAC clearance may be required for certain categories of technology products.',
-  'Processing times at Nigerian ports vary depending on the volume of shipments and port congestion.',
-  'It is advisable to confirm current tariff rates with your freight forwarder before shipping.',
+  'Auditing API security under SOC2 guidelines requires secure connections and robust authentication protocols.',
+  'You will need to implement rate limiting on your public endpoints to prevent service abuse.',
+  'Working with certified security auditors is recommended to complete your audit preparation.',
+  'Access controls and permission mappings are critical to protect customer data assets.',
+  'Vulnerability scanning reports should be kept on record for compliance and auditor reviews.',
+  'It is advisable to check your current cloud configuration settings before the audit begins.',
 ]
 
 const STRATA_LINES = [
-  { text: 'Importing data processing machines under HS Code 8471 requires compliance with the Nigerian Customs Service CET schedule.', unique: false },
-  { text: 'HS Code 8471 attracts a 0% import duty rate under Nigeria\'s Common External Tariff, confirmed by NCS, the WCO HS Database, and trade.gov.', unique: true },
-  { text: 'The Form M must be filed within 60 days of the shipment booking date, not the date of arrival or the bill of lading.', unique: true },
-  { text: 'For pre-cleared commercial shipments, average processing time at Apapa Port is 48–72 hours vs. the 7–14 day industry average for un-pre-cleared cargo.', unique: true },
-  { text: 'Note: the 5% CET applies specifically to HS 8471.30 (portable machines under 10kg), not the broader HS 8471 category.', unique: true },
-  { text: 'Duty drawback claims on HS 8471 goods have a 6-month filing window from the date of customs clearance per FIRS circular FTB/2024/016.', unique: true },
+  { text: 'Auditing API security posture under SOC2 requires active token validation and continuous traffic scanning at the boundary.', unique: false },
+  { text: 'SOC2 Trust Services Criteria mandate that API gateway logs maintain immutable event trails on Base L2, verified by W3C and SOC2 auditor guides.', unique: true },
+  { text: 'Public API rate limits must be set below 10,000 requests per minute per IP, with dynamic token bucket replenishment evaluated at the gateway level.', unique: true },
+  { text: 'WAF rules must actively drop all requests containing unmapped JSON parameters, shielding core microservices from OWASP Top 10 injection vulnerabilities.', unique: true },
+  { text: 'Note: the SOC2 CC6.3 logical access controls apply specifically to transient JWT scopes, not static API credentials.', unique: true },
+  { text: 'Token rotation schedules must be set to 15-minute expirations for user-facing sessions under SOC2 compliance directive FTB/2026/SEC.', unique: true },
 ]
 
 const TRIANGULATION_ROWS = [
-  { fact: 'HS 8471 attracts 0% import duty', s1: 'customs.gov.ng', s2: 'trade.gov (2024)', s3: 'WCO HS database' },
-  { fact: 'Form M due within 60 days of booking', s1: 'NCS operational manual', s2: 'freight-ng.com', s3: 'NEPC guidelines 2024' },
-  { fact: 'Apapa pre-clearance: 48–72 hours', s1: 'Apapa Port records Q1 2026', s2: 'NCS handbook', s3: 'Sovereign Freights ops log' },
-  { fact: '5% CET on HS 8471.30 sub-class only', s1: 'ECOWAS CET schedule', s2: 'NCS tariff portal', s3: 'PwC Nigeria import brief' },
-  { fact: '6-month drawback claim window', s1: 'FIRS circular FTB/2024/016', s2: 'AccountingWeb NG', s3: 'Adeola & Partners brief' },
+  { fact: 'SOC2 CC6.1 mandates L2 immutable event logs', s1: 'AICPA criteria CC6.1', s2: 'Vanta Index 2026', s3: 'Drata Security Manual' },
+  { fact: 'API gateway limits set below 10,000 req/min/IP', s1: 'Cloudflare WAF Guide', s2: 'NGINX Ingress specs', s3: 'AWS Gateway manual' },
+  { fact: 'WAF drops unmapped JSON injection parameters', s1: 'OWASP API Top 10', s2: 'Securiti.ai index 2026', s3: 'SovereignSec Ops Log' },
+  { fact: 'CC6.3 access controls apply to JWT scopes only', s1: 'AICPA CC6.3 directive', s2: 'Okta auth registry', s3: 'Stripe Security Manual' },
+  { fact: '15-minute token rotation for user sessions', s1: 'SOC2 directive FTB/2026/SEC', s2: 'Auth0 security brief', s3: 'HackerOne mitigation list' },
 ]
 
 function InfoGainDelta() {
@@ -759,9 +759,9 @@ function buildCurve(deployDay: number, peak: number, seed: number) {
 }
 
 const SCENARIOS = [
-  { id: 'logistics', label: 'Sovereign Freights (Logistics)', color: '#D4FF00', deploy: 14, peak: 62000, seed: 1.7 },
-  { id: 'retail',    label: 'Vee Clothing (Retail)',         color: '#60a5fa', deploy: 21, peak: 38000, seed: 2.3 },
-  { id: 'new',       label: 'Anonymous (New Market Entry)',  color: '#fb923c', deploy: 8,  peak: 24000, seed: 3.1 },
+  { id: 'devops',   label: 'Sovereign Security (DevOps SaaS)',   color: '#D4FF00', deploy: 14, peak: 62000, seed: 1.7 },
+  { id: 'web3',     label: 'Vee RWA (Web3 / Institutional)',     color: '#60a5fa', deploy: 21, peak: 38000, seed: 2.3 },
+  { id: 'deeptech', label: 'Edge WASM (Deep Tech Platform)',    color: '#fb923c', deploy: 8,  peak: 24000, seed: 3.1 },
 ]
 
 // Position chart — lower = better — flat until deploy, then drops

@@ -21,31 +21,31 @@ const NODES = [
   { id:1,  day:0,  x:75,  y:150, label:'Services',   type:'existing', r:7 },
   { id:2,  day:0,  x:225, y:150, label:'Contact',    type:'existing', r:7 },
   // Day 5-13 — Strata initializes
-  { id:3,  day:5,  x:150, y:25,  label:'Lagos',      type:'geo',      r:5 },
-  { id:4,  day:8,  x:55,  y:55,  label:'Abuja',      type:'geo',      r:5 },
-  { id:5,  day:11, x:245, y:55,  label:'Apapa',      type:'geo',      r:5 },
-  { id:6,  day:13, x:30,  y:120, label:'Form M',     type:'process',  r:4 },
-  { id:7,  day:13, x:270, y:120, label:'HS Code',    type:'process',  r:4 },
+  { id:3,  day:5,  x:150, y:25,  label:'Delaware',   type:'geo',      r:5 },
+  { id:4,  day:8,  x:55,  y:55,  label:'Zurich',     type:'geo',      r:5 },
+  { id:5,  day:11, x:245, y:55,  label:'London',     type:'geo',      r:5 },
+  { id:6,  day:13, x:30,  y:120, label:'ERC-3643',   type:'process',  r:4 },
+  { id:7,  day:13, x:270, y:120, label:'Oracles',    type:'process',  r:4 },
   // Day 14-28 — first deployment batch
-  { id:8,  day:14, x:80,  y:215, label:'Bespoke',    type:'audience', r:4 },
-  { id:9,  day:16, x:220, y:215, label:'Clearance',  type:'process',  r:4 },
+  { id:8,  day:14, x:80,  y:215, label:'Tokenomics', type:'audience', r:4 },
+  { id:9,  day:16, x:220, y:215, label:'Securities', type:'process',  r:4 },
   { id:10, day:18, x:150, y:180, label:'FAQPage',    type:'aeo',      r:5 },
-  { id:11, day:20, x:20,  y:175, label:'Wool 400g',  type:'material', r:4 },
-  { id:12, day:22, x:280, y:175, label:'Yorkshire',  type:'material', r:4 },
+  { id:11, day:20, x:20,  y:175, label:'Appraisal',  type:'material', r:4 },
+  { id:12, day:22, x:280, y:175, label:'KYC Node',   type:'material', r:4 },
   { id:13, day:26, x:150, y:235, label:'AI Overview',type:'aeo',      r:5 },
   // Day 30-55
-  { id:14, day:30, x:100, y:25,  label:'C-Suite',    type:'audience', r:4 },
-  { id:15, day:33, x:200, y:25,  label:'Pre-clear',  type:'process',  r:4 },
-  { id:16, day:38, x:20,  y:65,  label:'Duty Draw',  type:'process',  r:4 },
-  { id:17, day:44, x:280, y:65,  label:'NCS Guide',  type:'aeo',      r:4 },
+  { id:14, day:30, x:100, y:25,  label:'Allocators', type:'audience', r:4 },
+  { id:15, day:33, x:200, y:25,  label:'Custodian',  type:'process',  r:4 },
+  { id:16, day:38, x:20,  y:65,  label:'SPV Trust',  type:'process',  r:4 },
+  { id:17, day:44, x:280, y:65,  label:'Drata Auth', type:'aeo',      r:4 },
   { id:18, day:50, x:55,  y:250, label:'Perplexity', type:'aeo',      r:5 },
   { id:19, day:55, x:245, y:250, label:'Gemini ✓',   type:'aeo',      r:5 },
   // Day 60-90
-  { id:20, day:60, x:150, y:5,   label:'ECOWAS',     type:'geo',      r:4 },
-  { id:21, day:65, x:5,   y:140, label:'PH Port',    type:'geo',      r:4 },
-  { id:22, day:70, x:295, y:140, label:'Lining',     type:'material', r:4 },
-  { id:23, day:78, x:105, y:265, label:'Harmattan',  type:'geo',      r:4 },
-  { id:24, day:85, x:195, y:265, label:'KG Dense',   type:'aeo',      r:5 },
+  { id:20, day:60, x:150, y:5,   label:'SEC CC6.3',  type:'geo',      r:4 },
+  { id:21, day:65, x:5,   y:140, label:'Geneva',     type:'geo',      r:4 },
+  { id:22, day:70, x:295, y:140, label:'Bylaws',     type:'material', r:4 },
+  { id:23, day:78, x:105, y:265, label:'SEC Rules',  type:'geo',      r:4 },
+  { id:24, day:85, x:195, y:265, label:'KG Saturated',type:'aeo',      r:5 },
 ]
 
 const EDGES = [
@@ -56,22 +56,22 @@ const EDGES = [
 ]
 
 const REVENUE = [
-  { day:21, id:'#1042', desc:'Executive Suit',        amount:'₦133,000' },
-  { day:24, id:'#1018', desc:'Cargo Clearance',       amount:'₦85,000'  },
-  { day:28, id:'#1042', desc:'Repeat Order',          amount:'₦133,000' },
-  { day:31, id:'#1055', desc:'Wedding Suit',          amount:'₦220,000' },
-  { day:35, id:'#1018', desc:'Form M Advisory',       amount:'₦120,000' },
-  { day:40, id:'#1042', desc:'Corporate Wardrobe',    amount:'₦395,000' },
-  { day:44, id:'#1063', desc:'HS 8471 Clearance',     amount:'₦180,000' },
-  { day:50, id:'#1042', desc:'Executive Suit',        amount:'₦133,000' },
-  { day:55, id:'#1018', desc:'Premium Cargo',         amount:'₦250,000' },
-  { day:60, id:'#1071', desc:'Lagos–Abuja Freight',   amount:'₦310,000' },
-  { day:65, id:'#1042', desc:'C-Suite Package',       amount:'₦520,000' },
-  { day:70, id:'#1055', desc:'Wedding + Groomsmen',   amount:'₦440,000' },
-  { day:75, id:'#1018', desc:'Enterprise Contract',   amount:'₦850,000' },
-  { day:80, id:'#1042', desc:'Executive Suit',        amount:'₦133,000' },
-  { day:85, id:'#1063', desc:'Pre-clearance Pack',    amount:'₦200,000' },
-  { day:90, id:'#1071', desc:'Annual Freight Retainer',amount:'₦1,200,000'},
+  { day:21, id:'#1042', desc:'Compliance Setup',      amount:'$4,500'  },
+  { day:24, id:'#1018', desc:'Delaware SPV creation',  amount:'$3,200'  },
+  { day:28, id:'#1042', desc:'ERC-3643 Integration',  amount:'$6,000'  },
+  { day:31, id:'#1055', desc:'Zurich Custody Fee',    amount:'$5,000'  },
+  { day:35, id:'#1018', desc:'SEC CC6.3 Audit',       amount:'$4,000'  },
+  { day:40, id:'#1042', desc:'Institutional Retainer', amount:'$12,500' },
+  { day:44, id:'#1063', desc:'Custody Setup Fee',     amount:'$6,500'  },
+  { day:50, id:'#1042', desc:'Oracle Integration',    amount:'$4,500'  },
+  { day:55, id:'#1018', desc:'Annual Compliance Review',amount:'$8,500'  },
+  { day:60, id:'#1071', desc:'Transatlantic L2 Setup', amount:'$10,500' },
+  { day:65, id:'#1042', desc:'Enterprise Package',    amount:'$15,000' },
+  { day:70, id:'#1055', desc:'SPV Formation Fees',    amount:'$12,000' },
+  { day:75, id:'#1018', desc:'Custom Tokenomics Design',amount:'$25,000' },
+  { day:80, id:'#1042', desc:'Compliance Setup',      amount:'$4,500'  },
+  { day:85, id:'#1063', desc:'KYC Node Verification',  amount:'$6,500'  },
+  { day:90, id:'#1071', desc:'Annual RWA Contract Fee',amount:'$36,000' },
 ]
 
 // ── MATH ─────────────────────────────────────────────
@@ -278,7 +278,7 @@ export default function TimelineScrubber() {
           <div className={styles.panelTitle}>ATTRIBUTION LEDGER</div>
           <div className={styles.revenueTotalWrap}>
             <span className={styles.revenueTotal}>
-              ₦{(totalRevenue / 1000000).toFixed(2)}M
+              ${(totalRevenue / 1000).toFixed(1)}k
             </span>
             <span className={styles.revenueTotalLabel}>TOTAL ATTRIBUTED · DAY {day}</span>
           </div>

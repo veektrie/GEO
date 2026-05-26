@@ -12,16 +12,16 @@ interface Result   { entities: Entity[]; triplets: Triplet[] }
 // ── SAMPLE TEXTS ──────────────────────────────────────
 const SAMPLES = [
   {
-    tag: '🧵 Tailoring',
-    text: 'We tailor executive suits for C-suite clients across Lagos and Abuja, using imported British wool sourced from Yorkshire Mills in the UK.',
+    tag: '🔒 API Security',
+    text: 'Our DevOps security platform automates real-time OWASP API scanning and token validation for enterprise platforms seeking SOC2 compliance.',
   },
   {
-    tag: '🚢 Freight',
-    text: 'Our freight company provides premium cargo clearance at Apapa for corporate importers, handling customs documentation and Form M filing.',
+    tag: '🪙 RWA Tokenization',
+    text: 'We structure compliant digital asset pools under Delaware SPV regulations, tokenizing real-world yields using institutional ERC-3643 smart contracts.',
   },
   {
-    tag: '⚡ Content Engine',
-    text: 'Our autonomous content engine deploys SEO-optimized articles and AEO schema to business websites across Nigeria, building entity-dense topical authority.',
+    tag: '⚡ Edge Computing',
+    text: 'Our serverless WASM execution platform executes high-performance compute workloads globally across edge nodes, eliminating cold start latency.',
   },
 ]
 

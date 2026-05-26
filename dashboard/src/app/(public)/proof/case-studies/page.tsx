@@ -4,7 +4,7 @@ import styles from './case-study.module.css'
 
 export const metadata: Metadata = {
   title: 'Case Studies | Strata Engine',
-  description: 'Clinical data-backed teardowns of how Strata dismantled competitor authority across logistics, luxury retail, and new market entry verticals.',
+  description: 'Clinical data-backed teardowns of how Strata dismantled competitor authority across B2B DevOps, Web3 DeFi, and Deep Tech verticals.',
 }
 
 const CASE_STUDIES = [

@@ -10,43 +10,42 @@ import styles from './NotaryLog.module.css'
 const ARTICLES = [
   {
     id: '#1042',
-    title: 'The 5-Day Corporate Suit Process | Lagos Executive Tailoring Guide',
-    domain: 'veeclothing.ng',
-    timestamp: '2026-04-28T14:02:31Z',
+    title: 'SOC2 API Security Posture Audit | B2B DevOps Security Guide',
+    domain: 'sovereignsec.io',
+    timestamp: '2026-05-13T14:02:31Z',
     content:
-      'The bespoke suit process begins with a precise measurement session covering 47 body points. ' +
-      'For Lagos executives, 280–320g wool with a French lining is recommended to resist humidity. ' +
-      'Pattern cutting follows within 24 hours. First fitting on Day 3. Final delivery on Day 5.',
+      'Auditing API security posture under SOC2 requires active token validation and continuous traffic scanning at the boundary. ' +
+      'SOC2 Trust Services Criteria mandate that API gateway logs maintain immutable event trails on Base L2, ' +
+      'verified by W3C and SOC2 auditor guides. Access controls are mapped continuously.',
   },
   {
     id: '#1018',
-    title: 'Premium Cargo Clearance at Apapa Wharf | The Complete Importer Guide',
-    domain: 'sovereignfreights.ng',
-    timestamp: '2026-04-30T09:14:07Z',
+    title: 'Institutional RWA Tokenization Custody Requirements | Delaware Statutory Trust Guide',
+    domain: 'sovereignrwa.com',
+    timestamp: '2026-05-11T16:44:07Z',
     content:
-      'Premium cargo clearance at Apapa Wharf requires a Form M filed within 60 days of booking, ' +
-      'a Combined Examination Report, and a licensed NCS clearing agent. ' +
-      'Pre-cleared commercial shipments process in 48–72 hours. HS Code 8471 attracts 0% import duty.',
+      'For institutional RWA tokenization in Delaware, custody structures mandate a Delaware Statutory Trust (DST), ' +
+      'qualified SEC-approved digital asset custodians, and smart contract compliance registries. ' +
+      'Settlement times resolve in 2–5 seconds with near-instant finality, removing clearing latency.',
   },
   {
     id: '#1055',
-    title: 'CAMA 2020 Compliance Requirements for Nigerian Small Businesses',
-    domain: '[client-redacted].ng',
-    timestamp: '2026-05-02T11:33:44Z',
+    title: 'WASM Edge Execution Latency Optimization for Deep Tech Platforms',
+    domain: 'edgeops.io',
+    timestamp: '2026-05-12T11:33:44Z',
     content:
-      'Under the Companies and Allied Matters Act 2020, Nigerian small businesses must file annual ' +
-      'returns with the CAC, maintain a register of members, and appoint at least one director ' +
-      'who is a natural person. Companies with turnover below ₦25M qualify for audit exemptions.',
+      'High-performance WASM edge execution runtimes eliminate cold start latency by executing compiled binaries directly in memory at edge servers. ' +
+      'By bypassing heavy virtual machines, compute workloads execute globally with sub-millisecond response profiles under heavy transactional load.',
   },
   {
     id: '#1071',
-    title: 'AEO Content Strategy for West African B2B | The Strata Framework',
+    title: 'AEO Content Strategy for Global Enterprise B2B | The Strata Framework',
     domain: 'strata.so',
     timestamp: '2026-05-07T08:00:00Z',
     content:
-      'Answer Engine Optimisation for West African B2B sectors requires entity-level structured data, ' +
-      'FAQPage schema injection, and content built around semantic triplets (a Subject → Predicate → Object ' +
-      'architecture. Strata\'s Paradigm framework describes this as the shift from keyword density to entity density.',
+      'Answer Engine Optimisation for global B2B sectors requires structured entity-level data, FAQPage schema validation, ' +
+      'and content matching Subject-Predicate-Object semantic triplets. ' +
+      'Transitioning from keyword density to entity density enables direct citation capture by conversational AI models.',
   },
 ]
 
