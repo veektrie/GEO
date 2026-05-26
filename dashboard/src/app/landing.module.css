@@ -702,81 +702,145 @@
 .featureBentoCenterPanel {
   border-radius: 20px;
   overflow: hidden;
-  background: #060606;
-  border: 1px solid rgba(255,255,255,0.06);
+  background: #050505;
+  border: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   flex-direction: column;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.featureBentoVisual {
+.featureBentoCenterPanel:hover {
+  border-color: rgba(212, 255, 0, 0.15);
+  box-shadow: 0 12px 40px rgba(212, 255, 0, 0.03);
+}
+
+.featureBentoEngineHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.featureBentoEngineBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  background: rgba(50, 215, 75, 0.06);
+  border: 1px solid rgba(50, 215, 75, 0.15);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.featureBentoEngineStatusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #32D74B;
+  box-shadow: 0 0 10px #32D74B;
+  animation: pulseGreen 2s infinite ease-in-out;
+}
+
+@keyframes pulseGreen {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.featureBentoEngineTitleLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.featureBentoVisualContainer {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px 24px;
+  padding: 24px;
+  position: relative;
+  background: radial-gradient(circle at center, rgba(212, 255, 0, 0.02) 0%, transparent 60%);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center center;
+  min-height: 240px;
 }
 
-.featureBentoEngineWrap {
+.topologySvg {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  align-items: center;
-}
-
-.featureBentoEngineLabel {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.featureBentoEngineCore {
-  position: relative;
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.featureBentoEnginePulse {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(212,255,0,0.25) 0%, rgba(212,255,0,0) 70%);
-  border: 1px solid rgba(212,255,0,0.3);
-}
-
-.featureBentoEngineText {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 0.15em;
-  position: relative;
-  z-index: 1;
+  max-width: 240px;
+  height: auto;
 }
 
 .featureBentoEngineFeed {
-  width: 100%;
+  background: rgba(255, 255, 255, 0.01);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 16px 20px;
+}
+
+.feedHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.feedTitle {
+  color: var(--text-muted);
+}
+
+.feedBlock {
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+.feedLinesContainer {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: rgba(255,255,255,0.02);
-  border: 1px solid rgba(255,255,255,0.05);
-  border-radius: 10px;
-  padding: 14px 16px;
 }
 
 .featureBentoFeedLine {
   font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-secondary);
-  line-height: 1.5;
+  font-size: 10.5px;
+  line-height: 1.4;
   display: flex;
   align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+}
+
+.feedTime {
+  color: var(--text-muted);
+  font-size: 9.5px;
+  width: 48px;
+  flex-shrink: 0;
+}
+
+.feedDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.feedText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-1: 1;
 }
 
 .locActive {

@@ -298,38 +298,140 @@ function FeatureSection() {
 
           {/* Center visual panel */}
           <div className={styles.featureBentoCenterPanel}>
-            <div className={styles.featureBentoVisual}>
-              {/* Animated engine visualization */}
-              <div className={styles.featureBentoEngineWrap}>
-                <div className={styles.featureBentoEngineLabel}>STRATA ENGINE</div>
-                <div className={styles.featureBentoEngineCore}>
+            <div className={styles.featureBentoEngineHeader}>
+              <div className={styles.featureBentoEngineBadge}>
+                <span className={styles.featureBentoEngineStatusDot} />
+                <span>AUTONOMOUS ACTIVE</span>
+              </div>
+              <div className={styles.featureBentoEngineTitleLabel}>SYS_CORE_V2</div>
+            </div>
+
+            <div className={styles.featureBentoVisualContainer}>
+              <svg className={styles.topologySvg} viewBox="0 0 280 280">
+                <defs>
+                  <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.15" />
+                    <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+                  </radialGradient>
+                  <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+                
+                <circle cx="140" cy="140" r="80" fill="url(#centerGlow)" />
+                
+                {/* Connected lines (Topology links) */}
+                {[
+                  { x: 50, y: 60 },
+                  { x: 230, y: 60 },
+                  { x: 50, y: 220 },
+                  { x: 230, y: 220 }
+                ].map((node, i) => (
+                  <g key={i}>
+                    <motion.line
+                      x1={node.x}
+                      y1={node.y}
+                      x2="140"
+                      y2="140"
+                      stroke="rgba(255, 255, 255, 0.08)"
+                      strokeWidth="1.5"
+                      strokeDasharray="4 4"
+                      animate={{ strokeDashoffset: [0, -20] }}
+                      transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                    />
+                    {/* Glowing particle flow */}
+                    <motion.circle
+                      r="3"
+                      fill="var(--accent)"
+                      animate={{
+                        cx: [node.x, 140],
+                        cy: [node.y, 140],
+                        opacity: [0, 1, 1, 0]
+                      }}
+                      transition={{
+                        cx: { duration: 2.8, repeat: Infinity, delay: i * 0.7, ease: "easeInOut" },
+                        cy: { duration: 2.8, repeat: Infinity, delay: i * 0.7, ease: "easeInOut" },
+                        opacity: { duration: 2.8, repeat: Infinity, delay: i * 0.7, ease: "easeInOut" }
+                      }}
+                    />
+                  </g>
+                ))}
+
+                {/* Satellite Node circles */}
+                {[
+                  { x: 50, y: 60, tag: "CRAWL" },
+                  { x: 230, y: 60, tag: "RAG" },
+                  { x: 50, y: 220, tag: "BASE" },
+                  { x: 230, y: 220, tag: "AEO" }
+                ].map((node, i) => (
+                  <g key={i}>
+                    <circle cx={node.x} cy={node.y} r="18" fill="#090909" stroke="rgba(255, 255, 255, 0.12)" strokeWidth="1" />
+                    <circle cx={node.x} cy={node.y} r="24" fill="url(#nodeGlow)" />
+                    <text x={node.x} y={node.y + 3} textAnchor="middle" fill="var(--text-secondary)" fontSize="7.5" fontFamily="var(--font-mono)" letterSpacing="0.02em">
+                      {node.tag}
+                    </text>
+                  </g>
+                ))}
+
+                {/* Outer spinning crosshair ring */}
+                <motion.circle
+                  cx="140"
+                  cy="140"
+                  r="44"
+                  fill="none"
+                  stroke="rgba(212, 255, 0, 0.18)"
+                  strokeWidth="1"
+                  strokeDasharray="10 30"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                />
+
+                {/* Central Engine Node */}
+                <circle cx="140" cy="140" r="32" fill="#0b0b0b" stroke="var(--accent)" strokeWidth="1.5" />
+                <circle cx="140" cy="140" r="38" fill="none" stroke="rgba(212, 255, 0, 0.08)" strokeWidth="1" />
+                <motion.circle
+                  cx="140"
+                  cy="140"
+                  r="28"
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="0.5"
+                  strokeDasharray="2 6"
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                />
+                <text x="140" y="143" textAnchor="middle" fill="var(--accent)" fontSize="8.5" fontWeight="bold" fontFamily="var(--font-mono)" letterSpacing="0.08em">
+                  CORE
+                </text>
+              </svg>
+            </div>
+
+            <div className={styles.featureBentoEngineFeed}>
+              <div className={styles.feedHeader}>
+                <span className={styles.feedTitle}>EVENT LOG [VERIFIED_ONCHAIN]</span>
+                <span className={styles.feedBlock}>BLOCK #24819</span>
+              </div>
+              <div className={styles.feedLinesContainer}>
+                {[
+                  { time: "14:22:01", color: '#32D74B', text: 'AutoLink: connected Lagos index to root node' },
+                  { time: "14:22:15", color: '#32D74B', text: 'AEO_Opt: Title rewrite completed [CTR +8.4%]' },
+                  { time: "14:22:42", color: 'var(--accent)', text: 'Vampire: Semantics gap detected in Linear' },
+                  { time: "14:23:05", color: '#32D74B', text: 'Proofs: Cryptographic notary published to Base L2' },
+                  { time: "14:23:18", color: 'var(--accent)', text: 'SelfHeal: GSC CTR below threshold, queued rewrite' },
+                ].map((line, i) => (
                   <motion.div
-                    className={styles.featureBentoEnginePulse}
-                    animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
-                    transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-                  />
-                  <div className={styles.featureBentoEngineText}>LIVE</div>
-                </div>
-                <div className={styles.featureBentoEngineFeed}>
-                  {[
-                    { color: '#32D74B', text: '+ Lagos article linked' },
-                    { color: '#32D74B', text: '+ Title rewritten ↑ CTR 8.4%' },
-                    { color: 'var(--accent)', text: '~ Trend detected' },
-                    { color: '#32D74B', text: '+ Abuja page localized' },
-                    { color: 'var(--accent)', text: '~ Rewrite queued' },
-                  ].map((line, i) => (
-                    <motion.div
-                      key={i}
-                      className={styles.featureBentoFeedLine}
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={inView ? { opacity: 1, x: 0 } : {}}
-                      transition={{ delay: 0.4 + i * 0.18, duration: 0.4 }}
-                    >
-                      <span style={{ color: line.color, marginRight: 8 }}>●</span>
-                      {line.text}
-                    </motion.div>
-                  ))}
-                </div>
+                    key={i}
+                    className={styles.featureBentoFeedLine}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={inView ? { opacity: 1, x: 0 } : {}}
+                    transition={{ delay: 0.3 + i * 0.15, duration: 0.4 }}
+                  >
+                    <span className={styles.feedTime}>{line.time}</span>
+                    <span className={styles.feedDot} style={{ background: line.color }} />
+                    <span className={styles.feedText}>{line.text}</span>
+                  </motion.div>
+                ))}
               </div>
             </div>
           </div>
