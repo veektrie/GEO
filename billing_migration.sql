@@ -16,11 +16,12 @@ CREATE TABLE IF NOT EXISTS public.credit_packs (
 );
 
 -- Seed default credit pack catalog
+-- Priced so customers can top up meaningfully without replacing the plan
 INSERT INTO public.credit_packs (name, credits, price_usd_cents) VALUES
-    ('Starter Pack',    20000,   2000),  -- $20 → 20,000 credits
-    ('Growth Pack',     50000,   4000),  -- $40 → 50,000 credits (recommended for Growth Architect top-ups)
-    ('Volume Pack',    150000,  10000),  -- $100 → 150,000 credits
-    ('Enterprise Pack',500000,  30000)   -- $300 → 500,000 credits
+    ('Starter Pack',   2500,   2500),  -- $25  →  2,500 credits (~1 full deployment)
+    ('Builder Pack',   5500,   5000),  -- $50  →  5,500 credits (~2.5 deployments)
+    ('Scale Pack',    15000,  12500),  -- $125 → 15,000 credits (~7 deployments)
+    ('Agency Pack',   35000,  25000)   -- $250 → 35,000 credits (~16 deployments, = 1 Foundation Node cycle)
 ON CONFLICT DO NOTHING;
 
 -- ─── 2. Customer Wallets ─────────────────────────────────────────────────────
@@ -32,7 +33,7 @@ CREATE TABLE IF NOT EXISTS public.customer_wallets (
     tenant_id               TEXT UNIQUE NOT NULL REFERENCES public.projects(id) ON DELETE CASCADE,
     current_balance         BIGINT NOT NULL DEFAULT 0,
     plan_tier               TEXT NOT NULL DEFAULT 'operator',  -- 'operator' | 'authority' | 'echelon'
-    low_balance_threshold   BIGINT NOT NULL DEFAULT 15000,     -- Warn/trigger at this level
+    low_balance_threshold   BIGINT NOT NULL DEFAULT 3500,      -- 10% of Foundation Node (35,000)
     auto_topup_enabled      BOOLEAN NOT NULL DEFAULT FALSE,
     auto_topup_pack_id      UUID REFERENCES public.credit_packs(id),
     paystack_customer_code  TEXT,

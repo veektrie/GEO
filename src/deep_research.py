@@ -590,36 +590,57 @@ def run_deep_research_agent(
         triplets = synthesize_triplets(
             [r], business_name, target_location, llm, project_id
         )
-        return triplets, {
+        lh = {
             "site_crawl": r.success,
             "search_expansion": False,
             "registry": False,
             "founder_voice": False,
         }
+        # Push basic progress to Redis
+        try:
+            import redis
+            import json as _json
+            r_client = redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379/0"), decode_responses=True)
+            r_client.set(f"research_progress:{tenant_id}", _json.dumps({
+                "status": "complete",
+                "layers_hit": lh,
+                "triplets_inserted": len(triplets),
+                "error_message": None
+            }), ex=3600)
+        except Exception:
+            pass
+        return triplets, lh
 
     logger.info(f"[RESEARCH] ── Deep research starting for '{business_name}' ──")
 
-    # ── Step 1: Site crawl (blocking — needed for industry inference) ────────
-    crawl_result = layer1_site_crawl(site_url)
-
-    inferred_industry = ""
-    if crawl_result.success:
-        inferred_industry = _infer_industry(
-            crawl_result.raw_text, business_name, llm
-        )
-        if inferred_industry:
-            logger.info(f"[RESEARCH] Inferred industry: '{inferred_industry}'")
+    # Initialize Redis progress
+    import json as _json
+    try:
+        import redis
+        r_client = redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379/0"), decode_responses=True)
+        r_client.set(f"research_progress:{tenant_id}", _json.dumps({
+            "status": "running",
+            "layers_hit": {
+                "site_crawl": False,
+                "search_expansion": False,
+                "registry": False,
+                "founder_voice": False
+            },
+            "triplets_inserted": 0,
+            "error_message": None
+        }), ex=3600)
+    except Exception:
+        pass
 
     layers_hit = {
-        "site_crawl": crawl_result.success,
+        "site_crawl": False,
         "search_expansion": False,
         "registry": False,
         "founder_voice": False,
     }
 
-    # Helper to push intermediate state to DB for the SSE stream
+    # Helper to push intermediate state to DB and Redis for the SSE stream
     def _flush_progress():
-        import json as _json
         try:
             with engine.begin() as conn:
                 conn.execute(text(
@@ -627,61 +648,194 @@ def run_deep_research_agent(
                 ), {"lh": _json.dumps(layers_hit), "tid": tenant_id})
         except Exception:
             pass
+            
+        try:
+            import redis
+            rc = redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379/0"), decode_responses=True)
+            rc.set(f"research_progress:{tenant_id}", _json.dumps({
+                "status": "running",
+                "layers_hit": layers_hit,
+                "triplets_inserted": 0,
+                "error_message": None
+            }), ex=3600)
+        except Exception:
+            pass
 
-    _flush_progress()
+    try:
+        # ── Step 1: Site crawl (blocking — needed for industry inference) ────────
+        crawl_result = layer1_site_crawl(site_url)
+        layers_hit["site_crawl"] = crawl_result.success
+        _flush_progress()
 
-    # ── Step 2: Fire search, registry, and founder voice concurrently ────────
-    results = [crawl_result]
+        inferred_industry = ""
+        if crawl_result.success:
+            inferred_industry = _infer_industry(
+                crawl_result.raw_text, business_name, llm
+            )
+            if inferred_industry:
+                logger.info(f"[RESEARCH] Inferred industry: '{inferred_industry}'")
 
-    with ThreadPoolExecutor(max_workers=3) as executor:
-        future_search = executor.submit(
-            layer2_search_expansion,
-            business_name,
-            target_location,
-            inferred_industry,
+        # ── Step 2: Fire search, registry, and founder voice concurrently ────────
+        results = [crawl_result]
+
+        with ThreadPoolExecutor(max_workers=3) as executor:
+            future_search = executor.submit(
+                layer2_search_expansion,
+                business_name,
+                target_location,
+                inferred_industry,
+            )
+            future_registry = executor.submit(
+                layer3_registry_crawl,
+                business_name,
+                target_location,
+            )
+            future_twitter = executor.submit(
+                layer4_founder_voice,
+                business_name,
+                target_location,
+            )
+
+            for future in as_completed(
+                [future_search, future_registry, future_twitter], timeout=30
+            ):
+                try:
+                    result = future.result()
+                    results.append(result)
+                    layers_hit[result.layer] = result.success
+                    logger.info(
+                        f"[RESEARCH] Layer '{result.layer}' done — success={result.success}"
+                    )
+                    _flush_progress()
+                except TimeoutError:
+                    logger.warning("[RESEARCH] A research layer timed out (30s).")
+                except Exception as e:
+                    logger.error(f"[RESEARCH] Layer raised exception: {e}")
+
+        # ── Step 3: Synthesize all results into triplets ─────────────────────────
+        logger.info(
+            f"[RESEARCH] Synthesizing {len(results)} layer(s) — layers_hit={layers_hit}"
         )
-        future_registry = executor.submit(
-            layer3_registry_crawl,
-            business_name,
-            target_location,
+        triplets = synthesize_triplets(
+            results, business_name, target_location, llm, project_id
         )
-        future_twitter = executor.submit(
-            layer4_founder_voice,
-            business_name,
-            target_location,
+        
+        # ── Step 3.5: Chunk & Embed raw research text for RAG ───────────────────
+        try:
+            embed_and_store_research_results(results, tenant_id, project_id, llm, engine)
+        except Exception as embed_err:
+            logger.error(f"[RESEARCH] RAG embedding generation failed: {embed_err}")
+
+        # ── Step 4: Apply uniqueness multiplier ──────────────────────────────────
+        if DEEP_RESEARCH_ENABLED:
+            triplets = _apply_uniqueness_scores(triplets, engine)
+
+        # Set success in Redis
+        try:
+            import redis
+            rc = redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379/0"), decode_responses=True)
+            rc.set(f"research_progress:{tenant_id}", _json.dumps({
+                "status": "complete",
+                "layers_hit": layers_hit,
+                "triplets_inserted": len(triplets),
+                "error_message": None
+            }), ex=3600)
+        except Exception:
+            pass
+
+        logger.info(
+            f"[RESEARCH] ── Complete: {len(triplets)} triplets for '{business_name}' ──"
         )
+        return triplets, layers_hit
 
-        for future in as_completed(
-            [future_search, future_registry, future_twitter], timeout=30
-        ):
-            try:
-                result = future.result()
-                results.append(result)
-                layers_hit[result.layer] = result.success
-                logger.info(
-                    f"[RESEARCH] Layer '{result.layer}' done "
-                    f"— success={result.success}"
-                )
-                _flush_progress()
-            except TimeoutError:
-                logger.warning("[RESEARCH] A research layer timed out (30s).")
-            except Exception as e:
-                logger.error(f"[RESEARCH] Layer raised exception: {e}")
+    except Exception as err:
+        logger.error(f"[RESEARCH] Deep research error: {err}")
+        # Flush failed state to Redis
+        try:
+            import redis
+            rc = redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379/0"), decode_responses=True)
+            rc.set(f"research_progress:{tenant_id}", _json.dumps({
+                "status": "failed",
+                "layers_hit": layers_hit,
+                "triplets_inserted": 0,
+                "error_message": str(err)
+            }), ex=3600)
+        except Exception:
+            pass
+        raise
 
-    # ── Step 3: Synthesize all results into triplets ─────────────────────────
-    logger.info(
-        f"[RESEARCH] Synthesizing {len(results)} layer(s) "
-        f"— layers_hit={layers_hit}"
-    )
-    triplets = synthesize_triplets(
-        results, business_name, target_location, llm, project_id
-    )
-    
-    # ── Step 4: Apply uniqueness multiplier ──────────────────────────────────
-    if DEEP_RESEARCH_ENABLED:
-        triplets = _apply_uniqueness_scores(triplets, engine)
 
-    logger.info(
-        f"[RESEARCH] ── Complete: {len(triplets)} triplets for '{business_name}' ──"
-    )
-    return triplets, layers_hit
+def embed_and_store_research_results(results: list, tenant_id: str, project_id, llm, engine):
+    """
+    Chunks, embeds, and stores the raw text content of the research results
+    into the knowledge_graph_embeddings table in PostgreSQL.
+    """
+    if not engine or not tenant_id:
+        return
+
+    if engine.dialect.name != 'postgresql':
+        logger.warning("[RAG] Skipping embeddings database insert (PostgreSQL required).")
+        return
+
+    logger.info(f"[RAG] Starting chunking and embedding of research results for tenant {tenant_id}...")
+
+    # Define chunk size and overlap
+    chunk_size = 800
+    chunk_overlap = 150
+
+    try:
+        from sqlalchemy import text as sqla_text
+        import json as _json
+
+        chunks_to_insert = []
+
+        for r in results:
+            if not r.success or not r.raw_text:
+                continue
+            
+            raw_text = r.raw_text.strip()
+            # Simple overlap-based chunking
+            start = 0
+            while start < len(raw_text):
+                end = start + chunk_size
+                chunk = raw_text[start:end].strip()
+                if len(chunk) > 100:  # Ignore very short tail chunks
+                    chunks_to_insert.append((r.layer, chunk))
+                start += chunk_size - chunk_overlap
+
+        if not chunks_to_insert:
+            logger.info("[RAG] No research text available for embedding.")
+            return
+
+        logger.info(f"[RAG] Generated {len(chunks_to_insert)} chunks. Generating embeddings...")
+
+        # We insert chunks atomically
+        with engine.begin() as conn:
+            # First, clean up previous embeddings for this tenant
+            conn.execute(sqla_text(
+                "DELETE FROM public.knowledge_graph_embeddings WHERE tenant_id = :tid"
+            ), {"tid": tenant_id})
+
+            for entity_name, chunk in chunks_to_insert:
+                # Generate embedding via LLMProvider
+                vector = llm.embed_text(chunk)
+                # Convert the vector to a postgres-friendly string representation: [x1, x2, ...]
+                vector_str = "[" + ",".join(map(str, vector)) + "]"
+
+                conn.execute(sqla_text(
+                    """INSERT INTO public.knowledge_graph_embeddings (project_id, tenant_id, entity_name, chunk_content, embedding)
+                       VALUES (:pid, :tid, :name, :chunk, :emb)"""
+                ), {
+                    "pid": project_id,
+                    "tid": tenant_id,
+                    "name": entity_name,
+                    "chunk": chunk,
+                    "emb": vector_str
+                })
+
+        logger.info(f"[RAG] Successfully embedded and stored {len(chunks_to_insert)} chunks for tenant {tenant_id}.")
+
+    except Exception as e:
+        logger.error(f"[RAG] Failed to generate and store embeddings: {e}")
+
+

@@ -555,38 +555,58 @@ async def stream_research_progress(tenant_id: str, request: Request):
 
     async def event_generator():
         try:
-            # Poll every 1 second until complete or failed
+            import redis
+            import json
+            r_client = None
+            try:
+                r_client = redis.from_url(os.environ.get("REDIS_URL", "redis://localhost:6379/0"), decode_responses=True)
+                r_client.ping()
+            except Exception:
+                r_client = None
+
             engine = get_sqla_engine()
-            last_status = None
             
             while True:
-                # If client disconnects, stop polling
                 if await request.is_disconnected():
                     break
-                    
-                with engine.begin() as conn:
-                    row = conn.execute(text(
-                        """SELECT status, layers_hit, triplets_inserted, error_message
-                           FROM public.research_runs
-                           WHERE tenant_id = :tid
-                           ORDER BY started_at DESC
-                           LIMIT 1"""
-                    ), {"tid": tenant_id}).fetchone()
                 
-                if not row:
+                state = None
+                # Pull from Redis first
+                if r_client:
+                    try:
+                        cached = r_client.get(f"research_progress:{tenant_id}")
+                        if cached:
+                            state = json.loads(cached)
+                    except Exception:
+                        pass
+                
+                # Fallback to database
+                if not state:
+                    with engine.begin() as conn:
+                        row = conn.execute(text(
+                            """SELECT status, layers_hit, triplets_inserted, error_message
+                               FROM public.research_runs
+                               WHERE tenant_id = :tid
+                               ORDER BY started_at DESC
+                               LIMIT 1"""
+                        ), {"tid": tenant_id}).fetchone()
+                    
+                    if row:
+                        status, layers, triplets, err = row
+                        # Parse layers if it is a string
+                        layers_dict = json.loads(layers) if isinstance(layers, str) else (layers or {})
+                        state = {
+                            "status": status,
+                            "layers_hit": layers_dict,
+                            "triplets_inserted": triplets or 0,
+                            "error_message": err
+                        }
+
+                if not state:
                     yield f"data: {json.dumps({'status': 'waiting', 'message': 'Waiting for research run to begin...'})}\n\n"
                 else:
-                    status, layers, triplets, err = row
-                    current_state = {
-                        "status": status,
-                        "layers_hit": layers or {},
-                        "triplets_inserted": triplets or 0,
-                        "error_message": err
-                    }
-                    
-                    yield f"data: {json.dumps(current_state)}\n\n"
-                    
-                    if status in ('complete', 'failed'):
+                    yield f"data: {json.dumps(state)}\n\n"
+                    if state.get("status") in ('complete', 'failed'):
                         break
                         
                 await asyncio.sleep(1.0)
@@ -599,7 +619,7 @@ async def stream_research_progress(tenant_id: str, request: Request):
 
 
 @app.post("/api/tenants/{tenant_id}/research/refresh")
-def trigger_research_refresh(tenant_id: str, background_tasks: BackgroundTasks):
+def trigger_research_refresh(tenant_id: str):
     """
     Manually triggers a fresh deep research pass for an existing tenant.
 
@@ -613,7 +633,6 @@ def trigger_research_refresh(tenant_id: str, background_tasks: BackgroundTasks):
         return {"status": "error", "message": "Requires Supabase."}
     try:
         engine = get_sqla_engine()
-        import json as _json
 
         # Check for an already-running research job for this tenant
         with engine.begin() as conn:
@@ -630,8 +649,7 @@ def trigger_research_refresh(tenant_id: str, background_tasks: BackgroundTasks):
 
             # Fetch tenant details for the re-run
             tenant = conn.execute(text(
-                """SELECT t.business_name, t.site_url, t.target_location,
-                          p.id as project_id
+                """SELECT t.business_name, p.id as project_id
                    FROM public.tenants t
                    JOIN public.projects p ON p.id = t.project_id
                    WHERE t.id = :tid"""
@@ -640,105 +658,10 @@ def trigger_research_refresh(tenant_id: str, background_tasks: BackgroundTasks):
         if not tenant:
             raise HTTPException(status_code=404, detail="Tenant not found.")
 
-        def _run_refresh():
-            """Background worker for the manual/scheduled research refresh."""
-            from deep_research import run_deep_research_agent
-            _engine = get_sqla_engine()
-            _llm = get_llm()
+        # Trigger Celery task
+        from tasks import run_research_task
+        run_research_task.delay(tenant_id, triggered_by='manual')
 
-            with _engine.begin() as conn:
-                run_id = conn.execute(text(
-                    """INSERT INTO public.research_runs
-                       (tenant_id, project_id, status, triggered_by)
-                       VALUES (:tid, :pid, 'running', 'manual')
-                       RETURNING id"""
-                ), {"tid": tenant_id, "pid": tenant.project_id}).scalar()
-
-            try:
-                triplets, layers_hit = run_deep_research_agent(
-                    business_name=tenant.business_name,
-                    site_url=tenant.site_url,
-                    target_location=tenant.target_location,
-                    project_id=tenant.project_id,
-                    tenant_id=tenant_id,
-                    llm=_llm,
-                    engine=_engine,
-                )
-
-                inserted_count = 0
-                with _engine.begin() as conn:
-                    for t in triplets:
-                        subj = t.get("subject", tenant.business_name)
-                        obj  = t.get("object", "Service")
-                        pred = t.get("predicate", "provides_service")
-                        wt   = float(t.get("weight", 1.0))
-                        source = t.get("source", "site_crawl")
-                        confidence = float(t.get("confidence", wt))
-                        dedup_hash = t.get("dedup_hash")
-
-                        sid = conn.execute(text(
-                            "INSERT INTO entities (project_id, name) VALUES (:p, :n) "
-                            "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
-                        ), {"p": tenant.project_id, "n": subj}).scalar()
-
-                        oid = conn.execute(text(
-                            "INSERT INTO entities (project_id, name) VALUES (:p, :n) "
-                            "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
-                        ), {"p": tenant.project_id, "n": obj}).scalar()
-
-                        conn.execute(text(
-                            """INSERT INTO relationships
-                               (project_id, subject_id, predicate, object_id, weight,
-                                source, confidence, dedup_hash, last_refreshed_at)
-                               VALUES (:p, :s, :pr, :o, :w, :src, :conf, :hash, NOW())
-                               ON CONFLICT (project_id, dedup_hash)
-                               DO UPDATE SET
-                                 weight=EXCLUDED.weight,
-                                 confidence=EXCLUDED.confidence,
-                                 last_refreshed_at=NOW()
-                               WHERE relationships.dedup_hash IS NOT NULL
-                            """
-                        ), {
-                            "p": tenant.project_id, "s": sid, "pr": pred, "o": oid,
-                            "w": wt, "src": source, "conf": confidence, "hash": dedup_hash,
-                        })
-                        inserted_count += 1
-
-                    conn.execute(text(
-                        "UPDATE public.tenants "
-                        "SET last_research_at=NOW() WHERE id=:tid"
-                    ), {"tid": tenant_id})
-
-                    conn.execute(text(
-                        """UPDATE public.research_runs
-                           SET status='complete', layers_hit=:layers,
-                               triplets_inserted=:count, completed_at=NOW()
-                           WHERE id=:rid"""
-                    ), {
-                        "layers": _json.dumps(layers_hit),
-                        "count": inserted_count, "rid": run_id,
-                    })
-
-                log_activity(
-                    "RESEARCH",
-                    f"Manual refresh complete for '{tenant.business_name}': {inserted_count} triplets",
-                    project_id=str(tenant.project_id),
-                    payload={"triplets": inserted_count, "layers": layers_hit},
-                )
-
-            except Exception as ex:
-                logging.error(f"[RESEARCH] Refresh failed for tenant {tenant_id}: {ex}")
-                try:
-                    with _engine.begin() as conn:
-                        conn.execute(text(
-                            "UPDATE public.research_runs "
-                            "SET status='failed', error_message=:err, completed_at=NOW() "
-                            "WHERE id=:rid"
-                        ), {"err": str(ex)[:500], "rid": run_id})
-                except Exception:
-                    pass
-
-        background_tasks.add_task(_run_refresh)
         return {
             "status": "accepted",
             "message": f"Research refresh queued for '{tenant.business_name}'. "
@@ -1096,11 +1019,18 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
         try:
             if not USE_POSTGRES:
                 writer.ensure_content_column(engine)
+                with engine.begin() as conn:
+                    try: conn.execute(text("ALTER TABLE content_briefs ADD COLUMN editor_attempts INT DEFAULT 0;"))
+                    except: pass
+                    try: conn.execute(text("ALTER TABLE content_briefs ADD COLUMN editor_feedback TEXT;"))
+                    except: pass
             else:
                 with engine.begin() as sqla_conn:
                     try:
                         sqla_conn.execute(text("ALTER TABLE content_briefs ADD COLUMN IF NOT EXISTS certainty_score INT DEFAULT 68"))
                         sqla_conn.execute(text("ALTER TABLE content_briefs ADD COLUMN IF NOT EXISTS info_gain INT DEFAULT 12"))
+                        sqla_conn.execute(text("ALTER TABLE content_briefs ADD COLUMN IF NOT EXISTS editor_attempts INT DEFAULT 0"))
+                        sqla_conn.execute(text("ALTER TABLE content_briefs ADD COLUMN IF NOT EXISTS editor_feedback TEXT"))
                     except:
                         pass
             
@@ -1108,14 +1038,16 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
             with engine.begin() as sqla_conn:
                 if req.brief_id:
                     row = sqla_conn.execute(text("""
-                        SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain, tone, project_id
+                        SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain, tone, project_id,
+                               COALESCE(editor_attempts, 0) as editor_attempts, editor_feedback
                         FROM content_briefs
                         WHERE id = :brief_id AND status IN ('draft', 'pending')
                         LIMIT 1
                     """), {"brief_id": req.brief_id}).fetchone()
                 else:
                     row = sqla_conn.execute(text("""
-                        SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain, tone, project_id
+                        SELECT id, title, primary_entity_id, location, intent, lsi_keywords, information_gain, tone, project_id,
+                               COALESCE(editor_attempts, 0) as editor_attempts, editor_feedback
                         FROM content_briefs
                         WHERE status = 'draft'
                         ORDER BY id ASC
@@ -1137,7 +1069,9 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
                     'intent': row.intent,
                     'lsi_keywords': row.lsi_keywords,
                     'information_gain': row.information_gain,
-                    'tone': getattr(row, 'tone', 'informational') or 'informational'
+                    'tone': getattr(row, 'tone', 'informational') or 'informational',
+                    'editor_attempts': getattr(row, 'editor_attempts', 0) or 0,
+                    'editor_feedback': getattr(row, 'editor_feedback', None)
                 }
 
                 # Fetch settings for writer using the actual project_id from the brief
@@ -1177,11 +1111,39 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
                     logging.warning(f"Failed to fetch source attribution: {e}")
 
                 llm = get_llm(provider=default_llm)
+
+                # Query tenant_id for the RAG lookup
+                tenant_id = None
+                try:
+                    tenant_row = sqla_conn.execute(text(
+                        "SELECT id FROM public.tenants WHERE project_id = :p LIMIT 1"
+                    ), {"p": project_id}).fetchone()
+                    if tenant_row:
+                        tenant_id = str(tenant_row[0])
+                except Exception:
+                    pass
+
+                # Retrieve semantic context from the vector database (RAG)
+                rag_context = ""
+                if tenant_id:
+                    try:
+                        from writer import retrieve_rag_context
+                        rag_context = retrieve_rag_context(
+                            project_id=project_id,
+                            tenant_id=tenant_id,
+                            search_query=brief['title'],
+                            llm=llm,
+                            engine=engine
+                        )
+                    except Exception as rag_err:
+                        logging.warning(f"RAG context retrieval failed: {rag_err}")
+
                 article_content = writer.generate_article(
                     llm, 
                     brief, 
                     brand_voice=brand_voice, 
-                    negative_keywords=negative_keywords
+                    negative_keywords=negative_keywords,
+                    rag_context=rag_context
                 )
                 
                 if article_content:
@@ -1194,18 +1156,71 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
 
                     final_status = 'published' if (auto_deploy and accuracy >= min_acc) else 'completed'
 
+                    # ── Run Editor Agent Critique (Reflection Loop) ───────────────────
                     try:
-                        sqla_conn.execute(text("UPDATE content_briefs SET status = :status, markdown_content = :content, certainty_score = :cs, info_gain = :ig WHERE id = :id"), 
-                            {"status": final_status, "content": article_content, "id": brief['id'], "cs": accuracy, "ig": info_gain})
-                    except Exception as e:
-                        logging.warning(f"Failed to update with scores, falling back: {e}")
-                        sqla_conn.execute(text("UPDATE content_briefs SET status = :status, markdown_content = :content WHERE id = :id"), 
-                            {"status": final_status, "content": article_content, "id": brief['id']})
-                    
-                    # We could also save to disk as before
-                    os.makedirs("published", exist_ok=True)
-                    with open(os.path.join("published", f"article_brief_{brief['id']}.md"), "w", encoding="utf-8") as f:
-                        f.write(article_content)
+                        from agents.editor import EditorAgent
+                        editor = EditorAgent(llm)
+                        
+                        critique_res = editor.critique(
+                            title=brief['title'],
+                            content=article_content,
+                            primary_entity=brief['primary_entity'],
+                            lsi_keywords=brief['lsi_keywords'],
+                            brand_voice=brand_voice,
+                            negative_keywords=negative_keywords
+                        )
+                        
+                        is_approved = critique_res["approved"]
+                        feedback = critique_res["feedback"]
+                    except Exception as crit_err:
+                        logging.error(f"[EDITOR] Critique invocation failed, bypassing: {crit_err}")
+                        is_approved = True
+                        feedback = ""
+
+                    current_attempts = brief['editor_attempts'] + 1
+
+                    if is_approved:
+                        try:
+                            sqla_conn.execute(text("""
+                                UPDATE content_briefs 
+                                SET status = :status, markdown_content = :content, certainty_score = :cs, info_gain = :ig,
+                                    editor_attempts = 0, editor_feedback = NULL
+                                WHERE id = :id
+                            """), {"status": final_status, "content": article_content, "id": brief['id'], "cs": accuracy, "ig": info_gain})
+                        except Exception as e:
+                            logging.warning(f"Failed to update with scores, falling back: {e}")
+                            sqla_conn.execute(text("""
+                                UPDATE content_briefs 
+                                SET status = :status, markdown_content = :content,
+                                    editor_attempts = 0, editor_feedback = NULL
+                                WHERE id = :id
+                            """), {"status": final_status, "content": article_content, "id": brief['id']})
+                        
+                        logging.info(f"[EDITOR] Article #{brief['id']} approved on attempt {current_attempts}!")
+                        
+                        # Save to disk
+                        os.makedirs("published", exist_ok=True)
+                        with open(os.path.join("published", f"article_brief_{brief['id']}.md"), "w", encoding="utf-8") as f:
+                            f.write(article_content)
+                    else:
+                        if current_attempts >= 3:
+                            # Max retries reached — flag for human review (needs_review status)
+                            sqla_conn.execute(text("""
+                                UPDATE content_briefs 
+                                SET status = 'needs_review', markdown_content = :content,
+                                    editor_attempts = :attempts, editor_feedback = :feedback
+                                WHERE id = :id
+                            """), {"content": article_content, "attempts": current_attempts, "feedback": feedback, "id": brief['id']})
+                            logging.warning(f"[EDITOR] Article #{brief['id']} rejected on attempt {current_attempts} (Max retries reached). Flagged for human review.")
+                        else:
+                            # Save feedback and keep as draft for retry
+                            sqla_conn.execute(text("""
+                                UPDATE content_briefs 
+                                SET status = 'draft', markdown_content = :content,
+                                    editor_attempts = :attempts, editor_feedback = :feedback
+                                WHERE id = :id
+                            """), {"content": article_content, "attempts": current_attempts, "feedback": feedback, "id": brief['id']})
+                            logging.info(f"[EDITOR] Article #{brief['id']} rejected on attempt {current_attempts}. Feedback recorded, queued for self-correction.")
 
         except Exception as e:
             logging.error(f"Writer error: {e}")
@@ -1534,10 +1549,9 @@ def execute_router(req: RouterRequest, background_tasks: BackgroundTasks):
                         if success:
                             sqla_conn.execute(text("UPDATE content_briefs SET status = 'published' WHERE id = :id"), {"id": brief_id})
                             
-                            # Trigger Web3 anchoring in background thread
-                            from adapters.blockchain import anchor_content_task
-                            import threading
-                            threading.Thread(target=anchor_content_task, args=(brief_id, html_body, engine)).start()
+                            # Trigger Web3 anchoring in Celery task
+                            from tasks import anchor_content_task_celery
+                            anchor_content_task_celery.delay(brief_id, html_body)
                     else:
                         logging.error(f"No adapter found for target: {target_cms}")
         except Exception as e:
@@ -1786,6 +1800,170 @@ def get_wallet(tenant_id: str):
     except Exception as e:
         logging.error(f"[BILLING] get_wallet error: {e}")
         return {"error": str(e), "balance": None}
+
+@app.get("/api/verify/{article_id}")
+def verify_article(article_id: str):
+    """
+    Phase 4 API: Cryptographic Proof Verification Endpoint
+    Fetches the article content, computes its SHA-256 hash, and compares it against
+    the hash stored in the local blockchain_anchors table and/or the live Base L2 RPC.
+    """
+    import hashlib
+    import markdown
+    from router import split_aeo_payload, inject_attribution_breadcrumb
+    from adapters.blockchain import adapter
+    
+    # Standardize/convert id
+    try:
+        aid = int(article_id)
+    except ValueError:
+        aid = article_id
+
+    engine = get_sqla_engine()
+    
+    with engine.connect() as conn:
+        # 1. Fetch current content from DB
+        row = None
+        if isinstance(aid, int):
+            row = conn.execute(text("""
+                SELECT pa.id, pa.brief_id, cb.markdown_content, pa.url 
+                FROM published_articles pa 
+                JOIN content_briefs cb ON pa.brief_id = cb.id 
+                WHERE pa.id = :aid OR pa.brief_id = :aid
+            """), {"aid": aid}).fetchone()
+        
+        brief_id = None
+        markdown_content = ""
+        article_url = ""
+        
+        if row:
+            _, brief_id, markdown_content, article_url = row
+        else:
+            # Fallback to direct brief query
+            brief_row = conn.execute(text("""
+                SELECT id, markdown_content, title 
+                FROM content_briefs 
+                WHERE id = :aid
+            """), {"aid": aid}).fetchone()
+            if not brief_row:
+                raise HTTPException(status_code=404, detail=f"Article or brief not found for ID {article_id}")
+            brief_id, markdown_content, _ = brief_row
+            article_url = f"/articles/{brief_id}-draft"
+
+        # 2. Compute the current content hash
+        computed_hash = ""
+        if markdown_content:
+            try:
+                clean_markdown, _ = split_aeo_payload(markdown_content)
+                html_body = markdown.markdown(clean_markdown)
+                html_body = inject_attribution_breadcrumb(html_body, brief_id)
+                computed_hash = hashlib.sha256(html_body.encode('utf-8')).hexdigest()
+            except Exception as hash_err:
+                logging.error(f"Error computing article hash: {hash_err}")
+                raise HTTPException(status_code=500, detail=f"Failed to compute cryptographic hash: {hash_err}")
+
+        # 3. Query blockchain_anchors
+        tx_hash = None
+        network = "Base L2"
+        stored_hash = None
+        anchor_status = None
+        block_number = None
+        
+        try:
+            # Try SQLite schema columns (tx_hash, network) first
+            anchor_row = conn.execute(text("""
+                SELECT tx_hash, network, content_hash, status 
+                FROM blockchain_anchors 
+                WHERE article_id = :aid OR article_id = :bid
+            """), {"aid": aid, "bid": brief_id}).fetchone()
+            if anchor_row:
+                tx_hash, network, stored_hash, anchor_status = anchor_row
+        except Exception:
+            try:
+                # Fallback to Postgres/Supabase columns (txid, chain, block_number)
+                anchor_row = conn.execute(text("""
+                    SELECT txid, chain, content_hash, status, block_number 
+                    FROM blockchain_anchors 
+                    WHERE article_id = :aid OR article_id = :bid
+                """), {"aid": aid, "bid": brief_id}).fetchone()
+                if anchor_row:
+                    tx_hash, network, stored_hash, anchor_status, block_number = anchor_row
+            except Exception as db_err:
+                logging.error(f"[VERIFY] Failed to query blockchain_anchors table: {db_err}")
+
+        if not tx_hash and not stored_hash:
+            return {
+                "article_id": article_id,
+                "status": "unverified",
+                "message": "No cryptographic anchor found for this article.",
+                "computed_hash": computed_hash,
+                "blockchain_hash": None,
+                "tx_hash": None,
+                "network": None,
+                "block_number": None
+            }
+
+        # 4. Perform live Base RPC verification if enabled
+        rpc_verified = False
+        rpc_checked = False
+        rpc_error = None
+        
+        if adapter.enabled and tx_hash:
+            rpc_checked = True
+            try:
+                tx = adapter.w3.eth.get_transaction(tx_hash)
+                if tx:
+                    input_data = tx.get('input', tx.get('data', ''))
+                    if isinstance(input_data, bytes):
+                        input_data_str = input_data.hex()
+                    elif hasattr(input_data, 'hex'):
+                        input_data_str = input_data.hex()
+                    else:
+                        input_data_str = str(input_data)
+                    
+                    if not input_data_str.startswith("0x"):
+                        input_data_str = "0x" + input_data_str
+                    
+                    # Compute expected transaction payload "0x" + computed_hash
+                    expected_payload = "0x" + computed_hash
+                    if input_data_str.lower() == expected_payload.lower():
+                        rpc_verified = True
+                    
+                    if not block_number:
+                        block_number = tx.get('blockNumber')
+            except Exception as rpc_err:
+                rpc_error = str(rpc_err)
+                logging.warning(f"[VERIFY] Base RPC verification failed for tx {tx_hash}: {rpc_err}")
+
+        # 5. Determine final status
+        if rpc_checked:
+            if rpc_verified:
+                status = "verified"
+                detail_msg = f"Cryptographically verified onchain via transaction {tx_hash} on {network}."
+            else:
+                status = "mismatch"
+                detail_msg = f"Content hash mismatch or transaction payload mismatch onchain for transaction {tx_hash}."
+        else:
+            # Local verification only
+            if stored_hash and computed_hash == stored_hash:
+                status = "verified_local"
+                detail_msg = "Cryptographically verified against the local anchor database. Web3 RPC verification is offline or skipped."
+            else:
+                status = "mismatch"
+                detail_msg = "Content hash does not match the stored cryptographic anchor hash."
+
+        return {
+            "article_id": article_id,
+            "status": status,
+            "message": detail_msg,
+            "computed_hash": computed_hash,
+            "blockchain_hash": stored_hash,
+            "tx_hash": tx_hash,
+            "network": network,
+            "block_number": block_number,
+            "rpc_checked": rpc_checked,
+            "rpc_error": rpc_error
+        }
 
 if __name__ == "__main__":
     import uvicorn

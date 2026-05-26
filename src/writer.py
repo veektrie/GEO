@@ -41,7 +41,53 @@ def get_next_brief(engine):
             }
         return None
 
-def generate_article(llm, brief, brand_voice=None, negative_keywords=None):
+def retrieve_rag_context(project_id, tenant_id, search_query: str, llm, engine, limit: int = 4) -> str:
+    """
+    RAG Retrieval: Uses pgvector cosine similarity to fetch the most relevant 
+    research chunks for a given search query (e.g. brief title) for a tenant.
+    """
+    if not engine or not tenant_id:
+        return ""
+        
+    if engine.dialect.name != 'postgresql':
+        return ""
+
+    try:
+        from sqlalchemy import text as sqla_text
+        
+        # 1. Generate query embedding
+        query_vector = llm.embed_text(search_query)
+        vector_str = "[" + ",".join(map(str, query_vector)) + "]"
+        
+        # 2. Query top-K chunks using cosine distance (<=>)
+        with engine.connect() as conn:
+            rows = conn.execute(sqla_text("""
+                SELECT chunk_content, entity_name
+                FROM public.knowledge_graph_embeddings
+                WHERE tenant_id = :tid
+                ORDER BY embedding <=> :emb
+                LIMIT :lim
+            """), {
+                "tid": tenant_id,
+                "emb": vector_str,
+                "lim": limit
+            }).fetchall()
+            
+        if not rows:
+            return ""
+            
+        context_blocks = []
+        for i, row in enumerate(rows):
+            chunk, source = row
+            context_blocks.append(f"Source Chunk #{i+1} [{source}]:\n{chunk}")
+            
+        return "\n\n".join(context_blocks)
+        
+    except Exception as e:
+        logging.error(f"[RAG-RETRIEVAL] Failed to retrieve RAG context: {e}")
+        return ""
+
+def generate_article(llm, brief, brand_voice=None, negative_keywords=None, rag_context=None):
     """
     Module 5: The Writer Agent (AEO & DAN Upgrade)
     Engineers 'Machine-Readable Truth' to capture Zero-Click traffic.
@@ -52,6 +98,14 @@ def generate_article(llm, brief, brand_voice=None, negative_keywords=None):
 
     brand_rules = f"\nBRAND VOICE OVERRIDE: {brand_voice}" if brand_voice else ""
     negative_rules = f"\nNEGATIVE KEYWORDS (DO NOT MENTION): {negative_keywords}" if negative_keywords else ""
+    
+    rag_section = ""
+    if rag_context:
+        rag_section = f"\nSEMANTIC KNOWLEDGE GRAPH CONTEXT (RAG retrieved sources):\n{rag_context}\n"
+
+    feedback_rules = ""
+    if brief.get('editor_feedback'):
+        feedback_rules = f"\nPREVIOUS EDITOR REJECTION FEEDBACK (You MUST address these numbered corrections):\n{brief['editor_feedback']}\n"
 
     user_prompt = f"""
 ARTICLE BRIEF:
@@ -61,7 +115,7 @@ ARTICLE BRIEF:
 - LSI Keywords: {brief['lsi_keywords']}
 - Target Intent: {brief['intent']}
 - Tone: {tone.upper()}{brand_rules}{negative_rules}
-
+{rag_section}{feedback_rules}
 PROPRIETARY DATA (Must Include for Information Gain):
 {brief['information_gain'] if brief['information_gain'] else '- [No specific proprietary data provided for this brief]'}
 

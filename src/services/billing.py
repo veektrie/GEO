@@ -29,18 +29,25 @@ logger = logging.getLogger(__name__)
 # ─── Plan Definitions ────────────────────────────────────────────────────────
 
 PLAN_CREDIT_GRANTS: dict[str, int | None] = {
-    "operator":  150_000,   # Foundation Node
-    "authority": 500_000,   # Growth Architect
+    "operator":  35_000,    # Foundation Node  — covers ~15 full deployments
+    "authority": 150_000,   # Growth Architect — covers ~50 deployments + vampire crawls
     "echelon":   None,      # Master Architect — unlimited, no enforcement
 }
 
-# Credits consumed per operation type
+# Credits consumed per operation type (calibrated to real compute cost)
 CREDIT_COSTS: dict[str, int] = {
-    "article_generation": 50,
-    "deep_research":      200,
-    "competitor_crawl":   500,
-    "blockchain_anchor":  5,
+    "article_generation": 400,    # Long-form generation ~2k tokens output
+    "deep_research":      1_500,  # 4-layer research pipeline: crawl + 4 LLM calls
+    "competitor_crawl":   3_000,  # Full domain vampire extraction via headless browser
+    "editor_revision":    200,    # Adversarial critique pass per revision loop
+    "blockchain_anchor":  20,     # Base L2 gas + ledger write
 }
+
+# Full autonomous deployment cost breakdown:
+#   deep_research (1500) + article_generation (400) + editor_revision (200) + blockchain_anchor (20)
+#   = 2,120 credits per deployment
+#   Foundation Node:  15 × 2,120 = 31,800 → 35,000 allocation gives ~10% buffer
+#   Growth Architect: 50 × 2,120 = 106,000 + 10 crawls (30,000) = 136,000 → 150,000 allocation
 
 # Auto top-up threshold as a fraction of plan allocation
 AUTO_TOPUP_THRESHOLD_PCT = 0.10  # Trigger when balance < 10% of plan allocation

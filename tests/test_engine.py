@@ -705,15 +705,34 @@ class TestBillingService:
         assert "article_generation" in CREDIT_COSTS
         assert "deep_research" in CREDIT_COSTS
         assert "competitor_crawl" in CREDIT_COSTS
-        assert CREDIT_COSTS["article_generation"] == 50
-        assert CREDIT_COSTS["deep_research"] == 200
-        assert CREDIT_COSTS["competitor_crawl"] == 500
+        assert "editor_revision" in CREDIT_COSTS
+        assert "blockchain_anchor" in CREDIT_COSTS
+        # Verify calibrated values
+        assert CREDIT_COSTS["article_generation"] == 400
+        assert CREDIT_COSTS["deep_research"]       == 1_500
+        assert CREDIT_COSTS["competitor_crawl"]    == 3_000
+        assert CREDIT_COSTS["editor_revision"]     == 200
+        assert CREDIT_COSTS["blockchain_anchor"]   == 20
+        # Full deployment cost check
+        full_deployment = (
+            CREDIT_COSTS["deep_research"]
+            + CREDIT_COSTS["article_generation"]
+            + CREDIT_COSTS["editor_revision"]
+            + CREDIT_COSTS["blockchain_anchor"]
+        )
+        assert full_deployment == 2_120
 
     def test_plan_credit_grants_defined(self):
         from services.billing import PLAN_CREDIT_GRANTS
-        assert PLAN_CREDIT_GRANTS["operator"] == 150_000
-        assert PLAN_CREDIT_GRANTS["authority"] == 500_000
-        assert PLAN_CREDIT_GRANTS["echelon"] is None
+        assert PLAN_CREDIT_GRANTS["operator"]  == 35_000
+        assert PLAN_CREDIT_GRANTS["authority"] == 150_000
+        assert PLAN_CREDIT_GRANTS["echelon"]   is None
+        # Verify Foundation Node covers exactly 15 full deployments (31,800) + buffer
+        full_deployment = 2_120
+        assert PLAN_CREDIT_GRANTS["operator"] >= 15 * full_deployment
+        # Verify Growth Architect covers 50 deployments + ~10 vampire crawls
+        from services.billing import CREDIT_COSTS
+        assert PLAN_CREDIT_GRANTS["authority"] >= (50 * full_deployment) + (10 * CREDIT_COSTS["competitor_crawl"])
 
     def test_check_balance_returns_value(self, billing_db, mocker):
         from services.billing import BillingService
@@ -739,11 +758,12 @@ class TestBillingService:
 
     def test_has_sufficient_credits_false_when_depleted(self, billing_db):
         with billing_db.begin() as conn:
-            conn.execute(text("UPDATE customer_wallets SET current_balance = 10 WHERE tenant_id = 'test-tenant'"))
+            conn.execute(text("UPDATE customer_wallets SET current_balance = 100 WHERE tenant_id = 'test-tenant'"))
         from services.billing import BillingService
         svc = BillingService.__new__(BillingService)
         svc.redis = None
-        assert svc.has_sufficient_credits("test-tenant", "deep_research", billing_db) is False  # cost 200 > balance 10
+        # deep_research costs 1,500 credits; balance is 100 — must fail
+        assert svc.has_sufficient_credits("test-tenant", "deep_research", billing_db) is False
 
     def test_wallet_endpoint_without_postgres(self):
         r = client.get("/api/billing/wallet/some-tenant")
@@ -754,3 +774,273 @@ class TestBillingService:
     def test_paystack_webhook_missing_signature_rejected(self):
         r = client.post("/webhooks/paystack", json={}, headers={})
         assert r.status_code == 401
+
+
+# ---------------------------------------------------------------------------
+# 13. CELERY TASKS (Phase 1)
+# ---------------------------------------------------------------------------
+
+class TestCeleryTasks:
+    def test_anchor_content_task_celery(self, mocker):
+        from tasks import anchor_content_task_celery
+        mock_anchor = mocker.patch("adapters.blockchain.anchor_content_task")
+        
+        # Call celery task directly (synchronously)
+        anchor_content_task_celery(42, "<html><body>Hello</body></html>")
+        
+        mock_anchor.assert_called_once()
+        args = mock_anchor.call_args[0]
+        assert args[0] == 42
+        assert "Hello" in args[1]
+
+    def test_run_research_task_tenant_not_found(self, mocker):
+        from tasks import run_research_task
+        mock_log = mocker.patch("logging.error")
+        
+        # Running for a non-existent tenant
+        run_research_task("non-existent-tenant")
+        
+        mock_log.assert_called_with("[CELERY-RESEARCH] Tenant non-existent-tenant not found.")
+
+    def test_sync_gsc_analytics_postgres_disabled(self, mocker):
+        from tasks import sync_gsc_analytics_all_tenants
+        mock_log = mocker.patch("logging.Logger.info")
+        mocker.patch("tasks.USE_POSTGRES", False)
+        
+        sync_gsc_analytics_all_tenants()
+        mock_log.assert_any_call("[GSC-SYNC] Skipping GSC sync: no PostgreSQL configured.")
+
+    def test_sync_gsc_analytics_success(self, mocker):
+        from tasks import sync_gsc_analytics_all_tenants
+        mocker.patch("tasks.USE_POSTGRES", True)
+        
+        # Mock connection and cursor
+        mock_conn = MagicMock()
+        mock_cur = MagicMock()
+        mock_conn.cursor.return_value = mock_cur
+        mocker.patch("tasks.get_db_conn", return_value=mock_conn)
+        
+        # Setup mock db query returns
+        # First query: Fetch all tenants with GSC credentials
+        # Second query: Fetch published articles for this tenant
+        mock_cur.fetchall.side_effect = [
+            [("tenant-1", "https://site.com", '{"creds": "mock"}')],  # tenants list
+            [(10, "/articles/2-draft")]                               # published articles for tenant
+        ]
+        
+        # Mock GSC fetch call
+        mock_fetch = mocker.patch("gsc.fetch_underperforming_articles")
+        mock_fetch.return_value = [
+            {"url": "/articles/2-draft", "clicks": 5, "impressions": 500, "ctr": 0.01, "position": 8.0}
+        ]
+        
+        # Mock Celery delay calls
+        mock_heal_delay = mocker.patch("tasks.self_healing_gsc.delay")
+        
+        sync_gsc_analytics_all_tenants()
+        
+        # Verify db interaction
+        mock_cur.execute.assert_any_call("SELECT id, site_url, gsc_credentials FROM public.tenants WHERE gsc_credentials IS NOT NULL")
+        mock_conn.commit.assert_called()
+        
+        # Verify healing triggered
+        mock_heal_delay.assert_called_once_with("tenant-1")
+
+
+# ---------------------------------------------------------------------------
+# 14. VECTOR DB & RAG (Phase 2)
+# ---------------------------------------------------------------------------
+
+class TestVectorDBAndRAG:
+    def test_chunking_and_embedding_skipped_on_sqlite(self, in_memory_db, mocker):
+        from deep_research import embed_and_store_research_results, RawResearchResult
+        mock_llm = MagicMock()
+        mock_log = mocker.patch("logging.Logger.warning")
+        
+        results = [RawResearchResult("site_crawl", True, "Some text " * 100)]
+        
+        # Should gracefully log a warning and return on SQLite (non-Postgres)
+        embed_and_store_research_results(results, "tenant-1", "proj-1", mock_llm, in_memory_db)
+        
+        mock_log.assert_called_with("[RAG] Skipping embeddings database insert (PostgreSQL required).")
+
+    def test_retrieve_rag_context_empty_on_sqlite(self, in_memory_db):
+        from writer import retrieve_rag_context
+        mock_llm = MagicMock()
+        
+        # SQLite should return empty string gracefully
+        ctx = retrieve_rag_context("proj-1", "tenant-1", "Search Query", mock_llm, in_memory_db)
+        assert ctx == ""
+
+    def test_mock_embedding_dimensions(self):
+        from llm_provider import get_llm
+        llm = get_llm()
+        vec = llm._mock_embedding("Hello world")
+        assert len(vec) == 1536
+        assert all(isinstance(v, float) for v in vec)
+
+
+# ---------------------------------------------------------------------------
+# 15. AUTOMATED EDITOR REFLECTION LOOP (Phase 3)
+# ---------------------------------------------------------------------------
+
+class TestEditorReflectionLoop:
+    def test_editor_critique_approved(self, mocker):
+        from agents.editor import EditorAgent
+        mock_llm = MagicMock()
+        mock_llm.generate.return_value = '{"approved": true, "feedback": ""}'
+        
+        agent = EditorAgent(mock_llm)
+        res = agent.critique("Best SEO Guide", "This is an informative body.", "SEO", ["AEO"])
+        assert res["approved"] is True
+        assert res["feedback"] == ""
+
+    def test_editor_critique_rejected_by_banned_keyword(self, mocker):
+        from agents.editor import EditorAgent
+        mock_llm = MagicMock()
+        mock_llm.generate.return_value = '{"approved": true, "feedback": ""}'
+        
+        agent = EditorAgent(mock_llm)
+        res = agent.critique(
+            title="Best SEO Guide",
+            content="This is an article that talks about cryptocurrency and blockchain.",
+            primary_entity="SEO",
+            lsi_keywords=["AEO"],
+            negative_keywords="cryptocurrency, spam"
+        )
+        assert res["approved"] is False
+        assert "Banned keyword 'cryptocurrency' detected" in res["feedback"]
+
+    def test_editor_critique_invalid_json_fallback(self, mocker):
+        from agents.editor import EditorAgent
+        mock_llm = MagicMock()
+        mock_llm.generate.return_value = "invalid response that is not json"
+        
+        agent = EditorAgent(mock_llm)
+        res = agent.critique("Best SEO Guide", "Body", "SEO", ["AEO"])
+        # Should gracefully fallback to true to prevent blocking pipeline
+        assert res["approved"] is True
+
+
+class TestCryptographicVerification:
+    """Tests for Phase 4: Cryptographic Proof Verification Endpoint."""
+
+    @pytest.fixture(autouse=True)
+    def setup_data(self, in_memory_db):
+        """Seeds standard content for verification tests."""
+        with in_memory_db.begin() as conn:
+            # Seed published article
+            conn.execute(text("""
+                INSERT INTO published_articles (id, brief_id, url, status)
+                VALUES (10, 2, '/articles/2-draft', 'pending_review')
+            """))
+
+    def test_verify_not_found(self):
+        r = client.get("/api/verify/9999")
+        assert r.status_code == 404
+        assert "Article or brief not found" in r.json()["detail"]
+
+    def test_verify_unverified(self):
+        # Article 10 has no anchor in db
+        r = client.get("/api/verify/10")
+        assert r.status_code == 200
+        data = r.json()
+        assert data["status"] == "unverified"
+        assert "No cryptographic anchor found" in data["message"]
+        assert data["computed_hash"] != ""
+
+    def test_verify_verified_local(self, in_memory_db, mocker):
+        # Turn off blockchain adapter enabled to test local fallback
+        mocker.patch("adapters.blockchain.adapter.enabled", False)
+        
+        # Calculate expected hash of brief 2 content
+        # brief 2 has markdown_content: '# Completed\n\nThis is the article body.'
+        import hashlib
+        import markdown
+        from router import split_aeo_payload, inject_attribution_breadcrumb
+        clean_markdown, _ = split_aeo_payload('# Completed\n\nThis is the article body.')
+        html_body = markdown.markdown(clean_markdown)
+        html_body = inject_attribution_breadcrumb(html_body, 2)
+        expected_hash = hashlib.sha256(html_body.encode('utf-8')).hexdigest()
+
+        # Seed local anchor record
+        with in_memory_db.begin() as conn:
+            conn.execute(text("""
+                INSERT INTO blockchain_anchors (article_id, content_hash, tx_hash, network, status)
+                VALUES (10, :hash, '0xtx123', 'Base L2', 'confirmed')
+            """), {"hash": expected_hash})
+
+        try:
+            r = client.get("/api/verify/10")
+            assert r.status_code == 200
+            data = r.json()
+            assert data["status"] == "verified_local"
+            assert data["blockchain_hash"] == expected_hash
+            assert data["computed_hash"] == expected_hash
+            assert "verified against the local anchor database" in data["message"]
+        finally:
+            # Clean up anchor
+            with in_memory_db.begin() as conn:
+                conn.execute(text("DELETE FROM blockchain_anchors WHERE article_id = 10"))
+
+    def test_verify_verified_rpc(self, in_memory_db, mocker):
+        # Set blockchain adapter enabled to test RPC path
+        mocker.patch("adapters.blockchain.adapter.enabled", True)
+        
+        # Calculate expected hash of brief 2
+        import hashlib
+        import markdown
+        from router import split_aeo_payload, inject_attribution_breadcrumb
+        clean_markdown, _ = split_aeo_payload('# Completed\n\nThis is the article body.')
+        html_body = markdown.markdown(clean_markdown)
+        html_body = inject_attribution_breadcrumb(html_body, 2)
+        expected_hash = hashlib.sha256(html_body.encode('utf-8')).hexdigest()
+
+        # Mock the Web3 provider eth.get_transaction method
+        mock_w3 = MagicMock()
+        mock_tx = {
+            "input": "0x" + expected_hash,
+            "blockNumber": 123456
+        }
+        mock_w3.eth.get_transaction.return_value = mock_tx
+        mocker.patch("adapters.blockchain.adapter.w3", mock_w3)
+
+        # Seed local anchor record
+        with in_memory_db.begin() as conn:
+            conn.execute(text("""
+                INSERT INTO blockchain_anchors (article_id, content_hash, tx_hash, network, status)
+                VALUES (10, :hash, '0xtx123', 'Base L2', 'confirmed')
+            """), {"hash": expected_hash})
+
+        try:
+            r = client.get("/api/verify/10")
+            assert r.status_code == 200
+            data = r.json()
+            assert data["status"] == "verified"
+            assert data["blockchain_hash"] == expected_hash
+            assert data["computed_hash"] == expected_hash
+            assert data["block_number"] == 123456
+            assert "verified onchain" in data["message"]
+        finally:
+            with in_memory_db.begin() as conn:
+                conn.execute(text("DELETE FROM blockchain_anchors WHERE article_id = 10"))
+
+    def test_verify_mismatch(self, in_memory_db, mocker):
+        mocker.patch("adapters.blockchain.adapter.enabled", False)
+        
+        # Seed local anchor record with a mismatched hash
+        with in_memory_db.begin() as conn:
+            conn.execute(text("""
+                INSERT INTO blockchain_anchors (article_id, content_hash, tx_hash, network, status)
+                VALUES (10, 'mismatchedhash123', '0xtx123', 'Base L2', 'confirmed')
+            """))
+
+        try:
+            r = client.get("/api/verify/10")
+            assert r.status_code == 200
+            data = r.json()
+            assert data["status"] == "mismatch"
+            assert "does not match" in data["message"]
+        finally:
+            with in_memory_db.begin() as conn:
+                conn.execute(text("DELETE FROM blockchain_anchors WHERE article_id = 10"))

@@ -193,6 +193,39 @@ class LLMProvider:
             )
         return self._mock_response(user_input)
 
+    def embed_text(self, text: str) -> list[float]:
+        """
+        Generates a vector embedding for the given text.
+        By default, uses OpenAI's text-embedding-3-small (1536 dimensions).
+        If OpenAI is not configured, or fails, returns a dummy mock vector of 1536 dimensions.
+        """
+        api_key = os.environ.get("OPENAI_API_KEY")
+        if not api_key:
+            logging.warning("[LLM] OPENAI_API_KEY missing. Returning mock embedding.")
+            return self._mock_embedding(text)
+            
+        try:
+            client = OpenAI(api_key=api_key)
+            resp = client.embeddings.create(
+                input=[text],
+                model="text-embedding-3-small"
+            )
+            return resp.data[0].embedding
+        except Exception as e:
+            logging.error(f"[LLM] OpenAI embedding generation failed: {e}")
+            return self._mock_embedding(text)
+
+    def _mock_embedding(self, text: str) -> list[float]:
+        """Generates a deterministic 1536-dimensional mock embedding list."""
+        import hashlib
+        h = hashlib.sha256(text.encode('utf-8')).digest()
+        vector = []
+        for i in range(1536):
+            byte_val = h[(i * 7) % len(h)]
+            val = (byte_val / 255.0) * 2.0 - 1.0
+            vector.append(val)
+        return vector
+
     def _mock_response(self, user_input):
         """Fallback mock response for testing without API keys."""
         logging.info(f"Mock Mode ({self.provider}): Simulating authoritative narrative.")

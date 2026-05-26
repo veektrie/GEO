@@ -47,6 +47,11 @@ app.conf.beat_schedule = {
         # Runs daily at 06:00 UTC to trigger auto top-ups for eligible wallets
         'schedule': crontab(hour='6', minute='0'),
     },
+    'gsc-daily-sync-and-heal': {
+        'task': 'tasks.sync_gsc_analytics_all_tenants',
+        # Runs daily at 04:00 UTC to pull organic search clicks/CTR and heal underperforming content
+        'schedule': crontab(hour='4', minute='0'),
+    },
 }
 app.conf.timezone = 'UTC'
 

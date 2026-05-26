@@ -378,6 +378,111 @@ def self_healing_gsc(tenant_id: str):
         conn.close()
 
 
+@app.task
+def sync_gsc_analytics_all_tenants():
+    """
+    Celery Beat periodic task: Runs daily.
+    Synchronizes GSC clicks, impressions, and CTR back to the published_articles table,
+    then triggers self-healing for tenants.
+    """
+    if not USE_POSTGRES:
+        logging.info("[GSC-SYNC] Skipping GSC sync: no PostgreSQL configured.")
+        return
+
+    conn = get_db_conn()
+    try:
+        cur = conn.cursor()
+        
+        # 1. Fetch all tenants with GSC credentials
+        cur.execute("SELECT id, site_url, gsc_credentials FROM public.tenants WHERE gsc_credentials IS NOT NULL")
+        tenants = cur.fetchall()
+        
+        logging.info(f"[GSC-SYNC] Found {len(tenants)} tenants for daily GSC sync.")
+        
+        for tenant_id, site_url, creds_dict in tenants:
+            if not creds_dict:
+                continue
+                
+            logging.info(f"[GSC-SYNC] Syncing GSC data for tenant {tenant_id} ({site_url})...")
+            
+            try:
+                # Dynamically ensure GSC columns exist in published_articles
+                # to prevent errors if migrations haven't run
+                try:
+                    cur.execute("ALTER TABLE public.published_articles ADD COLUMN IF NOT EXISTS clicks INTEGER DEFAULT 0")
+                    cur.execute("ALTER TABLE public.published_articles ADD COLUMN IF NOT EXISTS impressions INTEGER DEFAULT 0")
+                    cur.execute("ALTER TABLE public.published_articles ADD COLUMN IF NOT EXISTS ctr NUMERIC DEFAULT 0")
+                    cur.execute("ALTER TABLE public.published_articles ADD COLUMN IF NOT EXISTS position NUMERIC DEFAULT 0")
+                    conn.commit()
+                except Exception as col_err:
+                    conn.rollback()
+                    # SQLite or other engine where ADD COLUMN IF NOT EXISTS is not supported
+                    try:
+                        cur.execute("ALTER TABLE published_articles ADD COLUMN clicks INTEGER DEFAULT 0")
+                        cur.execute("ALTER TABLE published_articles ADD COLUMN impressions INTEGER DEFAULT 0")
+                        cur.execute("ALTER TABLE published_articles ADD COLUMN ctr NUMERIC DEFAULT 0")
+                        cur.execute("ALTER TABLE published_articles ADD COLUMN position NUMERIC DEFAULT 0")
+                        conn.commit()
+                    except Exception:
+                        conn.rollback()
+
+                # Get the credentials dictionary
+                if isinstance(creds_dict, str):
+                    import json
+                    creds_dict_parsed = json.loads(creds_dict)
+                else:
+                    creds_dict_parsed = creds_dict
+
+                from gsc import fetch_underperforming_articles
+                # Fetch articles
+                underperforming = fetch_underperforming_articles(creds_dict_parsed, site_url)
+                
+                if not underperforming:
+                    logging.info(f"[GSC-SYNC] No underperforming articles fetched for tenant {tenant_id}")
+                    continue
+
+                # Fetch all published articles for this tenant's project to sync
+                # We can query published_articles that belong to this tenant's project
+                cur.execute("""
+                    SELECT pa.id, pa.url 
+                    FROM public.published_articles pa
+                    JOIN public.content_briefs cb ON pa.brief_id = cb.id
+                    JOIN public.projects p ON cb.project_id = p.id
+                    JOIN public.tenants t ON t.project_id = p.id
+                    WHERE t.id = %s
+                """, (tenant_id,))
+                published_rows = cur.fetchall()
+                
+                # Create maps for fast lookup
+                url_to_pa = {row[1]: row[0] for row in published_rows}
+                
+                # Update stats
+                for item in underperforming:
+                    url = item['url']
+                    pa_id = url_to_pa.get(url)
+                    if pa_id:
+                        cur.execute("""
+                            UPDATE public.published_articles 
+                            SET clicks = %s, impressions = %s, ctr = %s, position = %s
+                            WHERE id = %s
+                        """, (item['clicks'], item['impressions'], item['ctr'], item['position'], pa_id))
+                
+                conn.commit()
+                
+                # Trigger self-healing if underperforming articles were found
+                logging.info(f"[GSC-SYNC] Underperforming articles found. Triggering self_healing_gsc for tenant {tenant_id}...")
+                self_healing_gsc.delay(tenant_id)
+                    
+            except Exception as tenant_err:
+                conn.rollback()
+                logging.error(f"[GSC-SYNC] Failed for tenant {tenant_id}: {tenant_err}")
+                
+    except Exception as e:
+        logging.error(f"[GSC-SYNC] Fatal error in daily sweep: {e}")
+    finally:
+        conn.close()
+
+
 # ─── MONTHLY KNOWLEDGE GRAPH REFRESH ────────────────────────────────────────
 
 @app.task
@@ -658,3 +763,161 @@ def billing_low_balance_sweep():
 
     except Exception as e:
         logging.error(f"[BILLING-TASK] billing_low_balance_sweep fatal error: {e}")
+
+
+# ─── ASYNC TASK QUEUES MIGRATION (Phase 1) ────────────────────────────────────
+
+@app.task
+def anchor_content_task_celery(brief_id, html_body):
+    """
+    Celery task to run blockchain anchoring in background.
+    """
+    logging.info(f"[CELERY-ANCHOR] Anchoring content for brief {brief_id}...")
+    from adapters.blockchain import anchor_content_task
+    from main import get_sqla_engine
+    engine = get_sqla_engine()
+    anchor_content_task(brief_id, html_body, engine)
+
+
+@app.task
+def run_research_task(tenant_id, triggered_by='manual'):
+    """
+    Celery task to run deep research for a single tenant (manual refresh or onboarding).
+    """
+    from sqlalchemy import create_engine, text as sqla_text
+    import json as _json
+    from deep_research import run_deep_research_agent
+    import os
+    import psycopg2
+
+    logging.info(f"[CELERY-RESEARCH] Starting research refresh for tenant {tenant_id} triggered by {triggered_by}...")
+
+    # Setup DB engine
+    DB_HOST = os.environ.get("DB_HOST")
+    DB_PORT = int(os.environ.get("DB_PORT", "6543"))
+    DB_NAME = os.environ.get("DB_NAME", "postgres")
+    DB_USER = os.environ.get("DB_USER")
+    DB_PASS = os.environ.get("DB_PASSWORD")
+    DB_URL  = os.environ.get("DATABASE_URL")
+
+    if DB_HOST and DB_USER and DB_PASS:
+        def creator():
+            return psycopg2.connect(
+                host=DB_HOST, port=DB_PORT, dbname=DB_NAME,
+                user=DB_USER, password=DB_PASS, sslmode="require"
+            )
+        engine = create_engine("postgresql+psycopg2://", creator=creator)
+    else:
+        engine = create_engine(DB_URL)
+
+    tenant = None
+    try:
+        with engine.begin() as conn:
+            tenant = conn.execute(sqla_text(
+                """SELECT t.business_name, t.site_url, t.target_location,
+                          p.id as project_id
+                   FROM public.tenants t
+                   JOIN public.projects p ON p.id = t.project_id
+                   WHERE t.id = :tid"""
+            ), {"tid": tenant_id}).fetchone()
+    except Exception as query_err:
+        logging.error(f"[CELERY-RESEARCH] Database query error for tenant {tenant_id}: {query_err}")
+
+    if not tenant:
+        logging.error(f"[CELERY-RESEARCH] Tenant {tenant_id} not found.")
+        return
+
+    with engine.begin() as conn:
+        run_id = conn.execute(sqla_text(
+            """INSERT INTO public.research_runs
+               (tenant_id, project_id, status, triggered_by)
+               VALUES (:tid, :pid, 'running', :trigger)
+               RETURNING id"""
+        ), {"tid": tenant_id, "pid": tenant.project_id, "trigger": triggered_by}).scalar()
+
+    try:
+        llm = get_llm()
+        triplets, layers_hit = run_deep_research_agent(
+            business_name=tenant.business_name,
+            site_url=tenant.site_url,
+            target_location=tenant.target_location,
+            project_id=tenant.project_id,
+            tenant_id=tenant_id,
+            llm=llm,
+            engine=engine,
+        )
+
+        inserted_count = 0
+        with engine.begin() as conn:
+            for t in triplets:
+                subj = t.get("subject", tenant.business_name)
+                obj  = t.get("object", "Service")
+                pred = t.get("predicate", "provides_service")
+                wt   = float(t.get("weight", 1.0))
+                source = t.get("source", "site_crawl")
+                confidence = float(t.get("confidence", wt))
+                dedup_hash = t.get("dedup_hash")
+
+                sid = conn.execute(sqla_text(
+                    "INSERT INTO entities (project_id, name) VALUES (:p, :n) "
+                    "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
+                ), {"p": tenant.project_id, "n": subj}).scalar()
+
+                oid = conn.execute(sqla_text(
+                    "INSERT INTO entities (project_id, name) VALUES (:p, :n) "
+                    "ON CONFLICT (project_id, name) DO UPDATE SET name=EXCLUDED.name RETURNING id"
+                ), {"p": tenant.project_id, "n": obj}).scalar()
+
+                conn.execute(sqla_text(
+                    """INSERT INTO relationships
+                       (project_id, subject_id, predicate, object_id, weight,
+                        source, confidence, dedup_hash, last_refreshed_at)
+                       VALUES (:p, :s, :pr, :o, :w, :src, :conf, :hash, NOW())
+                       ON CONFLICT (project_id, dedup_hash)
+                       DO UPDATE SET
+                         weight=EXCLUDED.weight,
+                         confidence=EXCLUDED.confidence,
+                         last_refreshed_at=NOW()
+                       WHERE relationships.dedup_hash IS NOT NULL
+                    """
+                ), {
+                    "p": tenant.project_id, "s": sid, "pr": pred, "o": oid,
+                    "w": wt, "src": source, "conf": confidence, "hash": dedup_hash,
+                })
+                inserted_count += 1
+
+            conn.execute(sqla_text(
+                "UPDATE public.tenants SET last_research_at=NOW(), status='ready' WHERE id=:tid"
+            ), {"tid": tenant_id})
+
+            conn.execute(sqla_text(
+                """UPDATE public.research_runs
+                   SET status='complete', layers_hit=:layers,
+                       triplets_inserted=:count, completed_at=NOW()
+                   WHERE id=:rid"""
+            ), {
+                "layers": _json.dumps(layers_hit),
+                "count": inserted_count, "rid": run_id,
+            })
+
+        log_activity(
+            "RESEARCH",
+            f"Celery refresh complete for '{tenant.business_name}': {inserted_count} triplets",
+            project_id=str(tenant.project_id),
+            payload={"triplets": inserted_count, "layers": layers_hit},
+        )
+
+    except Exception as ex:
+        logging.error(f"[CELERY-RESEARCH] Celery refresh failed for tenant {tenant_id}: {ex}")
+        try:
+            with engine.begin() as conn:
+                conn.execute(sqla_text(
+                    "UPDATE public.research_runs "
+                    "SET status='failed', error_message=:err, completed_at=NOW() "
+                    "WHERE id=:rid"
+                ), {"err": str(ex)[:500], "rid": run_id})
+                conn.execute(sqla_text(
+                    "UPDATE public.tenants SET status='failed' WHERE id=:tid"
+                ), {"tid": tenant_id})
+        except Exception:
+            pass

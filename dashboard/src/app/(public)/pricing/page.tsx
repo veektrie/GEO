@@ -16,7 +16,7 @@ const PLANS = [
     billingNote: "Enterprise SLA",
     cta: "Request Custom Review",
     ctaStyle: "ghost",
-    credits: "Custom Credit Volume",
+    credits: "Unlimited Compute Volume",
     features: [
       "Unlimited Autonomous Deployments",
       "Private Cloud Inference (AWS Bedrock / Vertex AI)",
@@ -35,7 +35,7 @@ const PLANS = [
     cta: "Start Scaling Now",
     ctaStyle: "primary",
     badge: "Recommended",
-    credits: "500,000 Credits / mo",
+    credits: "150,000 Credits / mo",
     features: [
       "50 Autonomous Deployments / mo",
       "Real-Time Blockchain Verification",
@@ -54,7 +54,7 @@ const PLANS = [
     billingNote: null,
     cta: "Get Basic Access",
     ctaStyle: "ghost",
-    credits: "150,000 Credits / mo",
+    credits: "35,000 Credits / mo",
     features: [
       "15 Autonomous Deployments / mo",
       "Monthly Batch Blockchain Verification",
@@ -80,10 +80,11 @@ interface TableRow {
 
 const TABLE_ROWS: TableRow[] = [
   // Pricing
-  { category: "Pricing", label: "Monthly Access",       echelon: "Custom SLA",        authority: "$3,800 / mo",           operator: "$1,500 / mo",      highlight: false },
-  { category: "Pricing", label: "Annual Access",        echelon: "Custom SLA",        authority: "$3,040 / mo",           operator: "$1,200 / mo",      highlight: false },
-  { category: "Pricing", label: "Strata Credits / mo",  echelon: "Custom Volume",     authority: "500,000 credits",       operator: "150,000 credits",  highlight: true  },
-  { category: "Pricing", label: "Displaced Agency Cost",echelon: "$30k – $60k+ / mo", authority: "$7,500 – $15,000 / mo", operator: "$3,500 – $5,000 / mo", highlight: false },
+  { category: "Pricing", label: "Monthly Access",        echelon: "Custom SLA",        authority: "$3,800 / mo",          operator: "$1,500 / mo",       highlight: false },
+  { category: "Pricing", label: "Annual Access",         echelon: "Custom SLA",        authority: "$3,040 / mo",          operator: "$1,200 / mo",       highlight: false },
+  { category: "Pricing", label: "Strata Credits / mo",   echelon: "Unlimited",         authority: "150,000 credits",      operator: "35,000 credits",    highlight: true  },
+  { category: "Pricing", label: "Credits / Deployment",  echelon: "Metered",           authority: "~2,120 credits",       operator: "~2,120 credits",    highlight: false },
+  { category: "Pricing", label: "Displaced Agency Cost", echelon: "$30k–$60k+ / mo",   authority: "$7,500–$15,000 / mo", operator: "$3,500–$5,000 / mo", highlight: false },
   // Deployments
   { category: "Deployments", label: "Autonomous Deployments",    echelon: "Unlimited / Metered",   authority: "50 per month",       operator: "15 per month",     highlight: true },
   { category: "Deployments", label: "Headless CMS Integration",  echelon: "Multi-Repo Sync",       authority: "Single Repo",        operator: "Manual Export",    highlight: false },
@@ -116,11 +117,11 @@ const FAQS = [
   },
   {
     q: "What is the difference between Growth Architect and Foundation Node pricing?",
-    a: "Growth Architect ($3,800/mo) is the flagship tier for companies running a full autonomous content engine: 50 deployments, 500,000 compute credits, real-time blockchain verification, continuous Competitor Vampire Mode, and autonomous self-healing link topology — with automated credit top-ups so execution never stops. Foundation Node ($1,500/mo) provides a controlled, budget-conscious footprint for single-domain operators: 15 deployments, 150,000 credits, monthly batch verification, and manual audit workflows. The $2,300/mo gap directly reflects the operational scale difference — Growth Architect is a live engine running around the clock. Foundation Node is a managed baseline.",
+    a: "Growth Architect ($3,800/mo) is the flagship tier: 50 deployments per month, 150,000 compute credits, real-time blockchain verification, continuous Competitor Vampire Mode, and autonomous self-healing link topology — with automated credit top-ups so the engine never stops. Foundation Node ($1,500/mo) is a controlled footprint for single-domain operators: 15 deployments, 35,000 credits, monthly batch verification, and manual audit workflows. Each full autonomous deployment consumes approximately 2,120 credits (deep research + generation + editor review + blockchain anchor). At 15 deployments, Foundation Node is precisely allocated for its use case. Growth Architect’s additional credits cover 50 deployments plus a continuous Vampire Mode crawl budget.",
   },
   {
     q: "What exactly are Compute Credits and how do they work?",
-    a: "Every plan includes a generous monthly baseline of compute resources. Compute Credits are how you extend that capacity on demand. Each automated action — such as generating a long-form article, running a deep competitor crawl, or processing a large graph extraction — consumes a set number of credits. Once your monthly baseline is used, the engine pauses and you can instantly purchase additional credit blocks from your dashboard to resume. This protects your predictable monthly cost while giving you the ability to scale aggressively when you need to.",
+    a: "Every plan includes a monthly credit allocation calibrated exactly to its deployment count. A full autonomous deployment — deep 4-layer research, long-form article generation, adversarial editor revision, and blockchain anchoring — costs approximately 2,120 credits. Foundation Node’s 35,000 credits covers its 15 deployments with a small buffer. Growth Architect’s 150,000 credits covers 50 deployments plus a continuous Competitor Vampire Mode crawl budget. Once your monthly allocation is exhausted, the engine pauses. You can instantly purchase additional credit packs from your dashboard starting at $25 for 2,500 credits — roughly one extra deployment. Growth Architect accounts can also enable automatic top-up: the engine charges your card on file the moment the balance drops below 10% of your plan allocation, ensuring execution never stops.",
   },
   {
     q: "What is the Competitor Vampire Mode?",
@@ -531,9 +532,36 @@ export default function PricingPage() {
           </p>
           <div className={styles.creditCards}>
             {[
-              { label: "Standard Generation", cost: "50 credits", detail: "15,000 input + 2,000 output tokens via Claude 3.5 Sonnet" },
-              { label: "Deep Synthesis", cost: "200 credits", detail: "Multi-agent drafting loop with adversarial critique and revision" },
-              { label: "Competitor Deep Crawl", cost: "500 credits", detail: "AI extraction of an entire competitor subdomain via Firecrawl" },
+              {
+                label: "Deep Research Pipeline",
+                cost: "1,500 credits",
+                detail: "4-layer crawl: site extraction, SERP expansion, registry data, founder voice synthesis via Claude + Gemini",
+              },
+              {
+                label: "Article Generation",
+                cost: "400 credits",
+                detail: "Long-form ~2,000 token output with brand tone enforcement and semantic structure validation",
+              },
+              {
+                label: "Editor Revision Pass",
+                cost: "200 credits",
+                detail: "Adversarial critique loop — factual density check, brand alignment score, and structural rewrite if needed",
+              },
+              {
+                label: "Competitor Vampire Crawl",
+                cost: "3,000 credits",
+                detail: "Full domain headless extraction via Firecrawl — content gap mapping, intent cluster analysis, counter-narrative queue",
+              },
+              {
+                label: "Blockchain Anchor",
+                cost: "20 credits",
+                detail: "SHA-256 content hash anchored to Base L2 — immutable timestamp proof of authorship and originality",
+              },
+              {
+                label: "Full Deployment",
+                cost: "~2,120 credits",
+                detail: "End-to-end: research + generation + editor revision + blockchain anchor. Foundation Node covers 15∕mo. Growth Architect covers 50∕mo.",
+              },
             ].map((c) => (
               <div key={c.label} className={styles.creditCard}>
                 <div className={styles.creditLabel}>{c.label}</div>
