@@ -82,10 +82,10 @@ export default function DocsPage() {
 
           {/* ── GETTING STARTED ── */}
           <div className={styles.section}>
-            <div className={styles.sectionLabel}>SECTION 01</div>
+            <div className={styles.sectionLabel}>PHASE 01</div>
             <h1 className={styles.sectionTitle}>Getting Started</h1>
             <p className={styles.sectionDesc}>
-              From zero to your first Strata-deployed article in under 5 minutes. No agency. No developer. Just the engine.
+              From zero to your first Strata-deployed article in under five minutes. No agency. No developer. The engine handles the rest.
             </p>
 
             <div id="create-account" className={styles.docArticle}>
@@ -98,7 +98,7 @@ export default function DocsPage() {
               </p>
               <div className={styles.callout + ' ' + styles.tip}>
                 <span className={styles.calloutIcon}>⚡</span>
-                <div className={styles.calloutBody}><strong>Tip:</strong> If you came from the landing page URL input, your domain is pre-filled. Just continue through the wizard.</div>
+                <div className={styles.calloutBody}><strong>Note:</strong> If you arrived from the landing page URL input, your domain is pre-filled. Continue through the wizard to proceed.</div>
               </div>
             </div>
 
@@ -139,7 +139,7 @@ export default function DocsPage() {
                 Add your competitor URLs
               </div>
               <p className={styles.docArticleBody}>
-                The Vampire Pipeline requires at least 1 competitor URL to run. You can add up to 5 competitors per account. Go to <strong>Dashboard → Competitors → Add URL</strong> and paste the root domain (e.g. <code>competitor.com</code> — no trailing slash, no protocol).
+                The Extraction Pipeline requires at least one competitor URL to run. You can add up to 5 competitors per account. Go to <strong>Dashboard → Competitors → Add URL</strong> and paste the root domain (e.g. <code>competitor.com</code>, no trailing slash, no protocol).
               </p>
               <table className={styles.docTable}>
                 <thead><tr><th>INPUT</th><th>VALID?</th><th>NOTE</th></tr></thead>
@@ -155,10 +155,10 @@ export default function DocsPage() {
             <div id="run-vampire" className={styles.docArticle}>
               <div className={styles.docArticleTitle}>
                 <span className={styles.docArticleNum}>04</span>
-                Run your first Vampire Extraction
+                Run your first extraction
               </div>
               <p className={styles.docArticleBody}>
-                With at least one competitor added, click <strong>"Run Extraction"</strong> in the Dashboard. The pipeline will scan your competitors' sitemaps, extract their ranking entities, and cross-reference against your own indexed content to identify gaps.
+                With at least one competitor added, click <strong>"Run Extraction"</strong> in the Dashboard. The pipeline scans your competitors' sitemaps, extracts their ranking entities, and cross-references against your indexed content to identify unclaimed gaps.
               </p>
               <div className={styles.codeBlock}>
                 <div className={styles.codeBlockHeader}>
@@ -182,16 +182,16 @@ export default function DocsPage() {
               </p>
               <div className={styles.callout + ' ' + styles.warn}>
                 <span className={styles.calloutIcon}>⚠</span>
-                <div className={styles.calloutBody}><strong>Important:</strong> By activating the engine, you accept that content will be published without per-article review once auto-deploy is enabled. See Terms of Service → Autonomous Deployment clause.</div>
+                <div className={styles.calloutBody}><strong>Important:</strong> Enabling auto-deploy authorises the engine to publish without per-article review. Review the Autonomous Deployment clause in Terms of Service before activating.</div>
               </div>
             </div>
           </div>
 
           {/* ── INTEGRATIONS ── */}
           <div className={styles.section}>
-            <div className={styles.sectionLabel}>SECTION 02</div>
+            <div className={styles.sectionLabel}>PHASE 02</div>
             <h2 className={styles.sectionTitle}>Integrations</h2>
-            <p className={styles.sectionDesc}>Connect Strata to your CMS so the engine can deploy articles without manual copy-paste.</p>
+            <p className={styles.sectionDesc}>Connect Strata to your CMS. The engine deploys articles directly, without manual copy-paste or CMS logins.</p>
 
             <div id="webflow" className={styles.docArticle}>
               <div className={styles.docArticleTitle}>
@@ -275,9 +275,9 @@ export async function POST(req: NextRequest) {
 
           {/* ── DASHBOARD GUIDE ── */}
           <div className={styles.section}>
-            <div className={styles.sectionLabel}>SECTION 03</div>
+            <div className={styles.sectionLabel}>PHASE 03</div>
             <h2 className={styles.sectionTitle}>Dashboard Guide</h2>
-            <p className={styles.sectionDesc}>Understanding the data your engine generates and how to act on it.</p>
+            <p className={styles.sectionDesc}>Reading the data your engine generates and knowing when to act on it.</p>
 
             <div id="telemetry" className={styles.docArticle}>
               <div className={styles.docArticleTitle}>
@@ -306,7 +306,7 @@ export async function POST(req: NextRequest) {
               </p>
               <div className={styles.callout + ' ' + styles.tip}>
                 <span className={styles.calloutIcon}>💡</span>
-                <div className={styles.calloutBody}><strong>Pro tip:</strong> Articles with high impressions but low attributed revenue signal a <strong>conversion gap</strong> — the content is capturing attention but not closing intent. Flag these for a CTA audit.</div>
+                <div className={styles.calloutBody}><strong>Note:</strong> Articles with high impressions but low attributed revenue indicate a conversion gap. The content is capturing intent but not closing it. Flag these for a CTA review.</div>
               </div>
             </div>
 
@@ -316,7 +316,7 @@ export async function POST(req: NextRequest) {
                 Requesting Capacity Expansion
               </div>
               <p className={styles.docArticleBody}>
-                Each subscription tier includes a monthly article allocation. When your queue exceeds your allocation, the Dashboard shows a <strong>"Request Expansion"</strong> banner. Click it to submit a capacity request — our team responds within 24 hours. For <strong>Authority and Enterprise tiers</strong>, capacity is reviewed and expanded automatically based on your trailing 30-day performance.
+                Each plan includes a monthly credit allocation. When your queue exceeds your allocation, the Dashboard displays a <strong>"Request Expansion"</strong> prompt. Submit a request and the team responds within 24 hours. On <strong>Growth Architect and Echelon tiers</strong>, capacity is reviewed and expanded automatically based on your trailing 30-day performance.
               </p>
               <table className={styles.docTable}>
                 <thead><tr><th>TIER</th><th>MONTHLY ARTICLES</th><th>EXPANSION</th></tr></thead>

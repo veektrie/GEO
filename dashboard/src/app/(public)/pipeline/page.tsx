@@ -3,17 +3,17 @@ import Link from 'next/link'
 import styles from './pipeline.module.css'
 
 export const metadata: Metadata = {
-  title: 'Technical Pipeline | Autonomous Execution',
+  title: 'The Pipeline | How Strata Works',
   description:
-    'A clinical breakdown of the Strata engine. From competitor vampire extraction to semantic triangulation and headless link topology. View the architecture of the future.',
+    'Six automated layers. From competitive intelligence extraction to live publication and attributed revenue: no human approval required at any stage. View the Strata engine architecture.',
   openGraph: {
-    title: 'Technical Pipeline | Autonomous Execution',
-    description: 'From competitor vampire extraction to semantic triangulation and headless link topology.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Strata Pipeline Architecture' }],
+    title: 'The Pipeline | How Strata Works',
+    description: 'Six automated layers, operating continuously. Competitive intelligence to live publication to attributed revenue.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Strata Engine Architecture' }],
   },
   twitter: {
-    title: 'Technical Pipeline | Autonomous Execution',
-    description: 'A clinical breakdown of the Strata autonomous engine architecture.',
+    title: 'The Pipeline | How Strata Works',
+    description: 'Six automated layers. No human approval required at any stage.',
   },
 }
 
@@ -21,8 +21,8 @@ const STEPS = [
   {
     num: '01',
     phase: 'INTELLIGENCE LAYER',
-    title: 'Competitor Vampire Extraction',
-    desc: 'The engine begins by crawling your top competitors, not to copy them, but to identify every topic cluster they rank for that you do not. This produces a ranked list of content gaps ordered by search intent value, updated weekly as the competitive landscape shifts.',
+    title: 'Competitor Extraction',
+    desc: 'The engine crawls your top competitors to identify every topic cluster they rank for that you do not. This produces a ranked content gap matrix, ordered by search intent value and refreshed weekly as the competitive landscape shifts.',
     inputs:  [{ label: 'INPUT', text: 'competitor URLs' }, { label: 'INPUT', text: 'your domain' }, { label: 'INPUT', text: 'target industry' }],
     outputs: [{ label: 'OUTPUT', text: 'content gap matrix' }, { label: 'OUTPUT', text: 'priority brief queue' }],
     terminal: {
@@ -41,16 +41,16 @@ const STEPS = [
       ],
     },
     stats: [
-      { num: '203', label: 'avg content gaps found per domain on first extraction' },
-      { num: '72h', label: 'from extraction to first article published' },
-      { num: '100%', label: 'gaps based on live competitor ranking data' },
+      { num: '203', label: 'average content gaps identified per domain on first extraction' },
+      { num: '72h', label: 'from extraction to first published article' },
+      { num: '100%', label: 'gap analysis derived from live competitor ranking data' },
     ],
   },
   {
     num: '02',
     phase: 'VERIFICATION LAYER',
     title: 'Semantic Triangulation',
-    desc: 'Every brief in the queue is expanded into a full article draft, then passed through a multi-model verification chain. Claims are checked against at least three independent corroborating sources. Semantic triplets (subject-predicate-object structures) are extracted and stored as the factual backbone of each piece.',
+    desc: 'Each brief is expanded into a full draft and passed through a multi-model verification chain. Every factual claim is checked against a minimum of three independent sources. Semantic triplets (subject, predicate, object) are extracted and stored as the factual backbone of the article.',
     inputs:  [{ label: 'INPUT', text: 'content brief' }, { label: 'INPUT', text: 'target keyword cluster' }],
     outputs: [{ label: 'OUTPUT', text: 'verified article draft' }, { label: 'OUTPUT', text: 'semantic triplet graph' }],
     terminal: {
@@ -69,16 +69,16 @@ const STEPS = [
       ],
     },
     stats: [
-      { num: '3+', label: 'independent sources verified per factual claim' },
-      { num: '23', label: 'avg semantic triplets extracted per article' },
-      { num: '99%', label: 'fact verification pass rate on first model pass' },
+      { num: '3+', label: 'independent sources verified per factual claim, minimum' },
+      { num: '23', label: 'average semantic triplets extracted per article' },
+      { num: '99%', label: 'fact verification pass rate on first verification pass' },
     ],
   },
   {
     num: '03',
     phase: 'SCHEMA LAYER',
     title: 'JSON-LD Schema Injection',
-    desc: 'Once verified, the article receives its machine-readable layer. Strata generates structured JSON-LD markup — Article, FAQPage, BreadcrumbList, and custom entity schemas — automatically from the article\'s semantic structure. This markup is what makes the content visible to AI answer engines, not just traditional search crawlers.',
+    desc: 'Once verified, the article receives its machine-readable layer. Strata generates structured JSON-LD markup (Article, FAQPage, BreadcrumbList, and custom entity schemas) directly from the article\'s semantic structure. This is what makes content visible to AI answer engines, not traditional search crawlers alone.',
     inputs:  [{ label: 'INPUT', text: 'verified article' }, { label: 'INPUT', text: 'semantic triplets' }],
     outputs: [{ label: 'OUTPUT', text: 'JSON-LD schema block' }, { label: 'OUTPUT', text: 'FAQ structured markup' }],
     schema: `<span class="schemaPunc">{</span>
@@ -106,15 +106,15 @@ const STEPS = [
 <span class="schemaPunc">}</span>`,
     stats: [
       { num: '4+', label: 'schema types generated per article (Article, FAQ, BreadcrumbList, Entity)' },
-      { num: '0', label: 'manual schema additions required: all generated from article structure' },
-      { num: '↑63%', label: 'average AI Overview eligibility increase on structured vs unstructured content' },
+      { num: '0', label: 'manual schema additions required: all markup generated from article structure' },
+      { num: '↑63%', label: 'average AI Overview eligibility gain on structured vs. unstructured content' },
     ],
   },
   {
     num: '04',
     phase: 'DEPLOYMENT LAYER',
     title: 'Headless CMS Deployment',
-    desc: 'The verified, schema-wrapped article is published directly to your CMS (Next.js via webhook, Webflow via REST API, or WordPress via REST API). The engine handles image selection, internal link injection, and URL slug generation. No CMS login required. No copy-paste. No human in the loop.',
+    desc: 'The verified, schema-wrapped article publishes directly to your CMS via webhook or REST API. The engine handles image selection, internal link injection, and URL slug generation. No CMS login required. No copy-paste. No human in the loop.',
     inputs:  [{ label: 'INPUT', text: 'schema-wrapped article' }, { label: 'INPUT', text: 'CMS credentials (encrypted)' }],
     outputs: [{ label: 'OUTPUT', text: 'live URL' }, { label: 'OUTPUT', text: 'sitemap update' }, { label: 'OUTPUT', text: 'GSC index request' }],
     terminal: {
@@ -134,15 +134,15 @@ const STEPS = [
     },
     stats: [
       { num: '3', label: 'CMS platforms supported: Next.js, Webflow, WordPress' },
-      { num: '<2s', label: 'average time from article approval to live URL' },
-      { num: '5', label: 'sites deployable simultaneously on Authority plan' },
+      { num: '<2s', label: 'average time from publication approval to live URL' },
+      { num: '5', label: 'concurrent sites supported on the Growth Architect plan' },
     ],
   },
   {
     num: '05',
     phase: 'MAINTENANCE LAYER',
     title: 'Automatic Internal Link Repair',
-    desc: 'Content rots. As new articles are published, older pieces accumulate broken internal links, missed linking opportunities, and anchor text that no longer reflects the site\'s semantic structure. Strata runs a link maintenance cycle on every publish: repairing broken links and injecting new contextual links between related articles automatically.',
+    desc: 'Content decays. As new articles are published, older pieces accumulate broken links, missed opportunities, and anchor text that no longer reflects the site\'s semantic structure. Strata runs a link maintenance cycle on every publish: repairing broken links and injecting new contextual connections between related articles, automatically.',
     inputs:  [{ label: 'INPUT', text: 'new article published' }, { label: 'INPUT', text: 'existing site graph' }],
     outputs: [{ label: 'OUTPUT', text: 'updated internal link graph' }, { label: 'OUTPUT', text: 'repaired anchor texts' }],
     terminal: {
@@ -160,16 +160,16 @@ const STEPS = [
       ],
     },
     stats: [
-      { num: '4', label: 'avg new internal links added per article publish cycle' },
-      { num: '0', label: '404 broken internal links tolerated — all repaired on detection' },
-      { num: '∞', label: 'maintenance cycles — runs automatically on every publish' },
+      { num: '4', label: 'average new internal links added per article publish cycle' },
+      { num: '0', label: 'broken internal links tolerated: all repaired on detection' },
+      { num: '∞', label: 'maintenance cycles: runs automatically on every publish' },
     ],
   },
   {
     num: '06',
     phase: 'ATTRIBUTION LAYER',
     title: 'Revenue Attribution Dashboard',
-    desc: 'Every article is stamped with a unique ref_article identifier appended to your Paystack checkout links. When a customer completes a transaction, the Paystack webhook fires back to Strata with the article that initiated the conversion. The Attribution Dashboard maps every pound and naira of revenue to the specific piece of content that earned it.',
+    desc: 'Every article is stamped with a unique ref_article identifier, appended to your checkout links. When a customer completes a transaction, the webhook fires back to Strata with the article that initiated the conversion. The Attribution Dashboard maps every unit of revenue to the specific piece of content that earned it.',
     inputs:  [{ label: 'INPUT', text: 'Paystack webhook event' }, { label: 'INPUT', text: 'ref_article parameter' }],
     outputs: [{ label: 'OUTPUT', text: 'revenue per article' }, { label: 'OUTPUT', text: 'conversion rate per article' }],
     terminal: {
@@ -187,8 +187,8 @@ const STEPS = [
       ],
     },
     stats: [
-      { num: '₦', label: 'revenue attributed per article, tracked via Paystack webhook integration' },
-      { num: '1', label: 'parameter (ref_article) automatically injected into all checkout links' },
+      { num: '₦', label: 'revenue attributed per article, tracked via Paystack webhook' },
+      { num: '1', label: 'parameter (ref_article) injected automatically into all checkout links' },
       { num: '100%', label: 'of published articles enrolled in attribution tracking by default' },
     ],
   },
@@ -201,9 +201,9 @@ export default function PipelinePage() {
       {/* ── HERO ── */}
       <div className={styles.hero}>
         <div className={styles.heroLabel}>THE PIPELINE</div>
-        <h1 className={styles.heroTitle}>How the Engine Works.</h1>
+        <h1 className={styles.heroTitle}>Six Layers. Zero Humans.</h1>
         <p className={styles.heroSubtext}>
-          Six automated layers, operating continuously. From competitive intelligence to live article to attributed revenue: with no human approval required at any stage.
+          Six automated layers, operating continuously. From competitive intelligence to live publication to attributed revenue: no human approval required at any stage.
         </p>
 
         {/* Overview bar */}
@@ -299,12 +299,12 @@ export default function PipelinePage() {
 
       {/* ── CTA ── */}
       <div className={styles.cta}>
-        <div className={styles.ctaTitle}>Six layers. Zero human bottlenecks.</div>
+        <div className={styles.ctaTitle}>Six layers. Zero bottlenecks.</div>
         <p className={styles.ctaSub}>
-          Initialize the engine and let it run. Your first content gap extraction is free.
+          Start the extraction. The engine runs itself.
         </p>
         <div className={styles.ctaBtns}>
-          <Link href="/onboarding" className={styles.ctaPrimary}>Initialize Engine ↗</Link>
+          <Link href="/onboarding" className={styles.ctaPrimary}>Start Extraction ↗</Link>
           <Link href="/pricing" className={styles.ctaGhost}>View Pricing</Link>
         </div>
       </div>

@@ -24,20 +24,20 @@ const TERMINAL_SEQUENCE = [
 const PIPELINE = [
   {
     phase: 'Step 01',
-    title: 'Scan Your Site & Competitors',
-    desc: 'Strata crawls your site and your top competitors to find exactly what topics they rank for that you don\'t. The result is a clear list of content you need to write.',
+    title: 'Scan Site and Competitors',
+    desc: 'Strata crawls your site and your top competitors to identify every topic they rank for that you do not. The output is a prioritised content gap matrix, updated weekly.',
     code: `scan(domain, competitors)\n  .find_gaps()\n  .rank_by_priority() # 47 gaps found`,
   },
   {
     phase: 'Step 02',
     title: 'Write Accurate, Unique Content',
-    desc: 'The engine writes each article using multiple AI models and cross-checks every claim across dozens of sources; so nothing gets published that isn\'t true.',
+    desc: 'The engine writes each article using multiple AI models and cross-checks every claim across independent sources. Nothing publishes without verification.',
     code: `write(topic, check_with=["gpt","gemini","mistral"])\n  .verify_facts(accuracy=0.97)`,
   },
   {
     phase: 'Step 03',
     title: 'Publish Directly to Your Site',
-    desc: 'Finished articles (complete with the structured data Google and AI tools need) are pushed straight to your Next.js or Webflow site. No copy-pasting.',
+    desc: 'Verified articles (complete with the structured data AI engines require) are pushed directly to your Next.js, Webflow, or WordPress site. No copy-pasting.',
     code: `publish(article, schema=jsonld)\n  .to(target="nextjs") # 200 OK`,
   },
 ]
@@ -74,7 +74,7 @@ function PipelineSection() {
             <span className={styles.sectionLabelText}>How It Works</span>
           </div>
           <h2 className={`display-xl ${styles.displayTitle}`}>Three Steps. Fully Automated.</h2>
-          <p className={styles.sectionSubtext}>The engine runs itself. You review and approve. That&apos;s it.</p>
+          <p className={styles.sectionSubtext}>The engine runs continuously. You review and approve at each stage.</p>
         </motion.div>
 
         <div className={styles.howGrid}>
@@ -148,14 +148,14 @@ function PipelineSection() {
               marginBottom: 12,
               lineHeight: 1.3,
             }}>
-              Most AI tools contribute to the noise.
+              Most AI tools generate noise, not authority.
             </h3>
             <p style={{
               fontSize: 13,
               color: 'var(--text-secondary)',
               lineHeight: 1.75,
             }}>
-              Strata solves the trust deficit of the modern web by integrating AI generation with Blockchain verification.
+              Strata resolves the trust deficit of the modern web by combining AI generation with blockchain verification.
             </p>
           </div>
 
@@ -168,17 +168,17 @@ function PipelineSection() {
               {
                 n: '1',
                 label: 'Intelligence',
-                text: 'Our engine utilizes high-density LLMs to extract semantic triplets and engineer technical narratives.',
+                text: 'The engine uses high-density LLMs to extract semantic triplets and engineer technical narratives at scale.',
               },
               {
                 n: '2',
                 label: 'Verification',
-                text: 'Every fact is triangulated across independent models to remove hallucination risk.',
+                text: 'Every factual claim is triangulated across independent models to eliminate hallucination risk before publication.',
               },
               {
                 n: '3',
                 label: 'Immutability',
-                text: 'Upon deployment, a cryptographic hash of the content is anchored to the blockchain, providing an immutable timestamp and proof of originality.',
+                text: 'On deployment, a cryptographic hash of each article is anchored to the blockchain: an immutable timestamp and proof of originality.',
               },
             ].map(item => (
               <div key={item.n} style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
@@ -242,25 +242,25 @@ const FEATURES = [
     num: '01',
     tag: 'Auto Link Repair',
     title: 'Links That Fix Themselves',
-    desc: 'As you publish new articles, Strata automatically connects them to older ones. Your internal links stay healthy without any manual work.',
+    desc: 'As new articles publish, Strata connects them to older ones and repairs any broken links. Your internal link graph stays intact without manual work.',
   },
   {
     num: '02',
     tag: 'Click Rate Optimizer',
     title: 'Rewrites Low-Performing Titles',
-    desc: 'If an article isn’t getting clicks, Strata detects it and rewrites the title automatically; no manual intervention needed.',
+    desc: 'When an article\'s click rate drops below threshold, Strata detects it and rewrites the title. No manual intervention needed.',
   },
   {
     num: '03',
     tag: 'Location-Based Content',
-    title: 'Shows Each City the Right Version',
-    desc: 'A visitor from Lagos sees a Lagos page. A visitor from Abuja sees an Abuja page. One article, adapted by location automatically.',
+    title: 'Each City Sees the Right Version',
+    desc: 'A visitor from Lagos sees a Lagos page. A visitor from Abuja sees an Abuja page. One article, adapted by location, automatically.',
   },
   {
     num: '04',
     tag: 'Trend Detection',
     title: 'Rewrites Before You Fall Behind',
-    desc: 'Strata monitors search trends and queues rewrites when a topic shifts, ensuring your content never goes stale or loses its ranking.',
+    desc: 'Strata monitors search trends and queues rewrites when a topic shifts. Your content does not go stale.',
   },
 ]
 
@@ -277,10 +277,10 @@ function FeatureSection() {
               <div className={styles.sectionLabelLine} />
               <span className={styles.sectionLabelText}>What Makes It Different</span>
             </div>
-            <h2 className={`display-xl ${styles.displayTitle}`} style={{ margin: 0 }}>It Keeps Working<br />After You Publish</h2>
+            <h2 className={`display-xl ${styles.displayTitle}`} style={{ margin: 0 }}>Persistent<br />Optimization.</h2>
           </div>
           <div className={styles.dualHeaderRight}>
-            <p className={styles.sectionSubtext} style={{ margin: 0 }}>Most tools stop after publishing. Strata keeps going: fixing links, improving click rates, and adapting to your visitors automatically.</p>
+            <p className={styles.sectionSubtext} style={{ margin: 0 }}>Conventional tools conclude at publication. Strata maintains your infrastructure, optimizing link topology, click-through performance, and geocentric relevance indefinitely.</p>
           </div>
         </motion.div>
 
@@ -447,36 +447,36 @@ function WhyChooseUsSection() {
             <div className={styles.sectionLabelLine} />
             <span className={styles.sectionLabelText}>Why Choose Us</span>
           </div>
-          <h2 className={`display-xl ${styles.displayTitle}`}>Architecture That Drives Growth.</h2>
+          <h2 className={`display-xl ${styles.displayTitle}`}>Architecture That Earns Authority.</h2>
           <p className={styles.sectionSubtext}>
-            We combine high-density AI modeling, strategic gap analysis, and autonomous publishing to help businesses build unassailable search authority.
+            We combine high-density AI modeling, strategic gap analysis, and autonomous publishing to build search authority that scales compounded growth.
           </p>
         </div>
         
         <div className={styles.whyGrid}>
           <div>
-            <div className={styles.featureBentoTitle}>Strategic SEO Approach</div>
-            <p className={styles.featureBentoDesc}>We go beyond keywords and focus on semantic authority. Every article is engineered to strengthen your brand, improve topical coverage, and support your business goals.</p>
+            <div className={styles.featureBentoTitle}>Semantic Authority</div>
+            <p className={styles.featureBentoDesc}>We engineer content for topical depth and search prominence. Every output is calibrated to fortify your brand’s semantic footprint.</p>
           </div>
           <div>
-            <div className={styles.featureBentoTitle}>End-to-End Content Partner</div>
-            <p className={styles.featureBentoDesc}>From competitor gap analysis to multi-model generation and direct deployment, we handle everything in one engine. This ensures absolute consistency across all your search touchpoints.</p>
+            <div className={styles.featureBentoTitle}>End-to-End Governance</div>
+            <p className={styles.featureBentoDesc}>From initial intelligence gathering to final deployment, we provide a unified operational stream that ensures consistent, high-fidelity publication.</p>
           </div>
           <div>
-            <div className={styles.featureBentoTitle}>Fast & Reliable Deployment</div>
-            <p className={styles.featureBentoDesc}>We understand the pace of modern search landscapes. Our automated pipeline ensures high-quality, verified content is deployed instantly without ever compromising factual accuracy.</p>
+            <div className={styles.featureBentoTitle}>Velocity of Deployment</div>
+            <p className={styles.featureBentoDesc}>In modern search landscapes, speed is a requirement. Our pipeline ensures quality, verified content is deployed instantly without accuracy drift.</p>
           </div>
           <div>
             <div className={styles.featureBentoTitle}>Fact-Verified Precision</div>
-            <p className={styles.featureBentoDesc}>Our generation engine triangulates claims across multiple LLMs to eliminate hallucinations. The result is content that reads flawlessly, scales effortlessly, and is built to dominate competitive markets.</p>
+            <p className={styles.featureBentoDesc}>Our triangulation engine invalidates hallucinated data, ensuring that your content delivers objective, verifiable value to your audience.</p>
           </div>
           <div>
-            <div className={styles.featureBentoTitle}>Architecture That Supports Growth</div>
-            <p className={styles.featureBentoDesc}>We deploy with purpose. Every brand asset, internal link, or schema component is crafted to help you capture zero-click answers, attract targeted customers, and scale your pipeline.</p>
+            <div className={styles.featureBentoTitle}>Growth-Centric Architecture</div>
+            <p className={styles.featureBentoDesc}>Our systems are configured for result-driven performance, from schema markups to internal cross-linking strategies that capture intent.</p>
           </div>
           <div>
-            <div className={styles.featureBentoTitle}>Seamless Integration Partner</div>
-            <p className={styles.featureBentoDesc}>We work directly with your existing stack. Whether you use Next.js, Webflow, or WordPress, your existing vision, feedback, and staging rules are always respected during the publishing process.</p>
+            <div className={styles.featureBentoTitle}>Integration Excellence</div>
+            <p className={styles.featureBentoDesc}>Our protocols interface directly with your existing infrastructure, respecting your staging requirements while automating your publishing lifecycle.</p>
           </div>
         </div>
       </div>
@@ -548,7 +548,7 @@ function LandingPageContent() {
                 Engineer<br />Absolute<br /><span className="accent-text">Search Authority.</span>
               </motion.h1>
               <motion.p className={styles.heroSub} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}>
-                Strata scans your website and competitors, then automatically publishes AI-ready content to your domain. No agencies. No manual work. Just content that ranks.
+                Strata deploys an autonomous engine to scan your market, generate verified semantic content, and publish continuously to your domain. No agencies, no manual friction. Just ranked authority.
               </motion.p>
               <motion.div className={styles.heroActions} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4, ease: 'linear' }}>
                 <div className={styles.heroInputRow}>
@@ -606,8 +606,8 @@ function LandingPageContent() {
               <div className={styles.sectionLabelLine} />
               <span className={styles.sectionLabelText}>The Problem</span>
             </div>
-            <h2 className={`display-xl ${styles.displayTitle}`}>Old-school SEO is dead.</h2>
-            <p className={styles.sectionSubtext}>Agencies are slow and expensive. Generic AI tools make up facts. Neither gets you into Google’s AI answers.</p>
+            <h2 className={`display-xl ${styles.displayTitle}`}>Search engines changed. Most sites didn’t.</h2>
+            <p className={styles.sectionSubtext}>Agencies are slow and expensive. Generic AI tools invent facts. Neither produces the structured, machine-readable content that AI answer engines actually cite.</p>
           </motion.div>
           <motion.div initial="hidden" animate={paradigmInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
             <div className={styles.matrixWrap}>
@@ -802,11 +802,11 @@ function LandingPageContent() {
             <div className={styles.ctaEyebrow}>↗ DEPLOY YOUR ENGINE</div>
             <h2 className={styles.ctaTitle}>
               Stop Paying Agencies.<br />
-              <span className={styles.ctaTitleAccent}>Own Your Search Rankings.</span>
+              <span className={styles.ctaTitleAccent}>Own Your Rankings.</span>
             </h2>
             <p className={styles.ctaSubtext}>
-              Strata runs your entire content operation automatically: scanning competitors,<br />
-              writing verified articles, and publishing directly to your site every month.
+              Strata runs your entire content operation continuously: scanning competitors,<br />
+              publishing verified articles, and deploying directly to your site each month.
             </p>
             <div className={styles.ctaActions}>
               <button 

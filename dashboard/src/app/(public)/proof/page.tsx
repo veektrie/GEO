@@ -200,12 +200,12 @@ export default function ProofPage() {
       {/* ── HERO ── */}
       <div className={styles.hero}>
         <div className={styles.heroLabel}>THE PROOF</div>
-        <h1 className={styles.heroTitle}>Mechanical Proof.<br />Not Marketing.</h1>
+        <h1 className={styles.heroTitle}>Evidence.<br />Not Claims.</h1>
         <p className={styles.heroSub}>
-          Every claim on this page is backed by engine logs, webhook receipts, or AI citation records. No testimonials. No vanity metrics. Just architecture and its outputs.
+          Every item on this page is traceable: to an engine log, a webhook receipt, or a verified AI citation record. No testimonials. No estimated projections. Architecture and its outputs.
         </p>
         <div className={styles.heroMeta}>
-          <span className={styles.heroMetaItem}>3 Sections</span>
+          <span className={styles.heroMetaItem}>10 Sections</span>
           <span className={styles.heroMetaSep}>·</span>
           <span className={styles.heroMetaItem}>6 AI Citation Records</span>
           <span className={styles.heroMetaSep}>·</span>
@@ -227,10 +227,10 @@ export default function ProofPage() {
       {/* ── SECTION B: AEO SNIPPET GALLERY ── */}
       <div className={styles.gallerySection}>
         <div className={styles.sectionHeader}>
-          <div className={styles.sectionLabel}>SECTION A · AEO SNIPPET CONQUEST</div>
+          <div className={styles.sectionLabel}>SECTION A · AEO CITATION RECORDS</div>
           <h2 className={styles.sectionTitle}>Zero-Click Receipts.</h2>
           <p className={styles.sectionDesc}>
-            Every card below is a documented instance of a Strata-deployed article being cited as the primary source by an AI answer engine. Deployment date and citation date are both recorded.
+            Each card documents a Strata-deployed article cited as a primary source by an AI answer engine. Deployment date and citation date are both on record.
           </p>
         </div>
 
@@ -302,10 +302,10 @@ export default function ProofPage() {
       {/* ── SECTION C: SELF-HEALING AUDIT LOG ── */}
       <div className={styles.auditSection}>
         <div className={styles.sectionHeader}>
-          <div className={styles.sectionLabel}>SECTION B · SELF-HEALING AUDIT LOG</div>
+          <div className={styles.sectionLabel}>SECTION B · AUTONOMOUS AUDIT LOG</div>
           <h2 className={styles.sectionTitle}>The Engine Never Stops.</h2>
           <p className={styles.sectionDesc}>
-            A live feed of autonomous engine decisions: link repairs, CTR recovery, competitor scans, revenue attribution. No human triggered any of these actions.
+            A live feed of autonomous decisions: link repairs, CTR recovery, competitor scans, revenue attribution. No human triggered any of these actions.
           </p>
         </div>
 
@@ -363,30 +363,30 @@ export default function ProofPage() {
 
       {/* ── SECTION H: 90-DAY TIMELINE SCRUBBER ── */}
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '64px 32px 0' }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--accent)', marginBottom: 8 }}>SECTION H · INTERACTIVE RECONSTRUCTION</div>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', marginBottom: 12 }}>The 90-Day Growth Scrubber.</h2>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--accent)', marginBottom: 8 }}>SECTION G · INTERACTIVE RECONSTRUCTION</div>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', marginBottom: 12 }}>The 90-Day Growth Record.</h2>
         <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: 520, marginBottom: 28 }}>
-          Drag the slider to reconstruct a client's 90-day engine cycle, frame by frame. Watch the entity graph grow, the impression curve climb, and the revenue ledger populate in real time.
+          Drag the slider to reconstruct a client's 90-day engine cycle, frame by frame. Observe the entity graph expand, the impression curve climb, and the revenue ledger populate in sequence.
         </p>
         <TimelineScrubber />
       </div>
 
       {/* ── SECTION I: ENTITY EXTRACTION DEMO ── */}
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '64px 32px 0' }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--accent)', marginBottom: 8 }}>SECTION I · LIVE ENGINE DEMO</div>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', marginBottom: 12 }}>Extract Your Own Entities.</h2>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--accent)', marginBottom: 8 }}>SECTION H · LIVE ENGINE DEMO</div>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', marginBottom: 12 }}>Map Your Own Entities.</h2>
         <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: 540, marginBottom: 28 }}>
-          Paste a description of your business. Watch the engine extract the semantic entities and map the relationships it would use to build your authority graph. This is exactly what runs on your domain after initialization.
+          Paste a description of your business. The engine extracts semantic entities and maps the relationships it would use to construct your authority graph. This is precisely what runs on your domain after onboarding.
         </p>
         <EntityExtractWidget />
       </div>
 
       {/* ── SECTION J: SHA-256 NOTARY LOG ── */}
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '64px 32px 0' }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--accent)', marginBottom: 8 }}>SECTION J · CRYPTOGRAPHIC PROOF</div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--accent)', marginBottom: 8 }}>SECTION I · CRYPTOGRAPHIC PROOF</div>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', marginBottom: 12 }}>The Notary Log.</h2>
         <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: 540, marginBottom: 28 }}>
-          Every article published by the engine is SHA-256 hashed at the moment of deployment and stored permanently. Click Verify Hash to re-run the computation in your browser and confirm the content has never been altered. Content ownership, mathematically proven.
+          Every article published by the engine is SHA-256 hashed at the moment of deployment and stored on record. Click Verify Hash to re-run the computation in your browser and confirm the content has not been altered. Content integrity, mathematically verifiable.
         </p>
         <NotaryLog />
       </div>
@@ -403,11 +403,11 @@ export default function ProofPage() {
           <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>
             The Apapa Takeover. The Bespoke Blueprint. Ghost to Authority.
           </div>
-          <div style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.6 }}>Four clinical teardowns of market conquest. Every metric is traceable to a log or a Paystack webhook.</div>
+          <div style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.6 }}>Four detailed teardowns of market positioning. Every metric traces back to a log or a Paystack webhook receipt.</div>
         </div>
         <div style={{ display: 'flex', gap: 12 }}>
           <Link href="/proof/case-studies" style={{ display: 'inline-block', padding: '12px 24px', borderRadius: 10, border: '1px solid rgba(212,255,0,0.3)', color: 'var(--accent)', textDecoration: 'none', fontSize: 14, fontWeight: 600, fontFamily: 'var(--font-display)', background: 'rgba(212,255,0,0.05)' }}>Read Case Studies →</Link>
-          <Link href="/onboarding" style={{ display: 'inline-block', padding: '12px 24px', borderRadius: 10, background: 'var(--accent)', color: '#0a0a0a', textDecoration: 'none', fontSize: 14, fontWeight: 700, fontFamily: 'var(--font-display)' }}>Initialize Engine ↗</Link>
+          <Link href="/onboarding" style={{ display: 'inline-block', padding: '12px 24px', borderRadius: 10, background: 'var(--accent)', color: '#0a0a0a', textDecoration: 'none', fontSize: 14, fontWeight: 700, fontFamily: 'var(--font-display)' }}>Start the Engine ↗</Link>
         </div>
       </div>
 
@@ -514,10 +514,10 @@ function KnowledgeGraph() {
   return (
     <div className={styles.graphSection}>
       <div className={styles.sectionHeader}>
-        <div className={styles.sectionLabel}>SECTION C · THE SEMANTIC FINGERPRINT</div>
+        <div className={styles.sectionLabel}>SECTION C · THE SEMANTIC ENTITY GRAPH</div>
         <h2 className={styles.sectionTitle}>How the Engine Thinks.</h2>
         <p className={styles.sectionDesc}>
-          Before writing a word, Strata builds a semantic entity graph (the knowledge skeleton that makes content machine-readable). Toggle between the client&apos;s original graph and the Strata-enriched version. Hover any node to see its semantic triplets.
+          Before writing a word, Strata builds a semantic entity graph: the knowledge structure that makes content machine-readable. Toggle between the client's original graph and the Strata-enriched version. Hover any node to inspect its semantic triplets.
         </p>
       </div>
 
@@ -660,7 +660,7 @@ function InfoGainDelta() {
         <div className={styles.sectionLabel}>SECTION D · INFORMATION GAIN DELTA</div>
         <h2 className={styles.sectionTitle}>What the Engine Adds.</h2>
         <p className={styles.sectionDesc}>
-          Google&apos;s Helpful Content system rewards content that adds new facts to the index, not rephrased summaries. The Strata panel highlights every sentence containing a fact not present in the top competitor article on the same query.
+          Google's Helpful Content system rewards content that contributes new facts to the index, not rephrased summaries. The Strata panel marks every sentence containing a verifiable fact absent from the top competitor article on the same query.
         </p>
       </div>
 
@@ -812,7 +812,7 @@ function GscChart() {
         <div className={styles.sectionLabel}>SECTION E · GSC IMPRESSION VELOCITY</div>
         <h2 className={styles.sectionTitle}>How Markets Respond.</h2>
         <p className={styles.sectionDesc}>
-          Three anonymised client deployments. Each vertical line marks Day 0: the moment a Strata Pillar went live. Track impressions and average position across the first 90 days. The pattern is repeatable.
+          Three anonymised client deployments. Each vertical line marks Day 0: the moment a Strata content pillar went live. Track impressions and average position across the first 90 days. The growth pattern is consistent.
         </p>
       </div>
 
@@ -981,9 +981,9 @@ function RevenueAttribution() {
     <div className={styles.revenueSection}>
       <div className={styles.sectionHeader}>
         <div className={styles.sectionLabel}>SECTION F · REVENUE ATTRIBUTION RECEIPT</div>
-        <h2 className={styles.sectionTitle}>The Money Slide.</h2>
+        <h2 className={styles.sectionTitle}>Logged Revenue. Not Estimated.</h2>
         <p className={styles.sectionDesc}>
-          A Strata ID is embedded in every article URL. When a reader clicks through to checkout, the Paystack webhook captures the source article and attributes the transaction. This is not estimated revenue, it is logged revenue.
+          A Strata identifier is embedded in every article URL. When a reader clicks through to checkout, the Paystack webhook captures the source article and attributes the transaction directly. This is logged revenue, not a projection.
         </p>
       </div>
 
