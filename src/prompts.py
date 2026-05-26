@@ -95,6 +95,11 @@ TONE_CONFIG = {
         "few_shot": "There is a particular quality of light in a Lagos atelier at dusk — the hour when a garment stops being fabric and becomes an argument...",
         "word_count": 600,
     },
+    "clinical_luxury": {
+        "style_guide": "Tone: Clinical luxury and high-authority minimalist. Peer-to-peer positioning. Speak with quiet confidence. Restraint, brevity, and clinical precision. Vary sentence lengths intentionally to create a compelling, natural cadence. Rely strictly on colons, parentheses, commas, or periods. Reject em-dashes entirely. Banned words: revolutionize, paradigm shift, game-changing, empower, leverage, seamless, cutting-edge, ultimate, unlock, transform.",
+        "few_shot": "Global financial plumbing is migrating onchain. However, if AI search engines cannot index your structural data, your protocol effectively does not exist. Strata builds the machine-readable infrastructure that positions your platform as the definitive authority: simple integration, institutional precision, and uncontested visibility.",
+        "word_count": 600,
+    },
     "challenger": {
         "style_guide": "Tone: Bold and contrarian. Names the incumbent system it rejects. Uses short declarative punches. Confident without being aggressive.",
         "few_shot": "Traditional banks spent 40 years teaching Nigerians that savings accounts are aspirational. Kuda disagreed with this definition of aspiration. Turns out, so did 6 million customers.",
