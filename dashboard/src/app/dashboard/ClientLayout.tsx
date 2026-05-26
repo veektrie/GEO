@@ -150,7 +150,7 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
         <header className={styles.topBar}>
           <div>
             <div className={styles.topBarSub}>
-              welcome : {tenantInfo?.name || 'Sovereign RWA'} · {tenantInfo?.location || 'Delaware'}
+              welcome : {tenantInfo?.name || 'Operator Account'} · {tenantInfo?.location || 'Active Node'}
             </div>
             <h1 className={styles.topBarTitle}>Dashboard</h1>
           </div>

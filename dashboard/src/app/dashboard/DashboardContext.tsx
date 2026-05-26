@@ -220,36 +220,75 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       })
 
       // ── 7. Graph Stats (for Link Map panel) ────────────────────────────────
-      const { data: tenantRow } = await supabase
-        .from('tenants')
-        .select('business_name, target_location, status')
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .single()
+      let activeName = 'Operator Account'
+      let activeLocation = 'Active Node'
+      let tenantStatus: GraphStats['tenantStatus'] = 'none'
 
-      const { data: topEntitiesData } = await supabase
-        .from('entities')
-        .select('name')
-        .limit(5)
+      try {
+        const { data: { session } } = await supabase.auth.getSession()
+        if (session?.user) {
+          const email = session.user.email
+          activeName = email || 'Operator Account'
+          
+          // Try to get dynamic name/location from projects table
+          const { data: projectRow } = await supabase
+            .from('projects')
+            .select('name, target_location')
+            .order('created_at', { ascending: false })
+            .limit(1)
+            .maybeSingle()
 
-      if (tenantRow) {
-        setTenantInfo({
-          name: tenantRow.business_name || 'Sovereign RWA',
-          location: tenantRow.target_location || 'Delaware'
-        })
-      } else {
-        setTenantInfo({
-          name: 'Sovereign RWA',
-          location: 'Delaware'
-        })
+          if (projectRow) {
+            activeName = projectRow.name || activeName
+            activeLocation = projectRow.target_location || activeLocation
+          }
+        }
+      } catch (err) {
+        console.error('Error fetching session or project:', err)
       }
 
-      const tenantStatus = (tenantRow?.status as GraphStats['tenantStatus']) || 'none'
+      // Try to get from tenants table if it exists and has rows
+      let tenantRow = null
+      try {
+        const { data } = await supabase
+          .from('tenants')
+          .select('business_name, target_location, status')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle()
+        if (data) {
+          tenantRow = data
+          activeName = data.business_name || activeName
+          activeLocation = data.target_location || activeLocation
+          tenantStatus = (data.status as GraphStats['tenantStatus']) || 'none'
+        }
+      } catch (err) {
+        console.error('Error fetching tenant details:', err)
+      }
+
+      setTenantInfo({
+        name: activeName,
+        location: activeLocation
+      })
+
+      let topEntities: string[] = []
+      try {
+        const { data: topEntitiesData } = await supabase
+          .from('entities')
+          .select('name')
+          .limit(5)
+        if (topEntitiesData) {
+          topEntities = topEntitiesData.map((e: any) => e.name)
+        }
+      } catch (err) {
+        console.error('Error fetching top entities:', err)
+      }
+
       setGraphStats({
         entities: entityCount || 0,
         relationships: relNow,
         tenantStatus,
-        topEntities: (topEntitiesData || []).map((e: any) => e.name)
+        topEntities
       })
 
       // ── 8. Graph Health (Freshness) ────────────────────────────────────────
