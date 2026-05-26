@@ -1644,8 +1644,10 @@ def run_vampire_pipeline(req: VampireRequest, background_tasks: BackgroundTasks)
 @app.post("/webhooks/paystack")
 async def paystack_webhook(request: Request):
     """
-    Revenue Attribution Webhook: Catches Paystack charge.success events
-    and attributes revenue back to the specific Strata asset.
+    Unified Paystack Webhook:
+    1. charge.success (metadata.referrer_engine == 'strata') → Revenue attribution
+    2. subscription.create → Grant monthly plan credits to customer wallet
+    3. invoice.payment_success → Grant monthly plan credits on renewal
     """
     # 1. Verify Webhook Signature
     signature = request.headers.get("x-paystack-signature")
@@ -1664,15 +1666,17 @@ async def paystack_webhook(request: Request):
         payload = json.loads(payload_bytes.decode("utf-8"))
     except Exception:
         raise HTTPException(status_code=400, detail="Invalid JSON payload")
-        
-    if payload.get('event') == 'charge.success':
-        data = payload.get('data', {})
-        amount = data.get('amount', 0) / 100  # Convert from Kobo to Naira
+
+    event = payload.get('event', '')
+    data  = payload.get('data', {})
+
+    # ── Case 1: Revenue Attribution ──────────────────────────────────────────
+    if event == 'charge.success':
+        amount   = data.get('amount', 0) / 100  # Kobo → Naira
         metadata = data.get('metadata', {})
         
         if metadata.get('referrer_engine') == 'strata':
             article_id = metadata.get('article_id')
-            
             if article_id and str(article_id) != "direct_entry":
                 engine = get_sqla_engine()
                 try:
@@ -1681,14 +1685,107 @@ async def paystack_webhook(request: Request):
                             sqla_conn.execute(text("UPDATE published_articles SET total_revenue = COALESCE(total_revenue, 0) + :amt WHERE id = :id"), {"amt": amount, "id": article_id})
                         except Exception:
                             if not USE_POSTGRES:
-                                # Fallback for local SQLite development schema migration
                                 sqla_conn.execute(text("ALTER TABLE published_articles ADD COLUMN total_revenue NUMERIC DEFAULT 0"))
                                 sqla_conn.execute(text("UPDATE published_articles SET total_revenue = COALESCE(total_revenue, 0) + :amt WHERE id = :id"), {"amt": amount, "id": article_id})
                     logging.info(f"Successfully attributed ₦{amount} to Article #{article_id}")
                 except Exception as e:
                     logging.error(f"Webhook DB processing error: {e}")
+
+        # Also handle auto top-up purchase confirmations
+        if metadata.get('auto_topup') and USE_POSTGRES:
+            tenant_id = metadata.get('tenant_id')
+            credits   = metadata.get('credits', 0)
+            ref       = data.get('reference', '')
+            if tenant_id and credits:
+                from services.billing import billing
+                engine = get_sqla_engine()
+                billing.grant_credits(
+                    tenant_id=tenant_id,
+                    amount=int(credits),
+                    transaction_type="PURCHASE",
+                    metadata={"source": "auto_topup", "paystack_ref": ref},
+                    engine=engine
+                )
+
+    # ── Case 2: New Subscription Created ────────────────────────────────────
+    elif event in ('subscription.create', 'invoice.payment_success') and USE_POSTGRES:
+        from services.billing import billing, PLAN_CREDIT_GRANTS
+        customer    = data.get('customer', {})
+        plan_obj    = data.get('plan', {})
+        tenant_id   = customer.get('metadata', {}).get('tenant_id') or data.get('metadata', {}).get('tenant_id')
+        plan_code   = plan_obj.get('plan_code', '')
+        paystack_ref = data.get('reference', '')
+        auth_code   = data.get('authorization', {}).get('authorization_code', '')
+
+        if tenant_id:
+            # Map Paystack plan codes to our tier names
+            PLAN_CODE_MAP = {
+                os.environ.get("PAYSTACK_PLAN_OPERATOR",  "PLN_operator"):  "operator",
+                os.environ.get("PAYSTACK_PLAN_AUTHORITY", "PLN_authority"): "authority",
+                os.environ.get("PAYSTACK_PLAN_ECHELON",   "PLN_echelon"):   "echelon",
+            }
+            tier = PLAN_CODE_MAP.get(plan_code)
+            credits_to_grant = PLAN_CREDIT_GRANTS.get(tier) if tier else None
+
+            engine = get_sqla_engine()
+            if credits_to_grant:
+                # Ensure wallet exists for this tenant
+                with engine.begin() as conn:
+                    conn.execute(text("""
+                        INSERT INTO customer_wallets (tenant_id, plan_tier, auto_topup_enabled, paystack_auth_code)
+                        VALUES (:tid, :tier, FALSE, :auth)
+                        ON CONFLICT (tenant_id) DO UPDATE
+                        SET plan_tier = :tier, paystack_auth_code = COALESCE(:auth, customer_wallets.paystack_auth_code)
+                    """), {"tid": tenant_id, "tier": tier, "auth": auth_code or None})
+
+                billing.grant_credits(
+                    tenant_id=tenant_id,
+                    amount=credits_to_grant,
+                    transaction_type="GRANT",
+                    metadata={"event": event, "plan_code": plan_code, "paystack_ref": paystack_ref},
+                    engine=engine
+                )
+                logging.info(f"[BILLING] Granted {credits_to_grant} credits to {tenant_id} for plan '{tier}' on event '{event}'")
             
     return {"status": "success"}
+
+
+@app.get("/api/billing/wallet/{tenant_id}")
+def get_wallet(tenant_id: str):
+    """Returns the current credit balance and wallet info for a tenant."""
+    if not USE_POSTGRES:
+        return {"error": "Billing requires PostgreSQL.", "balance": None}
+    try:
+        from services.billing import billing
+        engine = get_sqla_engine()
+        with engine.connect() as conn:
+            row = conn.execute(
+                text("""
+                    SELECT cw.current_balance, cw.plan_tier, cw.auto_topup_enabled,
+                           cw.low_balance_threshold,
+                           (SELECT SUM(amount) FROM credit_ledger
+                            WHERE wallet_id = cw.wallet_id
+                            AND transaction_type = 'CONSUMPTION'
+                            AND created_at >= date_trunc('month', NOW())) AS consumed_this_month
+                    FROM customer_wallets cw WHERE cw.tenant_id = :tid
+                """),
+                {"tid": tenant_id}
+            ).fetchone()
+        if not row:
+            return {"error": "Wallet not found for this tenant.", "balance": None}
+        balance, tier, auto_topup, threshold, consumed = row
+        return {
+            "tenant_id":         tenant_id,
+            "plan_tier":         tier,
+            "current_balance":   int(balance),
+            "consumed_this_month": int(consumed or 0),
+            "low_balance_threshold": int(threshold),
+            "auto_topup_enabled": bool(auto_topup),
+            "is_low":            int(balance) <= int(threshold),
+        }
+    except Exception as e:
+        logging.error(f"[BILLING] get_wallet error: {e}")
+        return {"error": str(e), "balance": None}
 
 if __name__ == "__main__":
     import uvicorn

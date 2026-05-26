@@ -567,3 +567,94 @@ def refresh_all_knowledge_graphs():
     except Exception as e:
         logging.error(f"[REFRESH] Fatal error in monthly refresh job: {e}")
 
+
+# ─── BILLING TASKS ────────────────────────────────────────────────────────────
+
+@app.task
+def billing_grant_monthly_credits():
+    """
+    Celery Beat Task: Runs on the 1st of every month.
+    Resets/re-grants all active tenant wallets with their plan's monthly credit allocation.
+    """
+    if not USE_POSTGRES:
+        logging.info("[BILLING-TASK] Skipping monthly grant: no PostgreSQL configured.")
+        return
+
+    from services.billing import billing, PLAN_CREDIT_GRANTS
+    from sqlalchemy import create_engine, text
+
+    engine = create_engine(DB_URL)
+    try:
+        with engine.connect() as conn:
+            wallets = conn.execute(
+                text("SELECT tenant_id, plan_tier FROM customer_wallets WHERE plan_tier != 'echelon'")
+            ).fetchall()
+
+        for tenant_id, plan_tier in wallets:
+            credits = PLAN_CREDIT_GRANTS.get(plan_tier)
+            if credits:
+                try:
+                    billing.grant_credits(
+                        tenant_id=tenant_id,
+                        amount=credits,
+                        transaction_type="GRANT",
+                        metadata={"source": "monthly_cycle"},
+                        engine=engine
+                    )
+                    logging.info(f"[BILLING-TASK] Granted {credits} credits to {tenant_id} ({plan_tier})")
+                except Exception as e:
+                    logging.error(f"[BILLING-TASK] Grant failed for {tenant_id}: {e}")
+
+        logging.info(f"[BILLING-TASK] Monthly credit cycle complete for {len(wallets)} wallets.")
+    except Exception as e:
+        logging.error(f"[BILLING-TASK] billing_grant_monthly_credits fatal error: {e}")
+
+
+@app.task
+def billing_low_balance_sweep():
+    """
+    Celery Beat Task: Runs daily at 06:00 UTC.
+    Scans all Growth Architect (authority) wallets with auto_topup_enabled=TRUE
+    that are below their low_balance_threshold and triggers Paystack charges.
+    """
+    if not USE_POSTGRES:
+        logging.info("[BILLING-TASK] Skipping low-balance sweep: no PostgreSQL configured.")
+        return
+
+    from services.billing import billing
+    from sqlalchemy import create_engine, text
+
+    engine = create_engine(DB_URL)
+    try:
+        with engine.connect() as conn:
+            candidates = conn.execute(text("""
+                SELECT cw.tenant_id, cw.current_balance, cw.paystack_auth_code,
+                       cw.low_balance_threshold,
+                       cp.credits AS pack_credits, cp.price_usd_cents
+                FROM customer_wallets cw
+                LEFT JOIN credit_packs cp ON cp.id = cw.auto_topup_pack_id
+                WHERE cw.plan_tier = 'authority'
+                  AND cw.auto_topup_enabled = TRUE
+                  AND cw.current_balance <= cw.low_balance_threshold
+                  AND cp.is_active = TRUE
+            """)).fetchall()
+
+        logging.info(f"[BILLING-TASK] Low-balance sweep: found {len(candidates)} wallets eligible for auto top-up.")
+
+        for row in candidates:
+            tenant_id, balance, auth_code, threshold, pack_credits, price_cents = row
+            if not auth_code or not pack_credits:
+                continue
+            try:
+                billing.trigger_auto_topup(
+                    tenant_id=tenant_id,
+                    auth_code=auth_code,
+                    credits=pack_credits,
+                    price_cents=price_cents,
+                    engine=engine
+                )
+            except Exception as e:
+                logging.error(f"[BILLING-TASK] Auto top-up failed for {tenant_id}: {e}")
+
+    except Exception as e:
+        logging.error(f"[BILLING-TASK] billing_low_balance_sweep fatal error: {e}")

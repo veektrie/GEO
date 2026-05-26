@@ -37,5 +37,16 @@ app.conf.beat_schedule = {
         # (2h offset from link-graph heal to avoid DB contention)
         'schedule': crontab(day_of_month='1', hour='2', minute='0'),
     },
+    'billing-monthly-credit-grants': {
+        'task': 'tasks.billing_grant_monthly_credits',
+        # Runs at 01:00 on the 1st of every month (after link graph heal)
+        'schedule': crontab(day_of_month='1', hour='1', minute='0'),
+    },
+    'billing-daily-low-balance-sweep': {
+        'task': 'tasks.billing_low_balance_sweep',
+        # Runs daily at 06:00 UTC to trigger auto top-ups for eligible wallets
+        'schedule': crontab(hour='6', minute='0'),
+    },
 }
 app.conf.timezone = 'UTC'
+

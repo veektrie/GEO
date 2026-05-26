@@ -637,3 +637,120 @@ class TestBlockchainAdapter:
         assert success is False
 
 
+# ---------------------------------------------------------------------------
+# 12. BILLING SERVICE
+# ---------------------------------------------------------------------------
+
+class TestBillingService:
+    """Tests for the Hybrid Credit Token System."""
+
+    @pytest.fixture
+    def billing_db(self, in_memory_db):
+        """Extends in_memory_db with billing tables."""
+        with in_memory_db.begin() as conn:
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS customer_wallets (
+                    wallet_id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+                    tenant_id TEXT UNIQUE NOT NULL,
+                    current_balance INTEGER NOT NULL DEFAULT 0,
+                    plan_tier TEXT NOT NULL DEFAULT 'operator',
+                    low_balance_threshold INTEGER NOT NULL DEFAULT 15000,
+                    auto_topup_enabled INTEGER NOT NULL DEFAULT 0,
+                    auto_topup_pack_id TEXT,
+                    paystack_auth_code TEXT,
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+                )
+            """))
+            conn.execute(text("""
+                CREATE TABLE IF NOT EXISTS credit_ledger (
+                    transaction_id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+                    wallet_id TEXT NOT NULL,
+                    tenant_id TEXT NOT NULL,
+                    transaction_type TEXT NOT NULL,
+                    amount INTEGER NOT NULL,
+                    balance_after INTEGER NOT NULL,
+                    metadata TEXT,
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+                )
+            """))
+            # Seed a test wallet with 200,000 credits (Growth Architect)
+            conn.execute(text("""
+                INSERT INTO customer_wallets (tenant_id, current_balance, plan_tier, low_balance_threshold)
+                VALUES ('test-tenant', 200000, 'authority', 50000)
+            """))
+        return in_memory_db
+
+    def _sqlite_grant(self, db, tenant_id, amount, tx_type="GRANT"):
+        """Helper: directly grant credits in SQLite (bypasses Postgres function)."""
+        with db.begin() as conn:
+            wallet = conn.execute(
+                text("SELECT wallet_id, current_balance FROM customer_wallets WHERE tenant_id = :tid"),
+                {"tid": tenant_id}
+            ).fetchone()
+            new_balance = wallet[1] + amount
+            conn.execute(
+                text("UPDATE customer_wallets SET current_balance = :b WHERE tenant_id = :tid"),
+                {"b": new_balance, "tid": tenant_id}
+            )
+            conn.execute(
+                text("""INSERT INTO credit_ledger (wallet_id, tenant_id, transaction_type, amount, balance_after)
+                        VALUES (:wid, :tid, :tt, :amt, :bal)"""),
+                {"wid": wallet[0], "tid": tenant_id, "tt": tx_type, "amt": amount, "bal": new_balance}
+            )
+        return new_balance
+
+    def test_credit_costs_defined(self):
+        from services.billing import CREDIT_COSTS
+        assert "article_generation" in CREDIT_COSTS
+        assert "deep_research" in CREDIT_COSTS
+        assert "competitor_crawl" in CREDIT_COSTS
+        assert CREDIT_COSTS["article_generation"] == 50
+        assert CREDIT_COSTS["deep_research"] == 200
+        assert CREDIT_COSTS["competitor_crawl"] == 500
+
+    def test_plan_credit_grants_defined(self):
+        from services.billing import PLAN_CREDIT_GRANTS
+        assert PLAN_CREDIT_GRANTS["operator"] == 150_000
+        assert PLAN_CREDIT_GRANTS["authority"] == 500_000
+        assert PLAN_CREDIT_GRANTS["echelon"] is None
+
+    def test_check_balance_returns_value(self, billing_db, mocker):
+        from services.billing import BillingService
+        svc = BillingService.__new__(BillingService)
+        svc.redis = None  # No Redis in test
+        balance = svc.check_balance("test-tenant", billing_db)
+        assert balance == 200000
+
+    def test_check_balance_returns_none_for_echelon(self, billing_db):
+        with billing_db.begin() as conn:
+            conn.execute(text("UPDATE customer_wallets SET plan_tier = 'echelon' WHERE tenant_id = 'test-tenant'"))
+        from services.billing import BillingService
+        svc = BillingService.__new__(BillingService)
+        svc.redis = None
+        balance = svc.check_balance("test-tenant", billing_db)
+        assert balance is None  # Unlimited tier
+
+    def test_has_sufficient_credits_true(self, billing_db):
+        from services.billing import BillingService
+        svc = BillingService.__new__(BillingService)
+        svc.redis = None
+        assert svc.has_sufficient_credits("test-tenant", "article_generation", billing_db) is True
+
+    def test_has_sufficient_credits_false_when_depleted(self, billing_db):
+        with billing_db.begin() as conn:
+            conn.execute(text("UPDATE customer_wallets SET current_balance = 10 WHERE tenant_id = 'test-tenant'"))
+        from services.billing import BillingService
+        svc = BillingService.__new__(BillingService)
+        svc.redis = None
+        assert svc.has_sufficient_credits("test-tenant", "deep_research", billing_db) is False  # cost 200 > balance 10
+
+    def test_wallet_endpoint_without_postgres(self):
+        r = client.get("/api/billing/wallet/some-tenant")
+        assert r.status_code == 200
+        data = r.json()
+        assert "error" in data or "balance" in data
+
+    def test_paystack_webhook_missing_signature_rejected(self):
+        r = client.post("/webhooks/paystack", json={}, headers={})
+        assert r.status_code == 401

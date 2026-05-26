@@ -16,6 +16,7 @@ const PLANS = [
     billingNote: "Enterprise SLA",
     cta: "Request Custom Review",
     ctaStyle: "ghost",
+    credits: "Custom Credit Volume",
     features: [
       "Unlimited Autonomous Deployments",
       "Private Cloud Inference (AWS Bedrock / Vertex AI)",
@@ -34,11 +35,13 @@ const PLANS = [
     cta: "Start Scaling Now",
     ctaStyle: "primary",
     badge: "Recommended",
+    credits: "500,000 Credits / mo",
     features: [
       "50 Autonomous Deployments / mo",
       "Real-Time Blockchain Verification",
       "Autonomous Self-Healing Link Topology",
       "Continuous Competitor Vampire Mode",
+      "Auto Credit Top-Up (Card on File)",
       "Priority Live Support",
     ],
   },
@@ -46,11 +49,12 @@ const PLANS = [
     id: "operator",
     name: "Foundation Node",
     tagline: "Core tools for single-domain presence. A starting point.",
-    price: { monthly: 3800, annual: 3040 },
+    price: { monthly: 1500, annual: 1200 },
     priceLabel: null,
     billingNote: null,
     cta: "Get Basic Access",
     ctaStyle: "ghost",
+    credits: "150,000 Credits / mo",
     features: [
       "15 Autonomous Deployments / mo",
       "Monthly Batch Blockchain Verification",
@@ -76,8 +80,9 @@ interface TableRow {
 
 const TABLE_ROWS: TableRow[] = [
   // Pricing
-  { category: "Pricing", label: "Monthly Access",       echelon: "Custom SLA",        authority: "$3,800 / mo",           operator: "$3,800 / mo",      highlight: false },
-  { category: "Pricing", label: "Annual Access",        echelon: "Custom SLA",        authority: "$3,040 / mo",           operator: "$3,040 / mo",      highlight: false },
+  { category: "Pricing", label: "Monthly Access",       echelon: "Custom SLA",        authority: "$3,800 / mo",           operator: "$1,500 / mo",      highlight: false },
+  { category: "Pricing", label: "Annual Access",        echelon: "Custom SLA",        authority: "$3,040 / mo",           operator: "$1,200 / mo",      highlight: false },
+  { category: "Pricing", label: "Strata Credits / mo",  echelon: "Custom Volume",     authority: "500,000 credits",       operator: "150,000 credits",  highlight: true  },
   { category: "Pricing", label: "Displaced Agency Cost",echelon: "$30k – $60k+ / mo", authority: "$7,500 – $15,000 / mo", operator: "$3,500 – $5,000 / mo", highlight: false },
   // Deployments
   { category: "Deployments", label: "Autonomous Deployments",    echelon: "Unlimited / Metered",   authority: "50 per month",       operator: "15 per month",     highlight: true },
@@ -110,8 +115,8 @@ const FAQS = [
     a: "The decision is a deliberate strategic move rooted in unit economics and brand integrity. Every action Strata performs — LLM inference, site extraction, graph mapping — carries a direct compute cost. A permanent free tier would force paying clients to subsidize infrastructure for non-converting users, degrading service quality for everyone. More importantly, a $0 entry point would psychologically undermine the very authority the engine is built to establish. Instead, Strata offers a time-bound or credit-bound trial so you can experience a full deployment before committing — without permanently subsidizing a tier that never converts.",
   },
   {
-    q: "Why are Growth Architect and Foundation Node priced the same?",
-    a: "This is intentional and strategic. Growth Architect offers 50 deployments, real-time blockchain verification, continuous Competitor Vampire Mode, and autonomous self-healing link topology. Foundation Node offers 15 deployments, monthly batch verification, and manual link audits. At the identical price point, Growth Architect is objectively the superior choice for almost every business — it is an active engine, not a passive node. Foundation Node exists for organizations with highly restricted compliance requirements or those who prefer a lighter, more controlled footprint.",
+    q: "What is the difference between Growth Architect and Foundation Node pricing?",
+    a: "Growth Architect ($3,800/mo) is the flagship tier for companies running a full autonomous content engine: 50 deployments, 500,000 compute credits, real-time blockchain verification, continuous Competitor Vampire Mode, and autonomous self-healing link topology — with automated credit top-ups so execution never stops. Foundation Node ($1,500/mo) provides a controlled, budget-conscious footprint for single-domain operators: 15 deployments, 150,000 credits, monthly batch verification, and manual audit workflows. The $2,300/mo gap directly reflects the operational scale difference — Growth Architect is a live engine running around the clock. Foundation Node is a managed baseline.",
   },
   {
     q: "What exactly are Compute Credits and how do they work?",
@@ -383,6 +388,12 @@ export default function PricingPage() {
                     {annual ? `That's $${plan.price.annual!.toLocaleString()} / month` : "Billed monthly"}
                   </p>
                 )}
+
+                {/* Credit allocation badge */}
+                <div className={styles.creditAlloc}>
+                  <span className={styles.creditAllocIcon}>⚡</span>
+                  <span className={styles.creditAllocText}>{plan.credits}</span>
+                </div>
 
                 {/* CTA above features — matching landing page order */}
                 {plan.id === "echelon" ? (
