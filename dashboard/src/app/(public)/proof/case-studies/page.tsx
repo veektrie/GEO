@@ -9,26 +9,26 @@ export const metadata: Metadata = {
 
 const CASE_STUDIES = [
   {
-    slug: 'apapa-takeover',
-    tag: 'LOGISTICS · B2B',
-    title: '"The Apapa Takeover"',
-    hook: '0% → 82% ownership of "premium cargo clearance Apapa" in 21 days. Four enterprise leads in the first month.',
+    slug: 'api-security-conquest',
+    tag: 'DEVOPS · B2B SAAS',
+    title: '"The API Security Conquest"',
+    hook: '0% → 82% ownership of "SOC2 API security posture audit" in 21 days. Four enterprise inquiries in the first month.',
     metric: '82%',
     metricLabel: 'SNIPPET CONQUEST RATE',
   },
   {
-    slug: 'bespoke-blueprint',
-    tag: 'LUXURY RETAIL · B2C',
-    title: '"The Bespoke Blueprint"',
-    hook: '₦1.2M in attributed Paystack revenue from a single article. AI Overview citation on Day 9.',
-    metric: '₦1.2M',
+    slug: 'rwa-blueprint',
+    tag: 'WEB3 · INSTITUTIONAL DEFI',
+    title: '"The RWA Blueprint"',
+    hook: '$48,000 in attributed Stripe revenue from a single article. Gemini AI Overview citation on Day 9.',
+    metric: '$48,000',
     metricLabel: 'ATTRIBUTED REVENUE · 30 DAYS',
   },
   {
     slug: 'ghost-to-authority',
-    tag: 'NEW MARKET ENTRY',
-    title: '"Ghost to Authority"',
-    hook: 'From 3 indexed entities to 147 in 60 days. Perplexity source attribution from zero domain authority.',
+    tag: 'DEEP TECH · EDGE COMPUTING',
+    title: '"Ghost to Edge Authority"',
+    hook: 'From 3 indexed WASM entities to 147 in 60 days. Perplexity source attribution from zero prior domain authority.',
     metric: '4,800%',
     metricLabel: 'GRAPH SATURATION INCREASE',
   },
@@ -38,7 +38,7 @@ const FEATURED = {
   slug: 'self-generated-receipt',
   tag: '✦ FEATURED · META CASE STUDY',
   title: '"The Self-Generated Receipt"',
-  hook: 'Strata initialized the engine on strata.so itself. The engine built the pillars. Strata now ranks for "autonomous content engine Nigeria." No agency. No team. The engine did it.',
+  hook: 'Strata initialized the engine on strata.so itself. The engine built the pillars. Strata now ranks globally for "autonomous AEO content engine." No agency. No team. The engine did it.',
   metric: 'Day 5',
   metricLabel: 'FIRST GEMINI CITATION',
 }
@@ -58,7 +58,7 @@ export default function CaseStudiesIndex() {
         <div className={styles.indexHeroLabel}>STAGE 4 · CASE STUDIES</div>
         <h1 className={styles.indexHeroTitle}>Market Conquest.<br />Clinical Evidence.</h1>
         <p className={styles.indexHeroDesc}>
-          Four teardowns. Three verticals. One pattern: the engine identifies the gap, deploys the pillars, captures the snippet, and logs the revenue. Every metric on these pages is traceable to a system log or a Paystack webhook.
+          Four teardowns. Three verticals. One pattern: the engine identifies the gap, deploys the pillars, captures the snippet, and logs the revenue. Every metric on these pages is traceable to a system log or a Stripe webhook.
         </p>
       </div>
 
