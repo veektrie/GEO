@@ -109,39 +109,39 @@ const TABLE_ROWS: TableRow[] = [
 const FAQS = [
   {
     q: "Why is Strata better than hiring an SEO agency?",
-    a: "Agencies charge you for slow, manual labor: strategy meetings, data aggregation, weekly status calls, and handwritten content briefs. Strata replaces all of that with an autonomous AI engine that runs 24/7. It ingests competitor sites, builds your knowledge graph, writes optimized content, deploys it to your CMS, and verifies it on the blockchain — without a single human bottleneck. A full-service agency retainer for a mid-market brand runs between $7,500 and $15,000 per month. Strata delivers superior output at $3,800.",
+    a: "Agencies charge you for manual labor: strategy meetings, manual research, and weekly alignment calls. Strata replaces this overhead with an autonomous authority engine operating 24/7. The protocol ingests competitor data, builds your structural knowledge graph, generates factual content, and anchors it directly to the blockchain. No human bottlenecks. An institutional retainer for a mid-market protocol ranges from $7,500 to $15,000 monthly. Strata delivers uncontested machine-readable authority for $3,800.",
   },
   {
     q: "Why is there no free plan?",
-    a: "The decision is a deliberate strategic move rooted in unit economics and brand integrity. Every action Strata performs — LLM inference, site extraction, graph mapping — carries a direct compute cost. A permanent free tier would force paying clients to subsidize infrastructure for non-converting users, degrading service quality for everyone. More importantly, a $0 entry point would psychologically undermine the very authority the engine is built to establish. Instead, Strata offers a time-bound or credit-bound trial so you can experience a full deployment before committing — without permanently subsidizing a tier that never converts.",
+    a: "Every autonomous action carries a direct compute expense (deep research, vector generation, and cryptographic anchoring). A free tier would force paying clients to subsidize infrastructure for non-converting users, degrading service performance. More importantly, zero-price entry psychologically devalues the authority the engine is built to establish. Strata offers structured, credit-bound trials to serious operators. We do not subsidize passive footprint.",
   },
   {
     q: "What is the difference between Growth Architect and Foundation Node pricing?",
-    a: "Growth Architect ($3,800/mo) is the flagship tier: 50 deployments per month, 150,000 compute credits, real-time blockchain verification, continuous Competitor Vampire Mode, and autonomous self-healing link topology — with automated credit top-ups so the engine never stops. Foundation Node ($1,500/mo) is a controlled footprint for single-domain operators: 15 deployments, 35,000 credits, monthly batch verification, and manual audit workflows. Each full autonomous deployment consumes approximately 2,120 credits (deep research + generation + editor review + blockchain anchor). At 15 deployments, Foundation Node is precisely allocated for its use case. Growth Architect’s additional credits cover 50 deployments plus a continuous Vampire Mode crawl budget.",
+    a: "Growth Architect ($3,800/mo) is our flagship operational blueprint: 50 active deployments, 150,000 compute credits, real-time blockchain verification, and continuous Competitor Vampire Mode. It is built for aggressive market expansion. Foundation Node ($1,500/mo) is a controlled footprint for single-domain presence: 15 deployments, 35,000 credits, and monthly batch verification. A single deployment consumes approximately 2,120 credits. This covers multi-layer research, content generation, editor review, and onchain anchoring. Foundation Node is precisely calibrated for baseline presence. Growth Architect provides the continuous crawl budget needed to dominate search algorithms.",
   },
   {
     q: "What exactly are Compute Credits and how do they work?",
-    a: "Every plan includes a monthly credit allocation calibrated exactly to its deployment count. A full autonomous deployment — deep 4-layer research, long-form article generation, adversarial editor revision, and blockchain anchoring — costs approximately 2,120 credits. Foundation Node’s 35,000 credits covers its 15 deployments with a small buffer. Growth Architect’s 150,000 credits covers 50 deployments plus a continuous Competitor Vampire Mode crawl budget. Once your monthly allocation is exhausted, the engine pauses. You can instantly purchase additional credit packs from your dashboard starting at $25 for 2,500 credits — roughly one extra deployment. Growth Architect accounts can also enable automatic top-up: the engine charges your card on file the moment the balance drops below 10% of your plan allocation, ensuring execution never stops.",
+    a: "Every account receives a monthly allocation calibrated to its deployment volume. A full autonomous run (research, generation, editor critique, and L2 anchoring) consumes roughly 2,120 credits. Once your allocation is exhausted, the engine pauses. You can buy additional credit packs directly from your dashboard starting at $25 for 2,500 credits. Growth Architect accounts can enable automatic top-ups. This charges the card on file when your balance falls below 10%, ensuring your autonomous pipeline remains active.",
   },
   {
     q: "What is the Competitor Vampire Mode?",
-    a: "Competitor Vampire Mode is Strata's autonomous competitive intelligence pipeline. The system uses a headless browser to continuously ingest and parse your competitors' entire domain infrastructure. This raw data is routed through the latest large-context models to identify semantic content gaps, structural weaknesses, and ranking opportunities. If a competitor publishes a high-value article, Strata automatically detects it, analyzes the strategic implications, and queues a superior counter-narrative for your approval.",
+    a: "Vampire Mode is Strata's continuous competitive intelligence pipeline. Headless browsers ingest and map your competitors' entire domain architecture. This raw text is analyzed by our model cluster to identify semantic gaps, structural weaknesses, and high-intent opportunities. When a competitor publishes new content, Strata detects it, parses the strategic context, and queues a superior counter-brief for your approval.",
   },
   {
     q: "What is Blockchain Verification and why does it matter?",
-    a: "Every article deployed through Strata is cryptographically hashed and anchored to an Ethereum Layer-2 network (Base). This creates an immutable, timestamped record proving that your content existed at a specific point in time, authored by your entity. For high-stakes verticals like fintech, legal, and healthcare, this provides undeniable data provenance — a critical differentiator when regulators, partners, or search engines audit your content's origin and authenticity.",
+    a: "Every deployment is cryptographically hashed and anchored to Base (Ethereum Layer 2). This creates an immutable, timestamped record proving authorship and existence at a specific point in time. For institutional Web3 protocols, RWA issuers, and financial infrastructure layers, this provides definitive data provenance. You establish undisputed authority before regulators, capital allocators, and search models.",
   },
   {
     q: "How does Master Architect's private cloud routing work?",
-    a: "Standard tiers route LLM inference through public APIs. The Master Architect tier eliminates this by routing all AI inference through your own private, isolated infrastructure using AWS Bedrock or Google Cloud Vertex AI. Your proprietary data — competitor strategies, internal product specs, and financial projections — never touches a public API endpoint and is never used for model training. This is mandatory for GDPR-regulated enterprises, tier-one banking institutions, and any organization with strict data sovereignty requirements.",
+    a: "Standard tiers route LLM queries through secure public APIs. The Master Architect tier utilizes completely isolated infrastructure via AWS Bedrock or Google Cloud Vertex AI. Your data (competitor strategies, code bases, and financial projections) never touches a public endpoint. This architecture is mandatory for SOC2 compliance, RWA tokenization, and institutional privacy.",
   },
   {
     q: "What does 'Growth Architect' mean as a role?",
-    a: "The Growth Architect tier is named to identify with what you actually do: you design and execute growth strategy at a systems level. You are not buying a tool — you are deploying an engine that autonomously executes your competitive playbook. The name signals an important distinction from Foundation Node: a Node is a static point in a network. An Architect designs the network itself. At the same price, the Growth Architect tier gives you active, dynamic execution — not passive infrastructure.",
+    a: "The tier is named after the function: you design growth at an architectural level. You are not subscribing to a tool. You are deploying an autonomous asset. A Node is a static point in a network. An Architect designs the topology of the network itself. This tier provides dynamic, continuous execution.",
   },
   {
     q: "Can I switch plans or cancel at any time?",
-    a: "Yes. Monthly subscribers can upgrade, downgrade, or cancel at the end of any billing cycle. Annual subscribers can upgrade at any time with prorated adjustments. There are no long-term lock-ins for self-serve plans. The Master Architect tier operates on a custom SLA negotiated directly with our solutions team, typically on a 12-month contract with defined service level guarantees.",
+    a: "Yes. Monthly access can be upgraded, downgraded, or canceled at the end of your billing cycle. Annual access supports immediate upgrades with prorated calculations. There are no multi-month commitments. The Master Architect tier operates under custom SLA contracts negotiated directly with our infrastructure team.",
   },
 ];
 
@@ -344,8 +344,8 @@ export default function PricingPage() {
             Replace your agency.<br />Run an engine.
           </h1>
           <p className={styles.heroSub}>
-            Strata autonomously maps your knowledge graph, builds your authority,
-            and deploys content. Continuously. While you sleep.
+            Strata autonomously maps your knowledge graph, establishes machine-readable authority,
+            and deploys validated assets. Continuously. Programmatically.
           </p>
 
           {/* Billing toggle */}
@@ -526,9 +526,8 @@ export default function PricingPage() {
           </div>
           <h2 className={`display-lg ${styles.centeredText}`}>You control the engine.</h2>
           <p className={`${styles.creditsBody} ${styles.centeredText}`}>
-            Every plan includes a monthly baseline of compute resources. Strata routes inference through the latest foundation models from Google, Anthropic, Mistral, and Groq — always using the most capable model available for each task. 
-            Need to run a deep competitor analysis or scale up content velocity? 
-            Add Strata Credits instantly. The engine dynamically provisions auto-scaling instances so you never hit a bottleneck.
+            Every access tier includes a monthly compute baseline. Strata routes inference through private foundation models: always utilizing the most mathematically capable model for the specific task.
+            If you require deep competitor extraction or aggressive content scaling, you can add credits directly. The engine dynamically provisions resources to match your operational velocity.
           </p>
           <div className={styles.creditCards}>
             {[
@@ -545,17 +544,17 @@ export default function PricingPage() {
               {
                 label: "Editor Revision Pass",
                 cost: "200 credits",
-                detail: "Adversarial critique loop — factual density check, brand alignment score, and structural rewrite if needed",
+                detail: "Adversarial critique loop (factual density check, brand alignment score, and structural rewrite).",
               },
               {
                 label: "Competitor Vampire Crawl",
                 cost: "3,000 credits",
-                detail: "Full domain headless extraction via Firecrawl — content gap mapping, intent cluster analysis, counter-narrative queue",
+                detail: "Full domain headless extraction via Firecrawl: content gap mapping, intent cluster analysis, and counter-narrative queuing.",
               },
               {
                 label: "Blockchain Anchor",
                 cost: "20 credits",
-                detail: "SHA-256 content hash anchored to Base L2 — immutable timestamp proof of authorship and originality",
+                detail: "SHA-256 content hash anchored to Base L2 (immutable timestamp proof of authorship and originality).",
               },
               {
                 label: "Full Deployment",
