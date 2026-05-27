@@ -30,7 +30,7 @@ class LLMProvider:
                     api_key=api_key,
                     base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
                 )
-                self.model = "gemini-1.5-pro"
+                self.model = "gemini-2.5-flash"
             elif self.provider == "mistral":
                 api_key = os.environ.get("MISTRAL_API_KEY")
                 if not api_key:
