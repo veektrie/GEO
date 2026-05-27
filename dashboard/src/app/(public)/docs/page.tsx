@@ -325,6 +325,59 @@ export async function POST(req: NextRequest) {
             </div>
           </div>
 
+          {/* Ask Aria Support Block */}
+          <div style={{
+            margin: '48px 0 0',
+            background: 'rgba(0,242,148,0.04)',
+            border: '1px solid rgba(0,242,148,0.12)',
+            borderRadius: 12,
+            padding: '28px 32px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: 32,
+          }}>
+            <div>
+              <div style={{ fontSize: 11, fontFamily: 'monospace', letterSpacing: '0.1em', color: '#00F294', textTransform: 'uppercase', marginBottom: 8 }}>
+                STRATA SUPPORT
+              </div>
+              <div style={{ fontSize: 16, fontWeight: 600, color: '#F8FAFC', marginBottom: 6 }}>
+                Need help? Ask Aria.
+              </div>
+              <p style={{ fontSize: 13, color: '#64748B', lineHeight: 1.55, margin: 0 }}>
+                Aria is our intelligent support inbox. For technical questions, integration issues, or account queries, reach out directly.
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flexShrink: 0 }}>
+              <a
+                href="mailto:aria@aeostrata.com"
+                style={{
+                  background: '#00F294', color: '#030508',
+                  borderRadius: 6, padding: '9px 20px',
+                  fontSize: 12, fontWeight: 700,
+                  textDecoration: 'none', textAlign: 'center',
+                  fontFamily: 'monospace', letterSpacing: '0.04em',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                aria@aeostrata.com
+              </a>
+              <a
+                href="mailto:help@aeostrata.com"
+                style={{
+                  background: 'none', color: '#64748B',
+                  borderRadius: 6, padding: '9px 20px',
+                  fontSize: 12, fontWeight: 500,
+                  textDecoration: 'none', textAlign: 'center',
+                  border: '1px solid rgba(255,255,255,0.07)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                help@aeostrata.com
+              </a>
+            </div>
+          </div>
+
         </main>
       </div>
     </div>

@@ -398,9 +398,9 @@ export default function PricingPage() {
 
                 {/* CTA above features — matching landing page order */}
                 {plan.id === "echelon" ? (
-                  <Link href="/contact" className={`${styles.cta} ${styles.ctaGhost}`}>
+                  <a href="mailto:sales@aeostrata.com" className={`${styles.cta} ${styles.ctaGhost}`}>
                     {plan.cta}
-                  </Link>
+                  </a>
                 ) : (
                   <Link
                     href={`/onboarding?plan=${plan.id}&billing=${annual ? "annual" : "monthly"}`}
@@ -486,9 +486,9 @@ export default function PricingPage() {
                 <tr className={styles.tableCtaRow}>
                   <td className={styles.tableCellLabel} />
                   <td className={styles.tableCell}>
-                    <Link href="/contact" className={`${styles.cta} ${styles.ctaGhost} ${styles.ctaSm}`}>
+                    <a href="mailto:sales@aeostrata.com" className={`${styles.cta} ${styles.ctaGhost} ${styles.ctaSm}`}>
                       Request Review
-                    </Link>
+                    </a>
                   </td>
                   <td className={`${styles.tableCell} ${styles.tableCellTarget}`}>
                     <Link href={`/onboarding?plan=authority&billing=${annual ? "annual" : "monthly"}`} className={`${styles.cta} ${styles.ctaPrimary} ${styles.ctaSm}`}>

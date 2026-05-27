@@ -110,7 +110,7 @@ export default function PrivacyPage() {
             <ul className={styles.legalList}>
               <li><strong>Access:</strong> Request a full export of all data associated with your account</li>
               <li><strong>Correction:</strong> Update any inaccurate account information via the dashboard</li>
-              <li><strong>Deletion:</strong> Request complete erasure of your account and all associated data by emailing <a href="mailto:privacy@strata.so">privacy@strata.so</a></li>
+              <li><strong>Deletion:</strong> Request complete erasure of your account and all associated data by emailing <a href="mailto:adugbovictory@aeostrata.com">adugbovictory@aeostrata.com</a></li>
               <li><strong>Portability:</strong> Receive your article content, extraction logs, and telemetry data in JSON format upon request</li>
             </ul>
           </section>
@@ -132,7 +132,8 @@ export default function PrivacyPage() {
             <h2 className={styles.legalSectionTitle}>Contact</h2>
             <p>For privacy-related inquiries, data access requests, or deletion requests:</p>
             <div className={styles.legalContactBlock}>
-              <div><strong>Email:</strong> <a href="mailto:privacy@strata.so">privacy@strata.so</a></div>
+              <div><strong>Data Controller:</strong> Victory Adugbo</div>
+              <div><strong>Email:</strong> <a href="mailto:adugbovictory@aeostrata.com">adugbovictory@aeostrata.com</a></div>
               <div><strong>Response time:</strong> Within 5 business days</div>
               <div><strong>Registered address:</strong> Lagos, Nigeria</div>
             </div>

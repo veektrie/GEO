@@ -327,7 +327,7 @@ export default function CareersPage() {
           <div className={styles.openCard}>
             <div className={styles.openCardLeft}>
               <h3 className={styles.openTitle}>Don't see the right role?</h3>
-              <p className={styles.openDesc}>We are always open to hearing from exceptional people. Send us your CV and we will reach out when something fits.</p>
+              <p className={styles.openDesc}>We are always open to hearing from exceptional people. Send us your CV and we will reach out when something fits. You can also email us directly at <a href="mailto:hr@aeostrata.com" style={{ color: '#00F294', textDecoration: 'none' }}>hr@aeostrata.com</a>.</p>
             </div>
             <button className={styles.openApplyBtn} onClick={handleOpenApplyClick}>Send your CV</button>
           </div>

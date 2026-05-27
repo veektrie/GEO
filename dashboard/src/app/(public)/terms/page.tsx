@@ -154,8 +154,8 @@ export default function TermsPage() {
             <div className={styles.legalSectionNum}>11</div>
             <h2 className={styles.legalSectionTitle}>Contact</h2>
             <div className={styles.legalContactBlock}>
-              <div><strong>Legal inquiries:</strong> <a href="mailto:legal@strata.so">legal@strata.so</a></div>
-              <div><strong>General support:</strong> <a href="mailto:support@strata.so">support@strata.so</a></div>
+              <div><strong>Legal &amp; contract inquiries:</strong> <a href="mailto:adugbovictory@aeostrata.com">adugbovictory@aeostrata.com</a></div>
+              <div><strong>General support:</strong> <a href="mailto:help@aeostrata.com">help@aeostrata.com</a></div>
               <div><strong>Response time:</strong> Within 5 business days</div>
             </div>
           </section>

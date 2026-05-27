@@ -68,21 +68,21 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
 
         {/* Col 4 — Contact */}
         <div className={styles.newFooterCol}>
-          <div className={styles.newFooterColTitle}>Contact Us</div>
+          <div className={styles.newFooterColTitle}>Contact</div>
           <div className={styles.newFooterContact}>
             <span>◎</span>
             <span>Lagos, Nigeria &amp; Remote</span>
           </div>
           <div className={styles.newFooterContact}>
             <span>✉</span>
-            <a href="mailto:support@strata.so" style={{ color: 'inherit', textDecoration: 'none' }}>
-              support@strata.so
+            <a href="mailto:help@aeostrata.com" style={{ color: 'inherit', textDecoration: 'none' }}>
+              help@aeostrata.com
             </a>
           </div>
           <div className={styles.newFooterContact}>
             <span>✉</span>
-            <a href="mailto:legal@strata.so" style={{ color: 'inherit', textDecoration: 'none' }}>
-              legal@strata.so
+            <a href="mailto:sales@aeostrata.com" style={{ color: 'inherit', textDecoration: 'none' }}>
+              sales@aeostrata.com
             </a>
           </div>
         </div>
@@ -91,8 +91,8 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
 
       <div className={styles.newFooterBottom}>
         <div className="container">
-          <span>© 2026 Strata. AI-powered SEO, automated.</span>
-          <span>Built for businesses that move fast.</span>
+          <span>© 2026 Strata. Autonomous content authority engine.</span>
+          <span>aeostrata.com</span>
         </div>
       </div>
     </footer>

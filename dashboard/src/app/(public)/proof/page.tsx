@@ -1026,6 +1026,41 @@ function RevenueAttribution() {
         </div>
       </div>
     </div>
+
+    {/* Press & Partnerships */}
+    <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 24px 80px' }}>
+      <div style={{
+        background: 'rgba(10,14,22,0.5)',
+        border: '1px solid rgba(255,255,255,0.05)',
+        borderRadius: 12, padding: '28px 32px',
+        display: 'flex', justifyContent: 'space-between',
+        alignItems: 'center', gap: 32,
+      }}>
+        <div>
+          <div style={{ fontSize: 10, fontFamily: 'monospace', letterSpacing: '0.14em', color: '#00F294', textTransform: 'uppercase', marginBottom: 8 }}>
+            PRESS &amp; PARTNERSHIPS
+          </div>
+          <div style={{ fontSize: 15, fontWeight: 600, color: '#F8FAFC', marginBottom: 6 }}>
+            Covering Strata or exploring a partnership?
+          </div>
+          <p style={{ fontSize: 13, color: '#64748B', lineHeight: 1.55, margin: 0 }}>
+            For media enquiries, co-marketing opportunities, or data licensing, reach our marketing team directly.
+          </p>
+        </div>
+        <a
+          href="mailto:marketing@aeostrata.com"
+          style={{
+            background: 'none', color: '#CBD5E1',
+            border: '1px solid rgba(255,255,255,0.1)',
+            borderRadius: 6, padding: '10px 22px',
+            fontSize: 12, fontWeight: 500,
+            textDecoration: 'none', whiteSpace: 'nowrap',
+          }}
+        >
+          marketing@aeostrata.com
+        </a>
+      </div>
+    </div>
   )
 }
 
