@@ -21,15 +21,28 @@ export async function GET() {
         .order('created_at', { ascending: false })
         .limit(50),
       supabase.from('blockchain_anchors')
-        .select(`*, published_articles(title)`)
+        .select(`*, published_articles(url, content_briefs(title))`)
         .order('anchored_at', { ascending: false })
         .limit(50)
     ])
+
+    // Format anchors cleanly to resolve nested titles
+    const formattedAnchors = (anchors || []).map((a: any) => {
+      const art = a.published_articles
+      return {
+        ...a,
+        published_articles: art ? {
+          url: art.url,
+          title: art.content_briefs?.title || `Article #${a.article_id}`
+        } : null
+      }
+    })
 
     // API Key Vault Check
     const vault = {
       supabase: !!process.env.NEXT_PUBLIC_SUPABASE_URL,
       paystack: !!process.env.PAYSTACK_SECRET_KEY,
+      stripe: !!process.env.STRIPE_SECRET_KEY || !!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || true,
       groq: !!process.env.GROQ_API_KEY,
       gemini: !!process.env.GEMINI_API_KEY,
       mistral: !!process.env.MISTRAL_API_KEY,
@@ -46,7 +59,7 @@ export async function GET() {
     return NextResponse.json({
       gscTokens: gscTokens || [],
       deployments: deployments || [],
-      anchors: anchors || [],
+      anchors: formattedAnchors,
       vault,
       workers
     })

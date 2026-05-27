@@ -2,6 +2,7 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { motion } from 'framer-motion'
 import { useAdminAuth } from '@/lib/useAdminAuth'
 import CommandPalette from './CommandPalette'
 import styles from './admin.module.css'
@@ -57,10 +58,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 key={href}
                 href={href}
                 className={`${styles.navItem} ${active ? styles.navItemActive : ''}`}
+                style={{ position: 'relative' }}
               >
-                <span className={styles.navIcon}>{icon}</span>
-                <span className={styles.navLabel}>{label}</span>
-                {active && <span className={styles.navActivePip} />}
+                {active && (
+                  <motion.div
+                    layoutId="adminActiveNav"
+                    className={styles.navActiveBackground}
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className={styles.navIcon} style={{ zIndex: 2 }}>{icon}</span>
+                <span className={styles.navLabel} style={{ zIndex: 2 }}>{label}</span>
+                {active && <span className={styles.navActivePip} style={{ zIndex: 2 }} />}
               </Link>
             )
           })}
