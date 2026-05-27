@@ -1,6 +1,27 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Script from 'next/script'
 import styles from './paradigm.module.css'
+
+const LD_ARTICLE = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'The Death of the Agency Model',
+  description:
+    'A systemic analysis of why manual editorial pipelines are structurally obsolete, why unverified AI volume is algorithmically toxic, and how protocols establish machine-readable authority at the database layer.',
+  author: { '@type': 'Organization', 'name': 'Strata' },
+  publisher: {
+    '@type': 'Organization',
+    'name': 'Strata',
+    'url': 'https://aeostrata.com',
+    'logo': 'https://aeostrata.com/og-image.png',
+  },
+  datePublished: '2026-05-01',
+  dateModified: '2026-05-27',
+  url: 'https://aeostrata.com/paradigm',
+  mainEntityOfPage: 'https://aeostrata.com/paradigm',
+}
+
 
 export const metadata: Metadata = {
   title: 'The Authority Paradigm | Strategic Foundation',
@@ -242,6 +263,13 @@ export default function ParadigmPage() {
           <Link href="/onboarding" className={styles.ctaBtnGhost}>Initialize Engine</Link>
         </div>
       </div>
+
+      {/* Structured Data / Article JSON-LD */}
+      <Script
+        id="paradigm-article-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_ARTICLE) }}
+      />
 
     </div>
   )

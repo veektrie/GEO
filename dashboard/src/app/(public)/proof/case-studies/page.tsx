@@ -38,7 +38,7 @@ const FEATURED = {
   slug: 'self-generated-receipt',
   tag: '✦ FEATURED · META CASE STUDY',
   title: '"The Self-Generated Receipt"',
-  hook: 'Strata initialized the engine on strata.so itself. The engine built the pillars. Strata now ranks globally for "autonomous AEO content engine." No agency. No team. The engine did it.',
+  hook: 'Strata initialized the engine on aeostrata.com itself. The engine built the pillars. Strata now ranks globally for "autonomous AEO content engine." No agency. No team. The engine did it.',
   metric: 'Day 5',
   metricLabel: 'FIRST GEMINI CITATION',
 }

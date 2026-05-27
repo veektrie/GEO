@@ -40,7 +40,7 @@ const ARTICLES = [
   {
     id: '#1071',
     title: 'AEO Content Strategy for Global Enterprise B2B | The Strata Framework',
-    domain: 'strata.so',
+    domain: 'aeostrata.com',
     timestamp: '2026-05-07T08:00:00Z',
     content:
       'Answer Engine Optimisation for global B2B sectors requires structured entity-level data, FAQPage schema validation, ' +

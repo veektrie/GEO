@@ -3,36 +3,41 @@ import Script from 'next/script'
 import { StrataTracker } from '@/lib/StrataTracker'
 import '../styles/globals.css'
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
+
 const OG_IMAGE = {
   url: '/og-image.png',
   width: 1200,
   height: 630,
-  alt: 'Strata | Autonomous Authority Engineering',
+  alt: 'Strata | Autonomous Authority Engine',
 }
 
 export const metadata: Metadata = {
   title: {
-    default: 'Strata | Autonomous Authority Engineering',
+    default: 'Strata | Autonomous Authority Engine',
     template: '%s | Strata',
   },
   description:
-    'Capture the zero-click snippet. Strata maps your enterprise knowledge graph and autonomously deploys AEO-optimized infrastructure. SEO is dead. Authority is architecture.',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === 'production' ? 'https://strata.so' : 'http://localhost:3000')),
+    'Strata maps your competitors\' entire knowledge graph, identifies every content gap, generates verified technical content, and deploys it directly to your CMS. Every asset is fact-checked via multi-model triangulation and anchored on-chain.',
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     type: 'website',
     siteName: 'Strata',
-    title: 'Strata | Autonomous Authority Engineering',
+    title: 'Strata | Autonomous Authority Engine',
     description:
-      'The architecture of autonomous search authority. Engineer machine-readable truth through semantic triangulation and headless knowledge graph deployment.',
-    url: 'https://strata.so',
+      'Autonomous content authority engine. Competitive intelligence, verified content generation, automated CMS deployment, and blockchain anchoring for enterprise brands.',
+    url: SITE_URL,
     images: [OG_IMAGE],
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Strata | Autonomous Authority Engineering',
+    title: 'Strata | Autonomous Authority Engine',
     description:
-      'The architecture of autonomous search authority. Engineer machine-readable truth through semantic triangulation and headless knowledge graph deployment.',
+      'Autonomous content authority engine. Competitive intelligence, verified content generation, automated CMS deployment, and blockchain anchoring for enterprise brands.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -48,12 +53,68 @@ export const metadata: Metadata = {
 
 const GA_ID = 'G-G5T5Y7WFKL'
 
+const LD_ORGANIZATION = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Strata',
+  url: SITE_URL,
+  logo: `${SITE_URL}/og-image.png`,
+  description: 'Autonomous content authority engine for enterprise brands. Competitive intelligence, verified content generation, automated CMS deployment, and blockchain anchoring.',
+  contactPoint: [
+    { '@type': 'ContactPoint', email: 'sales@aeostrata.com', contactType: 'sales' },
+    { '@type': 'ContactPoint', email: 'help@aeostrata.com', contactType: 'customer support' },
+  ],
+  sameAs: [],
+}
+
+const LD_WEBSITE = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  url: SITE_URL,
+  name: 'Strata',
+  description: 'Autonomous content authority engine.',
+}
+
+const LD_SOFTWARE = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Strata',
+  operatingSystem: 'Web',
+  applicationCategory: 'BusinessApplication',
+  url: SITE_URL,
+  offers: {
+    '@type': 'Offer',
+    price: '1500',
+    priceCurrency: 'USD',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: '1500',
+      priceCurrency: 'USD',
+      unitText: 'MONTH',
+    },
+  },
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body suppressHydrationWarning>
         <StrataTracker />
         {children}
+
+        {/* ── Structured Data ── */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_ORGANIZATION) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_WEBSITE) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_SOFTWARE) }}
+        />
 
         {/* ── Google Analytics 4 ── */}
         <Script

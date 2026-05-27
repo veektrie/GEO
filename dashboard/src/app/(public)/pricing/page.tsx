@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import styles from "./pricing.module.css";
 
 // ─── Plan Data ────────────────────────────────────────────────────────────────
@@ -144,6 +145,19 @@ const FAQS = [
     a: "Yes. Monthly access can be upgraded, downgraded, or canceled at the end of your billing cycle. Annual access supports immediate upgrades with prorated calculations. There are no multi-month commitments. The Master Architect tier operates under custom SLA contracts negotiated directly with our infrastructure team.",
   },
 ];
+
+const LD_FAQ = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": FAQS.map((faq) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a,
+    },
+  })),
+};
 
 // ─── Icon Components ───────────────────────────────────────────────────────────
 
@@ -606,6 +620,13 @@ export default function PricingPage() {
             ))}
           </div>
         </section>
+
+        {/* FAQ JSON-LD Schema */}
+        <Script
+          id="pricing-faq-jsonld"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_FAQ) }}
+        />
 
       </div>
     </main>

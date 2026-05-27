@@ -4,14 +4,14 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'The Self-Generated Receipt | Strata Case Study',
-  description: 'Strata initialized the engine on itself. The engine built its own authority. Gemini cites strata.so/paradigm on Day 5. No agency. No team.',
+  description: 'Strata initialized the engine on itself. The engine built its own authority. Gemini cites aeostrata.com/paradigm on Day 5. No agency. No team.',
 }
 
 const DATA: CaseStudyData = {
   slug: 'self-generated-receipt',
   vertical: '✦ META CASE STUDY · STRATA AS ITS OWN CLIENT',
   title: '"The Self-Generated Receipt"',
-  hook: 'No client data was used for this case study. Strata initialized its own Vampire Pipeline on strata.so. The engine identified that no platform globally was ranking for "autonomous AEO content engine," "AEO deployment platform," or "GEO content infrastructure." It built the pillars. Gemini cited /paradigm on Day 5. The engine ranked itself.',
+  hook: 'No client data was used for this case study. Strata initialized its own Vampire Pipeline on aeostrata.com. The engine identified that no platform globally was ranking for "autonomous AEO content engine," "AEO deployment platform," or "GEO content infrastructure." It built the pillars. Gemini cited /paradigm on Day 5. The engine ranked itself.',
   primaryMetric: 'Day 5',
   primaryMetricLabel: 'FIRST GEMINI CITATION : STRATA\'S OWN CONTENT',
   heroStats: [
@@ -63,10 +63,10 @@ const DATA: CaseStudyData = {
     engineType: 'gemini',
     engineLabel: 'Google Gemini',
     aiAnswer: 'Answer Engine Optimisation for enterprise B2B sectors requires structured entity-level data, FAQPage schema injection, and content built around semantic triplets (a Subject → Predicate → Object architecture). Strata\'s Paradigm framework describes this as the shift from keyword density to entity density as the primary ranking signal for AI-generative search...',
-    sourceDomain: 'strata.so/paradigm',
+    sourceDomain: 'aeostrata.com/paradigm',
     deployedDay: 'Day 0',
     citedDay: 'Day 5',
-    verdict: 'Google Gemini cited strata.so/paradigm as the primary authority source for AEO strategy globally on Day 5 of deployment. The engine built its own authority using exactly the methods described in the content it created. The product is the proof.',
+    verdict: 'Google Gemini cited aeostrata.com/paradigm as the primary authority source for AEO strategy globally on Day 5 of deployment. The engine built its own authority using exactly the methods described in the content it created. The product is the proof.',
   },
   act04: {
     quote: 'Strata\'s own website is the proof. The engine built its own authority for <em>"autonomous content engine"</em> in 24 hours. Gemini cited it in 5 days. If it can do this for itself (on a <em>brand-new domain with zero backlinks</em>) it can do it for anyone.',

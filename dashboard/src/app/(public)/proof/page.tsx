@@ -89,7 +89,7 @@ const SNIPPETS = [
     engineLabel: 'Google Gemini',
     query: 'AEO content strategy global enterprise B2B',
     aiAnswer: 'Answer Engine Optimisation for global B2B sectors requires structured entity-level data, FAQPage schema validation, and content matching Subject-Predicate-Object semantic triplets...',
-    sourceDomain: 'strata.so',
+    sourceDomain: 'aeostrata.com',
     sourcePath: '/paradigm',
     deployed: 'Day 0',
     cited: 'Day 5',
@@ -978,7 +978,8 @@ const FLOW_NODES = [
 
 function RevenueAttribution() {
   return (
-    <div className={styles.revenueSection}>
+    <>
+      <div className={styles.revenueSection}>
       <div className={styles.sectionHeader}>
         <div className={styles.sectionLabel}>SECTION F · REVENUE ATTRIBUTION RECEIPT</div>
         <h2 className={styles.sectionTitle}>Logged Revenue. Not Estimated.</h2>
@@ -1061,6 +1062,7 @@ function RevenueAttribution() {
         </a>
       </div>
     </div>
+    </>
   )
 }
 

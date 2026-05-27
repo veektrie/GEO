@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Script from 'next/script'
 import styles from '@/app/(public)/proof/case-studies/case-study.module.css'
 
 export interface CaseStudyData {
@@ -54,8 +55,31 @@ export interface CaseStudyData {
 export default function CaseStudyPage({ data }: { data: CaseStudyData }) {
   const { act01, act02, act03, act04 } = data
 
+  const SITE_URL = 'https://aeostrata.com'
+  const LD_ARTICLE = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    'headline': data.title.replace(/"/g, ''),
+    'description': data.hook,
+    'author': { '@type': 'Organization', 'name': 'Strata' },
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Strata',
+      'url': SITE_URL,
+      'logo': `${SITE_URL}/og-image.png`,
+    },
+    'url': `${SITE_URL}/proof/case-studies/${data.slug}`,
+    'mainEntityOfPage': `${SITE_URL}/proof/case-studies/${data.slug}`,
+  }
+
   return (
     <div className={styles.page}>
+      {/* Dynamic Case Study Article Schema */}
+      <Script
+        id={`case-study-${data.slug}-jsonld`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_ARTICLE) }}
+      />
 
       {/* Breadcrumb */}
       <div className={styles.breadcrumb}>

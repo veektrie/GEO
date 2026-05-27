@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://strata.so'
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
 
 export default function robots(): MetadataRoute.Robots {
   return {

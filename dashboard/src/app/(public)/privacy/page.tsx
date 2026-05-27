@@ -35,7 +35,7 @@ export default function PrivacyPage() {
                 ['Domain & Site Data', 'Your domain URL, competitor URLs you provide, and site structure data retrieved via Google Search Console (GSC) integration.'],
                 ['API Credentials', 'API tokens for third-party integrations (Webflow, WordPress, GSC). These are stored encrypted in Supabase Vault and are never stored in plain text.'],
                 ['Content & Extraction Data', 'Articles written by the engine, competitor content extracted during Vampire Extraction, and semantic triplets produced during Semantic Triangulation.'],
-                ['Payment Data', 'Transaction records via Paystack, including the ref_article attribution parameter. We do not store full card details. All payment processing is handled by Paystack.'],
+                ['Payment Data', 'Transaction records via Stripe, including the ref_article attribution parameter. We do not store full card details. All payment processing is handled by Stripe.'],
                 ['Usage Telemetry', 'Dashboard interactions, engine run logs, and article performance data (CTR, impressions) used to power the Attribution Dashboard.'],
               ].map(([k, v]) => (
                 <div key={k} className={styles.legalTableRow}>
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
             <h2 className={styles.legalSectionTitle}>How We Use Your Data</h2>
             <ul className={styles.legalList}>
               <li>To operate the Strata engine: scanning competitors, writing articles, and publishing content to your CMS</li>
-              <li>To power your Attribution Dashboard: linking published articles to revenue events via the Paystack <code>ref_article</code> webhook</li>
+              <li>To power your Attribution Dashboard: linking published articles to revenue events via the Stripe <code>ref_article</code> webhook</li>
               <li>To maintain and improve the platform infrastructure (not to train shared AI models on your proprietary data)</li>
               <li>To send transactional emails: engine run notifications, billing receipts, and critical system alerts</li>
               <li>To comply with legal obligations when required</li>
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
             <div className={styles.legalTable}>
               {[
                 ['Google Search Console', 'We access your GSC property to retrieve search performance data (queries, impressions, CTR). We operate in read-only mode unless you explicitly authorize publishing via GSC API.'],
-                ['Paystack', 'We receive webhook events from Paystack to attribute transactions to published articles. We do not initiate charges on your behalf. All payments are configured by you within the Paystack dashboard.'],
+                ['Stripe', 'We receive webhook events from Stripe to attribute transactions to published articles. We do not initiate charges on your behalf. All payments are configured by you within the Stripe dashboard.'],
                 ['Webflow / WordPress', 'We write content to your CMS using your API credentials. We do not read, store, or transmit existing CMS content beyond what is required to deploy new articles.'],
                 ['Supabase', 'Our primary database and auth provider. All data is stored in isolated Supabase projects with Row Level Security enforced.'],
               ].map(([k, v]) => (
