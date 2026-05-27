@@ -1,14 +1,17 @@
 'use client'
 import React, { useState, useEffect } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import styles from '../admin.module.css'
 import StatsCards from './StatsCards'
 import OnboardingTable from './OnboardingTable'
 import ApplicationsKanban from './ApplicationsKanban'
+import CandidateDetailDrawer from './CandidateDetailDrawer'
 
 export default function RecruitmentPage() {
   const [onboarding, setOnboarding] = useState<any[]>([])
   const [applications, setApplications] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [selectedCandidate, setSelectedCandidate] = useState<any>(null)
 
   useEffect(() => {
     fetch('/api/admin/recruitment')
@@ -69,7 +72,22 @@ export default function RecruitmentPage() {
           <ApplicationsKanban 
             data={applications} 
             onStatusChange={(id, status) => handleStatusChange(id, status, 'applications')} 
+            onSelectCandidate={(candidate) => setSelectedCandidate(candidate)}
           />
+
+          <AnimatePresence>
+            {selectedCandidate && (
+              <CandidateDetailDrawer
+                candidate={selectedCandidate}
+                onClose={() => setSelectedCandidate(null)}
+                onUpdateCandidate={(updated) => {
+                  setOnboarding(prev => prev.map(o => o.id === updated.id ? updated : o))
+                  setApplications(prev => prev.map(a => a.id === updated.id ? updated : a))
+                  setSelectedCandidate(updated)
+                }}
+              />
+            )}
+          </AnimatePresence>
         </div>
       )}
     </div>
