@@ -98,7 +98,7 @@ export default function ApplicationsKanban({ data, onStatusChange, onSelectCandi
             {/* Column Body / Cards List */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, minHeight: 200, flex: 1, overflowY: 'auto' }}>
               {columnData.map(app => {
-                const name = app.name || app.form_data?.name || 'Applicant'
+                const name = app.applicant_name || app.name || app.form_data?.name || 'Applicant'
                 const email = app.email || app.form_data?.email || 'Not Provided'
                 const date = new Date(app.created_at).toLocaleDateString()
                 const actions = nextActions[col.id] || []

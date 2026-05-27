@@ -47,3 +47,30 @@ export async function PUT(req: Request) {
     return NextResponse.json({ error: err.message }, { status: 500 })
   }
 }
+
+export async function POST(req: Request) {
+  try {
+    const body = await req.json()
+    const { name, email, resumeUrl, paymentMethod } = body
+
+    if (!name || !email) {
+      return NextResponse.json({ error: 'Name and email are required fields.' }, { status: 400 })
+    }
+
+    const { data, error } = await supabase
+      .from('recruitment_applications')
+      .insert({
+        applicant_name: name,
+        email: email,
+        resume_url: resumeUrl || '',
+        payment_method: paymentMethod || 'ACH',
+        status: 'new'
+      })
+      .select()
+
+    if (error) throw error
+    return NextResponse.json({ success: true, data })
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 })
+  }
+}

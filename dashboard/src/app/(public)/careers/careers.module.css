@@ -1,0 +1,368 @@
+/* ============================================================
+   Strata Careers — Public Talent Command System
+   Clinical Luxury Obsidian Design Language
+   ============================================================ */
+
+.pageWrap {
+  background: #030508;
+  color: #F8FAFC;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  padding: 80px 24px 120px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── HERO SECTION ────────────────────────────────────────── */
+.hero {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.sectionTag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #00F294;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.heroTitle {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #F8FAFC;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.heroSubtitle {
+  font-size: 15px;
+  color: #94A3B8;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ── ROLES LISTING ───────────────────────────────────────── */
+.rolesSection {
+  margin-bottom: 80px;
+}
+
+.rolesGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.roleCard {
+  background: rgba(10, 14, 22, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.roleCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(18, 25, 38, 0.55);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 16px rgba(0, 242, 148, 0.015);
+}
+
+.roleMain {
+  flex: 1;
+}
+
+.roleHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.roleTitle {
+  font-size: 17px;
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+.roleDept {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  background: rgba(96, 165, 250, 0.08);
+  color: #60A5FA;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.roleDesc {
+  font-size: 13px;
+  color: #94A3B8;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.roleMeta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #64748B;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metaHighlight {
+  color: #00F294;
+}
+
+.applyBtn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.applyBtn:hover {
+  background: #00F294;
+  border-color: #00F294;
+  color: #030508;
+  box-shadow: 0 0 16px rgba(0, 242, 148, 0.35);
+}
+
+/* ── FORM CONTAINER ──────────────────────────────────────── */
+.formSection {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.formCard {
+  background: rgba(10, 14, 22, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.formTitle {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #F8FAFC;
+  margin-bottom: 8px;
+}
+
+.formSubtitle {
+  font-size: 12.5px;
+  color: #64748B;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.formGroup label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  color: #64748B;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.formInput {
+  background: rgba(3, 5, 8, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  color: #F8FAFC;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.formInput:focus {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.formSelect {
+  background: rgba(3, 5, 8, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  color: #F8FAFC;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px;
+  padding-right: 40px;
+}
+
+.formSelect:focus {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.submitBtn {
+  width: 100%;
+  background: #00F294;
+  color: #030508;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(0, 242, 148, 0.15);
+  margin-top: 10px;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: #00ff9d;
+  box-shadow: 0 0 24px rgba(0, 242, 148, 0.4);
+  transform: translateY(-1px);
+}
+
+.submitBtn:disabled {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #64748B;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── SUCCESS RESPONSE ────────────────────────────────────── */
+.successCard {
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.successIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 242, 148, 0.08);
+  border: 1px solid rgba(0, 242, 148, 0.2);
+  color: #00F294;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin: 0 auto 20px;
+  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.ledgerPanel {
+  background: rgba(3, 5, 8, 0.85);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 24px;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ledgerHeader {
+  color: #00F294;
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ledgerRow {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  margin-bottom: 6px;
+}
+.ledgerRow:last-child { margin-bottom: 0; }
+
+.ledgerLabel {
+  color: #64748B;
+}
+
+.ledgerVal {
+  color: #CBD5E1;
+  word-break: break-all;
+}
+
+.backBtn {
+  margin-top: 24px;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #CBD5E1;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.backBtn:hover {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.15);
+  color: #F8FAFC;
+}
+
+@media (max-width: 768px) {
+  .roleCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .applyBtn {
+    width: 100%;
+    text-align: center;
+  }
+}

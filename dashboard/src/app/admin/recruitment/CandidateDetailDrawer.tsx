@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 interface Candidate {
   id: string | number
   name?: string
+  applicant_name?: string
   email?: string
   created_at: string
   status: string
@@ -43,7 +44,7 @@ export default function CandidateDetailDrawer({ candidate, onClose, onUpdateCand
 
   if (!candidate) return null
 
-  const name = candidate.name || candidate.form_data?.name || 'Applicant'
+  const name = candidate.applicant_name || candidate.name || candidate.form_data?.name || 'Applicant'
   const email = candidate.email || candidate.form_data?.email || 'Not Provided'
   const role = candidate.form_data?.roleApplied || 'Institutional Compliance Specialist'
   const salary = candidate.form_data?.expectedSalary || '$135,000/yr'
