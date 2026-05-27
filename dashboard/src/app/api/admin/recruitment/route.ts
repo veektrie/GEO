@@ -51,7 +51,7 @@ export async function PUT(req: Request) {
 export async function POST(req: Request) {
   try {
     const body = await req.json()
-    const { name, email, resumeUrl, paymentMethod } = body
+    const { name, email, resumeUrl, roleApplied, department, expectedSalary, isOpenApplication } = body
 
     if (!name || !email) {
       return NextResponse.json({ error: 'Name and email are required fields.' }, { status: 400 })
@@ -63,7 +63,11 @@ export async function POST(req: Request) {
         applicant_name: name,
         email: email,
         resume_url: resumeUrl || '',
-        payment_method: paymentMethod || 'ACH',
+        cv_url: resumeUrl || '',
+        role_applied: roleApplied || 'Open Application',
+        department: department || 'General',
+        expected_salary: expectedSalary || '',
+        is_open_application: isOpenApplication || false,
         status: 'new'
       })
       .select()

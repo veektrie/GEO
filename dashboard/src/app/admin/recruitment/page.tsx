@@ -6,6 +6,7 @@ import StatsCards from './StatsCards'
 import OnboardingTable from './OnboardingTable'
 import ApplicationsKanban from './ApplicationsKanban'
 import CandidateDetailDrawer from './CandidateDetailDrawer'
+import JobOpeningsManager from './JobOpeningsManager'
 
 export default function RecruitmentPage() {
   const [onboarding, setOnboarding] = useState<any[]>([])
@@ -88,6 +89,8 @@ export default function RecruitmentPage() {
               />
             )}
           </AnimatePresence>
+
+          <JobOpeningsManager />
         </div>
       )}
     </div>

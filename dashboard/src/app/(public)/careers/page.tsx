@@ -1,31 +1,32 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import styles from './careers.module.css'
 
 interface Position {
   id: string
   title: string
-  dept: string
+  department: string
   location: string
   salary: string
-  type: string
+  employment_type: string
   summary: string
   about: string
   responsibilities: string[]
   requirements: string[]
 }
 
-const OPENINGS: Position[] = [
+// Seed data shown while the DB is empty
+const SEED_JOBS: Position[] = [
   {
     id: 'ml-arch',
     title: 'Lead Machine Learning Architect',
-    dept: 'Cognitive Engineering',
+    department: 'Cognitive Engineering',
     location: 'Remote',
     salary: '$180,000 - $220,000 / yr',
-    type: 'Full-Time',
+    employment_type: 'Full-Time',
     summary: 'Build the brain of our automated content engine. You will design the retrieval and generation pipelines that power everything we publish.',
-    about: 'Strata runs a fully automated content intelligence engine. This role sits at the core of how that engine thinks. You will design, train, and optimize the ML systems that extract competitor knowledge, generate verified content, and continuously improve the quality of every output we produce.',
+    about: 'Strata runs a fully automated content intelligence engine. This role sits at the core of how that engine thinks. You will design, train, and optimize the ML systems that extract competitor knowledge, generate verified content, and continuously improve the quality of every output.',
     responsibilities: [
       'Design retrieval-augmented generation (RAG) pipelines from scratch',
       'Fine-tune open-source LLMs on our proprietary content style datasets',
@@ -42,36 +43,12 @@ const OPENINGS: Position[] = [
     ],
   },
   {
-    id: 'ai-align',
-    title: 'AI Alignment & Tone Architect',
-    dept: 'Cognitive Engineering',
-    location: 'Remote',
-    salary: '$140,000 - $170,000 / yr',
-    type: 'Full-Time',
-    summary: 'Make sure everything our engine writes sounds the way it should. You will build the systems that enforce our writing standards automatically.',
-    about: 'Every article our engine publishes must meet strict quality and tone standards. This role is responsible for building the critique and reflection layers that review every draft before it goes live. You will create autonomous feedback agents that catch and correct low-quality content without any human intervention.',
-    responsibilities: [
-      'Build automated critique agents that evaluate draft content against quality standards',
-      'Design reflection loops that iteratively improve content before publication',
-      'Create tone calibration pipelines for different client writing styles',
-      'Develop metrics to measure tone adherence and content quality at scale',
-      'Work closely with our ML team to integrate quality checks into the main pipeline',
-    ],
-    requirements: [
-      '3+ years of experience working with LLMs in production',
-      'Experience building evaluation systems for generative AI outputs',
-      'Strong understanding of prompt engineering and chain-of-thought reasoning',
-      'Familiarity with automated testing frameworks for AI systems',
-      'Bonus: background in linguistics, journalism, or content strategy',
-    ],
-  },
-  {
     id: 'growth-dir',
     title: 'Director of Algorithmic Growth',
-    dept: 'Growth',
+    department: 'Growth',
     location: 'Remote',
     salary: '$160,000 - $190,000 / yr',
-    type: 'Full-Time',
+    employment_type: 'Full-Time',
     summary: 'Own how we grow. You will identify organic acquisition opportunities and build the systems that capture them at scale.',
     about: 'This role leads our growth strategy. You will analyse search engine behaviour, identify organic acquisition gaps, and design automated campaigns that close them. You will work directly with the product and engineering team to translate growth insights into new engine features.',
     responsibilities: [
@@ -92,12 +69,12 @@ const OPENINGS: Position[] = [
   {
     id: 'ent-sales',
     title: 'Enterprise Sales Director',
-    dept: 'Partnerships',
+    department: 'Partnerships',
     location: 'Remote / London',
     salary: '$150,000 base + commission',
-    type: 'Full-Time',
+    employment_type: 'Full-Time',
     summary: 'Sell Strata to enterprise clients. You will manage the full sales cycle from first contact to signed contract.',
-    about: 'We are expanding into enterprise. This role owns the full sales process for large accounts: identifying the right prospects, running discovery calls, building proposals, and closing deals. You will be the face of Strata to major clients and will shape how we position the product in the market.',
+    about: 'We are expanding into enterprise. This role owns the full sales process for large accounts: identifying the right prospects, running discovery calls, building proposals, and closing deals.',
     responsibilities: [
       'Build and manage a pipeline of enterprise prospects',
       'Run discovery, demo, and proposal meetings with senior decision-makers',
@@ -116,12 +93,12 @@ const OPENINGS: Position[] = [
   {
     id: 'sem-eng',
     title: 'Semantic Knowledge Engineer',
-    dept: 'Intelligence Layer',
+    department: 'Intelligence Layer',
     location: 'Remote',
     salary: '$130,000 - $160,000 / yr',
-    type: 'Full-Time',
+    employment_type: 'Full-Time',
     summary: 'Build the fact-checking layer of our engine. You will design systems that verify claims and build structured knowledge graphs from raw content.',
-    about: 'Every fact in every article we publish must be verified against multiple sources. This role builds the systems that make that possible at scale. You will design knowledge graph architectures, semantic triplet extraction pipelines, and multi-source verification chains that run autonomously across thousands of articles.',
+    about: 'Every fact in every article we publish must be verified against multiple sources. This role builds the systems that make that possible at scale.',
     responsibilities: [
       'Design and build semantic triplet extraction pipelines from raw article content',
       'Build automated multi-source fact verification systems',
@@ -142,28 +119,67 @@ const OPENINGS: Position[] = [
 type FormMode = 'role' | 'open'
 
 export default function CareersPage() {
+  const [jobs, setJobs] = useState<Position[]>([])
+  const [loadingJobs, setLoadingJobs] = useState(true)
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [formMode, setFormMode] = useState<FormMode>('role')
   const [selectedRole, setSelectedRole] = useState('')
-  const [formData, setFormData] = useState({ name: '', email: '', resumeUrl: '' })
+  const [formData, setFormData] = useState({ name: '', email: '' })
+  const [cvFile, setCvFile] = useState<File | null>(null)
+  const [cvDragOver, setCvDragOver] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    fetch('/api/careers/jobs')
+      .then(r => r.json())
+      .then(d => {
+        const fetched = d.jobs || []
+        setJobs(fetched.length > 0 ? fetched : SEED_JOBS)
+      })
+      .catch(() => setJobs(SEED_JOBS))
+      .finally(() => setLoadingJobs(false))
+  }, [])
 
   const handleApplyClick = (title: string) => {
     setFormMode('role')
     setSelectedRole(title)
     setSubmitted(false)
-    const formElement = document.getElementById('apply-form')
-    if (formElement) formElement.scrollIntoView({ behavior: 'smooth' })
+    setErrorMsg('')
+    const el = document.getElementById('apply-form')
+    if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
 
   const handleOpenApplyClick = () => {
     setFormMode('open')
     setSelectedRole('')
     setSubmitted(false)
-    const formElement = document.getElementById('apply-form')
-    if (formElement) formElement.scrollIntoView({ behavior: 'smooth' })
+    setErrorMsg('')
+    const el = document.getElementById('apply-form')
+    if (el) el.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const handleFileChange = (file: File | null) => {
+    if (!file) return
+    const allowed = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']
+    if (!allowed.includes(file.type)) {
+      setErrorMsg('Please upload a PDF or Word document.')
+      return
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setErrorMsg('File must be under 5MB.')
+      return
+    }
+    setErrorMsg('')
+    setCvFile(file)
+  }
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault()
+    setCvDragOver(false)
+    handleFileChange(e.dataTransfer.files[0] || null)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -178,16 +194,35 @@ export default function CareersPage() {
     }
 
     try {
+      let cvUrl = ''
+
+      // Upload CV if provided
+      if (cvFile) {
+        const uploadForm = new FormData()
+        uploadForm.append('file', cvFile)
+        uploadForm.append('applicantName', formData.name)
+
+        const uploadRes = await fetch('/api/careers/upload-cv', {
+          method: 'POST',
+          body: uploadForm,
+        })
+        const uploadData = await uploadRes.json()
+        if (!uploadRes.ok) throw new Error(uploadData.error || 'CV upload failed.')
+        cvUrl = uploadData.url || uploadData.path
+      }
+
+      // Submit application
       const res = await fetch('/api/admin/recruitment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          resumeUrl: formData.resumeUrl,
+          resumeUrl: cvUrl,
           roleApplied: formMode === 'open' ? 'Open Application' : selectedRole,
-          expectedSalary: OPENINGS.find(o => o.title === selectedRole)?.salary || 'Not specified',
-          department: OPENINGS.find(o => o.title === selectedRole)?.dept || 'General',
+          expectedSalary: jobs.find((o: Position) => o.title === selectedRole)?.salary || 'Not specified',
+          department: jobs.find((o: Position) => o.title === selectedRole)?.department || 'General',
+          isOpenApplication: formMode === 'open',
         }),
       })
       const data = await res.json()
@@ -199,6 +234,8 @@ export default function CareersPage() {
       setSubmitting(false)
     }
   }
+
+  const selectedJob = jobs.find((j: Position) => j.title === selectedRole)
 
   return (
     <div className={styles.pageWrap}>
@@ -216,70 +253,73 @@ export default function CareersPage() {
 
         {/* Roles */}
         <section className={styles.rolesSection}>
-          <div className={styles.rolesGrid}>
-            {OPENINGS.map(pos => {
-              const isOpen = expandedId === pos.id
-              return (
-                <article key={pos.id} className={`${styles.roleCard} ${isOpen ? styles.roleCardOpen : ''}`}>
-                  {/* Card Header Row */}
-                  <div
-                    className={styles.roleCardHeader}
-                    onClick={() => setExpandedId(isOpen ? null : pos.id)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={e => e.key === 'Enter' && setExpandedId(isOpen ? null : pos.id)}
-                  >
-                    <div className={styles.roleMain}>
-                      <div className={styles.roleHeader}>
-                        <h2 className={styles.roleTitle}>{pos.title}</h2>
-                        <span className={styles.roleDept}>{pos.dept}</span>
-                      </div>
-                      <p className={styles.roleDesc}>{pos.summary}</p>
-                      <div className={styles.roleMeta}>
-                        <div className={styles.metaItem}>📍 {pos.location}</div>
-                        <div className={styles.metaItem}>💼 {pos.type}</div>
-                        <div className={styles.metaItem}>💰 <span className={styles.metaHighlight}>{pos.salary}</span></div>
-                      </div>
-                    </div>
-                    <div className={styles.roleActions}>
-                      <span className={styles.toggleBtn}>{isOpen ? '↑ Close' : '↓ View Role'}</span>
-                    </div>
-                  </div>
-
-                  {/* Expanded JD Panel */}
-                  {isOpen && (
-                    <div className={styles.jdPanel}>
-                      <div className={styles.jdSection}>
-                        <p className={styles.jdAbout}>{pos.about}</p>
-                      </div>
-
-                      <div className={styles.jdColumns}>
-                        <div className={styles.jdCol}>
-                          <div className={styles.jdHeading}>What you will do</div>
-                          <ul className={styles.jdList}>
-                            {pos.responsibilities.map((r, i) => <li key={i}>{r}</li>)}
-                          </ul>
+          {loadingJobs ? (
+            <div className={styles.loadingState}>Loading open roles...</div>
+          ) : (
+            <div className={styles.rolesGrid}>
+              {jobs.map((pos: Position) => {
+                const isOpen = expandedId === pos.id
+                return (
+                  <article key={pos.id} className={`${styles.roleCard} ${isOpen ? styles.roleCardOpen : ''}`}>
+                    <div
+                      className={styles.roleCardHeader}
+                      onClick={() => setExpandedId(isOpen ? null : pos.id)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={e => e.key === 'Enter' && setExpandedId(isOpen ? null : pos.id)}
+                    >
+                      <div className={styles.roleMain}>
+                        <div className={styles.roleHeader}>
+                          <h2 className={styles.roleTitle}>{pos.title}</h2>
+                          <span className={styles.roleDept}>{pos.department}</span>
                         </div>
-                        <div className={styles.jdCol}>
-                          <div className={styles.jdHeading}>What we are looking for</div>
-                          <ul className={styles.jdList}>
-                            {pos.requirements.map((r, i) => <li key={i}>{r}</li>)}
-                          </ul>
+                        <p className={styles.roleDesc}>{pos.summary}</p>
+                        <div className={styles.roleMeta}>
+                          <div className={styles.metaItem}>📍 {pos.location}</div>
+                          <div className={styles.metaItem}>💼 {pos.employment_type}</div>
+                          <div className={styles.metaItem}>💰 <span className={styles.metaHighlight}>{pos.salary}</span></div>
                         </div>
                       </div>
-
-                      <button
-                        className={styles.applyBtn}
-                        onClick={() => handleApplyClick(pos.title)}
-                      >
-                        Apply for this role
-                      </button>
+                      <div className={styles.roleActions}>
+                        <span className={styles.toggleBtn}>{isOpen ? '↑ Close' : '↓ View Role'}</span>
+                      </div>
                     </div>
-                  )}
-                </article>
-              )
-            })}
-          </div>
+
+                    {isOpen && (
+                      <div className={styles.jdPanel}>
+                        {pos.about && (
+                          <div className={styles.jdSection}>
+                            <p className={styles.jdAbout}>{pos.about}</p>
+                          </div>
+                        )}
+                        <div className={styles.jdColumns}>
+                          {pos.responsibilities?.length > 0 && (
+                            <div className={styles.jdCol}>
+                              <div className={styles.jdHeading}>What you will do</div>
+                              <ul className={styles.jdList}>
+                                {pos.responsibilities.map((r, i) => <li key={i}>{r}</li>)}
+                              </ul>
+                            </div>
+                          )}
+                          {pos.requirements?.length > 0 && (
+                            <div className={styles.jdCol}>
+                              <div className={styles.jdHeading}>What we are looking for</div>
+                              <ul className={styles.jdList}>
+                                {pos.requirements.map((r, i) => <li key={i}>{r}</li>)}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                        <button className={styles.applyBtn} onClick={() => handleApplyClick(pos.title)}>
+                          Apply for this role
+                        </button>
+                      </div>
+                    )}
+                  </article>
+                )
+              })}
+            </div>
+          )}
         </section>
 
         {/* Open Application CTA */}
@@ -308,7 +348,8 @@ export default function CareersPage() {
                 <button
                   onClick={() => {
                     setSubmitted(false)
-                    setFormData({ name: '', email: '', resumeUrl: '' })
+                    setFormData({ name: '', email: '' })
+                    setCvFile(null)
                     setSelectedRole('')
                   }}
                   className={styles.backBtn}
@@ -323,14 +364,12 @@ export default function CareersPage() {
                 </h3>
                 <p className={styles.formSubtitle}>
                   {formMode === 'open'
-                    ? 'Fill in your details below and we will reach out when we have a match.'
-                    : 'Fill in your details below and we will be in touch.'}
+                    ? 'Fill in your details and attach your CV. We will reach out when we have a match.'
+                    : 'Fill in your details and attach your CV. We will be in touch.'}
                 </p>
 
                 {errorMsg && (
-                  <div style={{ color: '#F87171', background: 'rgba(248,113,113,0.06)', border: '1px solid rgba(248,113,113,0.2)', padding: '12px 16px', borderRadius: 6, fontSize: 13, marginBottom: 20 }}>
-                    {errorMsg}
-                  </div>
+                  <div className={styles.errorBanner}>{errorMsg}</div>
                 )}
 
                 {formMode === 'role' && (
@@ -343,7 +382,7 @@ export default function CareersPage() {
                       className={styles.formSelect}
                     >
                       <option value="">Select a role...</option>
-                      {OPENINGS.map(pos => (
+                      {jobs.map((pos: Position) => (
                         <option key={pos.id} value={pos.title}>{pos.title}</option>
                       ))}
                     </select>
@@ -376,23 +415,46 @@ export default function CareersPage() {
                   />
                 </div>
 
+                {/* CV Upload */}
                 <div className={styles.formGroup}>
-                  <label htmlFor="portfolio-field">CV or portfolio link</label>
-                  <input
-                    type="url"
-                    id="portfolio-field"
-                    value={formData.resumeUrl}
-                    onChange={e => setFormData(prev => ({ ...prev, resumeUrl: e.target.value }))}
-                    placeholder="Link to your CV, LinkedIn, or portfolio"
-                    className={styles.formInput}
-                  />
+                  <label>CV or resume</label>
+                  <div
+                    className={`${styles.dropZone} ${cvDragOver ? styles.dropZoneActive : ''} ${cvFile ? styles.dropZoneFilled : ''}`}
+                    onClick={() => fileInputRef.current?.click()}
+                    onDragOver={e => { e.preventDefault(); setCvDragOver(true) }}
+                    onDragLeave={() => setCvDragOver(false)}
+                    onDrop={handleDrop}
+                  >
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".pdf,.doc,.docx"
+                      style={{ display: 'none' }}
+                      onChange={e => handleFileChange(e.target.files?.[0] || null)}
+                    />
+                    {cvFile ? (
+                      <div className={styles.dropZoneFile}>
+                        <span className={styles.dropZoneFileIcon}>📄</span>
+                        <span className={styles.dropZoneFileName}>{cvFile.name}</span>
+                        <button
+                          type="button"
+                          className={styles.dropZoneRemove}
+                          onClick={e => { e.stopPropagation(); setCvFile(null) }}
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    ) : (
+                      <div className={styles.dropZoneEmpty}>
+                        <span className={styles.dropZoneIcon}>⬆</span>
+                        <span className={styles.dropZoneText}>Drag and drop your CV here, or <span className={styles.dropZoneLink}>click to browse</span></span>
+                        <span className={styles.dropZoneHint}>PDF or Word · Max 5MB</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className={styles.submitBtn}
-                >
+                <button type="submit" disabled={submitting} className={styles.submitBtn}>
                   {submitting ? 'Sending...' : 'Send application'}
                 </button>
               </form>
