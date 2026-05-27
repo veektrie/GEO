@@ -1,9 +1,23 @@
-'use client'
-
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
 export default function CostForecast({ kpis }: { kpis: any }) {
-  const currentDailyBurn = kpis?.totalCostUsd || 0.12 // Fallback default for demo simulation
+  const [stats, setStats] = useState<any>(null)
+
+  useEffect(() => {
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/admin/token-burn-stats')
+        if (res.ok) {
+          setStats(await res.json())
+        }
+      } catch (err) {
+        console.error('Failed to load token burn stats:', err)
+      }
+    }
+    loadStats()
+  }, [])
+
+  const currentDailyBurn = kpis?.totalCostUsd || stats?.total_cost_usd || 0.12
   const forecast30 = currentDailyBurn * 30
   const isOptimized = currentDailyBurn < 0.05
   

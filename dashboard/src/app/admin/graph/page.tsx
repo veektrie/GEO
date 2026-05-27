@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import styles from '../admin.module.css'
 import TripletExplorer from './TripletExplorer'
+import TriangulationAuditor from './TriangulationAuditor'
 import HallucinationQueue from './HallucinationQueue'
 import OrphanDetector from './OrphanDetector'
 import GraphViz from './GraphViz'
@@ -9,6 +10,7 @@ import PredicateManager from './PredicateManager'
 
 const TABS = [
   { id: 'triplets',      label: '⬡ Triplet Explorer' },
+  { id: 'triangulation', label: '⚔ Triangulation Auditor' },
   { id: 'hallucinations',label: '⚠ Hallucination Queue' },
   { id: 'orphans',       label: '◈ Orphan Nodes' },
   { id: 'graph',         label: '⬢ Graph Network' },
@@ -69,6 +71,9 @@ export default function GraphAuditorPage() {
       {/* Panels */}
       {activeTab === 'triplets' && (
         <TripletExplorer selectedTenant={selectedTenant} />
+      )}
+      {activeTab === 'triangulation' && (
+        <TriangulationAuditor />
       )}
       {activeTab === 'hallucinations' && (
         <HallucinationQueue onCountChange={setHalluCount} />

@@ -43,9 +43,14 @@ export default function AdminToneEnginePage() {
   const [editWordCount, setEditWordCount]   = useState(650)
 
   // Calibration extras
-  const [activeTab, setActiveTab] = useState<'edit' | 'url' | 'text'>('edit')
+  const [activeTab, setActiveTab] = useState<'edit' | 'url' | 'text' | 'simulate'>('edit')
   const [refUrl, setRefUrl]       = useState('')
   const [refText, setRefText]     = useState('')
+
+  // Simulation Playground States
+  const [simText, setSimText] = useState('')
+  const [simResult, setSimResult] = useState<{ transformed: string; shift_score: number } | null>(null)
+  const [simulating, setSimulating] = useState(false)
 
   const loadTones = useCallback(async () => {
     setLoading(true)
@@ -135,6 +140,23 @@ export default function AdminToneEnginePage() {
       setMsg({ type: 'success', text: `"${selected.tone}" calibrated from text and live.` })
     } catch (e: any) { setMsg({ type: 'error', text: e.message }) }
     setSaving(false)
+  }
+
+  async function handleSimulate() {
+    if (!selected || !simText) return
+    setSimulating(true)
+    setSimResult(null)
+    try {
+      const data = await apiFetch('/api/tones/simulate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: simText, tone: selected.tone }),
+      })
+      setSimResult(data)
+    } catch (e: any) {
+      setMsg({ type: 'error', text: e.message || 'Simulation failed.' })
+    }
+    setSimulating(false)
   }
 
   async function handleReset() {
@@ -255,7 +277,7 @@ export default function AdminToneEnginePage() {
 
               {/* Tabs */}
               <div style={{ display: 'flex', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
-                {([['edit','Direct Edit'], ['url','Calibrate URL'], ['text','Paste Text']] as [typeof activeTab, string][]).map(([key, label]) => (
+                {([['edit','Direct Edit'], ['url','Calibrate URL'], ['text','Paste Text'], ['simulate','Simulate Playground']] as [typeof activeTab, string][]).map(([key, label]) => (
                   <button
                     key={key}
                     onClick={() => { setActiveTab(key); setMsg(null) }}
@@ -408,6 +430,62 @@ export default function AdminToneEnginePage() {
                     >
                       {saving ? 'Analysing...' : 'Calibrate from Text'}
                     </button>
+                  </>
+                )}
+
+                {activeTab === 'simulate' && (
+                  <>
+                    <p style={{ fontSize: 13, color: '#6b7280', lineHeight: 1.6, margin: 0 }}>
+                      Test the active tone rules live. Input standard marketing copy and simulate its transformation to our minimal, high-authority style.
+                    </p>
+                    <div>
+                      <div style={{ fontSize: 11, color: '#6b7280', marginBottom: 8 }}>Input Copy (Hype / Generic Content)</div>
+                      <textarea
+                        style={{
+                          width: '100%', minHeight: 100, background: 'rgba(255,255,255,0.04)',
+                          border: '1px solid rgba(255,255,255,0.1)', borderRadius: 6,
+                          padding: 12, color: '#e5e7eb', fontSize: 13, lineHeight: 1.6, fontFamily: 'inherit', resize: 'vertical',
+                        }}
+                        placeholder="e.g. We are the absolute best digital agency that guarantees immediate 100% flawless results perfectly tailored for your absolute custom needs..."
+                        value={simText}
+                        onChange={e => setSimText(e.target.value)}
+                      />
+                    </div>
+
+                    <button
+                      onClick={handleSimulate}
+                      disabled={simulating || !simText}
+                      style={{
+                        alignSelf: 'flex-start', padding: '9px 20px', borderRadius: 6, fontSize: 12, fontWeight: 700,
+                        background: '#d4ff00', color: '#000', border: 'none', cursor: simulating ? 'wait' : 'pointer', opacity: simulating ? 0.7 : 1,
+                      }}
+                    >
+                      {simulating ? 'Transforming...' : '⚡ Simulate Tone Translation'}
+                    </button>
+
+                    {simResult && (
+                      <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 16 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(212,255,0,0.04)', border: '1px solid rgba(212,255,0,0.12)', borderRadius: 6, padding: '10px 14px' }}>
+                          <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>SEMANTIC SHIFT VECTOR INDEX</span>
+                          <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--accent)', fontFamily: 'var(--font-mono)' }}>{simResult.shift_score}/100</span>
+                        </div>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                          <div>
+                            <div style={{ fontSize: 11, color: '#6b7280', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>Original Copy</div>
+                            <div style={{ fontSize: 12, background: 'rgba(255,255,255,0.01)', border: '1px solid var(--border)', borderRadius: 6, padding: 12, minHeight: 120, color: 'var(--text-secondary)' }}>
+                              {simText}
+                            </div>
+                          </div>
+                          <div>
+                            <div style={{ fontSize: 11, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>Transformed Copy (Clinical Luxury)</div>
+                            <div style={{ fontSize: 12, background: 'rgba(212,255,0,0.01)', border: '1px solid rgba(212,255,0,0.2)', borderRadius: 6, padding: 12, minHeight: 120, color: 'var(--text-primary)', fontWeight: 500 }}>
+                              {simResult.transformed}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </>
                 )}
 

@@ -30,7 +30,24 @@ export default function CommandPalette() {
     { label: 'Go to Knowledge Graph Auditor', href: '/admin/graph' },
     { label: 'Go to Infrastructure & Security', href: '/admin/infrastructure' },
     { label: 'Go to Recruitment Pipeline', href: '/admin/recruitment' },
-    { label: 'Trigger Emergency Stop', action: () => { alert('Emergency Stop Triggered'); setOpen(false) }, danger: true },
+    { 
+      label: 'Trigger Emergency Stop', 
+      action: async () => {
+        try {
+          const res = await fetch('/api/admin/halt-all-jobs', { method: 'POST' })
+          if (res.ok) {
+            const data = await res.json()
+            alert(data.message || '⛔ Emergency halt completed successfully.')
+          } else {
+            alert('Failed to trigger emergency stop.')
+          }
+        } catch {
+          alert('Could not connect to the engine.')
+        }
+        setOpen(false)
+      }, 
+      danger: true 
+    },
   ]
 
   const filtered = items.filter(item => item.label.toLowerCase().includes(query.toLowerCase()))

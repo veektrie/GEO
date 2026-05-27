@@ -68,7 +68,7 @@ const EVENT_CLASS: Record<string, string> = {
   VERIFY:   styles.tagVerify,
 }
 
-const TABS = ['Content Pipeline', 'Competitor Intel', 'Entities', 'Activity Log', 'API Config']
+const TABS = ['Content Pipeline', 'Competitor Intel', 'Entities', 'Activity Log', 'API Config', 'CMS Sandbox']
 
 function relTime(iso: string | null) {
   if (!iso) return 'Never'
@@ -140,6 +140,8 @@ export default function TenantDeepDive() {
   const [activeTab, setActiveTab] = useState(0)
   const [vampireLoading, setVampireLoading] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const [sandboxResult, setSandboxResult] = useState<any>(null)
+  const [sandboxTesting, setSandboxTesting] = useState(false)
 
   const fetchData = useCallback(async () => {
     if (!tenantId) return
@@ -189,6 +191,31 @@ export default function TenantDeepDive() {
     } finally {
       setVampireLoading(false)
       setTimeout(() => setToast(null), 4000)
+    }
+  }
+
+  // Trigger simulated CMS deployment test
+  async function handleCmsTest() {
+    if (!tenantId) return
+    setSandboxTesting(true)
+    try {
+      const res = await fetch(`/api/admin/tenants/${tenantId}/cms-test`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      })
+      if (res.ok) {
+        const d = await res.json()
+        setSandboxResult(d)
+        setToast('CMS Sandbox test executed successfully')
+      } else {
+        const err = await res.json()
+        setToast(`CMS test failed: ${err.message || 'Error'}`)
+      }
+    } catch (e: any) {
+      setToast(`Network error: ${e.message}`)
+    } finally {
+      setSandboxTesting(false)
+      setTimeout(() => setToast(null), 3000)
     }
   }
 
@@ -411,6 +438,83 @@ export default function TenantDeepDive() {
               ℹ Full LLM config switching, CMS credential management, and GSC OAuth flow will be available in Phase 4.
             </div>
           </div>
+        </div>
+      )}
+
+      {/* ── Tab: CMS Sandbox ── */}
+      {activeTab === 5 && (
+        <div className={styles.card}>
+          <div className={styles.cardHeader}>
+            <div className={styles.cardTitle}>⬡ CMS Sandbox Integration Test</div>
+            <button
+              className={`${styles.actionBtn} ${styles.vampireBtn}`}
+              onClick={handleCmsTest}
+              disabled={sandboxTesting}
+            >
+              {sandboxTesting ? '⏳ Testing CMS Connection...' : '⚡ Run Integration Test'}
+            </button>
+          </div>
+          
+          <p style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 20 }}>
+            Execute a simulated publishing push to the configured CMS adapter. This test checks API connection latency, slug resolution, and cryptographic payload signature validation before live deployment.
+          </p>
+
+          {sandboxResult ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              {/* Gauges */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+                <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border)', borderRadius: 8, padding: 12 }}>
+                  <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: 4 }}>CMS PLATFORM TYPE</div>
+                  <div style={{ fontSize: 15, fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-primary)' }}>
+                    {sandboxResult.cms_platform || 'wordpress'}
+                  </div>
+                </div>
+                <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border)', borderRadius: 8, padding: 12 }}>
+                  <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: 4 }}>RESOLVED SLUG</div>
+                  <div style={{ fontSize: 13, fontWeight: 500, fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>
+                    /{sandboxResult.slug || '—'}
+                  </div>
+                </div>
+                <div style={{ background: sandboxResult.latency_ms < 1000 ? 'rgba(212,255,0,0.03)' : 'rgba(239,68,68,0.03)', border: `1px solid ${sandboxResult.latency_ms < 1000 ? 'rgba(212,255,0,0.15)' : 'rgba(239,68,68,0.15)'}`, borderRadius: 8, padding: 12 }}>
+                  <div style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: 4 }}>DEPLOYMENT LATENCY</div>
+                  <div style={{ fontSize: 15, fontWeight: 700, fontFamily: 'var(--font-mono)', color: sandboxResult.latency_ms < 1000 ? 'var(--accent)' : 'var(--danger)' }}>
+                    {sandboxResult.latency_ms} ms
+                  </div>
+                </div>
+              </div>
+
+              {/* Payloads */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                <div>
+                  <div style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', marginBottom: 6 }}>SIMULATED PAYLOAD</div>
+                  <pre style={{
+                    fontSize: 11, background: 'rgba(255,255,255,0.01)', border: '1px solid var(--border)',
+                    borderRadius: 6, padding: 12, overflowX: 'auto', maxHeight: 250, color: 'var(--text-secondary)',
+                    fontFamily: 'var(--font-mono)', lineHeight: 1.4
+                  }}>
+                    {JSON.stringify(sandboxResult.payload, null, 2)}
+                  </pre>
+                </div>
+                <div>
+                  <div style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', marginBottom: 6 }}>RESPONSE HEADERS</div>
+                  <pre style={{
+                    fontSize: 11, background: 'rgba(255,255,255,0.01)', border: '1px solid var(--border)',
+                    borderRadius: 6, padding: 12, overflowX: 'auto', maxHeight: 250, color: 'var(--text-secondary)',
+                    fontFamily: 'var(--font-mono)', lineHeight: 1.4
+                  }}>
+                    {JSON.stringify(sandboxResult.headers, null, 2)}
+                  </pre>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div style={{
+              border: '1px dashed var(--border)', borderRadius: 8, padding: '40px 20px', textAlign: 'center',
+              fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-muted)'
+            }}>
+              ◉ No test run executed yet for this tenant.
+            </div>
+          )}
         </div>
       )}
 
