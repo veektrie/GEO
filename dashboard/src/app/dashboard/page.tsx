@@ -12,7 +12,7 @@ const DEFAULT_METRICS = [
   { label: 'TOPIC DEPTH', value: '—', delta: 'Loading...', positive: false, subLabel: 'Avg. H2s per asset' },
   { label: 'INTERNAL LINKS', value: '—', delta: 'Loading...', positive: false, subLabel: 'Graph connectivity' },
   { label: 'INTENT CONVERSIONS', value: '—', delta: 'Loading...', positive: false, subLabel: 'Consultation bookings attributed to AEO assets' },
-  { label: 'REVENUE ATTRIBUTED', value: '—', delta: 'Loading...', positive: false, subLabel: 'Verified via Paystack webhook' },
+  { label: 'REVENUE ATTRIBUTED', value: '—', delta: 'Loading...', positive: false, subLabel: 'Verified via Stripe webhook' },
 ]
 
 type GapFinding = { id: number; entity: string; description: string }
@@ -119,7 +119,7 @@ export default function OverviewPage() {
     { label: 'TOPIC DEPTH', value: realMetrics.depth, delta: realMetrics.depthDelta, positive: realMetrics.depthPositive, subLabel: 'Avg. H2s per asset' },
     { label: 'INTERNAL LINKS', value: realMetrics.links, delta: realMetrics.linksDelta, positive: realMetrics.linksPositive, subLabel: 'Graph connectivity' },
     { label: 'INTENT CONVERSIONS', value: realMetrics.conversions.toString(), delta: realMetrics.conversionsDelta, positive: realMetrics.conversions > 0, subLabel: 'Consultation bookings attributed to AEO assets' },
-    { label: 'REVENUE ATTRIBUTED', value: realMetrics.revenue > 0 ? `₦${(realMetrics.revenue / 1000).toFixed(1)}K` : '₦0', delta: realMetrics.revenueDelta, positive: realMetrics.revenue > 0, subLabel: 'Verified via Paystack webhook' },
+    { label: 'REVENUE ATTRIBUTED', value: realMetrics.revenue > 0 ? `$${(realMetrics.revenue / 1000).toFixed(1)}K` : '$0', delta: realMetrics.revenueDelta, positive: realMetrics.revenue > 0, subLabel: 'Verified via Stripe webhook' },
   ] : DEFAULT_METRICS
 
   return (
