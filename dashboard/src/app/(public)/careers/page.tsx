@@ -15,31 +15,49 @@ interface Position {
 
 const OPENINGS: Position[] = [
   {
-    id: 'crypto-eng',
-    title: 'Lead Cryptographic Protocol Engineer',
-    dept: 'Ledger Integrity',
-    location: 'Zurich Nodes / Remote',
-    salary: '$160,000 · $195,000 / yr',
+    id: 'ml-arch',
+    title: 'Lead Machine Learning Architect',
+    dept: 'Cognitive Engineering',
+    location: 'Remote / Delaware Hub',
+    salary: '$180,000 - $220,000 / yr',
     type: 'Full-Time',
-    desc: 'Audit and build secure ERC-3643 asset tokenization smart contracts. Manage transaction anchoring state machines on the Base L2 blockchain subnet, guaranteeing race-condition-safe ledger balances.'
+    desc: 'Design and deploy proprietary retrieval-augmented generation pipelines. You will optimize inference latency and strict adherence to clinical luxury tone parameters across our automated publishing infrastructure.'
   },
   {
-    id: 'ai-arch',
+    id: 'ai-align',
     title: 'Senior AI Alignment & Tone Architect',
     dept: 'Cognitive Engineering',
-    location: 'Delaware Nodes / Remote',
-    salary: '$140,000 · $170,000 / yr',
+    location: 'Remote',
+    salary: '$140,000 - $170,000 / yr',
     type: 'Full-Time',
-    desc: 'Fine-tune generative LLM inference models to adhere to clinical luxury tone weights. Architect autonomous critique agents and reflection loops to purge low-value marketing copy dynamically.'
+    desc: 'Fine-tune generative LLM inference models to adhere to rigid stylistic constraints. Architect autonomous critique agents and reflection loops to purge low-value marketing copy dynamically.'
   },
   {
-    id: 'rwa-ops',
-    title: 'RWA Onboarding Operations Specialist',
-    dept: 'HR Operations & Compliance',
-    location: 'Lagos Hub / Remote',
-    salary: '$90,000 · $115,000 / yr',
+    id: 'growth-dir',
+    title: 'Director of Algorithmic Growth',
+    dept: 'Growth Engineering',
+    location: 'Remote / Zurich Nodes',
+    salary: '$160,000 - $190,000 / yr',
     type: 'Full-Time',
-    desc: 'Review and clear transatlantic confidentiality agreements, direct Stripe identity KYC verification procedures, structure Delaware SPV operating agreements, and audit onboarding submission records.'
+    desc: 'Reverse-engineer search engine ranking algorithms to uncover organic acquisition vectors. You will map competitor entity graphs and orchestrate automated gap-closure campaigns at scale.'
+  },
+  {
+    id: 'ent-sales',
+    title: 'Enterprise Sales Director',
+    dept: 'Institutional Partnerships',
+    location: 'Remote / London',
+    salary: '$150,000 base + commission',
+    type: 'Full-Time',
+    desc: 'Facilitate high-level deployments of the Strata Engine for enterprise clients. You will manage complex stakeholder acquisition cycles and articulate the precise ROI of autonomous infrastructure.'
+  },
+  {
+    id: 'sem-eng',
+    title: 'Semantic Knowledge Engineer',
+    dept: 'Intelligence Layer',
+    location: 'Remote',
+    salary: '$130,000 - $160,000 / yr',
+    type: 'Full-Time',
+    desc: 'Construct semantic triangulation systems that independently verify factual claims. Your algorithms will build verifiable knowledge graphs used to inject absolute truth into every generated asset.'
   }
 ]
 
@@ -101,7 +119,7 @@ export default function CareersPage() {
           resumeUrl: formData.resumeUrl,
           paymentMethod: formData.paymentMethod,
           roleApplied: selectedRole || 'Institutional Compliance Specialist',
-          expectedSalary: selectedRole === 'Lead Cryptographic Protocol Engineer' ? '$180,000/yr' : selectedRole === 'Senior AI Alignment & Tone Architect' ? '$155,000/yr' : '$105,000/yr',
+          expectedSalary: OPENINGS.find(o => o.title === selectedRole)?.salary || 'Not specified',
           department: OPENINGS.find(o => o.title === selectedRole)?.dept || 'Operations'
         })
       })
@@ -132,8 +150,8 @@ export default function CareersPage() {
           <div className={styles.sectionTag}>STRATA DECENTRALIZED TALENT NETWORK</div>
           <h1 className={styles.heroTitle}>Autonomous Infrastructure Engineering</h1>
           <p className={styles.heroSubtitle}>
-            We build algorithmic content authority loops and secure RWA tokenization protocols. 
-            Join our distributed nodes and help shape high-density, peer-to-peer enterprise architecture.
+            We build algorithmic content authority loops and secure deployment protocols. 
+            Join our distributed nodes and help shape high-density enterprise architecture.
           </p>
         </header>
 
@@ -260,9 +278,9 @@ export default function CareersPage() {
                     className={styles.formSelect}
                   >
                     <option value="">Select a target role...</option>
-                    <option value="Lead Cryptographic Protocol Engineer">Lead Cryptographic Protocol Engineer (Ledger Integrity)</option>
-                    <option value="Senior AI Alignment & Tone Architect">Senior AI Alignment & Tone Architect (Cognitive Engineering)</option>
-                    <option value="RWA Onboarding Operations Specialist">RWA Onboarding Operations Specialist (Compliance)</option>
+                    {OPENINGS.map(pos => (
+                      <option key={pos.id} value={pos.title}>{pos.title} ({pos.dept})</option>
+                    ))}
                   </select>
                 </div>
 
@@ -286,9 +304,9 @@ export default function CareersPage() {
                     onChange={e => setFormData(prev => ({ ...prev, paymentMethod: e.target.value }))}
                     className={styles.formSelect}
                   >
-                    <option value="ACH">ACH Direct Bank Transfer</option>
-                    <option value="Wire">Transatlantic Dollar Wire</option>
-                    <option value="USDC">USDC Cryptographic Settlement</option>
+                    <option value="ACH">Standard Payroll Direct Deposit</option>
+                    <option value="Wire">International SWIFT Transfer</option>
+                    <option value="USDC">USDC Stablecoin Settlement</option>
                   </select>
                 </div>
 
