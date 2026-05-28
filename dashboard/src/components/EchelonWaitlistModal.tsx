@@ -67,12 +67,12 @@ export default function EchelonWaitlistModal({
   useEffect(() => {
     if (step !== 'terminal') return
 
-    const targetNode = domain.replace(/https?:\/\//, '').trim() || 'your domain'
+    const targetNode = domain.replace(/https?:\/\//, '').replace(/\/$/, '').trim() || 'yourdomain.com'
     const logs = [
-      `[01/04] INITIALIZING SECURE HANDSHAKE WITH ${targetNode}...`,
+      `[01/04] INITIALIZING SECURE HANDSHAKE WITH ${targetNode.toUpperCase()}...`,
       `[02/04] INJECTING SEMANTIC PROBE & EXTRACTING KNOWLEDGE MAPS...`,
       `[03/04] COMPUTING DIRECT COMPETITOR CITATION PROMINENCE...`,
-      `[04/04] MAPPING CRITICAL INFORMATION INTENT GAPS...`,
+      `[04/04] MAPPING CRITICAL INFORMATION INTENT GAPS IN SECTOR...`,
       `✓ SECURE HANDSHAKE CAPTURED. DOMAIN RECONNAISSANCE COMPLETED.`
     ]
 

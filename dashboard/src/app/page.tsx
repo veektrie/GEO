@@ -638,6 +638,15 @@ function LandingPageContent() {
     setIsWaitlistOpen(true)
   }
 
+  const handleWaitlistSubmit = () => {
+    let sanitizedUrl = url.trim()
+    if (sanitizedUrl && !/^https?:\/\//i.test(sanitizedUrl)) {
+      sanitizedUrl = `https://${sanitizedUrl}`
+      setUrl(sanitizedUrl)
+    }
+    triggerWaitlist(sanitizedUrl, email)
+  }
+
   return (
     <main className={styles.main}>
       {/* NAV */}
@@ -665,14 +674,19 @@ function LandingPageContent() {
                   />
                   <div className={styles.heroInputDivider} />
                   <input 
-                    type="url" 
-                    placeholder="https://yourdomain.com" 
+                    type="text" 
+                    placeholder="yourdomain.com" 
                     value={url} 
                     onChange={e => setUrl(e.target.value)} 
+                    onBlur={() => {
+                      if (url.trim() && !/^https?:\/\//i.test(url.trim())) {
+                        setUrl(`https://${url.trim()}`)
+                      }
+                    }}
                   />
                   <button 
                     type="button" 
-                    onClick={() => triggerWaitlist(url, email)} 
+                    onClick={handleWaitlistSubmit} 
                     className="btn btn-primary"
                   >
                     Join Waitlist ↗
