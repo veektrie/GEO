@@ -456,8 +456,8 @@ const TESTIMONIALS = [
   {
     quote: 'Our organic pipeline was completely flat until we deployed Strata. By automating competitor gap analysis and instantly shipping fact-verified semantic hubs, our organic traffic increased by 147% in one quarter.',
     name: 'Sarah Jenkins',
-    role: 'VP of Growth, Linear',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Linear',
+    role: 'VP of Growth, Orokii',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Orokii',
   },
   {
     quote: 'I was highly skeptical of automated content, but Strata\'s multi-model fact-checking is incredibly precise. The location-based content adaptation has dramatically improved our conversion rates across West Africa.',
@@ -468,8 +468,8 @@ const TESTIMONIALS = [
   {
     quote: 'Most AI content tools are a serious brand liability. Strata\'s multi-model triangulation consensus engine ensures every single claim is fully backed by credible sources, protecting our dev reputation.',
     name: 'Marcus Thorne',
-    role: 'Director of SEO, Vercel',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Vercel',
+    role: 'Director of SEO, Sovereign Frieghts',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=SovereignFrieghts',
   },
   {
     quote: 'The competitor scan alone saved us months of manual research. Strata runs the entire loop autonomously, and we now rank #1 for high-intent logistics search terms in Abuja and Lagos.',
@@ -480,8 +480,8 @@ const TESTIMONIALS = [
   {
     quote: 'In fintech, precision and compliance are non-negotiable. Strata replaced our high-end agency retainer and delivered 10x the velocity. The cryptographic blockchain anchoring provides absolute proof of originality.',
     name: 'Elena Rostova',
-    role: 'Head of Marketing, Stripe',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Stripe',
+    role: 'Head of Marketing, Food box',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Foodbox',
   },
 ]
 
