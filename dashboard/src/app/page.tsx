@@ -589,6 +589,7 @@ function WhyChooseUsSection() {
 function LandingPageContent() {
   const searchParams = useSearchParams()
   const [url, setUrl] = useState('')
+  const [email, setEmail] = useState('')
   const [termIdx, setTermIdx] = useState(0)
   const [shownLines, setShownLines] = useState<typeof TERMINAL_SEQUENCE>([])
   const [pricingAnnual, setPricingAnnual] = useState(false)
@@ -618,9 +619,9 @@ function LandingPageContent() {
     if (searchParams.get('waitlist') === 'true') {
       setIsWaitlistOpen(true)
       const domain = searchParams.get('domain') || ''
-      const email = searchParams.get('email') || ''
+      const emailParam = searchParams.get('email') || ''
       if (domain) setWaitlistPrefillUrl(domain)
-      if (email) setWaitlistPrefillEmail(email)
+      if (emailParam) setWaitlistPrefillEmail(emailParam)
     }
   }, [searchParams])
 
@@ -631,8 +632,9 @@ function LandingPageContent() {
   const finalRef = useRef<HTMLDivElement>(null)
   const finalInView = useInView(finalRef, { once: true, margin: '-80px' })
 
-  const triggerWaitlist = (prefillDomain: string = '') => {
+  const triggerWaitlist = (prefillDomain: string = '', prefillEmail: string = '') => {
     setWaitlistPrefillUrl(prefillDomain)
+    setWaitlistPrefillEmail(prefillEmail)
     setIsWaitlistOpen(true)
   }
 
@@ -654,13 +656,26 @@ function LandingPageContent() {
               </motion.p>
               <motion.div className={styles.heroActions} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4, ease: 'linear' }}>
                 <div className={styles.heroInputRow}>
-                  <input type="url" placeholder="https://yourdomain.com" value={url} onChange={e => setUrl(e.target.value)} />
+                  <input 
+                    type="email" 
+                    placeholder="corporate@email.com" 
+                    value={email} 
+                    onChange={e => setEmail(e.target.value)} 
+                    required
+                  />
+                  <div className={styles.heroInputDivider} />
+                  <input 
+                    type="url" 
+                    placeholder="https://yourdomain.com" 
+                    value={url} 
+                    onChange={e => setUrl(e.target.value)} 
+                  />
                   <button 
                     type="button" 
-                    onClick={() => triggerWaitlist(url)} 
+                    onClick={() => triggerWaitlist(url, email)} 
                     className="btn btn-primary"
                   >
-                    Scan My Site ↗
+                    Join Waitlist ↗
                   </button>
                 </div>
                 <div className={styles.heroNote}>
