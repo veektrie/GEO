@@ -260,7 +260,7 @@ export default function ParadigmPage() {
         </p>
         <div className={styles.ctaBtns}>
           <Link href="/pipeline" className={styles.ctaBtnPrimary}>See the Pipeline →</Link>
-          <Link href="/onboarding" className={styles.ctaBtnGhost}>Initialize Engine</Link>
+          <Link href="/onboarding" className={styles.ctaBtnGhost}>Join Waitlist</Link>
         </div>
       </div>
 

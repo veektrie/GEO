@@ -61,7 +61,7 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
                 }
               }}
             >
-              Initialize Engine
+              Join Waitlist
             </Link>
           </div>
 
@@ -142,7 +142,7 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
                 }
               }}
             >
-              Initialize Engine ↗
+              Join Waitlist ↗
             </Link>
           </div>
         </div>
