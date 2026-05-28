@@ -183,31 +183,31 @@ export default function EchelonWaitlistModal({
           {step === 'success' && (
             <div>
               <div className={styles.modalHeader}>
-                <div className={styles.modalEyebrow} style={{ color: 'var(--accent)' }}>» PORTAL SECURED & MAPPED «</div>
-                <h3 className={styles.modalTitle}>Initialization Complete</h3>
+                <div className={styles.modalEyebrow} style={{ color: 'var(--accent)' }}>» REQUEST RECEIVED «</div>
+                <h3 className={styles.modalTitle}>You're on the Waitlist</h3>
                 <p className={styles.modalSub}>
-                  Your corporate node has been successfully mapped to the Echelon sequence list.
+                  We have successfully added your details to our list.
                 </p>
               </div>
 
               <div className={styles.successReport}>
                 <div className={styles.successReportHeader}>
-                  <div className={styles.successReportBadge}>DIAGNOSTIC SYNTHESIS REPORT</div>
+                  <div className={styles.successReportBadge}>YOUR DETAILS</div>
                 </div>
                 <div className={styles.successReportBody}>
                   <div className={styles.successMetaGrid}>
                     <div>
-                      <span className={styles.successMetaLabel}>Identity:</span>
-                      <span className={styles.successMetaVal}>{email || 'Registered Operator'}</span>
+                      <span className={styles.successMetaLabel}>Email:</span>
+                      <span className={styles.successMetaVal}>{email || 'Not provided'}</span>
                     </div>
                     <div>
-                      <span className={styles.successMetaLabel}>Target Node:</span>
-                      <span className={styles.successMetaVal}>{domain.replace(/https?:\/\//, '').trim() || 'yourdomain.com'}</span>
+                      <span className={styles.successMetaLabel}>Website:</span>
+                      <span className={styles.successMetaVal}>{domain.replace(/https?:\/\//, '').trim() || 'Not provided'}</span>
                     </div>
                     <div>
-                      <span className={styles.successMetaLabel}>Vetting Level:</span>
+                      <span className={styles.successMetaLabel}>Status:</span>
                       <span className={styles.successMetaVal} style={{ color: vetting === 'autonomous' ? 'var(--accent)' : 'var(--red)' }}>
-                        {vetting === 'autonomous' ? 'ECHELON GRADE (Approved)' : 'DISQUALIFIED PROFILE'}
+                        {vetting === 'autonomous' ? 'Approved' : 'Review Pending'}
                       </span>
                     </div>
                   </div>
@@ -215,21 +215,21 @@ export default function EchelonWaitlistModal({
                   <div className={styles.successReportDivider} />
 
                   <p className={styles.successReportText}>
-                    We have completed a preliminary semantic audit of <strong>{domain.replace(/https?:\/\//, '').trim() || 'your domain'}</strong>. Our engine has mapped the local competitive grid and identified <strong>14 critical information gaps</strong> inside your niche.
+                    We will review <strong>{domain.replace(/https?:\/\//, '').trim() || 'your website'}</strong> to identify key areas for growth and improvement in your niche.
                   </p>
                   
                   <p className={styles.successReportText}>
-                    You are currently losing major snippet authority and search engine citation prominence to sector competitors.
+                    Let's help you capture more traffic and rank higher than your competitors.
                   </p>
 
                   <div className={styles.successReportAlert}>
-                    <strong>QUEUE PLACEMENT SECURED:</strong> A solutions operator will transmit your full diagnostic report and semantic gap matrix to <strong>{email || 'your corporate address'}</strong> within 24 hours. Keep your communications channel secure.
+                    <strong>WHAT'S NEXT:</strong> We will send an email with the next steps to <strong>{email || 'your inbox'}</strong> soon. Keep an eye out for our message.
                   </div>
                 </div>
               </div>
 
               <button onClick={onClose} className={styles.modalBtn} style={{ marginTop: 24 }}>
-                Acknowledge & Seal Handshake
+                Close
               </button>
             </div>
           )}
