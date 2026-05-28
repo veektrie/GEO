@@ -160,18 +160,31 @@ function LoginContent() {
             </div>
           </div>
 
-          {error && <p className={styles.error}>{error}</p>}
+          {error && <p className={styles.error} style={{ marginBottom: 16 }}>{error}</p>}
 
           <button
             className="btn btn-primary"
-            style={{ width: '100%', justifyContent: 'center', marginTop: 4 }}
+            style={{ 
+              width: '100%', 
+              justifyContent: 'center', 
+              marginTop: 12, 
+              marginBottom: 20,
+              height: 44
+            }}
             onClick={handleLogin}
             disabled={loading}
           >
-            {loading ? <span className="spinner" /> : 'Sign In →'}
+            {loading ? (
+              <>
+                <span className="spinner" style={{ marginRight: 8 }} />
+                Signing In...
+              </>
+            ) : (
+              'Sign In ↗'
+            )}
           </button>
 
-          <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
+          <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 13, marginTop: 8 }}>
             No account?{' '}
             <Link href="/onboarding" style={{ color: 'var(--accent)', textDecoration: 'none' }}>
               Get started free
