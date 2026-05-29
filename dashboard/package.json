@@ -9,17 +9,22 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@portabletext/react": "^6.2.0",
+    "@sanity/image-url": "^2.1.1",
     "@supabase/supabase-js": "^2.105.4",
     "@tanstack/react-table": "^8.21.3",
     "framer-motion": "^12.12.1",
     "lucide-react": "^0.510.0",
     "next": "latest",
+    "next-sanity": "^13.0.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hot-toast": "^2.6.0",
     "react-markdown": "^10.1.0",
     "recharts": "^3.8.1",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "sanity": "^5.28.0",
+    "styled-components": "^6.4.2"
   },
   "devDependencies": {
     "@playwright/test": "^1.60.0",

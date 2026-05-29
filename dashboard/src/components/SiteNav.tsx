@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { label: 'Paradigm', href: '/paradigm' },
   { label: 'Pipeline', href: '/pipeline' },
   { label: 'Proof',    href: '/proof'    },
+  { label: 'Insights', href: '/insights' },
   { label: 'Pricing',  href: '/pricing'  },
 ]
 

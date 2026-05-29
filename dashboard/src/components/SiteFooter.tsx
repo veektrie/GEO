@@ -36,6 +36,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           <Link href="/pipeline"           className={styles.newFooterLink}>Pipeline</Link>
           <Link href="/proof"              className={styles.newFooterLink}>Proof</Link>
           <Link href="/proof/case-studies" className={styles.newFooterLink}>Case Studies</Link>
+          <Link href="/insights"           className={styles.newFooterLink}>Insights</Link>
           <Link href="/pricing"            className={styles.newFooterLink}>Pricing</Link>
           <Link href="/careers"            className={styles.newFooterLink}>Careers</Link>
           <Link 
