@@ -4,7 +4,9 @@ import { getPostSlugs, getCategories } from '@/lib/sanity/queries'
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date()
+  // Use YYYY-MM-DD format to avoid Google Search Console parsing issues with milliseconds
+  const today = new Date()
+  const lastModified = today.toISOString().split('T')[0]
 
   const staticRoutes = [
     { url: '', changeFrequency: 'weekly' as const, priority: 1.0 },
@@ -30,14 +32,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let categoryRoutes: MetadataRoute.Sitemap = []
 
   try {
-    const [posts, categories] = await Promise.all([
-      getPostSlugs(),
-      getCategories(),
-    ])
+    // Wrap the Sanity fetch in a timeout so it doesn't cause a Vercel 504 on cold starts
+    const timeoutPromise = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Sanity fetch timeout')), 8000)
+    )
+
+    const [posts, categories] = await Promise.race([
+      Promise.all([getPostSlugs(), getCategories()]),
+      timeoutPromise
+    ]) as any
 
     postRoutes = posts.map((p: { slug: string; _updatedAt: string }) => ({
       url: `${BASE_URL}/insights/${p.slug}`,
-      lastModified: new Date(p._updatedAt),
+      lastModified: p._updatedAt ? new Date(p._updatedAt).toISOString().split('T')[0] : lastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     }))
