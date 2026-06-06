@@ -40,11 +40,11 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
           <div className={styles.glassNavTopLeft}>
             <Link href="/" style={{ textDecoration: 'none', color: 'inherit' }}>
               <Image
-                src="/logo-dark.jpeg"
+                src="/logo.jpeg"
                 alt="Strata"
-                width={120}
-                height={40}
-                style={{ objectFit: 'contain', display: 'block' }}
+                width={36}
+                height={36}
+                style={{ objectFit: 'contain', display: 'block', borderRadius: 6 }}
                 priority
               />
             </Link>
@@ -114,11 +114,11 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
           {/* Strata logo inside sheet */}
           <div className={styles.navMobileSheetLogo}>
             <Image
-              src="/logo-dark.jpeg"
+              src="/logo.jpeg"
               alt="Strata"
-              width={100}
-              height={34}
-              style={{ objectFit: 'contain', display: 'block' }}
+              width={44}
+              height={44}
+              style={{ objectFit: 'contain', display: 'block', borderRadius: 8 }}
             />
           </div>
 

@@ -19,10 +19,10 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
         <div className={styles.newFooterBrand}>
           <Link href="/" className={styles.footerLogo} style={{ textDecoration: 'none' }}>
             <Image
-              src="/logo-dark.jpeg"
+              src="/logo-horizontal.jpeg"
               alt="Strata"
-              width={110}
-              height={36}
+              width={160}
+              height={54}
               style={{ objectFit: 'contain', display: 'block' }}
             />
           </Link>
