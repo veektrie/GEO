@@ -6,9 +6,9 @@ import '../styles/globals.css'
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
 
 const OG_IMAGE = {
-  url: '/og-image.png',
-  width: 1200,
-  height: 630,
+  url: '/logo-horizontal.jpeg',
+  width: 1080,
+  height: 360,
   alt: 'Strata | Autonomous Authority Engine',
 }
 
@@ -38,11 +38,12 @@ export const metadata: Metadata = {
     title: 'Strata | Autonomous Authority Engine',
     description:
       'Autonomous content authority engine. Competitive intelligence, verified content generation, automated CMS deployment, and blockchain anchoring for enterprise brands.',
-    images: ['/og-image.png'],
+    images: ['/logo-horizontal.jpeg'],
   },
   icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    icon: '/logo.jpeg',
+    apple: '/logo-dark.jpeg',
+    shortcut: '/logo.jpeg',
   },
   robots: {
     index: true,
@@ -58,7 +59,7 @@ const LD_ORGANIZATION = {
   '@type': 'Organization',
   name: 'Strata',
   url: SITE_URL,
-  logo: `${SITE_URL}/og-image.png`,
+  logo: `${SITE_URL}/logo-dark.jpeg`,
   description: 'Autonomous content authority engine for enterprise brands. Competitive intelligence, verified content generation, automated CMS deployment, and blockchain anchoring.',
   contactPoint: [
     { '@type': 'ContactPoint', email: 'sales@aeostrata.com', contactType: 'sales' },

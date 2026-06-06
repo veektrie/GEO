@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: 'Command Center | System Telemetry',
     description:
       'Live operational telemetry. Monitor graph saturation, pillar depth, and autonomous deployment queues.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Strata Command Center' }],
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Command Center' }],
   },
   twitter: {
     title: 'Command Center | System Telemetry',

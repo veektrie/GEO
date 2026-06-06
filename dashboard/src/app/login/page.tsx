@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, Suspense } from 'react'
+import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabaseClient'
@@ -103,7 +104,16 @@ function LoginContent() {
     <div className={styles.page}>
       <div className={styles.card}>
         <div className={styles.header}>
-          <span className={styles.logo}><span className="gradient-text">GEO</span> Engine</span>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
+            <Image
+              src="/logo-dark.jpeg"
+              alt="Strata"
+              width={120}
+              height={40}
+              style={{ objectFit: 'contain' }}
+              priority
+            />
+          </div>
           <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Sign in to your account</p>
         </div>
 

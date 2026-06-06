@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Careers | Strata Engine',
     description: 'Join the team building the future of autonomous content authority.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Strata Careers' }],
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Careers' }],
   },
   twitter: {
     title: 'Careers | Strata Engine',

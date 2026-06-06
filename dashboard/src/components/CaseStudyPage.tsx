@@ -66,7 +66,7 @@ export default function CaseStudyPage({ data }: { data: CaseStudyData }) {
       '@type': 'Organization',
       'name': 'Strata',
       'url': SITE_URL,
-      'logo': `${SITE_URL}/og-image.png`,
+      'logo': `${SITE_URL}/logo-dark.jpeg`,
     },
     'url': `${SITE_URL}/proof/case-studies/${data.slug}`,
     'mainEntityOfPage': `${SITE_URL}/proof/case-studies/${data.slug}`,

@@ -14,7 +14,7 @@ const LD_ARTICLE = {
     '@type': 'Organization',
     'name': 'Strata',
     'url': 'https://aeostrata.com',
-    'logo': 'https://aeostrata.com/og-image.png',
+    'logo': 'https://aeostrata.com/logo-horizontal.jpeg',
   },
   datePublished: '2026-05-01',
   dateModified: '2026-05-27',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'The Authority Paradigm | Strategic Foundation',
     description: 'The infrastructure for onchain growth.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Strata Paradigm Architecture' }],
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Paradigm Architecture' }],
   },
   twitter: {
     title: 'The Authority Paradigm | Strategic Foundation',

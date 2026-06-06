@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -113,7 +114,14 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
       {/* SIDEBAR */}
       <aside className={styles.sidebar}>
         <div className={styles.sidebarLogo}>
-          STR<span className={styles.sidebarLogoAccent}>A</span>TA
+          <Image
+            src="/logo-dark.jpeg"
+            alt="Strata"
+            width={100}
+            height={34}
+            style={{ objectFit: 'contain', display: 'block' }}
+            priority
+          />
         </div>
         
         <div className={styles.capacityCard}>

@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
@@ -38,9 +39,14 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
         <div className={styles.glassNavTop}>
           <div className={styles.glassNavTopLeft}>
             <Link href="/" style={{ textDecoration: 'none', color: 'inherit' }}>
-              <span className={styles.glassLogo}>
-                STR<span className={styles.logoAccent}>A</span>TA
-              </span>
+              <Image
+                src="/logo-dark.jpeg"
+                alt="Strata"
+                width={120}
+                height={40}
+                style={{ objectFit: 'contain', display: 'block' }}
+                priority
+              />
             </Link>
           </div>
 
@@ -107,7 +113,13 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
 
           {/* Strata logo inside sheet */}
           <div className={styles.navMobileSheetLogo}>
-            STR<span style={{ color: 'var(--accent)' }}>A</span>TA
+            <Image
+              src="/logo-dark.jpeg"
+              alt="Strata"
+              width={100}
+              height={34}
+              style={{ objectFit: 'contain', display: 'block' }}
+            />
           </div>
 
           <nav className={styles.navMobileLinks}>

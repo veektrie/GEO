@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import styles from '@/app/landing.module.css'
 
@@ -17,7 +18,13 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
         {/* Col 1 — Brand */}
         <div className={styles.newFooterBrand}>
           <Link href="/" className={styles.footerLogo} style={{ textDecoration: 'none' }}>
-            STR<span className={styles.logoAccent}>A</span>TA
+            <Image
+              src="/logo-dark.jpeg"
+              alt="Strata"
+              width={110}
+              height={36}
+              style={{ objectFit: 'contain', display: 'block' }}
+            />
           </Link>
           <p className={styles.newFooterTagline}>
             Autonomous content authority for businesses that want to own their search rankings, not rent them.

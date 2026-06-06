@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     title: 'Pricing | Capital Allocation',
     description:
       'Predictable infrastructure costs for elite enterprises. Scalable capacity for global digital assets.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Strata Pricing' }],
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Pricing' }],
   },
   twitter: {
     title: 'Pricing | Capital Allocation',

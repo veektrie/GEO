@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'The Pipeline | How Strata Works',
     description: 'Six automated layers, operating continuously. Competitive intelligence to live publication to attributed revenue.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Strata Engine Architecture' }],
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Engine Architecture' }],
   },
   twitter: {
     title: 'The Pipeline | How Strata Works',

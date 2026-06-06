@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'The Proof | Mechanical Evidence',
     description: 'Zero-click receipts. AI citation records. Revenue attribution. No testimonials — only architecture.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Strata Proof of Performance' }],
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Proof of Performance' }],
   },
   twitter: {
     title: 'The Proof | Mechanical Evidence',

@@ -1,5 +1,6 @@
 'use client'
 import React, { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
@@ -24,7 +25,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (loading) {
     return (
       <div className={styles.bootScreen}>
-        <div className={styles.bootLogo}>STR<span>A</span>TA</div>
+        <div className={styles.bootLogo}>
+          <Image src="/logo-dark.jpeg" alt="Strata" width={120} height={40} style={{ objectFit: 'contain' }} />
+        </div>
         <div className={styles.bootSubtitle}>ADMIN COMMAND CENTER</div>
         <div className={styles.bootBar}>
           <div className={styles.bootBarFill} />
@@ -42,7 +45,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <aside className={styles.sidebar}>
         <div className={styles.sidebarHeader}>
           <div className={styles.adminLogo}>
-            STR<span className={styles.adminLogoAccent}>A</span>TA
+            <Image
+              src="/logo-dark.jpeg"
+              alt="Strata"
+              width={100}
+              height={34}
+              style={{ objectFit: 'contain', display: 'block' }}
+              priority
+            />
           </div>
           <div className={styles.adminBadge}>ADMIN</div>
         </div>

@@ -35,7 +35,7 @@ export async function generateMetadata({
   const description = post.seoDescription || post.excerpt
   const imageUrl = post.coverImage?.asset?.url
     ? urlFor(post.coverImage).width(1200).height(630).url()
-    : '/og-image.png'
+    : '/logo-horizontal.jpeg'
 
   return {
     title,
@@ -131,7 +131,7 @@ export default async function PostPage({
       name: 'Strata',
       url: SITE_URL,
     },
-    image: imageUrl || `${SITE_URL}/og-image.png`,
+    image: imageUrl || `${SITE_URL}/logo-horizontal.jpeg`,
     keywords: post.tags?.join(', ') || '',
   }
 
