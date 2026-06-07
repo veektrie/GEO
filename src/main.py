@@ -144,6 +144,61 @@ def ensure_project_columns():
 
 ensure_project_columns()
 
+
+def _infer_entity_schema_type(triplet_rows: list) -> str:
+    """
+    Deterministic schema.org @type inference from KG triplet rows.
+
+    Tier 1 — High-specificity: scan object values for domain keywords.
+              Emits MedicalOrganization, LegalService, FinancialService,
+              or EducationalOrganization when signals are unambiguous.
+    Tier 2 — Standard business predicates present → Organization.
+    Tier 3 — Floor fallback: Organization (never bare 'Thing').
+
+    triplet_rows: list of (subject_name, predicate, object_name, confidence, source)
+    """
+    predicates_present = {str(row[1]).lower() for row in triplet_rows}
+    objects_text = " ".join(str(row[2]).lower() for row in triplet_rows)
+
+    # Tier 1: domain-specific signals from object values
+    clinical_signals = [
+        "healthcare", "medical", "clinical", "hospital",
+        "pharmaceutical", "health system", "medicine",
+    ]
+    legal_signals = [
+        "legal", "law firm", "compliance", "regulatory",
+        "litigation", "attorney", "solicitor",
+    ]
+    financial_signals = [
+        "finance", "banking", "investment", "fintech",
+        "insurance", "capital market", "asset management",
+    ]
+    education_signals = [
+        "education", "university", "school", "learning",
+        "academic institution", "training",
+    ]
+
+    if any(sig in objects_text for sig in clinical_signals):
+        return "MedicalOrganization"
+    if any(sig in objects_text for sig in legal_signals):
+        return "LegalService"
+    if any(sig in objects_text for sig in financial_signals):
+        return "FinancialService"
+    if any(sig in objects_text for sig in education_signals):
+        return "EducationalOrganization"
+
+    # Tier 2: standard business predicates confirm Organization
+    business_predicates = {
+        "founding_year", "funding_stage", "headcount_band",
+        "pricing_model", "serves_industry", "targets_market_segment",
+    }
+    if predicates_present & business_predicates:
+        return "Organization"
+
+    # Tier 3: floor — never bare 'Thing'
+    return "Organization"
+
+
 # --- Pydantic Models ---
 class StrategyRequest(BaseModel):
     location: str
@@ -1138,12 +1193,45 @@ def execute_writer(req: WriterRequest, background_tasks: BackgroundTasks):
                     except Exception as rag_err:
                         logging.warning(f"RAG context retrieval failed: {rag_err}")
 
+                # ── KG Triplet Fetch (BLUF + Semantic Triple Injection) ────────────
+                # Fetches top-6 relationships for the primary entity ordered by
+                # confidence, formats them as Subject → Predicate → Object, and
+                # infers the correct schema.org @type via deterministic KG signals.
+                kg_triplets_text = ""
+                entity_schema_type = "Organization"
+                try:
+                    triplet_rows = sqla_conn.execute(text("""
+                        SELECT e_subj.name, r.predicate, e_obj.name, r.confidence, r.source
+                        FROM relationships r
+                        JOIN entities e_subj ON e_subj.id = r.subject_id
+                        JOIN entities e_obj  ON e_obj.id  = r.object_id
+                        WHERE r.subject_id = :eid
+                          AND (r.project_id = :pid OR :pid IS NULL)
+                        ORDER BY r.confidence DESC
+                        LIMIT 6
+                    """), {"eid": entity_id, "pid": project_id}).fetchall()
+
+                    if triplet_rows:
+                        entity_schema_type = _infer_entity_schema_type(triplet_rows)
+                        triple_lines = []
+                        for t_row in triplet_rows:
+                            t_subj, t_pred, t_obj, t_conf, t_source = t_row
+                            tag = "[VERIFIED] " if (
+                                t_source == "multi_source" or (t_conf and t_conf >= 0.9)
+                            ) else ""
+                            triple_lines.append(f"  {tag}{t_subj} → {t_pred} → {t_obj}")
+                        kg_triplets_text = "\n".join(triple_lines)
+                except Exception as kg_err:
+                    logging.warning(f"[WRITER] KG triplet fetch failed: {kg_err}")
+
                 article_content = writer.generate_article(
-                    llm, 
-                    brief, 
-                    brand_voice=brand_voice, 
+                    llm,
+                    brief,
+                    brand_voice=brand_voice,
                     negative_keywords=negative_keywords,
-                    rag_context=rag_context
+                    rag_context=rag_context,
+                    kg_triplets=kg_triplets_text,
+                    entity_schema_type=entity_schema_type,
                 )
                 
                 if article_content:

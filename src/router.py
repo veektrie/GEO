@@ -70,16 +70,25 @@ def get_completed_briefs(engine, project_id=None):
 
 def split_aeo_payload(raw_markdown):
     """
-    Separates the human-readable Markdown from the machine-readable JSON-LD.
-    This prevents code blocks from rendering on the front-end.
+    Separates human-readable Markdown from machine-readable JSON-LD schema blocks.
+    Updated to extract ALL script blocks (FAQPage + Article Entity Schema).
+    Prevents raw code from rendering on the front-end and concatenates both
+    schema blocks so CMS adapters receive the full structured markup.
     """
-    # Find the script block
-    schema_match = re.search(r'(<script type="application/ld\+json">.*?</script>)', raw_markdown, re.DOTALL)
-    
-    if schema_match:
-        schema_markup = schema_match.group(1)
-        # Remove the script block from the main body
-        article_body = raw_markdown.replace(schema_markup, '').strip()
+    schema_matches = re.findall(
+        r'<script type="application/ld\+json">.*?</script>',
+        raw_markdown,
+        re.DOTALL
+    )
+
+    if schema_matches:
+        # Concatenate all schema blocks (FAQPage first, then Article Entity)
+        schema_markup = "\n".join(schema_matches)
+        # Remove every schema block from the article body
+        article_body = raw_markdown
+        for block in schema_matches:
+            article_body = article_body.replace(block, '')
+        article_body = article_body.strip()
     else:
         schema_markup = None
         article_body = raw_markdown
@@ -177,7 +186,11 @@ def main():
         # We split the raw LLM output into CMS body (HTML) and CMS head (JSON-LD)
         clean_markdown, schema_json = split_aeo_payload(md_content)
         html_body = markdown.markdown(clean_markdown)
-        
+
+        # Inject .bluf-intro class on the first paragraph for SpeakableSpecification
+        # targeting — allows Google SGE and voice search to identify the BLUF para.
+        html_body = re.sub(r'<p>', '<p class="bluf-intro">', html_body, count=1)
+
         # Inject attribution breadcrumb for Revenue Attribution tracking
         html_body = inject_attribution_breadcrumb(html_body, brief_id)
         

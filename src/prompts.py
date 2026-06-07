@@ -150,23 +150,72 @@ TONE_CONFIG = {
 }
 
 _AEO_STRUCTURE = """
+#### 1. THE BLUF INTRO (MANDATORY — BEFORE THE FIRST H2):
+Write a single paragraph of exactly 2-3 sentences placed BEFORE the first H2 heading.
+This paragraph is the primary citation target for AI search engines and the SpeakableSpecification selector.
+
+For STANDARD tones (informational, academic, investigative, thought_leadership, sales, urgency, proof,
+problem_solution, deluxe, challenger, educational, technical, clinical, financial, legal):
+- Sentence 1: The direct, self-contained answer to the article's primary question. MUST start with
+  the primary entity name. Max 30 words. No preamble. No "In today's world". No "In recent years".
+- Sentence 2: The single most important qualifier — location, use-case, timeframe, or key differentiator. Max 25 words.
+- Sentence 3 (optional): A counter-intuitive nuance or single most impactful data point that proves depth. Max 25 words.
+
+GOOD standard BLUF: "Vee Clothing delivers corporate-identity uniforms to Lagos-based SMEs within 14 business days,
+without minimum order requirements. Most providers require bulk orders of 500+ units — a threshold that excludes 78%
+of the Lagos SME market. The company's asset-light production model, sourcing fabric from Aba, keeps unit costs 23%
+below the Lagos market average."
+
+For HUMANISTIC tones (narrative, empathetic, conversational) — use the TROJAN HORSE BLUF:
+Combine [Definitive Fact + Immediate Pivot to Scene/Emotion] within a single opening sentence.
+The machine extracts the semantic triple (entity → verb → outcome). The human is hooked by the contrast
+or emotional texture. Do not write a slow build. The fact comes first; the scene is the payload.
+- Sentence 1 MUST contain: (a) primary entity name, (b) core fact or outcome, (c) a scene or emotional pivot.
+- Sentence 2: Deepen the scene, stakes, or emotional consequence.
+
+GOOD narrative BLUF: "Amaka Osei built the largest textile supply chain in West Africa, an empire that began
+in 1994 while selling Ankara fabric under the torrential rains of Lagos. The rains have not stopped; the empire
+has only grown."
+
+GOOD empathetic BLUF: "Strata's intelligent routing protocol reduces payment gateway latency by 40%, directly
+solving the checkout delays that cost merchants their most valuable customers at the exact moment of commitment.
+That moment, and the revenue it contains, should never be lost to infrastructure."
+
+BAD BLUF (any tone): "In today's competitive business landscape, corporate identity has become increasingly
+important..." — This buries the entity, contains zero extractable triplets, and fails GEO entirely.
+
 #### 2. THE AEO NARRATIVE STRUCTURE (DAN FRAMEWORK):
 Every H2 section MUST strictly follow the DAN framework to capture AI "Zero-Click" snippets:
 - **Definition:** The first sentence under every H2 must be a direct, bolded, 15-25 word definition of the header. It must start with the entity name.
 - **Application:** The next 2-3 sentences must explain how this concept solves a specific problem in the target location provided in the brief.
 - **Nuance:** End the section with a highly technical, counter-intuitive insight that proves deep industry expertise.
 
-#### 3. INFORMATION GAIN & INTERNAL LINKS:
+#### 3. INFORMATION GAIN, SEMANTIC TRIPLES & INTERNAL LINKS:
 - Naturally weave in the Primary Entity and LSI keywords provided.
-- You MUST include any "Proprietary Data" provided in the brief to establish Information Gain. 
+- You MUST include any "Proprietary Data" provided in the brief to establish Information Gain.
 - If VERIFIED SOURCES are provided in the brief, you MUST hyper-link them naturally inline within the text as data references (e.g. [Anchor text](https://source-url.com)).
 - Identify key business entities mentioned in the text and wrap them in bracket placeholders [Entity Name] so the Linker Agent can process them later.
+- SEMANTIC FACT ASSERTIONS: For each triplet listed in the KNOWLEDGE GRAPH TRIPLETS section of the
+  brief, you MUST include at least one explicit prose sentence that asserts the fact in
+  Subject → Verb → Object form. The subject MUST be the primary entity by name. The verb MUST
+  map to the predicate. The object MUST be specific — not a generic paraphrase.
+  GOOD: "Vee Clothing targets mid-market Lagos corporate HR departments seeking locally-produced branded workwear."
+  BAD:  "The company serves various business clients across different sectors in Nigeria."
+  These assertions must appear naturally within body paragraphs — never as standalone bullet points.
 
 #### 4. THE FAQ SCHEMA GENERATION (MANDATORY):
-At the very end of the article, you must generate 3 highly specific Frequently Asked Questions based on the article's content. You must format this strictly as a JSON-LD script block. 
+At the very end of the article, generate 3 highly specific Frequently Asked Questions based on the
+article's content. Format strictly as a JSON-LD FAQPage script block.
 
-#### 5. THE OUTPUT FORMAT:
-Output in clean Markdown. 
+#### 5. THE ARTICLE ENTITY SCHEMA (MANDATORY — SECOND JSON-LD BLOCK):
+Immediately after the FAQPage block, generate a second JSON-LD block for the Article entity.
+- Use the ENTITY SCHEMA TYPE from the brief for the "about" @type field.
+- The "description" in "about" MUST be verbatim Sentence 1 from your BLUF intro.
+- The "mentions" array must list the 3 most significant named entities in the article.
+- The "speakable" cssSelector targets ".bluf-intro" (your intro paragraph) and "h2" headings.
+
+#### 6. THE OUTPUT FORMAT:
+Output in clean Markdown.
 Do not include any conversational filler (e.g., "Here is your article").
 Structure the end of your response EXACTLY like this:
 
@@ -187,6 +236,28 @@ Structure the end of your response EXACTLY like this:
     },
     // ... Repeat for 3 questions
   ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "[article title]",
+  "about": {
+    "@type": "[ENTITY SCHEMA TYPE from brief]",
+    "name": "[Primary Entity name]",
+    "description": "[BLUF Sentence 1 verbatim]"
+  },
+  "mentions": [
+    {"@type": "Thing", "name": "[key entity 1]"},
+    {"@type": "Thing", "name": "[key entity 2]"},
+    {"@type": "Thing", "name": "[key entity 3]"}
+  ],
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [".bluf-intro", "h2"]
+  }
 }
 </script>
 """

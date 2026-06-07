@@ -87,21 +87,33 @@ def retrieve_rag_context(project_id, tenant_id, search_query: str, llm, engine, 
         logging.error(f"[RAG-RETRIEVAL] Failed to retrieve RAG context: {e}")
         return ""
 
-def generate_article(llm, brief, brand_voice=None, negative_keywords=None, rag_context=None):
+def generate_article(llm, brief, brand_voice=None, negative_keywords=None,
+                     rag_context=None, kg_triplets=None, entity_schema_type="Organization"):
     """
-    Module 5: The Writer Agent (AEO & DAN Upgrade)
-    Engineers 'Machine-Readable Truth' to capture Zero-Click traffic.
-    Now utilizes the agnostic LLMProvider for Narrative Engineering.
+    Module 5: The Writer Agent (AEO, BLUF & Semantic Triple Upgrade)
+    Engineers 'Machine-Readable Truth' to capture Zero-Click and AI-cited traffic.
+    Now injects structured KG triplets and entity schema type for GEO-grade output.
     """
     tone = brief.get('tone', 'informational')
     system_instruction = get_aeo_prompt(brief['title'], tone)
 
     brand_rules = f"\nBRAND VOICE OVERRIDE: {brand_voice}" if brand_voice else ""
     negative_rules = f"\nNEGATIVE KEYWORDS (DO NOT MENTION): {negative_keywords}" if negative_keywords else ""
-    
+
     rag_section = ""
     if rag_context:
         rag_section = f"\nSEMANTIC KNOWLEDGE GRAPH CONTEXT (RAG retrieved sources):\n{rag_context}\n"
+
+    # KG triplets: structured Subject → Predicate → Object rows from the knowledge graph.
+    # These are distinct from RAG chunks — they are discrete facts that MUST be
+    # asserted as explicit prose sentences per the Semantic Triple rule in _AEO_STRUCTURE §3.
+    triplets_section = ""
+    if kg_triplets:
+        triplets_section = (
+            "\nKNOWLEDGE GRAPH TRIPLETS (Assert each as an explicit prose sentence in the article body — "
+            "Subject → Predicate → Object. See Structural Rule §3 for format requirements):\n"
+            f"{kg_triplets}\n"
+        )
 
     feedback_rules = ""
     if brief.get('editor_feedback'):
@@ -114,13 +126,15 @@ ARTICLE BRIEF:
 - High-Intent Title: {brief['title']}
 - LSI Keywords: {brief['lsi_keywords']}
 - Target Intent: {brief['intent']}
-- Tone: {tone.upper()}{brand_rules}{negative_rules}
-{rag_section}{feedback_rules}
+- Tone: {tone.upper()}
+- Entity Schema Type: {entity_schema_type}{brand_rules}{negative_rules}
+{rag_section}{triplets_section}{feedback_rules}
 PROPRIETARY DATA (Must Include for Information Gain):
 {brief['information_gain'] if brief['information_gain'] else '- [No specific proprietary data provided for this brief]'}
 
 TASK:
-Engineer the authoritative article and generate the FAQ JSON-LD block at the end.
+Engineer the authoritative article following all structural rules (BLUF intro before any H2,
+DAN framework per H2, semantic triple assertions in body, FAQ JSON-LD, Article entity JSON-LD).
 """
     return llm.generate(
         system_instruction=system_instruction,
