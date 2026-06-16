@@ -25,5 +25,5 @@ if (!process.env.CENCORI_API_KEY) {
  * Initialised once at module load; reused across all server-side requests.
  */
 export const cencoriClient = new Cencori({
-  apiKey: process.env.CENCORI_API_KEY!,
+  apiKey: process.env.CENCORI_API_KEY || 'csk_build_dummy',
 })
