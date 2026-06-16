@@ -4,36 +4,39 @@
 
 :root {
   /* Core Palette */
-  --bg:           #050505;
-  --bg-surface:   #0A0A0A;
-  --bg-card:      #111111;
-  --bg-elevated:  #161616;
+  --bg:           #0B0F12; /* Tech Black */
+  --bg-surface:   #1E252B; /* Matrix Grey */
+  --bg-card:      #1E252B; /* Matrix Grey */
+  --bg-elevated:  #2C363F;
 
   /* Hairline borders */
-  --border:       #1E1E1E;
-  --border-mid:   #2A2A2A;
-  --border-light: #333333;
+  --border:       #2C363F;
+  --border-mid:   #3A4753;
+  --border-light: #2C363F; /* Same as border to keep it subtle */
 
   /* Typography */
-  --text-primary:   #FAFAFA;
-  --text-secondary: #888888;
-  --text-muted:     #444444;
+  --text-primary:   #FFFFFF;
+  --text-secondary: #A0AAB2;
+  --text-muted:     #6E7A85;
 
-  /* Single Accent — Chartreuse */
-  --accent:        #D4FF00;
-  --accent-dim:    rgba(212,255,0,0.08);
-  --accent-glow:   0 0 40px rgba(212,255,0,0.12);
-  --accent-hover:  #C8F200;
+  /* Primary Accent — Quantum Cyan */
+  --accent:        #00F5FF;
+  --accent-dim:    rgba(0,245,255,0.15);
+  --accent-glow:   0 0 40px rgba(0,245,255,0.25);
+  --accent-hover:  #00D4DD;
 
-  /* Utility Colors (low saturation) */
-  --red:    #FF3B30;
+  /* Secondary Accent */
+  --strata-green:   #D4FF00;
+
+  /* Utility Colors */
+  --red:    #FF453A;
   --amber:  #FF9F0A;
-  --green:  #30D158;
+  --green:  var(--strata-green);
 
   /* Radius */
-  --radius-sm:  4px;
-  --radius:     6px;
-  --radius-lg:  10px;
+  --radius-sm:  8px;
+  --radius:     16px;
+  --radius-lg:  24px;
 
   /* Fonts */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -144,7 +147,7 @@ body {
 
 .btn-primary {
   background: var(--accent);
-  color: #000;
+  color: #000000;
   padding: 12px 24px;
   font-weight: 600;
   letter-spacing: 0.01em;
