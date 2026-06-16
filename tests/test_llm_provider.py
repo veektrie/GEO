@@ -44,8 +44,8 @@ def test_provider_generate_with_mock_client(mocker):
 
 def test_provider_fallback_mock_when_no_client(monkeypatch):
     """When client is None and no env keys are present, generate() should return a mock response."""
-    # Ensure no API keys are present in env to force immediate mock fallback
-    for key in ["GROQ_API_KEY", "GEMINI_API_KEY", "MISTRAL_API_KEY", "OPENAI_API_KEY"]:
+    # Ensure CENCORI_API_KEY and other keys are deleted to force fallback
+    for key in ["CENCORI_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "MISTRAL_API_KEY", "OPENAI_API_KEY"]:
         monkeypatch.delenv(key, raising=False)
 
     provider = LLMProvider("groq")
@@ -54,13 +54,13 @@ def test_provider_fallback_mock_when_no_client(monkeypatch):
 
     result = provider.generate("System", "User input text here")
 
-    assert "Mock Article Content" in result
+    assert "Cencori Gateway Unavailable" in result
     assert "groq" in result
 
 
 def test_provider_retry_on_transient_error(mocker, monkeypatch):
     """Verify that a transient error (e.g. 429) triggers a retry and eventual success."""
-    monkeypatch.setenv("GROQ_API_KEY", "test-groq-key")
+    monkeypatch.setenv("CENCORI_API_KEY", "test-cencori-key")
     
     mock_client = MagicMock()
     # First attempt raises 429 error, second succeeds
@@ -87,44 +87,12 @@ def test_provider_retry_on_transient_error(mocker, monkeypatch):
     mock_sleep.assert_called_once()
 
 
-def test_provider_fallback_routing(mocker, monkeypatch):
-    """Verify that if the first provider fails completely, it falls back to the next configured provider."""
-    # Configure both groq and gemini API keys
-    monkeypatch.setenv("GROQ_API_KEY", "groq-key")
-    monkeypatch.setenv("GEMINI_API_KEY", "gemini-key")
-
-    mock_groq_client = MagicMock()
-    mock_groq_client.chat.completions.create.side_effect = Exception("Groq failed permanently (401)")
-
-    mock_gemini_client = MagicMock()
-    mock_gemini_response = MagicMock()
-    mock_gemini_response.choices = [MagicMock()]
-    mock_gemini_response.choices[0].message.content = "Gemini Fallback Success"
-    mock_gemini_response.usage = None
-    mock_gemini_client.chat.completions.create.return_value = mock_gemini_response
-
-    # Patch OpenAI client initialization to return our mocks
-    def mock_init_client(self):
-        if self.provider == "groq":
-            self.client = mock_groq_client
-            self.model = "groq-model"
-        elif self.provider == "gemini":
-            self.client = mock_gemini_client
-            self.model = "gemini-model"
-        else:
-            self.client = None
-
-    mocker.patch.object(LLMProvider, "_initialize_client", mock_init_client)
-    mock_sleep = mocker.patch("time.sleep")
-
+def test_provider_no_api_key_returns_mock_response(monkeypatch):
+    """Verify that if CENCORI_API_KEY is not in env, we get a mock response."""
+    monkeypatch.delenv("CENCORI_API_KEY", raising=False)
     provider = LLMProvider("groq")
-    
-    # Run generate
     result = provider.generate("System instruction", "User query")
+    assert "Cencori Gateway Unavailable" in result
 
-    assert result == "Gemini Fallback Success"
-    assert mock_groq_client.chat.completions.create.call_count == 1
-    assert mock_gemini_client.chat.completions.create.call_count == 1
-    mock_sleep.assert_not_called()
 
 
