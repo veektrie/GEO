@@ -15,7 +15,9 @@ const NAV = [
   { label: 'Tone Engine',          href: '/admin/tones',    icon: '◎' },
   { label: 'Infrastructure',       href: '/admin/infrastructure', icon: '⬟' },
   { label: 'Recruitment',          href: '/admin/recruitment',   icon: '◉' },
+  { label: 'Waitlist Inbox',       href: '/admin/waitlist',      icon: '✉' },
 ]
+
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const { loading, isAdmin } = useAdminAuth()

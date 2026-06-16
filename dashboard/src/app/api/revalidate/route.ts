@@ -9,10 +9,11 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    revalidateTag('posts', 'max')
-    revalidateTag('categories', 'max')
+    revalidateTag('posts')
+    revalidateTag('categories')
     return NextResponse.json({ revalidated: true, now: Date.now() })
   } catch (err) {
     return NextResponse.json({ message: 'Error revalidating', err }, { status: 500 })
   }
+
 }

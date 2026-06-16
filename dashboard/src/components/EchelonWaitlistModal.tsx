@@ -17,49 +17,36 @@ export default function EchelonWaitlistModal({
   prefilledDomain = '',
   prefilledEmail = '',
 }: EchelonWaitlistModalProps) {
+  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [domain, setDomain] = useState('')
+  const [company, setCompany] = useState('')
+  const [preferredContact, setPreferredContact] = useState<'none' | 'whatsapp' | 'imessage'>('none')
+  const [contactValue, setContactValue] = useState('')
   const [vetting] = useState('autonomous') // Echelon default approved level
-  
+
   const [step, setStep] = useState<'form' | 'terminal' | 'success'>('form')
-  
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
+
   // Terminal log simulation states
   const [termLines, setTermLines] = useState<string[]>([])
   const [termProgress, setTermProgress] = useState(0)
-
-  // Listen to Tally postMessage submission events
-  useEffect(() => {
-    const handleTallyMessage = (e: MessageEvent) => {
-      let isSubmitted = false
-      try {
-        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data
-        if (data && (data.event === 'Tally.FormSubmitted' || data.event === 'tally.formsubmitted')) {
-          isSubmitted = true
-        }
-      } catch (err) {
-        if (typeof e.data === 'string' && e.data.includes('Tally.FormSubmitted')) {
-          isSubmitted = true
-        }
-      }
-
-      if (isSubmitted) {
-        setStep('terminal')
-      }
-    }
-
-    window.addEventListener('message', handleTallyMessage)
-    return () => window.removeEventListener('message', handleTallyMessage)
-  }, [])
 
   // Prefill state when modal opens
   useEffect(() => {
     if (isOpen) {
       setEmail(prefilledEmail)
       setDomain(prefilledDomain)
+      setName('')
+      setCompany('')
+      setContactValue('')
+      setPreferredContact('none')
       // Reset internal states
       setStep('form')
       setTermLines([])
       setTermProgress(0)
+      setErrorMsg('')
     }
   }, [isOpen, prefilledDomain, prefilledEmail])
 
@@ -91,28 +78,72 @@ export default function EchelonWaitlistModal({
     }
   }, [step, termProgress, domain])
 
-  if (!isOpen) return null
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    setErrorMsg('')
 
-  // Build the Tally Embed URL with custom styles and dynamic parameters
-  const TALLY_FORM_ID = 'Y5JNlW'
-  const query = new URLSearchParams()
-  query.set('transparentBackground', '1')
-  query.set('dynamicHeight', '1')
-  if (email) {
-    query.set('email', email)
-    query.set('Work Email', email)
+    if (!name.trim()) {
+      setErrorMsg('Please enter your name.')
+      setIsSubmitting(false)
+      return
+    }
+
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setErrorMsg('Please enter a valid email address.')
+      setIsSubmitting(false)
+      return
+    }
+
+    if (!domain.trim()) {
+      setErrorMsg('Please enter your website URL.')
+      setIsSubmitting(false)
+      return
+    }
+
+    if (preferredContact !== 'none' && !contactValue.trim()) {
+      setErrorMsg(`Please enter your ${preferredContact === 'whatsapp' ? 'WhatsApp number' : 'iMessage handle/email'}.`)
+      setIsSubmitting(false)
+      return
+    }
+
+    try {
+      const response = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          domain,
+          company,
+          preferredContact,
+          contactValue,
+          source: 'direct_waitlist',
+        }),
+      })
+
+      const data = await response.json()
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to submit.')
+      }
+
+      setStep('terminal')
+    } catch (err: any) {
+      setErrorMsg(err.message || 'Something went wrong. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
-  if (domain) {
-    query.set('domain', domain)
-    query.set('Domain Node', domain)
-  }
-  const tallyUrl = `https://tally.so/embed/${TALLY_FORM_ID}?${query.toString()}`
+
+  if (!isOpen) return null
 
   return (
     <AnimatePresence>
       <div className={styles.modalOverlay}>
         {/* Backdrop overlay trigger */}
-        <motion.div 
+        <motion.div
           className={styles.modalBackdrop}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -120,7 +151,7 @@ export default function EchelonWaitlistModal({
           onClick={onClose}
         />
 
-        <motion.div 
+        <motion.div
           className={styles.modalCard}
           initial={{ opacity: 0, scale: 0.96, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -140,19 +171,111 @@ export default function EchelonWaitlistModal({
                 </p>
               </div>
 
-              {/* Tally Iframe Embed */}
-              <div style={{ position: 'relative', minHeight: '400px', width: '100%', marginTop: '16px' }}>
-                <iframe
-                  src={tallyUrl}
-                  width="100%"
-                  height="450"
-                  frameBorder="0"
-                  marginHeight={0}
-                  marginWidth={0}
-                  title="Echelon Waitlist"
-                  style={{ border: 'none', background: 'transparent' }}
-                />
-              </div>
+              <form onSubmit={handleSubmit} className={styles.modalForm}>
+                <div className={styles.modalFormRow}>
+                  <div>
+                    <label htmlFor="modal-name" className={styles.modalLabel}>» FULL NAME</label>
+                    <input
+                      id="modal-name"
+                      type="text"
+                      required
+                      placeholder="Enter your full name"
+                      value={name}
+                      onChange={e => setName(e.target.value)}
+                      className={styles.modalInput}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="modal-company" className={styles.modalLabel}>» COMPANY (OPTIONAL)</label>
+                    <input
+                      id="modal-company"
+                      type="text"
+                      placeholder="Enter company name"
+                      value={company}
+                      onChange={e => setCompany(e.target.value)}
+                      className={styles.modalInput}
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.modalFormRow}>
+                  <div>
+                    <label htmlFor="modal-email" className={styles.modalLabel}>» WORK EMAIL</label>
+                    <input
+                      id="modal-email"
+                      type="email"
+                      required
+                      placeholder="corporate@email.com"
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      className={styles.modalInput}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="modal-domain" className={styles.modalLabel}>» WEBSITE</label>
+                    <input
+                      id="modal-domain"
+                      type="text"
+                      required
+                      placeholder="yourdomain.com"
+                      value={domain}
+                      onChange={e => setDomain(e.target.value)}
+                      className={styles.modalInput}
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.modalFormRow}>
+                  <div>
+                    <label htmlFor="modal-contact-type" className={styles.modalLabel}>» PREFERRED CONTACT</label>
+                    <select
+                      id="modal-contact-type"
+                      value={preferredContact}
+                      onChange={e => setPreferredContact(e.target.value as 'none' | 'whatsapp' | 'imessage')}
+                      className={styles.modalSelect}
+                    >
+                      <option value="none">Email Only</option>
+                      <option value="whatsapp">WhatsApp</option>
+                      <option value="imessage">iMessage</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="modal-contact-val" className={styles.modalLabel}>
+                      {preferredContact === 'none'
+                        ? '» DIRECT CHAT (DISABLED)'
+                        : preferredContact === 'whatsapp'
+                        ? '» WHATSAPP NUMBER'
+                        : '» IMESSAGE HANDLE/EMAIL'}
+                    </label>
+                    <input
+                      id="modal-contact-val"
+                      type="text"
+                      disabled={preferredContact === 'none'}
+                      required={preferredContact !== 'none'}
+                      placeholder={
+                        preferredContact === 'none'
+                          ? 'Select chat option'
+                          : preferredContact === 'whatsapp'
+                          ? '+1 (555) 000-0000'
+                          : 'phone or email'
+                      }
+                      value={contactValue}
+                      onChange={e => setContactValue(e.target.value)}
+                      className={styles.modalInput}
+                    />
+                  </div>
+                </div>
+
+                {errorMsg && (
+                  <div className={styles.modalError}>
+                    Error: {errorMsg}
+                  </div>
+                )}
+
+                <button type="submit" disabled={isSubmitting} className={styles.modalBtn}>
+                  {isSubmitting ? 'SECURE_ALLOCATION_IN_PROGRESS...' : 'SECURE SECURE BANDWIDTH ↗'}
+                </button>
+              </form>
             </div>
           )}
 
@@ -168,8 +291,8 @@ export default function EchelonWaitlistModal({
 
               <div className={styles.terminalScan}>
                 {termLines.map((line, i) => (
-                  <div 
-                    key={i} 
+                  <div
+                    key={i}
                     className={`${styles.terminalLine} ${line.startsWith('✓') ? styles.terminalLineOk : i === termLines.length - 1 ? styles.terminalLineActive : ''}`}
                   >
                     {line}
@@ -197,13 +320,33 @@ export default function EchelonWaitlistModal({
                 <div className={styles.successReportBody}>
                   <div className={styles.successMetaGrid}>
                     <div>
+                      <span className={styles.successMetaLabel}>Name:</span>
+                      <span className={styles.successMetaVal}>{name || 'Not provided'}</span>
+                    </div>
+                    <div>
                       <span className={styles.successMetaLabel}>Email:</span>
                       <span className={styles.successMetaVal}>{email || 'Not provided'}</span>
                     </div>
-                    <div>
-                      <span className={styles.successMetaLabel}>Website:</span>
-                      <span className={styles.successMetaVal}>{domain.replace(/https?:\/\//, '').trim() || 'Not provided'}</span>
-                    </div>
+                    {company && (
+                      <div>
+                        <span className={styles.successMetaLabel}>Company:</span>
+                        <span className={styles.successMetaVal}>{company}</span>
+                      </div>
+                    )}
+                    {domain && (
+                      <div>
+                        <span className={styles.successMetaLabel}>Website:</span>
+                        <span className={styles.successMetaVal}>{domain.replace(/https?:\/\//, '').trim()}</span>
+                      </div>
+                    )}
+                    {preferredContact !== 'none' && (
+                      <div>
+                        <span className={styles.successMetaLabel}>
+                          {preferredContact === 'whatsapp' ? 'WhatsApp:' : 'iMessage:'}
+                        </span>
+                        <span className={styles.successMetaVal}>{contactValue || 'Not provided'}</span>
+                      </div>
+                    )}
                     <div>
                       <span className={styles.successMetaLabel}>Status:</span>
                       <span className={styles.successMetaVal} style={{ color: vetting === 'autonomous' ? 'var(--accent)' : 'var(--red)' }}>
@@ -215,15 +358,23 @@ export default function EchelonWaitlistModal({
                   <div className={styles.successReportDivider} />
 
                   <p className={styles.successReportText}>
-                    We will review <strong>{domain.replace(/https?:\/\//, '').trim() || 'your website'}</strong> to identify key areas for growth and improvement in your niche.
+                    We will review {domain ? <strong>{domain.replace(/https?:\/\//, '').trim()}</strong> : 'your details'} to identify key areas for growth and improvement in your niche.
                   </p>
-                  
+
                   <p className={styles.successReportText}>
                     Let's help you capture more traffic and rank higher than your competitors.
                   </p>
 
                   <div className={styles.successReportAlert}>
-                    <strong>WHAT'S NEXT:</strong> We will send an email with the next steps to <strong>{email || 'your inbox'}</strong> soon. Keep an eye out for our message.
+                    {preferredContact === 'none' ? (
+                      <>
+                        <strong>WHAT'S NEXT:</strong> We will send an email with the next steps to <strong>{email}</strong> soon. Keep an eye out for our message.
+                      </>
+                    ) : (
+                      <>
+                        <strong>WHAT'S NEXT:</strong> We will reach out to you via <strong>{preferredContact === 'whatsapp' ? 'WhatsApp' : 'iMessage'}</strong> shortly to initiate onboarding.
+                      </>
+                    )}
                   </div>
                 </div>
               </div>

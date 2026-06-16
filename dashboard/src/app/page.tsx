@@ -625,6 +625,28 @@ function LandingPageContent() {
     }
   }, [searchParams])
 
+  // Automatically open waitlist form when scrolling past 25% of the page height (session-capped)
+  useEffect(() => {
+    const hasPopped = sessionStorage.getItem('waitlist_scroll_pop_triggered')
+    if (hasPopped) return
+
+    const handleScroll = () => {
+      const scrollTop = window.scrollY
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      if (docHeight <= 0) return
+
+      const scrollPercent = (scrollTop / docHeight) * 100
+      if (scrollPercent >= 25) {
+        setIsWaitlistOpen(true)
+        sessionStorage.setItem('waitlist_scroll_pop_triggered', 'true')
+        window.removeEventListener('scroll', handleScroll)
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   const paradigmRef = useRef<HTMLDivElement>(null)
   const paradigmInView = useInView(paradigmRef, { once: true, margin: '-80px' })
   const pricingRef = useRef<HTMLDivElement>(null)
