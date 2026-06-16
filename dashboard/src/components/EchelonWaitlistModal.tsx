@@ -164,33 +164,33 @@ export default function EchelonWaitlistModal({
           {step === 'form' && (
             <div>
               <div className={styles.modalHeader}>
-                <div className={styles.modalEyebrow}>» ECHELON INITIALIZATION SEQUENCE «</div>
-                <h3 className={styles.modalTitle}>Request Vetting Briefing</h3>
+                <div className={styles.modalEyebrow}>» INTAKE PROTOCOL V2 «</div>
+                <h3 className={styles.modalTitle}>Request Engine Allocation</h3>
                 <p className={styles.modalSub}>
-                  Strata operates under strict exclusive bandwidth. Complete our corporate vetting sequence to secure engine allocation.
+                  Strata allocates authority processing bandwidth under strict capacity constraints. Complete the intake protocol below to secure your queue position.
                 </p>
               </div>
 
               <form onSubmit={handleSubmit} className={styles.modalForm}>
                 <div className={styles.modalFormRow}>
                   <div>
-                    <label htmlFor="modal-name" className={styles.modalLabel}>» FULL NAME</label>
+                    <label htmlFor="modal-name" className={styles.modalLabel}>» OPERATOR NAME</label>
                     <input
                       id="modal-name"
                       type="text"
                       required
-                      placeholder="Enter your full name"
+                      placeholder="Enter your name"
                       value={name}
                       onChange={e => setName(e.target.value)}
                       className={styles.modalInput}
                     />
                   </div>
                   <div>
-                    <label htmlFor="modal-company" className={styles.modalLabel}>» COMPANY (OPTIONAL)</label>
+                    <label htmlFor="modal-company" className={styles.modalLabel}>» ORGANIZATION (OPTIONAL)</label>
                     <input
                       id="modal-company"
                       type="text"
-                      placeholder="Enter company name"
+                      placeholder="Company or protocol name"
                       value={company}
                       onChange={e => setCompany(e.target.value)}
                       className={styles.modalInput}
@@ -200,24 +200,24 @@ export default function EchelonWaitlistModal({
 
                 <div className={styles.modalFormRow}>
                   <div>
-                    <label htmlFor="modal-email" className={styles.modalLabel}>» WORK EMAIL</label>
+                    <label htmlFor="modal-email" className={styles.modalLabel}>» INTENDED WORK EMAIL</label>
                     <input
                       id="modal-email"
                       type="email"
                       required
-                      placeholder="corporate@email.com"
+                      placeholder="name@organization.com"
                       value={email}
                       onChange={e => setEmail(e.target.value)}
                       className={styles.modalInput}
                     />
                   </div>
                   <div>
-                    <label htmlFor="modal-domain" className={styles.modalLabel}>» WEBSITE</label>
+                    <label htmlFor="modal-domain" className={styles.modalLabel}>» TARGET DOMAIN</label>
                     <input
                       id="modal-domain"
                       type="text"
                       required
-                      placeholder="yourdomain.com"
+                      placeholder="organization.com"
                       value={domain}
                       onChange={e => setDomain(e.target.value)}
                       className={styles.modalInput}
@@ -227,25 +227,25 @@ export default function EchelonWaitlistModal({
 
                 <div className={styles.modalFormRow}>
                   <div>
-                    <label htmlFor="modal-contact-type" className={styles.modalLabel}>» PREFERRED CONTACT</label>
+                    <label htmlFor="modal-contact-type" className={styles.modalLabel}>» OUTREACH CHANNEL</label>
                     <select
                       id="modal-contact-type"
                       value={preferredContact}
                       onChange={e => setPreferredContact(e.target.value as 'none' | 'whatsapp' | 'imessage')}
                       className={styles.modalSelect}
                     >
-                      <option value="none">Email Only</option>
-                      <option value="whatsapp">WhatsApp</option>
-                      <option value="imessage">iMessage</option>
+                      <option value="none">Email Dispatch</option>
+                      <option value="whatsapp">WhatsApp Direct</option>
+                      <option value="imessage">iMessage Direct</option>
                     </select>
                   </div>
                   <div>
                     <label htmlFor="modal-contact-val" className={styles.modalLabel}>
                       {preferredContact === 'none'
-                        ? '» DIRECT CHAT (DISABLED)'
+                        ? '» CHAT ADDRESS (DISABLED)'
                         : preferredContact === 'whatsapp'
-                        ? '» WHATSAPP NUMBER'
-                        : '» IMESSAGE HANDLE/EMAIL'}
+                        ? '» WHATSAPP CONTACT'
+                        : '» IMESSAGE ADDRESS'}
                     </label>
                     <input
                       id="modal-contact-val"
@@ -273,7 +273,7 @@ export default function EchelonWaitlistModal({
                 )}
 
                 <button type="submit" disabled={isSubmitting} className={styles.modalBtn}>
-                  {isSubmitting ? 'SECURE_ALLOCATION_IN_PROGRESS...' : 'SECURE SECURE BANDWIDTH ↗'}
+                  {isSubmitting ? 'TRANSMITTING REQUEST NODES...' : 'SUBMIT ALLOCATION REQUEST ↗'}
                 </button>
               </form>
             </div>
@@ -306,16 +306,16 @@ export default function EchelonWaitlistModal({
           {step === 'success' && (
             <div>
               <div className={styles.modalHeader}>
-                <div className={styles.modalEyebrow} style={{ color: 'var(--accent)' }}>» REQUEST RECEIVED «</div>
-                <h3 className={styles.modalTitle}>You're on the Waitlist</h3>
+                <div className={styles.modalEyebrow} style={{ color: 'var(--accent)' }}>» REQUEST TRANSMITTED «</div>
+                <h3 className={styles.modalTitle}>Queue Position Registered</h3>
                 <p className={styles.modalSub}>
-                  We have successfully added your details to our list.
+                  Your operational parameters have been recorded for structural verification.
                 </p>
               </div>
 
               <div className={styles.successReport}>
                 <div className={styles.successReportHeader}>
-                  <div className={styles.successReportBadge}>YOUR DETAILS</div>
+                  <div className={styles.successReportBadge}>METRIC LOG</div>
                 </div>
                 <div className={styles.successReportBody}>
                   <div className={styles.successMetaGrid}>
@@ -358,21 +358,21 @@ export default function EchelonWaitlistModal({
                   <div className={styles.successReportDivider} />
 
                   <p className={styles.successReportText}>
-                    We will review {domain ? <strong>{domain.replace(/https?:\/\//, '').trim()}</strong> : 'your details'} to identify key areas for growth and improvement in your niche.
+                    Our team is reviewing your target domain. We analyze semantic infrastructure at the node level.
                   </p>
 
                   <p className={styles.successReportText}>
-                    Let's help you capture more traffic and rank higher than your competitors.
+                    Strata verifies indexing compatibility. We ensure your knowledge graph is visible to algorithmic answer agents.
                   </p>
 
                   <div className={styles.successReportAlert}>
                     {preferredContact === 'none' ? (
                       <>
-                        <strong>WHAT'S NEXT:</strong> We will send an email with the next steps to <strong>{email}</strong> soon. Keep an eye out for our message.
+                        <strong>WHAT'S NEXT:</strong> We will deliver structural verification logs to your email inbox shortly.
                       </>
                     ) : (
                       <>
-                        <strong>WHAT'S NEXT:</strong> We will reach out to you via <strong>{preferredContact === 'whatsapp' ? 'WhatsApp' : 'iMessage'}</strong> shortly to initiate onboarding.
+                        <strong>WHAT'S NEXT:</strong> A systems coordinator will reach out via chat shortly to finalize interface setup.
                       </>
                     )}
                   </div>
@@ -384,6 +384,7 @@ export default function EchelonWaitlistModal({
               </button>
             </div>
           )}
+
         </motion.div>
       </div>
     </AnimatePresence>

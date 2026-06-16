@@ -1012,9 +1012,10 @@ function LandingPageContent() {
       <EchelonWaitlistModal 
         isOpen={isWaitlistOpen} 
         onClose={() => setIsWaitlistOpen(false)} 
-        prefilledDomain={waitlistPrefillUrl}
-        prefilledEmail={waitlistPrefillEmail}
+        prefilledDomain={waitlistPrefillUrl || url}
+        prefilledEmail={waitlistPrefillEmail || email}
       />
+
     </main>
   )
 }
