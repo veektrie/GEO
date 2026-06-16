@@ -625,30 +625,33 @@ function LandingPageContent() {
     }
   }, [searchParams])
 
-  // Automatically open waitlist form when scrolling past 25% of the page height (session-capped)
+  const paradigmRef = useRef<HTMLDivElement>(null)
+  const paradigmInView = useInView(paradigmRef, { once: true, margin: '-80px' })
+
+  // Automatically open waitlist form after the Problem section scrolls past (session-capped)
   useEffect(() => {
     const hasPopped = sessionStorage.getItem('waitlist_scroll_pop_triggered')
     if (hasPopped) return
 
-    const handleScroll = () => {
-      const scrollTop = window.scrollY
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      if (docHeight <= 0) return
+    const node = paradigmRef.current
+    if (!node) return
 
-      const scrollPercent = (scrollTop / docHeight) * 100
-      if (scrollPercent >= 25) {
-        setIsWaitlistOpen(true)
-        sessionStorage.setItem('waitlist_scroll_pop_triggered', 'true')
-        window.removeEventListener('scroll', handleScroll)
-      }
-    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Fire when the section leaves the viewport scrolling downward
+        if (!entry.isIntersecting && entry.boundingClientRect.bottom < 0) {
+          setIsWaitlistOpen(true)
+          sessionStorage.setItem('waitlist_scroll_pop_triggered', 'true')
+          observer.disconnect()
+        }
+      },
+      { threshold: 0 }
+    )
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [paradigmRef])
 
-  const paradigmRef = useRef<HTMLDivElement>(null)
-  const paradigmInView = useInView(paradigmRef, { once: true, margin: '-80px' })
   const pricingRef = useRef<HTMLDivElement>(null)
   const pricingInView = useInView(pricingRef, { once: true, margin: '-80px' })
   const finalRef = useRef<HTMLDivElement>(null)
