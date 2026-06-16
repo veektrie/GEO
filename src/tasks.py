@@ -928,3 +928,56 @@ def run_research_task(tenant_id, triggered_by='manual'):
                 ), {"tid": tenant_id})
         except Exception:
             pass
+
+
+# ─── CENCORI COST RECONCILIATION ─────────────────────────────────────────────
+
+@app.task(name="tasks.sync_cencori_costs")
+def sync_cencori_costs():
+    """
+    Celery Beat Task: Runs daily at 05:00 UTC.
+
+    Pulls actual per-request LLM cost data from the Cencori analytics API
+    and writes it back to admin_token_logs.actual_cost_usd, matched on
+    cencori_request_id.
+
+    This task is a no-op if:
+      - CENCORI_ANALYTICS_ENABLED is not set to 'true' in .env
+      - CENCORI_API_KEY is missing
+      - The Cencori usage endpoint returns 404 (not available for this tier)
+      - DATABASE_URL is not configured (no Postgres)
+
+    Enable by adding CENCORI_ANALYTICS_ENABLED=true to .env once you have
+    confirmed the endpoint is available for your Cencori account tier.
+
+    See: src/services/cencori_analytics.py for the full reconciliation logic.
+    """
+    if not USE_POSTGRES:
+        logging.info(
+            "[CENCORI-SYNC] Skipping cost reconciliation: no PostgreSQL configured."
+        )
+        return
+
+    from services.cencori_analytics import reconcile_actual_costs
+
+    logging.info("[CENCORI-SYNC] Starting daily Cencori cost reconciliation...")
+
+    conn = get_db_conn()
+    try:
+        updated = reconcile_actual_costs(conn)
+        logging.info(
+            f"[CENCORI-SYNC] Daily cost reconciliation complete. "
+            f"{updated} row(s) updated with actual_cost_usd."
+        )
+        if updated > 0:
+            log_activity(
+                "VERIFY",
+                f"Cencori cost reconciliation: {updated} token log rows updated",
+                severity="info",
+                payload={"rows_updated": updated},
+            )
+    except Exception as e:
+        logging.error(f"[CENCORI-SYNC] Cost reconciliation failed: {e}")
+    finally:
+        conn.close()
+

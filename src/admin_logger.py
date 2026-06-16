@@ -2,12 +2,17 @@
 admin_logger.py — Shared instrumentation utility for the Strata GEO Engine.
 
 Writes to Supabase tables:
-  - admin_token_logs    (after every LLM call)
+  - admin_token_logs    (after every LLM call — token counts + Cencori request ID)
   - admin_activity_log  (at key Celery task milestones)
   - deployment_logs     (after every CMS push)
 
 All writes are fire-and-forget via a background thread to ensure zero
 performance impact on the main engine pipeline.
+
+Cost tracking:
+  USD cost is no longer estimated in-process. Cencori's dashboard tracks
+  real per-request cost automatically. Rows in admin_token_logs can be
+  cross-referenced to Cencori logs via the cencori_request_id column.
 """
 
 import os
@@ -24,16 +29,6 @@ load_dotenv()
 
 logger = logging.getLogger(__name__)
 
-# ── Cost rates (USD per 1M tokens) ──────────────────────────────────────────
-# Kept in-code as a fast fallback; the DB table is the authoritative source.
-COST_RATES = {
-    ("groq",    "llama3-70b-8192"):          (0.59,   0.79),
-    ("gemini",  "gemini-1.5-pro"):           (1.25,   5.00),
-    ("mistral", "mistral-large-latest"):     (2.00,   6.00),
-    ("openai",  "gpt-4o"):                   (2.50,  10.00),
-}
-
-
 def _get_db_conn():
     """Return a fresh psycopg2 connection or None if DATABASE_URL is absent."""
     db_url = os.environ.get("DATABASE_URL")
@@ -46,19 +41,6 @@ def _get_db_conn():
         return None
 
 
-def _estimate_cost(provider: str, model: str,
-                   prompt_tokens: int, completion_tokens: int) -> float:
-    """Calculate estimated USD cost from token counts."""
-    key = (provider.lower(), model.lower())
-    rates = COST_RATES.get(key, (0, 0))
-    input_rate, output_rate = rates
-    return round(
-        (prompt_tokens / 1_000_000) * input_rate +
-        (completion_tokens / 1_000_000) * output_rate,
-        6
-    )
-
-
 # ── Public API ───────────────────────────────────────────────────────────────
 
 def log_token_usage(
@@ -68,20 +50,29 @@ def log_token_usage(
     completion_tokens: int,
     task_type: str = "unknown",
     project_id: Optional[str] = None,
+    cencori_request_id: Optional[str] = None,
 ):
     """
     Fire-and-forget: record LLM token usage after every generate() call.
 
+    Token counts are written to admin_token_logs for internal credit
+    deduction via services/billing.py. USD cost is tracked by Cencori's
+    dashboard and can be cross-referenced using cencori_request_id.
+
     Args:
-        provider:          LLM provider name ('groq', 'gemini', 'mistral', 'openai')
-        model:             Model identifier string
-        prompt_tokens:     Token count for the input/system prompt
-        completion_tokens: Token count for the model's output
-        task_type:         What the engine was doing ('extract', 'write', 'strategize', 'vampire')
-        project_id:        UUID of the associated project/tenant (optional)
+        provider:            LLM provider alias ('groq', 'gemini', 'mistral', 'openai')
+        model:               Model identifier string (e.g. 'llama-3.3-70b-versatile')
+        prompt_tokens:       Token count for the input/system prompt
+        completion_tokens:   Token count for the model's output
+        task_type:           Engine task label ('extract' | 'write' | 'strategize' |
+                             'vampire' | 'triangulate' | 'unknown')
+        project_id:          UUID of the associated project/tenant (optional)
+        cencori_request_id:  Cencori gateway request ID from 'x-cencori-request-id'
+                             response header. Cross-references this row with the
+                             Cencori dashboard log. Optional — logged without it
+                             if the header is absent.
     """
     total = prompt_tokens + completion_tokens
-    cost = _estimate_cost(provider, model, prompt_tokens, completion_tokens)
 
     def _write():
         conn = _get_db_conn()
@@ -94,12 +85,12 @@ def log_token_usage(
                         INSERT INTO public.admin_token_logs
                             (project_id, provider, model, prompt_tokens,
                              completion_tokens, total_tokens,
-                             estimated_cost_usd, task_type)
+                             task_type, cencori_request_id)
                         VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                     """, (
                         project_id, provider, model,
                         prompt_tokens, completion_tokens, total,
-                        cost, task_type
+                        task_type, cencori_request_id
                     ))
         except Exception as e:
             logger.warning(f"[AdminLogger] log_token_usage failed: {e}")
@@ -109,7 +100,8 @@ def log_token_usage(
     threading.Thread(target=_write, daemon=True).start()
     logger.debug(
         f"[AdminLogger] Token log queued — {provider}/{model} "
-        f"{total} tokens (~${cost:.6f}) [{task_type}]"
+        f"{total} tokens [{task_type}]"
+        + (f" cencori_req={cencori_request_id}" if cencori_request_id else "")
     )
 
 

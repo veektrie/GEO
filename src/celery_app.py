@@ -52,6 +52,12 @@ app.conf.beat_schedule = {
         # Runs daily at 04:00 UTC to pull organic search clicks/CTR and heal underperforming content
         'schedule': crontab(hour='4', minute='0'),
     },
+    'cencori-daily-cost-sync': {
+        'task': 'tasks.sync_cencori_costs',
+        # Runs daily at 05:00 UTC — after GSC sync (04:00), before billing sweep (06:00).
+        # No-ops unless CENCORI_ANALYTICS_ENABLED=true is set in .env.
+        'schedule': crontab(hour='5', minute='0'),
+    },
 }
 app.conf.timezone = 'UTC'
 
