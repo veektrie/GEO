@@ -34,19 +34,19 @@ except ImportError:
 
 CENCORI_BASE_URL = "https://api.cencori.com/v1"
 
-# Maps the engine's internal provider alias → the model ID Cencori will route.
+# Maps the engine's internal provider alias → the model ID (or Router name) Cencori will route.
 # To change which model a task uses, update DEFAULT_LLM_PROVIDER in .env
 # or pass provider= explicitly to get_llm().
-CENCORI_MODEL_MAP: dict[str, str] = {
-    "groq":    "llama-3.3-70b-versatile",   # High-speed: research, strategy, vampire
-    "gemini":  "gemini-2.5-flash",           # Complex reasoning tasks
-    "mistral": "mistral-large-latest",       # Writing tasks (nuanced long-form output)
-    "openai":  "gpt-4o",                     # Fallback / explicit selection
+CENCORI_ROUTER_MAP: dict[str, str] = {
+    "router-fast":       "router-fast",       # High-speed: research, strategy, vampire
+    "router-reasoning":  "router-reasoning",  # Complex reasoning tasks
+    "router-writing":    "router-writing",    # Writing tasks (nuanced long-form output)
+    "router-fallback":   "router-fallback",   # Fallback / explicit selection
 }
 
 
 class LLMProvider:
-    def __init__(self, provider: str = "groq"):
+    def __init__(self, provider: str = "router-fast"):
         self.provider = provider.lower()
         self._initialize_client()
 
@@ -55,7 +55,7 @@ class LLMProvider:
     def _initialize_client(self):
         """
         Create a single OpenAI-SDK client pointed at Cencori's gateway.
-        The model name is resolved from CENCORI_MODEL_MAP using the provider alias.
+        The model name is resolved from CENCORI_ROUTER_MAP using the provider alias.
         If the provider alias is not in the map, it is used as a literal model ID
         (allows callers to pass e.g. provider="claude-sonnet-4.5" directly).
         """
@@ -77,7 +77,7 @@ class LLMProvider:
         )
 
         # Resolve the model: check the alias map first, fall back to literal
-        self.model = CENCORI_MODEL_MAP.get(self.provider, self.provider)
+        self.model = CENCORI_ROUTER_MAP.get(self.provider, self.provider)
         logging.debug(
             f"[LLM] Cencori client initialised — alias='{self.provider}' "
             f"model='{self.model}'"
@@ -292,14 +292,14 @@ def get_llm(provider: str = None) -> LLMProvider:
     """
     Returns an LLMProvider instance configured for the given provider alias.
 
-    The alias is resolved to a Cencori-routed model via CENCORI_MODEL_MAP.
-    If no alias is given, falls back to DEFAULT_LLM_PROVIDER in .env (default: groq).
+    The alias is resolved to a Cencori-routed model via CENCORI_ROUTER_MAP.
+    If no alias is given, falls back to DEFAULT_LLM_PROVIDER in .env (default: router-fast).
 
     Usage:
-        llm = get_llm()               # → groq / llama-3.3-70b-versatile
-        llm = get_llm("gemini")       # → gemini-2.5-flash
-        llm = get_llm("mistral")      # → mistral-large-latest
-        llm = get_llm("gpt-4o")       # → literal model ID passed to Cencori
+        llm = get_llm()                     # → router-fast
+        llm = get_llm("router-reasoning")   # → router-reasoning
+        llm = get_llm("router-writing")     # → router-writing
+        llm = get_llm("gpt-4o")             # → literal model ID passed to Cencori
     """
-    resolved = provider or os.getenv("DEFAULT_LLM_PROVIDER", "groq")
+    resolved = provider or os.getenv("DEFAULT_LLM_PROVIDER", "router-fast")
     return LLMProvider(provider=resolved)

@@ -197,13 +197,13 @@ class TestTenantOnboarding:
 
 class TestStrategy:
     def test_strategy_accepted(self):
-        r = client.post("/api/strategy/generate", json={"location": "Abuja", "provider": "groq"})
+        r = client.post("/api/strategy/generate", json={"location": "Abuja", "provider": "router-fast"})
         assert r.status_code == 200
         assert r.json()["status"] == "accepted"
         assert "Abuja" in r.json()["message"]
 
     def test_strategy_missing_location_fails(self):
-        r = client.post("/api/strategy/generate", json={"provider": "groq"})
+        r = client.post("/api/strategy/generate", json={"provider": "router-fast"})
         assert r.status_code == 422
 
 
@@ -213,7 +213,7 @@ class TestStrategy:
 
 class TestWriter:
     def test_writer_accepted(self):
-        r = client.post("/api/writer/generate", json={"provider": "groq"})
+        r = client.post("/api/writer/generate", json={"provider": "router-fast"})
         assert r.status_code == 200
         assert r.json()["status"] == "accepted"
 
@@ -296,7 +296,7 @@ class TestTones:
         r = client.post("/api/tones/calibrate-text", json={
             "tone_name": "informational",
             "article_text": "Too short.",
-            "provider": "groq",
+            "provider": "router-fast",
         })
         assert r.status_code == 422
 
@@ -485,7 +485,7 @@ class TestInitialize:
             "tenant_name": "Test Corp",
             "target_location": "Abuja",
             "target_domain": "https://testcorp.com",
-            "provider": "groq"
+            "provider": "router-fast"
         })
         assert r.status_code == 200
         assert r.json()["status"] == "accepted"

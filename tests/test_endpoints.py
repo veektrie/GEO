@@ -52,7 +52,7 @@ def test_generate_strategy_accepted(mocker, mock_db):
     """Strategy endpoint should accept the payload and return 200."""
     response = client.post("/api/strategy/generate", json={
         "location": "Abuja",
-        "provider": "groq"
+        "provider": "router-fast"
     })
     assert response.status_code == 200
     body = response.json()
@@ -64,7 +64,7 @@ def test_writer_accepted(mocker, mock_db):
     mocker.patch("main.USE_POSTGRES", False)
     """Writer endpoint should accept the payload and return 200."""
     response = client.post("/api/writer/generate", json={
-        "provider": "groq"
+        "provider": "router-fast"
     })
     assert response.status_code == 200
     body = response.json()

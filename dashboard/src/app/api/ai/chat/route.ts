@@ -33,7 +33,7 @@ interface ChatRequestBody {
 }
 
 // Default model — fast, capable, matches engine's secondary LLM
-const DEFAULT_MODEL = 'gemini-2.5-flash'
+const DEFAULT_MODEL = 'router-reasoning'
 
 // ── Route Handler ─────────────────────────────────────────────────────────────
 

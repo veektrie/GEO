@@ -45,7 +45,7 @@ def scale_db():
             CREATE TABLE IF NOT EXISTS project_settings (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 project_id INTEGER REFERENCES projects(id) ON DELETE CASCADE UNIQUE,
-                default_llm TEXT DEFAULT 'groq',
+                default_llm TEXT DEFAULT 'router-fast',
                 openai_api_key TEXT,
                 gemini_api_key TEXT,
                 groq_api_key TEXT,
@@ -119,7 +119,7 @@ def scale_db():
     for i in range(1, 10001):
         proj_id = i
         projects.append((proj_id, f"Simulated Tenant {i}", "Lagos", "Decision Makers"))
-        settings.append((proj_id, "groq", "mock-key-1", "mock-key-2", "mock-key-3", 3))
+        settings.append((proj_id, "router-fast", "mock-key-1", "mock-key-2", "mock-key-3", 3))
 
     cursor.executemany(
         "INSERT INTO projects (id, name, target_location, buyer_persona) VALUES (?, ?, ?, ?)",
@@ -258,7 +258,7 @@ def test_high_scale_simulation(mocker, scale_db, monkeypatch):
                     "site_url": "https://simulatedbiz.io",
                     "target_location": "Lagos",
                     "cms_type": "wordpress",
-                    "provider": "groq"
+                    "provider": "router-fast"
                 }
                 response = client.post("/api/tenants/onboard", json=payload)
                 assert response.status_code == 200
@@ -268,7 +268,7 @@ def test_high_scale_simulation(mocker, scale_db, monkeypatch):
                 # Strategy generation against existing tenant database
                 payload = {
                     "location": "Lagos",
-                    "provider": "groq",
+                    "provider": "router-fast",
                     "project_id": random.randint(1, 10000)  # Random existing tenant
                 }
                 response = client.post("/api/strategy/generate", json=payload)

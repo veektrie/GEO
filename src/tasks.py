@@ -72,7 +72,7 @@ def vampire_pipeline(target_url, location, project_id=None):
             our_entities = ["Initial Baseline"]
 
         # 3. Use LLM to perform Differential Analysis
-        llm = get_llm(provider="groq")  # Use groq for high-speed analysis
+        llm = get_llm(provider="router-fast")  # Use fast router for high-speed analysis
         
         system_prompt = "You are a competitive SEO analyst. Compare the provided competitor content against our existing core entities. Identify exactly 3 new topic pillars (entities) they cover that we don't. Return a strictly formatted JSON array of 3 strings."
         user_prompt = f"Our Entities: {our_entities}\n\nCompetitor Content ({target_url}):\n{text_content}"
@@ -317,7 +317,7 @@ def self_healing_gsc(tenant_id: str):
             logging.info(f"No underperforming articles found for {site_url}.")
             return
 
-        llm = get_llm(provider="groq")
+        llm = get_llm(provider="router-fast")
         
         for item in underperforming:
             url = item['url']

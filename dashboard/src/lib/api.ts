@@ -21,7 +21,7 @@ async function apiFetch<T>(input: RequestInfo, init?: RequestInit): Promise<T> {
   return data as T
 }
 
-export async function generateStrategy(location: string, provider = 'groq', project_id?: number) {
+export async function generateStrategy(location: string, provider = 'router-fast', project_id?: number) {
   return apiFetch<any>(`${API_BASE}/api/strategy/generate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -29,7 +29,7 @@ export async function generateStrategy(location: string, provider = 'groq', proj
   })
 }
 
-export async function generateArticle(provider = 'gemini', brief_id?: number, project_id?: number) {
+export async function generateArticle(provider = 'router-reasoning', brief_id?: number, project_id?: number) {
   return apiFetch<any>(`${API_BASE}/api/writer/generate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -69,7 +69,7 @@ export async function healthCheck() {
   return apiFetch<any>(`/api/health`, { cache: 'no-store' })
 }
 
-export async function initializeProject(tenantName: string, targetLocation: string, targetDomain: string, provider = 'groq') {
+export async function initializeProject(tenantName: string, targetLocation: string, targetDomain: string, provider = 'router-fast') {
   return apiFetch<any>(`/api/initialize`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -81,7 +81,7 @@ export async function listTones() {
   return apiFetch<any>(`${API_BASE}/api/tones`)
 }
 
-export async function calibrateTone(tone_name: string, reference_url: string, word_count = 650, provider = 'groq') {
+export async function calibrateTone(tone_name: string, reference_url: string, word_count = 650, provider = 'router-fast') {
   return apiFetch<any>(`${API_BASE}/api/tones/calibrate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -97,7 +97,7 @@ export async function updateToneManually(tone_name: string, style_guide: string,
   })
 }
 
-export async function calibrateToneFromText(tone_name: string, article_text: string, word_count = 650, provider = 'groq') {
+export async function calibrateToneFromText(tone_name: string, article_text: string, word_count = 650, provider = 'router-fast') {
   return apiFetch<any>(`${API_BASE}/api/tones/calibrate-text`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

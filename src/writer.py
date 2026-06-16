@@ -153,7 +153,7 @@ def save_article(conn, brief_id, markdown_content, output_dir="published"):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--db-path", default="graph.db")
-    parser.add_argument("--provider", help="LLM Provider (gemini or openai)")
+    parser.add_argument("--provider", help="LLM Provider (router-reasoning or router-fallback)")
     args = parser.parse_args()
     
     if not os.path.exists(args.db_path):
