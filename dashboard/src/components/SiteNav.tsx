@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { label: 'Proof',    href: '/proof'    },
   { label: 'Insights', href: '/insights' },
   { label: 'Pricing',  href: '/pricing'  },
+  { label: 'GTM',      href: '/services/gtm-engineering' },
 ]
 
 interface SiteNavProps {
