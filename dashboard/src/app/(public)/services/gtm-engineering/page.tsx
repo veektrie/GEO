@@ -113,7 +113,7 @@ const PILLARS = [
     hook: 'The system that turns a signed deal into an expanding, referenceable account.',
     summary: 'Onboarding and activation sequencing, lifecycle/retention campaigns, expansion triggers, and a structured customer-reference and case-study program that compounds proof over time.',
     kpi: 'Net revenue retention and reference/review count.',
-    href: '/services/gtm-engineering/lifecycle-retention',
+    href: '/services/gtm-engineering/customer-success',
     tag: null,
   },
 ]
