@@ -66,7 +66,7 @@ const PILLARS = [
     num: '02',
     title: 'ICP Development & Market Segmentation',
     hook: 'Stop selling to everyone. Find the segment that pays fastest and expands hardest.',
-    summary: 'Segment-by-segment analysis of buying triggers, decision-makers, objections, switching costs, and lifetime value — ranked by priority with reasoning, not assumption.',
+    summary: 'Segment-by-segment analysis of buying triggers, decision-makers, objections, switching costs, and lifetime value. Ranked by priority with reasoning, not assumption.',
     kpi: 'Sales-cycle length and win rate by segment.',
     href: '/services/gtm-engineering/icp-segmentation',
     tag: null,
@@ -84,7 +84,7 @@ const PILLARS = [
     num: '04',
     title: 'Competitive Intelligence & Pricing Strategy',
     hook: 'Know exactly where you are stronger, where you are weaker, and what you can charge.',
-    summary: 'A full competitive positioning matrix across product, pricing, distribution, and differentiation — plus a pricing/packaging model built around actual willingness-to-pay data.',
+    summary: 'A full competitive positioning matrix across product, pricing, distribution, and differentiation, plus a pricing/packaging model built around actual willingness-to-pay data.',
     kpi: 'Average contract value and demo-to-close rate.',
     href: '/services/gtm-engineering/competitive-pricing',
     tag: null,
@@ -322,7 +322,7 @@ export default function GtmEngineeringPage() {
             <h2 className={styles.sectionTitle}>From Diagnosis to Repeatable Revenue</h2>
             <div className={styles.timeline}>
 
-              {/* Step 01 is clickable — links to the full Diagnostic page */}
+              {/* Step 01 is clickable: links to the full Diagnostic page */}
               <Link
                 href="/services/gtm-engineering/diagnostic"
                 className={styles.timelineStep}

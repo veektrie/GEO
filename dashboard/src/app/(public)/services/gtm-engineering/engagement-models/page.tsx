@@ -59,7 +59,7 @@ const MODELS = [
   {
     num: '03',
     title: 'The Embedded Squad',
-    desc: 'For founders who need to move faster than they can hire. We deploy a full GTM squad—leadership, operations, and execution—to run your acquisition and revenue systems entirely while your internal team scales.',
+    desc: 'For founders who need to move faster than they can hire. We deploy a full GTM squad (leadership, operations, and execution) to run your acquisition and revenue systems entirely while your internal team scales.',
   },
 ]
 

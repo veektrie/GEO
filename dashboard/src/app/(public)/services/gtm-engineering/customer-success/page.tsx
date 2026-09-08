@@ -125,7 +125,7 @@ export default function CustomerSuccessPage() {
             Revenue Is Won When the Account Expands.
           </h1>
           <p className={styles.heroSubtext}>
-            Companies treat churn as a failure of the product. It is usually a failure of the onboarding process. Strata engineers the post-sale systems that drive rapid activation, structural retention, and programmatic upsell—turning a leaky bucket into a compounding revenue engine.
+            Companies treat churn as a failure of the product. It is usually a failure of the onboarding process. Strata engineers the post-sale systems that drive rapid activation, structural retention, and programmatic upsell, turning a leaky bucket into a compounding revenue engine.
           </p>
           <div className={styles.heroBtns}>
             <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary}>

@@ -143,7 +143,7 @@ export default function AcquisitionPartnershipsPage() {
             Paid Channels Burn. Partnerships Compound.
           </h1>
           <p className={styles.heroSubtext}>
-            Most companies build acquisition backwards. They start by buying traffic before they have a system to convert it. Strata builds the infrastructure first, then deploys the specific acquisition channels—signal-based outbound, demand generation, and structured partnerships—that connect your positioning to your priority segment.
+            Most companies build acquisition backwards. They start by buying traffic before they have a system to convert it. Strata builds the infrastructure first, then deploys the specific acquisition channels (signal-based outbound, demand generation, and structured partnerships) that connect your positioning to your priority segment.
           </p>
           <div className={styles.heroBtns}>
             <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary}>
