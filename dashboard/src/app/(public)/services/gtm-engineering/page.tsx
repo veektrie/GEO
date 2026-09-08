@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Script from 'next/script'
 import styles from './gtm.module.css'
+import FrameworkDiagram from './FrameworkDiagram'
 
 // ── SEO Metadata ─────────────────────────────────────────────────────────────
 
@@ -196,19 +197,23 @@ export default function GtmEngineeringPage() {
             </div>
           </div>
 
-          {/* ── 3. THE SYSTEM FRAMEWORK ── */}
-          <div className={styles.frameworkFlow}>
-            <div className={styles.frameworkNode}>Market</div>
-            <div className={styles.frameworkNode}>Positioning</div>
-            <div className={styles.frameworkNode}>ICP</div>
-            <div className={styles.frameworkNode}>Acquisition</div>
-            <div className={styles.frameworkNode}>Conversion</div>
-            <div className={styles.frameworkNode}>Activation</div>
-            <div className={styles.frameworkNode}>Retention</div>
-            <div className={styles.frameworkNode}>Revenue</div>
+          {/* ── 3. THE STRATA ADVANTAGE (AEO INTEGRATION) ── */}
+          <div className={styles.sectionHead}>
+            <h2 className={styles.sectionTitle}>The Answer Engine Advantage</h2>
+            <div className={styles.prose}>
+              <p>
+                Traditional agencies buy traffic. Strata builds infrastructure that algorithms understand.
+              </p>
+              <p>
+                GTM Engineering connects directly to our core Answer Engine Optimization (AEO) practice. We do not just build your positioning and pricing. We structure your entire revenue system into machine-readable knowledge graphs. When institutional capital queries AI engines for infrastructure solutions, your platform surfaces as the definitive, zero-click answer.
+              </p>
+            </div>
           </div>
 
-          {/* ── 4. SERVICE PILLARS ── */}
+          {/* ── 4. THE SYSTEM FRAMEWORK ── */}
+          <FrameworkDiagram />
+
+          {/* ── 5. SERVICE PILLARS ── */}
           <div className={styles.sectionHead} id="service-pillars">
             <h2 className={styles.sectionTitle}>The Infrastructure Layer</h2>
             <p style={{ fontSize: 15, color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: 32, maxWidth: 580 }}>
@@ -283,9 +288,28 @@ export default function GtmEngineeringPage() {
             </div>
           </div>
 
-          {/* ── 5. ENGAGEMENT MODELS ── */}
+          {/* ── 6. ENGAGEMENT MODELS ── */}
           <div className={styles.sectionHead}>
             <h2 className={styles.sectionTitle}>Three Ways to Work Together</h2>
+            
+            {/* QUALIFICATION FILTER */}
+            <div className={styles.qualificationBlock}>
+              <div className={styles.qualificationGrid}>
+                <div className={styles.qualItem}>
+                  <div className={styles.qualLabel}>Diagnostic Audit Entry</div>
+                  <div className={styles.qualValue}>$3,000 USD</div>
+                </div>
+                <div className={styles.qualItem}>
+                  <div className={styles.qualLabel}>Minimum Stage</div>
+                  <div className={styles.qualValue}>Validated MVP or Seed+</div>
+                </div>
+                <div className={styles.qualItem}>
+                  <div className={styles.qualLabel}>Objective</div>
+                  <div className={styles.qualValue}>Systemic Scale</div>
+                </div>
+              </div>
+            </div>
+
             <div className={styles.engagementGrid}>
               <div className={styles.engagementCard}>
                 <div className={styles.engagementCardTitle}>1. Project-Based Build</div>
@@ -317,7 +341,7 @@ export default function GtmEngineeringPage() {
             </div>
           </div>
 
-          {/* ── 6. HOW IT WORKS ── */}
+          {/* ── 7. HOW IT WORKS ── */}
           <div className={styles.sectionHead} id="how-it-works">
             <h2 className={styles.sectionTitle}>From Diagnosis to Repeatable Revenue</h2>
             <div className={styles.timeline}>
@@ -359,7 +383,7 @@ export default function GtmEngineeringPage() {
             </div>
           </div>
 
-          {/* ── 7. WHO THIS IS FOR ── */}
+          {/* ── 8. WHO THIS IS FOR ── */}
           <div className={styles.sectionHead}>
             <h2 className={styles.sectionTitle}>Strategic Alignment</h2>
             <div className={styles.contrastBox}>
@@ -382,7 +406,7 @@ export default function GtmEngineeringPage() {
             </div>
           </div>
 
-          {/* ── 8. FAQ ── */}
+          {/* ── 9. FAQ ── */}
           <div className={styles.sectionHead}>
             <h2 className={styles.sectionTitle}>Frequently Asked Questions</h2>
             <div className={styles.faqAccordion}>
@@ -402,7 +426,7 @@ export default function GtmEngineeringPage() {
 
         </div>
 
-        {/* ── 9. FINAL CTA ── */}
+        {/* ── 10. FINAL CTA ── */}
         <div className={styles.cta}>
           <h2 className={styles.ctaTitle}>
             Your Product Deserves a Revenue System That Works as Hard as It Does.
