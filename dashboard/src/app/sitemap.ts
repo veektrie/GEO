@@ -12,6 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '', changeFrequency: 'weekly' as const, priority: 1.0 },
     { url: '/services/gtm-engineering', changeFrequency: 'weekly' as const, priority: 0.9 },
     { url: '/services/gtm-engineering/diagnostic', changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: '/services/gtm-engineering/icp-segmentation', changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: '/services/gtm-engineering/positioning-messaging', changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: '/paradigm', changeFrequency: 'weekly' as const, priority: 0.9 },
     { url: '/pipeline', changeFrequency: 'weekly' as const, priority: 0.9 },
     { url: '/pricing', changeFrequency: 'weekly' as const, priority: 0.8 },

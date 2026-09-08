@@ -166,9 +166,8 @@ export default function DiagnosticPage() {
             </div>
           </div>
 
-          {/* ── CHAPTER 1: WHY THE DIAGNOSTIC FIRST ── */}
+          {/* ── WHY THE DIAGNOSTIC FIRST ── */}
           <div className={styles.chapter}>
-            <div className={styles.chapterLabel}>CHAPTER 01</div>
             <h2 className={styles.chapterTitle}>Why the Diagnostic Comes First</h2>
             <div className={styles.prose}>
               <p>
@@ -186,9 +185,8 @@ export default function DiagnosticPage() {
             </div>
           </div>
 
-          {/* ── CHAPTER 2: WHAT WE COVER ── */}
+          {/* ── WHAT WE COVER ── */}
           <div className={styles.chapter} id="what-we-cover">
-            <div className={styles.chapterLabel}>CHAPTER 02</div>
             <h2 className={styles.chapterTitle}>The Six Dimensions We Audit</h2>
             <p className={styles.prose} style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 0 }}>
               Each dimension of the diagnostic is designed to surface a specific category of revenue leak. Together they produce a complete structural read of where the system holds and where it fails.
@@ -204,9 +202,8 @@ export default function DiagnosticPage() {
             </div>
           </div>
 
-          {/* ── CHAPTER 3: THE DELIVERABLE ── */}
+          {/* ── THE DELIVERABLE ── */}
           <div className={styles.chapter}>
-            <div className={styles.chapterLabel}>CHAPTER 03</div>
             <h2 className={styles.chapterTitle}>What You Receive at the End</h2>
             <div className={styles.prose}>
               <p>
@@ -226,9 +223,8 @@ export default function DiagnosticPage() {
             </div>
           </div>
 
-          {/* ── CHAPTER 4: DIAGNOSTIC VS. FULL ENGAGEMENT ── */}
+          {/* ── DIAGNOSTIC VS. FULL ENGAGEMENT ── */}
           <div className={styles.chapter}>
-            <div className={styles.chapterLabel}>CHAPTER 04</div>
             <h2 className={styles.chapterTitle}>Diagnostic vs. Full Engagement</h2>
             <div className={styles.prose}>
               <p>
@@ -261,9 +257,8 @@ export default function DiagnosticPage() {
             </div>
           </div>
 
-          {/* ── CHAPTER 5: HOW TO START ── */}
+          {/* ── HOW TO START ── */}
           <div className={styles.chapter}>
-            <div className={styles.chapterLabel}>CHAPTER 05</div>
             <h2 className={styles.chapterTitle}>What You Need to Bring</h2>
             <div className={styles.prose}>
               <p>
