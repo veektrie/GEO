@@ -292,8 +292,8 @@ export default function GtmEngineeringPage() {
                 <div className={styles.engagementCardDesc}>
                   A defined, phased engagement (typically 8–13 weeks) to diagnose the system and build the highest-priority pieces: audit, positioning, pricing, and the infrastructure to support them. Best for founders who want the system built and handed off with training.
                 </div>
-                <Link href="/services/gtm-engineering/diagnostic" className={styles.ctaBtnGhost}>
-                  Start with a Diagnostic
+                <Link href="/services/gtm-engineering/engagement-models" className={styles.ctaBtnGhost}>
+                  View model details →
                 </Link>
               </div>
               <div className={styles.engagementCard}>
@@ -301,8 +301,8 @@ export default function GtmEngineeringPage() {
                 <div className={styles.engagementCardDesc}>
                   Ongoing part-time ownership of the full GTM system: ICP, positioning, pricing, CRM, acquisition, and lifecycle. We provide direct execution, not just recommendations. Best for founders who need continuity without a full-time hire.
                 </div>
-                <Link href="/services/gtm-engineering/diagnostic" className={styles.ctaBtnGhost}>
-                  Start with a Diagnostic
+                <Link href="/services/gtm-engineering/engagement-models" className={styles.ctaBtnGhost}>
+                  View model details →
                 </Link>
               </div>
               <div className={styles.engagementCard}>
@@ -310,8 +310,8 @@ export default function GtmEngineeringPage() {
                 <div className={styles.engagementCardDesc}>
                   A defined mandate with revenue and pipeline accountability, embedded inside your team. Best for companies that have validated enough pipeline and need a dedicated, accountable owner of the full system.
                 </div>
-                <Link href="/services/gtm-engineering/diagnostic" className={styles.ctaBtnGhost}>
-                  Start with a Diagnostic
+                <Link href="/services/gtm-engineering/engagement-models" className={styles.ctaBtnGhost}>
+                  View model details →
                 </Link>
               </div>
             </div>
