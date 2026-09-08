@@ -611,9 +611,16 @@
 .engagementGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin: 32px 0;
+  gap: 20px;
+  margin: 32px 0 48px;
 }
+
+@media (max-width: 900px) {
+  .engagementGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .engagementCard {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -621,21 +628,56 @@
   padding: 24px;
   display: flex;
   flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
+
+.engagementCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.engagementBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 4px 8px;
+  background: rgba(0, 245, 255, 0.08);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  border-radius: 4px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .engagementCardTitle {
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   color: var(--text-primary);
-  min-height: 48px;
 }
+
 .engagementCardDesc {
   font-size: 13.5px;
   color: var(--text-secondary);
   line-height: 1.6;
-  margin-bottom: 24px;
-  flex: 1;
+  margin-bottom: 16px;
+}
+
+.bestForBox {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.bestForBox strong {
+  color: var(--text-primary);
 }
 
 /* QUALIFICATION ANCHOR */
@@ -710,6 +752,112 @@
   line-height: 1.6;
 }
 
+/* PHASED TIMELINE GRID */
+.phasedTimelineGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 36px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 900px) {
+  .phasedTimelineGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.phasedCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.phasedCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.phasedCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.phasedNumber {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.phasedBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+.phasedCard h4 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.phasedCard p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex-grow: 1;
+  margin-bottom: 16px;
+}
+
+.deliverablesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.deliverablePill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-muted);
+}
+
+.phasedLink {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 500;
+  margin-top: auto;
+}
+
+.phasedMeta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: auto;
+}
+
 /* FOR / NOT FOR */
 .contrastBox {
   display: grid;
@@ -752,9 +900,15 @@
   display: flex;
   gap: 10px;
 }
-.contrastCell ul li::before {
-  content: '—';
-  color: var(--text-muted);
+.contrastCell.good ul li::before {
+  content: '✓';
+  color: var(--accent);
+  font-weight: bold;
+}
+.contrastCell.bad ul li::before {
+  content: '✕';
+  color: var(--red);
+  font-weight: bold;
 }
 
 /* FAQ */

@@ -7,21 +7,36 @@ import FrameworkDiagram from './FrameworkDiagram'
 // ── SEO Metadata ─────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  title: 'GTM Engineering Services | Strata',
+  title: 'GTM Engineering Services | Architectural Revenue Engines | Strata',
   description:
     'Full-scale GTM engineering: audit, positioning, pricing, acquisition, and revenue systems for founders ready to build repeatable growth, not more marketing activity.',
+  keywords: [
+    'GTM Engineering',
+    'Go-to-Market Infrastructure',
+    'Enterprise Revenue Systems',
+    'B2B Revenue Architecture',
+    'Answer Engine Optimization GTM',
+    'Fintech RevOps',
+  ],
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering',
+  },
   openGraph: {
-    title: 'GTM Engineering Services | Strata',
+    title: 'GTM Engineering Services | Architectural Revenue Engines | Strata',
     description: 'Full-scale GTM engineering for founders ready to build repeatable growth.',
+    url: 'https://aeostrata.com/services/gtm-engineering',
+    siteName: 'Strata',
+    type: 'website',
     images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata GTM Engineering' }],
   },
   twitter: {
-    title: 'GTM Engineering Services | Strata',
+    title: 'GTM Engineering Services | Architectural Revenue Engines | Strata',
     description: 'Build the system that turns product demand into repeatable, compounding revenue.',
+    card: 'summary_large_image',
   },
 }
 
-// ── JSON-LD ───────────────────────────────────────────────────────────────────
+// ── JSON-LD (GEO & AEO Authority Schemas) ───────────────────────────────────
 
 const LD_SERVICE = {
   '@context': 'https://schema.org',
@@ -48,6 +63,61 @@ const LD_SERVICE = {
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Lifecycle, Activation & Retention', url: 'https://aeostrata.com/services/gtm-engineering/lifecycle-retention' } },
     ],
   },
+}
+
+const LD_FAQ = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: "How does GTM Engineering relate to Strata's other offerings?",
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'GTM Engineering is a distinct practice within Strata. While our core platform focuses on AEO and autonomous content authority, the GTM Engineering team builds the broader revenue systems required to convert that authority into pipeline.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How is GTM Engineering different from hiring a marketing agency?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Marketing agencies optimise for campaign activity and lead volume. GTM Engineering optimises for system architecture: we build the CRM workflows, pricing structures, and positioning logic required for revenue to scale efficiently.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do you work with early-stage or only growth-stage companies?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'We work with companies that have a validated product and early pipeline data. Pre-product teams should focus on initial validation. We step in when the system needs to scale.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What industries does Strata specialise in?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Our core expertise is in deeply technical B2B infrastructure: fintech, payments, B2B AI, and logistics-adjacent platforms, with specific fluency in African and emerging market operations.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What needs to be in place before starting GTM Engineering?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'You need an active product, a baseline of historical pipeline data (even if messy), and a commitment from leadership to restructure processes based on evidence.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How long until we see results from GTM Engineering?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'The diagnostic phase completes in weeks 1–3. System build-out occurs in weeks 4–7. Early conversion improvements typically surface within the first 60 days of the new system going live.',
+      },
+    },
+  ],
 }
 
 // ── Service Pillars ───────────────────────────────────────────────────────────
@@ -155,6 +225,11 @@ export default function GtmEngineeringPage() {
         id="ld-gtm"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_SERVICE) }}
+      />
+      <Script
+        id="ld-faq-gtm"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_FAQ) }}
       />
 
       <div className={styles.page}>
@@ -289,53 +364,97 @@ export default function GtmEngineeringPage() {
           </div>
 
           {/* ── 6. ENGAGEMENT MODELS ── */}
-          <div className={styles.sectionHead}>
+          <div className={styles.sectionHead} id="engagement-models">
             <h2 className={styles.sectionTitle}>Three Ways to Work Together</h2>
+            <p className={styles.sectionDesc}>
+              Flexible commercial models designed for your stage: all anchored by the same diagnostic audit process to guarantee strategic alignment before building.
+            </p>
             
             {/* QUALIFICATION FILTER */}
             <div className={styles.qualificationBlock}>
               <div className={styles.qualificationGrid}>
                 <div className={styles.qualItem}>
-                  <div className={styles.qualLabel}>Diagnostic Audit Entry</div>
-                  <div className={styles.qualValue}>$3,000 USD</div>
+                  <div className={styles.qualLabel}>Entry Point</div>
+                  <div className={styles.qualValue}>Diagnostic Audit ($3,000 USD)</div>
                 </div>
                 <div className={styles.qualItem}>
-                  <div className={styles.qualLabel}>Minimum Stage</div>
-                  <div className={styles.qualValue}>Validated MVP or Seed+</div>
+                  <div className={styles.qualLabel}>Target Stage</div>
+                  <div className={styles.qualValue}>Validated MVP or Seed to Series B</div>
                 </div>
                 <div className={styles.qualItem}>
-                  <div className={styles.qualLabel}>Objective</div>
-                  <div className={styles.qualValue}>Systemic Scale</div>
+                  <div className={styles.qualLabel}>Core Focus</div>
+                  <div className={styles.qualValue}>Repeatable Revenue Architecture</div>
                 </div>
               </div>
             </div>
 
             <div className={styles.engagementGrid}>
+              {/* Card 1 */}
               <div className={styles.engagementCard}>
-                <div className={styles.engagementCardTitle}>1. Project-Based Build</div>
-                <div className={styles.engagementCardDesc}>
-                  A defined, phased engagement (typically 8–13 weeks) to diagnose the system and build the highest-priority pieces: audit, positioning, pricing, and the infrastructure to support them. Best for founders who want the system built and handed off with training.
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.engagementBadge}>PROJECT BASED</span>
+                  <span className={styles.phasedBadge}>8 TO 13 WEEKS</span>
                 </div>
-                <Link href="/services/gtm-engineering/engagement-models" className={styles.ctaBtnGhost}>
-                  View model details →
+                <div className={styles.engagementCardTitle}>1. GTM Engineering Build</div>
+                <div className={styles.engagementCardDesc}>
+                  A defined, phased engagement to diagnose your commercial system and build high-priority pillars: audit, positioning, pricing, and infrastructure with handoff training.
+                </div>
+                <div className={styles.bestForBox}>
+                  <strong>Best for:</strong> Founders who want the system built and handed off with complete team enablement.
+                </div>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Diagnostic Audit</span>
+                  <span className={styles.deliverablePill}>Pillar Infrastructure</span>
+                  <span className={styles.deliverablePill}>Team Training</span>
+                </div>
+                <Link href="/services/gtm-engineering/diagnostic" className={styles.phasedLink}>
+                  Start with a Diagnostic →
                 </Link>
               </div>
+
+              {/* Card 2 */}
               <div className={styles.engagementCard}>
-                <div className={styles.engagementCardTitle}>2. Fractional Ownership</div>
-                <div className={styles.engagementCardDesc}>
-                  Ongoing part-time ownership of the full GTM system: ICP, positioning, pricing, CRM, acquisition, and lifecycle. We provide direct execution, not just recommendations. Best for founders who need continuity without a full-time hire.
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.engagementBadge}>FRACTIONAL</span>
+                  <span className={styles.phasedBadge}>ONGOING</span>
                 </div>
-                <Link href="/services/gtm-engineering/engagement-models" className={styles.ctaBtnGhost}>
-                  View model details →
+                <div className={styles.engagementCardTitle}>2. Fractional GTM Engineer</div>
+                <div className={styles.engagementCardDesc}>
+                  Ongoing part-time ownership of the full GTM system (ICP, positioning, pricing, CRM, acquisition, and lifecycle loops) with direct execution, not just advice.
+                </div>
+                <div className={styles.bestForBox}>
+                  <strong>Best for:</strong> Founders who need hands-on system continuity and execution without a full-time hire.
+                </div>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Full GTM Ownership</span>
+                  <span className={styles.deliverablePill}>Direct Execution</span>
+                  <span className={styles.deliverablePill}>Weekly Rhythm</span>
+                </div>
+                <Link href="/services/gtm-engineering/diagnostic" className={styles.phasedLink}>
+                  Start with a Diagnostic →
                 </Link>
               </div>
+
+              {/* Card 3 */}
               <div className={styles.engagementCard}>
-                <div className={styles.engagementCardTitle}>3. Embedded Full-Time</div>
-                <div className={styles.engagementCardDesc}>
-                  A defined mandate with revenue and pipeline accountability, embedded inside your team. Best for companies that have validated enough pipeline and need a dedicated, accountable owner of the full system.
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.engagementBadge}>FULL TIME</span>
+                  <span className={styles.phasedBadge}>EMBEDDED</span>
                 </div>
-                <Link href="/services/gtm-engineering/engagement-models" className={styles.ctaBtnGhost}>
-                  View model details →
+                <div className={styles.engagementCardTitle}>3. Embedded Revenue Lead</div>
+                <div className={styles.engagementCardDesc}>
+                  A defined mandate with revenue and pipeline accountability, embedded inside your team to build and scale your permanent GTM capabilities.
+                </div>
+                <div className={styles.bestForBox}>
+                  <strong>Best for:</strong> Companies with validated pipeline needing a dedicated, accountable system owner.
+                </div>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Revenue Accountability</span>
+                  <span className={styles.deliverablePill}>Embedded Placement</span>
+                  <span className={styles.deliverablePill}>Scale Mandate</span>
+                </div>
+                <Link href="/services/gtm-engineering/diagnostic" className={styles.phasedLink}>
+                  Start with a Diagnostic →
                 </Link>
               </div>
             </div>
@@ -344,63 +463,88 @@ export default function GtmEngineeringPage() {
           {/* ── 7. HOW IT WORKS ── */}
           <div className={styles.sectionHead} id="how-it-works">
             <h2 className={styles.sectionTitle}>From Diagnosis to Repeatable Revenue</h2>
-            <div className={styles.timeline}>
+            <p className={styles.sectionDesc}>
+              A structured 8 to 13 week engineering cadence designed to remove commercial friction, stand up systems infrastructure, and activate predictable pipeline.
+            </p>
 
-              {/* Step 01 is clickable: links to the full Diagnostic page */}
-              <Link
-                href="/services/gtm-engineering/diagnostic"
-                className={styles.timelineStep}
-                style={{ textDecoration: 'none', color: 'inherit' }}
-              >
-                <div className={styles.timelineStepNum} style={{ color: 'var(--accent)' }}>01</div>
-                <div className={styles.timelineStepContent}>
-                  <h4>Diagnose (Weeks 1–3)</h4>
-                  <p>
-                    Confirm the real commercial baseline, lock the ICP and positioning, and audit pricing and competitors.{' '}
-                    <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontSize: 11 }}>
-                      Read the full diagnostic methodology →
-                    </span>
-                  </p>
+            <div className={styles.phasedTimelineGrid}>
+              {/* Step 01 */}
+              <Link href="/services/gtm-engineering/diagnostic" className={styles.phasedCard}>
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.phasedNumber}>01</span>
+                  <span className={styles.phasedBadge}>WEEKS 1 TO 3</span>
+                </div>
+                <h4>Diagnose &amp; Architect</h4>
+                <p>Confirm commercial baseline, lock ICP and positioning, and audit pricing architecture against key competitors.</p>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>ICP Matrix</span>
+                  <span className={styles.deliverablePill}>Pricing Audit</span>
+                  <span className={styles.deliverablePill}>Positioning Spec</span>
+                </div>
+                <div className={styles.phasedLink}>
+                  Read diagnostic methodology →
                 </div>
               </Link>
 
-              <div className={styles.timelineStep}>
-                <div className={styles.timelineStepNum}>02</div>
-                <div className={styles.timelineStepContent}>
-                  <h4>Build (Weeks 4–7)</h4>
-                  <p>Stand up the CRM, qualification systems, and proof/reference infrastructure.</p>
+              {/* Step 02 */}
+              <div className={styles.phasedCard}>
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.phasedNumber}>02</span>
+                  <span className={styles.phasedBadge}>WEEKS 4 TO 7</span>
+                </div>
+                <h4>Build &amp; Integrate</h4>
+                <p>Stand up custom CRM pipelines, automated deal qualification systems, and proof reference infrastructure.</p>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>CRM Architecture</span>
+                  <span className={styles.deliverablePill}>Lead Scoring</span>
+                  <span className={styles.deliverablePill}>Proof Engine</span>
+                </div>
+                <div className={styles.phasedMeta}>
+                  Outcome: End-to-end deal tracking live
                 </div>
               </div>
 
-              <div className={styles.timelineStep}>
-                <div className={styles.timelineStepNum}>03</div>
-                <div className={styles.timelineStepContent}>
-                  <h4>Activate &amp; Scale (Weeks 8+)</h4>
-                  <p>Launch acquisition and partnership channels, measure what works, and build the reporting cadence to keep scaling it.</p>
+              {/* Step 03 */}
+              <div className={styles.phasedCard}>
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.phasedNumber}>03</span>
+                  <span className={styles.phasedBadge}>WEEKS 8+</span>
+                </div>
+                <h4>Activate &amp; Scale</h4>
+                <p>Deploy outbound and partner acquisition loops, establish revenue metrics, and build weekly operating cadence.</p>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Acquisition Playbooks</span>
+                  <span className={styles.deliverablePill}>Partner Loops</span>
+                  <span className={styles.deliverablePill}>Growth Rhythm</span>
+                </div>
+                <div className={styles.phasedMeta}>
+                  Outcome: Repeatable pipeline engine
                 </div>
               </div>
-
             </div>
           </div>
 
           {/* ── 8. WHO THIS IS FOR ── */}
           <div className={styles.sectionHead}>
             <h2 className={styles.sectionTitle}>Strategic Alignment</h2>
+            <p className={styles.sectionDesc}>
+              We work exclusively with teams where GTM Engineering delivers compounding enterprise value: we do not accept engagements outside our core focus.
+            </p>
             <div className={styles.contrastBox}>
               <div className={`${styles.contrastCell} ${styles.good}`}>
                 <div className={styles.contrastCellLabel}>WHO WE BUILD FOR</div>
                 <ul>
                   <li>Founders with a working product and unproven GTM systems</li>
                   <li>Companies with real pipeline data but no visibility into it</li>
-                  <li>Teams ready to narrow focus to their best segment</li>
+                  <li>Teams ready to narrow focus to their best market segment</li>
                 </ul>
               </div>
               <div className={`${styles.contrastCell} ${styles.bad}`}>
                 <div className={styles.contrastCellLabel}>NOT FOR</div>
                 <ul>
-                  <li>Pre-product companies still validating the build</li>
+                  <li>Pre-product companies still validating initial product build</li>
                   <li>Teams looking for one-off campaign execution only</li>
-                  <li>Founders resistant to systemic, data-driven changes</li>
+                  <li>Founders resistant to systemic, data-driven operational changes</li>
                 </ul>
               </div>
             </div>
