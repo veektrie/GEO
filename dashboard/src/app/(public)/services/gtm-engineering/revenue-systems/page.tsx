@@ -205,6 +205,26 @@ export default function RevenueSystemsPage() {
                 </div>
               ))}
             </div>
+
+            {/* Case Study Integration */}
+            <div className={styles.caseStudyCard} style={{ marginTop: 32 }}>
+              <div className={styles.caseStudyCardHeader}>
+                <div className={styles.caseStudyTitleGroup}>
+                  <div className={styles.caseStudyClient}>Case Study: OneDosh</div>
+                  <div className={styles.caseStudySubhead}>Rebuilding Revenue Infrastructure for a Stablecoin Remittance Platform</div>
+                </div>
+                <span className={styles.caseStudySectorBadge}>RevOps &amp; CRM Architecture</span>
+              </div>
+              <div className={styles.caseStudyColText}>
+                OneDosh operated without lifecycle stages or attribution to separate activated wallets from vanity signups. Strata re-architected HubSpot CRM lifecycle stages, sequence attribution, and data pipelines (Clay and Apollo) across three target payment segments.
+              </div>
+              <div className={styles.caseStudyResultBox}>
+                <div className={styles.caseStudyResultTitle}>Empirical Result</div>
+                <div className={styles.caseStudyColText}>
+                  Reduced capital waste by 25% through attribution clarity and increased user sign-up velocity by 18% within 90 days.
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* ── REPORTING CADENCE ── */}

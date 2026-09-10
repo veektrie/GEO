@@ -270,6 +270,26 @@ export default function GtmEngineeringPage() {
                 We align market, positioning, ICP, acquisition, conversion, activation, retention, and revenue into a single connected engine. Every dollar and hour spent afterward compounds instead of leaking out.
               </p>
             </div>
+
+            {/* Empirical Proof Metric Bar */}
+            <div className={styles.statStrip} style={{ marginTop: 40 }}>
+              <div className={styles.statStripCell}>
+                <div className={styles.statStripNum}>-25%</div>
+                <div className={styles.statStripLabel}>Capital waste reduction via cohort attribution</div>
+              </div>
+              <div className={styles.statStripCell}>
+                <div className={styles.statStripNum}>-30%</div>
+                <div className={styles.statStripLabel}>Enterprise sales cycle reduction</div>
+              </div>
+              <div className={styles.statStripCell}>
+                <div className={styles.statStripNum}>3.5%</div>
+                <div className={styles.statStripLabel}>C-Suite positive cold reply benchmark</div>
+              </div>
+              <div className={styles.statStripCell}>
+                <div className={styles.statStripNum}>+20%</div>
+                <div className={styles.statStripLabel}>YoY user acquisition in 0-to-1 launch phase</div>
+              </div>
+            </div>
           </div>
 
           {/* ── 3. THE STRATA ADVANTAGE (AEO INTEGRATION) ── */}
@@ -456,6 +476,127 @@ export default function GtmEngineeringPage() {
                 <Link href="/services/gtm-engineering/diagnostic" className={styles.phasedLink}>
                   Start with a Diagnostic →
                 </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* ── CASE STUDIES: PROOF OF SYSTEMIC EXECUTION ── */}
+          <div className={styles.sectionHead} id="case-studies">
+            <h2 className={styles.sectionTitle}>Case Studies: Proof of Systemic Execution</h2>
+            <p className={styles.sectionDesc}>
+              Empirical case studies demonstrating how Strata transforms early-stage and technical platforms into scalable, predictable revenue engines.
+            </p>
+
+            <div className={styles.caseStudyGrid}>
+              {/* Case Study 1 */}
+              <div className={styles.caseStudyCard}>
+                <div className={styles.caseStudyCardHeader}>
+                  <div className={styles.caseStudyTitleGroup}>
+                    <div className={styles.caseStudyClient}>OneDosh</div>
+                    <div className={styles.caseStudySubhead}>Rebuilding Revenue Infrastructure for a Stablecoin Remittance Platform</div>
+                  </div>
+                  <div className={styles.caseStudyMetaGroup}>
+                    <span className={styles.caseStudySectorBadge}>Cross-Border Payments</span>
+                    <span className={styles.caseStudyEngagement}>Strata GTM Practice</span>
+                  </div>
+                </div>
+                <div className={styles.caseStudyBodyGrid}>
+                  <div className={styles.caseStudyColumn}>
+                    <div className={styles.caseStudyColTitle}>The Challenge</div>
+                    <div className={styles.caseStudyColText}>
+                      Operating in a category where trust dictates survival, OneDosh lacked a coherent lifecycle model, defined market segments, and attribution to separate activated wallets from vanity signups.
+                    </div>
+                  </div>
+                  <div className={styles.caseStudyColumn}>
+                    <div className={styles.caseStudyColTitle}>The Systemic Solution</div>
+                    <div className={styles.caseStudyColText}>
+                      Strata re-architected HubSpot CRM lifecycle stages and sequence attribution. Deployed automated data enrichment pipelines (Clay and Apollo) to map TAM across three core segments and implemented custom event taxonomies.
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.caseStudyResultBox}>
+                  <div className={styles.caseStudyResultTitle}>Validated System Impact</div>
+                  <div className={styles.caseStudyColText}>
+                    Cut capital waste by 25% through cohort attribution clarity. Lifted user sign-up velocity by 18% within 90 days of system deployment.
+                  </div>
+                </div>
+                <div className={styles.caseStudyFooter}>
+                  <span className={styles.caseStudyStackLabel}>Architecture: HubSpot CRM · Clay · Apollo · Instantly · Custom UTM Taxonomy</span>
+                </div>
+              </div>
+
+              {/* Case Study 2 */}
+              <div className={styles.caseStudyCard}>
+                <div className={styles.caseStudyCardHeader}>
+                  <div className={styles.caseStudyTitleGroup}>
+                    <div className={styles.caseStudyClient}>Cohorte</div>
+                    <div className={styles.caseStudySubhead}>Engineering a Repeatable Outbound Engine for Enterprise AI Sales</div>
+                  </div>
+                  <div className={styles.caseStudyMetaGroup}>
+                    <span className={styles.caseStudySectorBadge}>Enterprise B2B AI</span>
+                    <span className={styles.caseStudyEngagement}>Strata GTM Practice</span>
+                  </div>
+                </div>
+                <div className={styles.caseStudyBodyGrid}>
+                  <div className={styles.caseStudyColumn}>
+                    <div className={styles.caseStudyColTitle}>The Challenge</div>
+                    <div className={styles.caseStudyColText}>
+                      Selling RAG and LLM safety tools into European enterprise accounts required converting dense technical architecture into outbound messaging that converted without losing engineering authority.
+                    </div>
+                  </div>
+                  <div className={styles.caseStudyColumn}>
+                    <div className={styles.caseStudyColTitle}>The Systemic Solution</div>
+                    <div className={styles.caseStudyColText}>
+                      Constructed automated account tables (Clay and Apify) to tier 500 target European enterprises. Integrated HubSpot CRM, LinkedIn Sales Navigator, and Make for multi-channel demand workflows.
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.caseStudyResultBox}>
+                  <div className={styles.caseStudyResultTitle}>Validated System Impact</div>
+                  <div className={styles.caseStudyColText}>
+                    Shortened enterprise sales cycles by 30%. Achieved a 3.5% average positive reply rate from technical executive decision-makers on cold outbound.
+                  </div>
+                </div>
+                <div className={styles.caseStudyFooter}>
+                  <span className={styles.caseStudyStackLabel}>Architecture: Clay · Apify · HubSpot CRM · LinkedIn Sales Navigator · Make</span>
+                </div>
+              </div>
+
+              {/* Case Study 3 */}
+              <div className={styles.caseStudyCard}>
+                <div className={styles.caseStudyCardHeader}>
+                  <div className={styles.caseStudyTitleGroup}>
+                    <div className={styles.caseStudyClient}>Orokii</div>
+                    <div className={styles.caseStudySubhead}>Taking a Digital Cross-Border Asset Engine from Beta to Venture Funded</div>
+                  </div>
+                  <div className={styles.caseStudyMetaGroup}>
+                    <span className={styles.caseStudySectorBadge}>Digital Asset Rails</span>
+                    <span className={styles.caseStudyEngagement}>Strata GTM Practice</span>
+                  </div>
+                </div>
+                <div className={styles.caseStudyBodyGrid}>
+                  <div className={styles.caseStudyColumn}>
+                    <div className={styles.caseStudyColTitle}>The Challenge</div>
+                    <div className={styles.caseStudyColText}>
+                      Early-stage launch requiring 0-to-1 lead generation infrastructure, cross-functional operating rhythms across engineering, design, and marketing, and pipeline visibility for founders.
+                    </div>
+                  </div>
+                  <div className={styles.caseStudyColumn}>
+                    <div className={styles.caseStudyColTitle}>The Systemic Solution</div>
+                    <div className={styles.caseStudyColText}>
+                      Designed multi-channel outbound and referral infrastructure, led a 6-person squad to align beta-to-market execution, and built executive reporting models for capital deployment decisions.
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.caseStudyResultBox}>
+                  <div className={styles.caseStudyResultTitle}>Validated System Impact</div>
+                  <div className={styles.caseStudyColText}>
+                    Delivered 20% YoY user acquisition growth. Lifted landing page activation metrics by 15% and unlocked venture funding within 12 months.
+                  </div>
+                </div>
+                <div className={styles.caseStudyFooter}>
+                  <span className={styles.caseStudyStackLabel}>Architecture: Programmatic Outbound · Referral Architecture · Executive Dashboards · SEO</span>
+                </div>
               </div>
             </div>
           </div>
