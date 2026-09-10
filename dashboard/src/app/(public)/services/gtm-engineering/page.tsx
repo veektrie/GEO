@@ -484,16 +484,20 @@ export default function GtmEngineeringPage() {
           <div className={styles.sectionHead} id="case-studies">
             <h2 className={styles.sectionTitle}>Case Studies: Proof of Systemic Execution</h2>
             <p className={styles.sectionDesc}>
-              Empirical case studies demonstrating how Strata transforms early-stage and technical platforms into scalable, predictable revenue engines.
+              Empirical case studies demonstrating how Strata transforms early-stage and technical platforms into scalable, predictable revenue engines. Select any case study to read the full technical teardown.
             </p>
 
             <div className={styles.caseStudyGrid}>
               {/* Case Study 1 */}
-              <div className={styles.caseStudyCard}>
+              <Link
+                href="/services/gtm-engineering/case-studies/onedosh"
+                className={styles.caseStudyCard}
+                style={{ textDecoration: 'none', color: 'inherit' }}
+              >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>OneDosh</div>
-                    <div className={styles.caseStudySubhead}>Rebuilding Revenue Infrastructure for a Stablecoin Remittance Platform</div>
+                    <div className={styles.caseStudyClient}>Stablecoin Remittance Platform</div>
+                    <div className={styles.caseStudySubhead}>Rebuilding Revenue Infrastructure for Cross-Border Stablecoin Rails</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
                     <span className={styles.caseStudySectorBadge}>Cross-Border Payments</span>
@@ -504,7 +508,7 @@ export default function GtmEngineeringPage() {
                   <div className={styles.caseStudyColumn}>
                     <div className={styles.caseStudyColTitle}>The Challenge</div>
                     <div className={styles.caseStudyColText}>
-                      Operating in a category where trust dictates survival, OneDosh lacked a coherent lifecycle model, defined market segments, and attribution to separate activated wallets from vanity signups.
+                      Operating in a category where trust dictates survival, the platform lacked a coherent lifecycle model, defined market segments, and attribution to separate activated wallets from vanity signups.
                     </div>
                   </div>
                   <div className={styles.caseStudyColumn}>
@@ -522,14 +526,19 @@ export default function GtmEngineeringPage() {
                 </div>
                 <div className={styles.caseStudyFooter}>
                   <span className={styles.caseStudyStackLabel}>Architecture: HubSpot CRM · Clay · Apollo · Instantly · Custom UTM Taxonomy</span>
+                  <span className={styles.phasedLink}>Read Full Teardown →</span>
                 </div>
-              </div>
+              </Link>
 
               {/* Case Study 2 */}
-              <div className={styles.caseStudyCard}>
+              <Link
+                href="/services/gtm-engineering/case-studies/cohorte"
+                className={styles.caseStudyCard}
+                style={{ textDecoration: 'none', color: 'inherit' }}
+              >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>Cohorte</div>
+                    <div className={styles.caseStudyClient}>Enterprise AI Infrastructure Startup</div>
                     <div className={styles.caseStudySubhead}>Engineering a Repeatable Outbound Engine for Enterprise AI Sales</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
@@ -559,15 +568,20 @@ export default function GtmEngineeringPage() {
                 </div>
                 <div className={styles.caseStudyFooter}>
                   <span className={styles.caseStudyStackLabel}>Architecture: Clay · Apify · HubSpot CRM · LinkedIn Sales Navigator · Make</span>
+                  <span className={styles.phasedLink}>Read Full Teardown →</span>
                 </div>
-              </div>
+              </Link>
 
               {/* Case Study 3 */}
-              <div className={styles.caseStudyCard}>
+              <Link
+                href="/services/gtm-engineering/case-studies/orokii"
+                className={styles.caseStudyCard}
+                style={{ textDecoration: 'none', color: 'inherit' }}
+              >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>Orokii</div>
-                    <div className={styles.caseStudySubhead}>Taking a Digital Cross-Border Asset Engine from Beta to Venture Funded</div>
+                    <div className={styles.caseStudyClient}>Digital Cross-Border Asset Engine</div>
+                    <div className={styles.caseStudySubhead}>Taking an Early-Stage Asset Engine from Beta to Venture Funded</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
                     <span className={styles.caseStudySectorBadge}>Digital Asset Rails</span>
@@ -596,8 +610,9 @@ export default function GtmEngineeringPage() {
                 </div>
                 <div className={styles.caseStudyFooter}>
                   <span className={styles.caseStudyStackLabel}>Architecture: Programmatic Outbound · Referral Architecture · Executive Dashboards · SEO</span>
+                  <span className={styles.phasedLink}>Read Full Teardown →</span>
                 </div>
-              </div>
+              </Link>
             </div>
           </div>
 

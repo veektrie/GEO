@@ -207,16 +207,20 @@ export default function RevenueSystemsPage() {
             </div>
 
             {/* Case Study Integration */}
-            <div className={styles.caseStudyCard} style={{ marginTop: 32 }}>
+            <Link
+              href="/services/gtm-engineering/case-studies/onedosh"
+              className={styles.caseStudyCard}
+              style={{ marginTop: 32, textDecoration: 'none', color: 'inherit' }}
+            >
               <div className={styles.caseStudyCardHeader}>
                 <div className={styles.caseStudyTitleGroup}>
-                  <div className={styles.caseStudyClient}>Case Study: OneDosh</div>
-                  <div className={styles.caseStudySubhead}>Rebuilding Revenue Infrastructure for a Stablecoin Remittance Platform</div>
+                  <div className={styles.caseStudyClient}>Case Study: Stablecoin Remittance Platform</div>
+                  <div className={styles.caseStudySubhead}>Rebuilding Revenue Infrastructure for Cross-Border Stablecoin Rails</div>
                 </div>
                 <span className={styles.caseStudySectorBadge}>RevOps &amp; CRM Architecture</span>
               </div>
               <div className={styles.caseStudyColText}>
-                OneDosh operated without lifecycle stages or attribution to separate activated wallets from vanity signups. Strata re-architected HubSpot CRM lifecycle stages, sequence attribution, and data pipelines (Clay and Apollo) across three target payment segments.
+                The platform operated without lifecycle stages or attribution to separate activated wallets from vanity signups. Strata re-architected HubSpot CRM lifecycle stages, sequence attribution, and data pipelines (Clay and Apollo) across three target payment segments.
               </div>
               <div className={styles.caseStudyResultBox}>
                 <div className={styles.caseStudyResultTitle}>Empirical Result</div>
@@ -224,7 +228,10 @@ export default function RevenueSystemsPage() {
                   Reduced capital waste by 25% through attribution clarity and increased user sign-up velocity by 18% within 90 days.
                 </div>
               </div>
-            </div>
+              <div style={{ marginTop: 12, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent)' }}>
+                Read Full Teardown →
+              </div>
+            </Link>
           </div>
 
           {/* ── REPORTING CADENCE ── */}

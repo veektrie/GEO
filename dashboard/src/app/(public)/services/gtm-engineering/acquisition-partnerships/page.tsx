@@ -207,16 +207,20 @@ export default function AcquisitionPartnershipsPage() {
             </div>
 
             {/* Case Study Integration */}
-            <div className={styles.caseStudyCard} style={{ marginTop: 32 }}>
+            <Link
+              href="/services/gtm-engineering/case-studies/cohorte"
+              className={styles.caseStudyCard}
+              style={{ marginTop: 32, textDecoration: 'none', color: 'inherit' }}
+            >
               <div className={styles.caseStudyCardHeader}>
                 <div className={styles.caseStudyTitleGroup}>
-                  <div className={styles.caseStudyClient}>Case Study: Cohorte</div>
+                  <div className={styles.caseStudyClient}>Case Study: Enterprise AI Infrastructure Startup</div>
                   <div className={styles.caseStudySubhead}>Engineering a Repeatable Outbound Engine for Enterprise AI Sales</div>
                 </div>
                 <span className={styles.caseStudySectorBadge}>Enterprise B2B AI Outbound</span>
               </div>
               <div className={styles.caseStudyColText}>
-                Cohorte required an enterprise outbound system to reach European C-suite technical decision-makers for RAG and LLM safety tools. Strata constructed automated account tiering (Clay and Apify) and multi-channel demand workflows (HubSpot, LinkedIn Sales Navigator, Make).
+                The client required an enterprise outbound system to reach European C-suite technical decision-makers for RAG and LLM safety tools. Strata constructed automated account tiering (Clay and Apify) and multi-channel demand workflows (HubSpot, LinkedIn Sales Navigator, Make).
               </div>
               <div className={styles.caseStudyResultBox}>
                 <div className={styles.caseStudyResultTitle}>Empirical Result</div>
@@ -224,7 +228,10 @@ export default function AcquisitionPartnershipsPage() {
                   Reduced enterprise sales cycles by 30% and achieved a 3.5% average positive reply rate from C-suite technical buyers on cold outbound.
                 </div>
               </div>
-            </div>
+              <div style={{ marginTop: 12, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent)' }}>
+                Read Full Teardown →
+              </div>
+            </Link>
           </div>
 
           {/* ── PARTNERSHIP SYSTEMS ── */}
