@@ -76,7 +76,7 @@ function PipelineSection() {
           </div>
           <h2 className={`display-xl ${styles.displayTitle}`}>Proprietary Intelligence. Built In.</h2>
           <p className={styles.sectionSubtext}>
-            While our GTM practice builds your revenue architecture, the engine runs the continuous intelligence layer — scanning market signals, verifying claims, and automating deployment.
+            While our GTM practice builds your revenue architecture, the engine runs the continuous intelligence layer: scanning market signals, verifying claims, and automating deployment.
           </p>
         </motion.div>
 
@@ -857,9 +857,21 @@ function ServicePillarsSection() {
                 <p className={styles.pillarDeckCardDesc}>
                   {pillar.desc}
                 </p>
-                <div style={{ marginTop: 'auto', paddingTop: '20px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
+                <div 
+                  style={{ 
+                    marginTop: 'auto', 
+                    paddingTop: '24px', 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    gap: '6px', 
+                    fontSize: '13px', 
+                    fontWeight: 700, 
+                    fontFamily: 'var(--font-mono)',
+                    color: isActive ? '#000000' : 'var(--accent)',
+                  }}
+                >
                   <span>Explore Pillar</span>
-                  <span>&rarr;</span>
+                  <span style={{ color: 'var(--accent)' }}>&rarr;</span>
                 </div>
               </Link>
             )

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     'Every claim backed by engine logs, webhook receipts, or AI citation records. Zero-click snippet captures, self-healing audit logs, and revenue attribution receipts. No testimonials.',
   openGraph: {
     title: 'The Proof | Mechanical Evidence',
-    description: 'Zero-click receipts. AI citation records. Revenue attribution. No testimonials — only architecture.',
+    description: 'Zero-click receipts. AI citation records. Revenue attribution. No testimonials: only architecture.',
     images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Proof of Performance' }],
   },
   twitter: {
