@@ -886,6 +886,85 @@ function ServicePillarsSection() {
   )
 }
 
+function ProblemAndWhySection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.15 })
+
+  return (
+    <section id="paradigm" className={`${styles.section} ${styles.metricsSectionWrap}`} ref={ref}>
+      <div className="container">
+        {/* Header Row */}
+        <motion.div
+          className={styles.metricsHeaderRow}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+        >
+          <div className={styles.metricsHeaderLeft}>
+            <div className={styles.sectionLabel} style={{ marginBottom: 16 }}>
+              <div className={styles.sectionLabelLine} />
+              <span className={styles.sectionLabelText}>The Problem &amp; Why Choose Us</span>
+            </div>
+            <h2 className={styles.metricsHeaderTitle}>
+              The Numbers<br />Behind Success
+            </h2>
+          </div>
+          <div className={styles.metricsHeaderRight}>
+            <p className={styles.metricsHeaderDesc}>
+              Traditional retainers burn capital on unintegrated activity. Strata replaces guesswork with quantitative revenue architecture.
+            </p>
+            <Link href="/services/gtm-engineering" className={styles.metricsHeaderBtn}>
+              Get Started &rarr;
+            </Link>
+          </div>
+        </motion.div>
+
+        {/* 3 Metric Cards Grid */}
+        <motion.div
+          className={styles.metricsCardsGrid}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+          custom={2}
+        >
+          {/* Card 1: Lime Green Card */}
+          <div className={`${styles.metricCard} ${styles.metricCardLime}`}>
+            <div className={styles.metricCardNumberRow}>
+              <span className={styles.metricCardVal}>3.4x</span>
+              <span className={styles.metricCardLabel}>Pipeline Yield</span>
+            </div>
+            <p className={styles.metricCardDesc}>
+              Replacing fragmented agency execution with diagnostic RevOps architecture to unlock compounding sales velocity.
+            </p>
+          </div>
+
+          {/* Card 2: Pure White Card */}
+          <div className={`${styles.metricCard} ${styles.metricCardWhite}`}>
+            <div className={styles.metricCardNumberRow}>
+              <span className={styles.metricCardVal}>98%</span>
+              <span className={styles.metricCardLabel}>System Precision</span>
+            </div>
+            <p className={styles.metricCardDesc}>
+              Forensic end-to-end telemetry across your entire customer acquisition funnel from initial ICP intent to closed deals.
+            </p>
+          </div>
+
+          {/* Card 3: Sleek Dark Card */}
+          <div className={`${styles.metricCard} ${styles.metricCardDark}`}>
+            <div className={styles.metricCardNumberRow}>
+              <span className={styles.metricCardVal}>100%</span>
+              <span className={styles.metricCardLabel}>System Ownership</span>
+            </div>
+            <p className={styles.metricCardDesc}>
+              Full technical playbooks and operational RevOps handoff so your internal commercial team retains total system control.
+            </p>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
 function LandingPageContent() {
   const searchParams = useSearchParams()
   const [url, setUrl] = useState('')
@@ -1102,75 +1181,8 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 2. THE PROBLEM */}
-      <section id="paradigm" className={styles.section} ref={paradigmRef}>
-        <div className="container">
-          <motion.div className={styles.sectionHead} initial="hidden" animate={paradigmInView ? 'visible' : 'hidden'} variants={fadeUp}>
-            <div className={styles.sectionLabel}>
-              <div className={styles.sectionLabelLine} />
-              <span className={styles.sectionLabelText}>The Problem</span>
-            </div>
-            <h2 className={`display-xl ${styles.displayTitle}`}>More Activity Isn&rsquo;t the Answer.</h2>
-            <p className={styles.sectionSubtext}>
-              Most companies don&rsquo;t have a marketing problem. They have a systems problem: no clear positioning, no repeatable acquisition engine, no pricing that converts, no CRM that tells them what&rsquo;s working, and no path from a closed deal to an expanded one. Running more activity on top of a broken system produces more expensive noise.
-            </p>
-          </motion.div>
-          <motion.div initial="hidden" animate={paradigmInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
-            <div className={styles.matrixWrap}>
-              <div className={styles.matrixHeader}>
-                {[
-                  { label: 'Traditional Agency', active: false },
-                  { label: 'Fragmented GTM Stack', active: false },
-                  { label: 'Strata GTM Engineering', active: true },
-                ].map(col => (
-                  <div key={col.label} className={`${styles.matrixHeaderCell} ${col.active ? styles.active : styles.obsolete}`}>
-                    <div className={styles.matrixStatusDot} style={{ background: col.active ? 'var(--accent)' : 'var(--text-muted)' }} />
-                    <h3>{col.label}</h3>
-                  </div>
-                ))}
-              </div>
-              <div className={styles.matrixBody}>
-                {[
-                  {
-                    rows: [
-                      { label: 'Approach', val: 'Campaign execution' },
-                      { label: 'System Coverage', val: 'Activity, not architecture' },
-                      { label: 'Time to Results', val: '3–6 months' },
-                      { label: 'Commercial Model', val: 'High OpEx retainer' },
-                    ],
-                  },
-                  {
-                    rows: [
-                      { label: 'Approach', val: 'Tools without strategy' },
-                      { label: 'System Coverage', val: 'Siloed, no throughline' },
-                      { label: 'Time to Results', val: 'Unclear' },
-                      { label: 'Commercial Model', val: 'Unpredictable ROI' },
-                    ],
-                  },
-                  {
-                    active: true,
-                    rows: [
-                      { label: 'Approach', val: 'System architecture', accent: true },
-                      { label: 'System Coverage', val: 'Market → Revenue, end-to-end', accent: true },
-                      { label: 'Time to Results', val: 'Clarity in weeks 1–3', accent: true },
-                      { label: 'Commercial Model', val: 'Diagnostic-first engagement', accent: true },
-                    ],
-                  },
-                ].map((col, ci) => (
-                  <div key={ci} className={`${styles.matrixColumn} ${col.active ? styles.active : styles.obsolete}`}>
-                    {col.rows.map(row => (
-                      <div key={row.label} className={styles.matrixRow}>
-                        <div className={styles.matrixRowLabel}>{row.label}</div>
-                        <div className={`${styles.matrixRowValue} ${(row as {label:string;val:string;accent?:boolean}).accent ? styles.matrixRowAccent : ''}`}>{row.val}</div>
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      {/* 2. THE PROBLEM & WHY CHOOSE US (Combined 3-Metric Cards Template Design) */}
+      <ProblemAndWhySection />
 
       <div className={styles.sectionDivider} />
 

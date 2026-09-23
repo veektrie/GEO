@@ -4219,6 +4219,189 @@
   }
 }
 
+/* ── COMBINED PROBLEM & WHY CHOOSE US (3-METRIC CARDS TEMPLATE) ── */
+.metricsSectionWrap {
+  padding: 100px 0 120px;
+  position: relative;
+}
+
+.metricsHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 56px;
+  gap: 40px;
+}
+
+.metricsHeaderLeft {
+  max-width: 620px;
+}
+
+.metricsHeaderTitle {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.metricsHeaderRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  max-width: 400px;
+  gap: 20px;
+}
+
+.metricsHeaderDesc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: #9ea4b0;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.metricsHeaderBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--accent);
+  color: #08090a;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(212, 255, 0, 0.25);
+}
+
+.metricsHeaderBtn:hover {
+  background: #c5ee00;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(212, 255, 0, 0.4);
+}
+
+/* 3 Large Metric Cards Grid */
+.metricsCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.metricCard {
+  border-radius: 28px;
+  padding: 44px 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.metricCard:hover {
+  transform: translateY(-6px);
+}
+
+.metricCardNumberRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.metricCardVal {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 5.5vw, 80px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.metricCardLabel {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.metricCardDesc {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-top: auto;
+}
+
+/* Card 1: Lime Green */
+.metricCardLime {
+  background: var(--accent);
+  color: #090a0c;
+  box-shadow: 0 16px 40px rgba(212, 255, 0, 0.15);
+}
+
+.metricCardLime .metricCardVal,
+.metricCardLime .metricCardLabel {
+  color: #090a0c;
+}
+
+.metricCardLime .metricCardDesc {
+  color: #232714;
+}
+
+/* Card 2: Pure White */
+.metricCardWhite {
+  background: #ffffff;
+  color: #090a0c;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+.metricCardWhite .metricCardVal,
+.metricCardWhite .metricCardLabel {
+  color: #090a0c;
+}
+
+.metricCardWhite .metricCardDesc {
+  color: #525a66;
+}
+
+/* Card 3: Dark Card */
+.metricCardDark {
+  background: #111317;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.metricCardDark .metricCardVal,
+.metricCardDark .metricCardLabel {
+  color: #ffffff;
+}
+
+.metricCardDark .metricCardDesc {
+  color: #838b98;
+}
+
+@media (max-width: 1024px) {
+  .metricsCardsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .metricsHeaderRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .metricsHeaderRight {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+
 
 
 
