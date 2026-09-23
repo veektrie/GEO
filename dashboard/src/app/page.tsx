@@ -1130,20 +1130,6 @@ function LandingPageContent() {
         <motion.div className="container" style={{ opacity: heroOpacity, y: heroY }}>
           <div className={styles.heroCentered}>
 
-            {/* Top Pill / Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <Link href="/pricing" className={styles.heroPillBadge}>
-                <span className={styles.heroPillNew}>New</span>
-                <span className={styles.heroPillText}>
-                  No Hidden Pricing &rarr;
-                </span>
-              </Link>
-            </motion.div>
-
             {/* Title */}
             <motion.h1
               className={styles.heroTitleCentered}
@@ -1151,7 +1137,7 @@ function LandingPageContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             >
-              Fueling the Next<br /><span className="accent-text">Generation of Brands</span>
+              Your Revenue System Is the<br /><span className="accent-text">Missing Product.</span>
             </motion.h1>
 
             {/* Subhead */}
@@ -1161,7 +1147,7 @@ function LandingPageContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
-              Powering bold ideas with strategy, creativity, and revenue architecture.
+              GTM Engineering for founders who are done running more marketing activity and ready to build the system that turns product demand into repeatable, compounding revenue.
             </motion.p>
 
             {/* CTAs */}
@@ -1175,7 +1161,7 @@ function LandingPageContent() {
                 href="/services/gtm-engineering"
                 className={styles.heroCtaPrimaryBtn}
               >
-                Get Started &rarr;
+                Book a GTM Diagnostic &rarr;
               </Link>
               <a
                 href="#pipeline"
