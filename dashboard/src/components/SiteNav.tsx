@@ -32,40 +32,46 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
 
   return (
     <>
-      {/* ── Fixed nav pill ── */}
-      <div className={styles.glassNavWrapper}>
-        {/* Top row — logo + CTAs */}
-        <div className={styles.glassNavTop}>
-          <div className={styles.glassNavTopLeft}>
-            <Link href="/" style={{ textDecoration: 'none', color: 'inherit' }}>
-              <Image
-                src="/logo.jpeg"
-                alt="Strata"
-                width={36}
-                height={36}
-                style={{ objectFit: 'contain', display: 'block', borderRadius: 6 }}
-                priority
-              />
-            </Link>
+      {/* ── Floating Single-Bar Glass Nav (1:1 Template Match) ── */}
+      <nav className={styles.glassNavWrapper} aria-label="Main Navigation">
+        <div className={styles.glassBarInner}>
+          
+          {/* Brand Logo & Name */}
+          <Link href="/" className={styles.glassBrandLink} aria-label="Strata Home">
+            <Image
+              src="/logo.jpeg"
+              alt="Strata Logo"
+              width={34}
+              height={34}
+              style={{ objectFit: 'contain', display: 'block', borderRadius: 6 }}
+            />
+            <span className={styles.glassBrandName}>Strata</span>
+          </Link>
+
+          {/* Desktop Nav Links */}
+          <div className={`${styles.glassNavLinks} ${styles.navDesktopOnly}`}>
+            {NAV_ITEMS.map(({ label, href }) => (
+              <Link
+                key={label}
+                href={href}
+                className={`${styles.glassNavLinkItem} ${pathname === href ? styles.glassNavLinkActive : ''}`}
+              >
+                {label}
+              </Link>
+            ))}
           </div>
 
-          {/* Desktop right CTAs */}
-          <div className={`${styles.glassNavTopRight} ${styles.navDesktopOnly}`}>
-            <Link 
-              href="/login?bypass=true"      
-              className={styles.glassCtaLink}
-            >
-              Sign In
-            </Link>
+          {/* Right Group: High-Contrast White CTA */}
+          <div className={`${styles.glassRightGroup} ${styles.navDesktopOnly}`}>
             <Link 
               href="/services/gtm-engineering" 
-              className={styles.glassCtaPrimary}
+              className={styles.glassCtaWhite}
             >
-              Get a GTM Diagnostic
+              Contact Now
             </Link>
           </div>
 
-          {/* Mobile: hamburger / close button */}
+          {/* Mobile: Hamburger Button */}
           <button
             className={`${styles.navHamburger} ${menuOpen ? styles.navHamburgerActive : ''}`}
             onClick={() => setMenuOpen(o => !o)}
@@ -76,26 +82,13 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
             <span className={`${styles.navHamburgerBar} ${menuOpen ? styles.navHamburgerBarOpen2 : ''}`} />
             <span className={`${styles.navHamburgerBar} ${menuOpen ? styles.navHamburgerBarOpen3 : ''}`} />
           </button>
-        </div>
 
-        {/* Desktop: bottom pill nav */}
-        <div className={`${styles.glassNavBottom} ${styles.navDesktopOnly}`}>
-          {NAV_ITEMS.map(({ label, href }) => (
-            <Link
-              key={label}
-              href={href}
-              className={`${styles.glassNavItem} ${pathname === href ? styles.glassNavItemActive : ''}`}
-            >
-              {label}
-            </Link>
-          ))}
         </div>
-      </div>
+      </nav>
 
-      {/* ── Mobile sheet ── */}
+      {/* ── Mobile Sheet ── */}
       {menuOpen && (
         <div className={styles.navMobileSheet}>
-          {/* Close button fixed top-right */}
           <button
             className={styles.navMobileClose}
             onClick={() => setMenuOpen(false)}
@@ -104,15 +97,15 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
             ✕
           </button>
 
-          {/* Strata logo inside sheet */}
           <div className={styles.navMobileSheetLogo}>
             <Image
               src="/logo.jpeg"
-              alt="Strata"
-              width={44}
-              height={44}
-              style={{ objectFit: 'contain', display: 'block', borderRadius: 8 }}
+              alt="Strata Logo"
+              width={34}
+              height={34}
+              style={{ objectFit: 'contain', display: 'block', borderRadius: 6 }}
             />
+            <span className={styles.glassBrandName} style={{ fontSize: 24 }}>Strata</span>
           </div>
 
           <nav className={styles.navMobileLinks}>
@@ -142,7 +135,7 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
               className={`${styles.navMobileBtn} ${styles.navMobileBtnPrimary}`} 
               onClick={() => setMenuOpen(false)}
             >
-              Get a Diagnostic ↗
+              Contact Now ↗
             </Link>
           </div>
         </div>
