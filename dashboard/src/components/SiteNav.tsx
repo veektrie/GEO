@@ -7,12 +7,12 @@ import { useState, useEffect } from 'react'
 import styles from '@/app/landing.module.css'
 
 const NAV_ITEMS = [
-  { label: 'Paradigm', href: '/paradigm' },
-  { label: 'Pipeline', href: '/pipeline' },
-  { label: 'Proof',    href: '/proof'    },
-  { label: 'Insights', href: '/insights' },
-  { label: 'Pricing',  href: '/pricing'  },
-  { label: 'GTM',      href: '/services/gtm-engineering' },
+  { label: 'GTM Engineering', href: '/services/gtm-engineering' },
+  { label: 'Paradigm',        href: '/paradigm' },
+  { label: 'Pipeline',        href: '/pipeline' },
+  { label: 'Proof',           href: '/proof'    },
+  { label: 'Insights',        href: '/insights' },
+  { label: 'Pricing',         href: '/pricing'  },
 ]
 
 interface SiteNavProps {
@@ -60,16 +60,10 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
               Sign In
             </Link>
             <Link 
-              href="/onboarding" 
+              href="/services/gtm-engineering" 
               className={styles.glassCtaPrimary}
-              onClick={(e) => {
-                if (onOpenWaitlist) {
-                  e.preventDefault()
-                  onOpenWaitlist()
-                }
-              }}
             >
-              Join Waitlist
+              Get a GTM Diagnostic
             </Link>
           </div>
 
@@ -146,17 +140,11 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
               Sign In
             </Link>
             <Link 
-              href="/onboarding" 
+              href="/services/gtm-engineering" 
               className={`${styles.navMobileBtn} ${styles.navMobileBtnPrimary}`} 
-              onClick={(e) => {
-                setMenuOpen(false)
-                if (onOpenWaitlist) {
-                  e.preventDefault()
-                  onOpenWaitlist()
-                }
-              }}
+              onClick={() => setMenuOpen(false)}
             >
-              Join Waitlist ↗
+              Get a Diagnostic ↗
             </Link>
           </div>
         </div>

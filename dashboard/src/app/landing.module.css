@@ -2980,3 +2980,375 @@
   filter: grayscale(0%);
 }
 
+/* ── SECTION 3: THE SYSTEM (Framework) ────────────────────────────────── */
+
+.frameworkTrack {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0;
+  position: relative;
+  margin-bottom: 0;
+}
+
+@media (max-width: 1100px) {
+  .frameworkTrack {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .frameworkTrack {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.frameworkNode {
+  padding: 28px 16px 24px;
+  border-left: 1px solid var(--border);
+  position: relative;
+  cursor: default;
+  transition: background 0.2s ease;
+}
+
+.frameworkNode:first-child {
+  border-left: none;
+}
+
+.frameworkNode:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.frameworkNodeNum {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-bottom: 10px;
+}
+
+.frameworkNodeLabel {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.frameworkNodeTitle {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.frameworkNodeKpi {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  background: rgba(212, 255, 0, 0.06);
+  border: 1px solid rgba(212, 255, 0, 0.14);
+  border-radius: 4px;
+  padding: 3px 7px;
+  display: inline-block;
+}
+
+.frameworkConnector {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 255, 0, 0.3) 20%,
+    var(--accent) 50%,
+    rgba(212, 255, 0, 0.3) 80%,
+    transparent 100%
+  );
+  transform-origin: left center;
+  margin-bottom: 36px;
+}
+
+.frameworkCta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.frameworkCtaLink {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212, 255, 0, 0.3);
+  padding-bottom: 1px;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.frameworkCtaLink:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.frameworkCtaDivider {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.frameworkCtaNote {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── SECTION 4: SERVICE PILLARS TEASER (4-card compact grid) ────────── */
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .pillarsGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.pillarCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pillarCard:hover {
+  border-color: rgba(212, 255, 0, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.pillarCardNum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+
+.pillarCardTitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.pillarCardHook {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.pillarCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.pillarCardKpi {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  background: rgba(212, 255, 0, 0.06);
+  border: 1px solid rgba(212, 255, 0, 0.15);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+.pillarCardLink {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.18s ease;
+}
+
+.pillarCardLink:hover {
+  color: var(--accent);
+}
+
+.pillarsCta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pillarsCtaNote {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+
+/* ── SECTION 6: ENGAGEMENT MODELS (3-card grid) ─────────────────────── */
+.engagementGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 40px;
+}
+
+@media (max-width: 960px) {
+  .engagementGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.engagementCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.engagementCard:hover {
+  border-color: rgba(212, 255, 0, 0.3);
+  transform: translateY(-3px);
+}
+
+.engagementCardFeatured {
+  background: linear-gradient(180deg, rgba(212, 255, 0, 0.03) 0%, var(--bg-card) 100%);
+  border-color: rgba(212, 255, 0, 0.35);
+}
+
+.engagementBadge {
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+.engagementTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.engagementTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.engagementSub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.engagementDesc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.engagementFit {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 28px;
+}
+
+.engagementFitLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.engagementFitText {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.engagementBtn {
+  display: block;
+  width: 100%;
+  padding: 14px 0;
+  text-align: center;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.engagementBtn:hover {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+
+.engagementBtnPrimary {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.engagementBtnPrimary:hover {
+  background: #c2eb00;
+  border-color: #c2eb00;
+}
+
+

@@ -8,6 +8,7 @@ import styles from './landing.module.css'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import EchelonWaitlistModal from '@/components/EchelonWaitlistModal'
+import FrameworkDiagram from '@/app/(public)/services/gtm-engineering/FrameworkDiagram'
 
 const TERMINAL_SEQUENCE = [
   { text: '$ strata gtm --run diagnostic --client acme.io', type: 'cmd' },
@@ -71,10 +72,12 @@ function PipelineSection() {
         <motion.div className={styles.sectionHead} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp}>
           <div className={styles.sectionLabel}>
             <div className={styles.sectionLabelLine} />
-            <span className={styles.sectionLabelText}>How It Works</span>
+            <span className={styles.sectionLabelText}>The Infrastructure Layer</span>
           </div>
-          <h2 className={`display-xl ${styles.displayTitle}`}>Three Steps. Fully Automated.</h2>
-          <p className={styles.sectionSubtext}>The engine runs continuously. You review and approve at each stage.</p>
+          <h2 className={`display-xl ${styles.displayTitle}`}>Proprietary Intelligence. Built In.</h2>
+          <p className={styles.sectionSubtext}>
+            While our GTM practice builds your revenue architecture, the engine runs the continuous intelligence layer — scanning market signals, verifying claims, and automating deployment.
+          </p>
         </motion.div>
 
         <div className={styles.howGrid}>
@@ -628,6 +631,11 @@ function LandingPageContent() {
   const paradigmRef = useRef<HTMLDivElement>(null)
   const paradigmInView = useInView(paradigmRef, { once: true, margin: '-80px' })
 
+  const frameworkRef = useRef<HTMLDivElement>(null)
+  const frameworkInView = useInView(frameworkRef, { once: true, margin: '-100px' })
+
+  const pillarsRef = useRef<HTMLDivElement>(null)
+  const pillarsInView = useInView(pillarsRef, { once: true, margin: '-80px' })
 
   const pricingRef = useRef<HTMLDivElement>(null)
   const pricingInView = useInView(pricingRef, { once: true, margin: '-80px' })
@@ -878,151 +886,242 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 3. PIPELINE */}
+      {/* 3. THE SYSTEM — Framework Diagram */}
+      <section id="framework" className={styles.section} ref={frameworkRef}>
+        <div className="container">
+          <motion.div
+            className={styles.sectionHead}
+            initial="hidden"
+            animate={frameworkInView ? 'visible' : 'hidden'}
+            variants={fadeUp}
+          >
+            <div className={styles.sectionLabel}>
+              <div className={styles.sectionLabelLine} />
+              <span className={styles.sectionLabelText}>The System</span>
+            </div>
+            <h2 className={`display-xl ${styles.displayTitle}`}>The Framework Behind Every Engagement.</h2>
+            <p className={styles.sectionSubtext}>
+              Every Strata engagement runs through the same 8-node architecture. Each pillar is a system component, not a standalone deliverable. They are designed to connect.
+            </p>
+          </motion.div>
+
+          {/* Interactive 8-Node Framework Diagram */}
+          <motion.div
+            initial="hidden"
+            animate={frameworkInView ? 'visible' : 'hidden'}
+            variants={fadeUp}
+            custom={2}
+          >
+            <FrameworkDiagram />
+          </motion.div>
+
+          {/* CTA row */}
+          <motion.div
+            className={styles.frameworkCta}
+            initial={{ opacity: 0, y: 12 }}
+            animate={frameworkInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Link href="/services/gtm-engineering" className={styles.frameworkCtaLink}>
+              Explore all 7 service pillars &rarr;
+            </Link>
+            <span className={styles.frameworkCtaDivider}>·</span>
+            <span className={styles.frameworkCtaNote}>Diagnostic-first. 8&ndash;13 week engagements.</span>
+          </motion.div>
+        </div>
+      </section>
+
+      <div className={styles.sectionDivider} />
+
+      {/* 4. PIPELINE — Infrastructure Layer */}
       <PipelineSection />
 
       <div className={styles.sectionDivider} />
 
-      {/* 4. FEATURE MOAT */}
-      <FeatureSection />
+      {/* 4. GTM SERVICE PILLARS TEASER (4-card compact grid) */}
+      <section id="pillars" className={styles.section} ref={pillarsRef}>
+        <div className="container">
+          <motion.div
+            className={styles.sectionHead}
+            initial="hidden"
+            animate={pillarsInView ? 'visible' : 'hidden'}
+            variants={fadeUp}
+          >
+            <div className={styles.sectionLabel}>
+              <div className={styles.sectionLabelLine} />
+              <span className={styles.sectionLabelText}>Service Pillars</span>
+            </div>
+            <h2 className={`display-xl ${styles.displayTitle}`}>Seven Pillars. One Coherent System.</h2>
+            <p className={styles.sectionSubtext}>
+              Each pillar is an independent discipline and an interdependent node. They are sequenced deliberately — each one creates the conditions for the next to compound.
+            </p>
+          </motion.div>
+
+          <div className={styles.pillarsGrid}>
+            {[
+              {
+                num: '01',
+                title: 'GTM Diagnostic Audit',
+                hook: 'A forensic baseline. Every gap, every lever, every priority ranked before a single dollar moves.',
+                kpi: 'Clarity in weeks 1–2',
+                href: '/services/gtm-engineering/diagnostic',
+              },
+              {
+                num: '02',
+                title: 'ICP Development & Segmentation',
+                hook: 'Quantitative account scoring built from LTV history, buying triggers, and switching-cost analysis.',
+                kpi: 'Win Rate by Segment',
+                href: '/services/gtm-engineering/icp-segmentation',
+              },
+              {
+                num: '03',
+                title: 'Positioning & Messaging',
+                hook: 'A defensible category claim, not a tagline. Narrative architecture that closes deals without discounting.',
+                kpi: 'Conversion Lift',
+                href: '/services/gtm-engineering/positioning-messaging',
+              },
+              {
+                num: '04',
+                title: 'Revenue Systems & RevOps',
+                hook: 'CRM architecture, deal-stage logic, and reporting infrastructure built for a company that intends to scale.',
+                kpi: 'Pipeline Visibility',
+                href: '/services/gtm-engineering/revenue-systems',
+              },
+            ].map((pillar, i) => (
+              <motion.div
+                key={pillar.num}
+                className={styles.pillarCard}
+                initial={{ opacity: 0, y: 20 }}
+                animate={pillarsInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.45, delay: 0.05 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div>
+                  <div className={styles.pillarCardNum}>{pillar.num}</div>
+                  <div className={styles.pillarCardTitle}>{pillar.title}</div>
+                  <p className={styles.pillarCardHook}>{pillar.hook}</p>
+                </div>
+                <div className={styles.pillarCardFooter}>
+                  <span className={styles.pillarCardKpi}>{pillar.kpi}</span>
+                  <Link href={pillar.href} className={styles.pillarCardLink}>
+                    Explore pillar &rarr;
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            className={styles.pillarsCta}
+            initial={{ opacity: 0, y: 12 }}
+            animate={pillarsInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Link href="/services/gtm-engineering" className={styles.heroCtaPrimaryBtn}>
+              See all 7 service pillars &rarr;
+            </Link>
+            <span className={styles.pillarsCtaNote}>Diagnostic-first &middot; 8&ndash;13 week engagements &middot; Fintech, Payments, B2B AI</span>
+          </motion.div>
+        </div>
+      </section>
 
       <div className={styles.sectionDivider} />
 
-      {/* 5. WHY CHOOSE US & TESTIMONIALS */}
-      <WhyChooseUsSection />
-      <TestimonialSection />
+      {/* 5. THE ENGINE — Infrastructure Layer */}
+      <PipelineSection />
+
       <div className={styles.sectionDivider} />
 
-      {/* 6. PRICING */}
+      {/* 6. ENGAGEMENT MODELS */}
       <section id="pricing" className={styles.section} ref={pricingRef}>
         <div className="container">
           <motion.div className={styles.sectionHead} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp}>
             <div className={styles.sectionLabel}>
               <div className={styles.sectionLabelLine} />
-              <span className={styles.sectionLabelText}>Pricing</span>
+              <span className={styles.sectionLabelText}>Engagement Models</span>
             </div>
-            <h2 className={`display-xl ${styles.displayTitle}`}>Simple, Transparent Pricing.</h2>
-            <p className={styles.sectionSubtext}>No agency markups. No per-article fees. One flat subscription that runs your entire content operation.</p>
+            <h2 className={`display-xl ${styles.displayTitle}`}>Flexible Engagement Architecture.</h2>
+            <p className={styles.sectionSubtext}>
+              Every engagement begins with a GTM Diagnostic. We then embed, advise, or execute based on your team&rsquo;s internal bandwidth and speed-to-market targets.
+            </p>
           </motion.div>
 
-          {/* Toggle */}
-          <motion.div className={styles.pricingToggleRow} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp} custom={1}>
-            <span className={!pricingAnnual ? styles.pricingToggleActive : styles.pricingToggleLabel}>Monthly</span>
-            <button
-              className={styles.pricingToggleBtn}
-              onClick={() => setPricingAnnual(p => !p)}
-              aria-label="Toggle annual pricing"
-            >
-              <span className={`${styles.pricingToggleKnob} ${pricingAnnual ? styles.pricingToggleKnobOn : ''}`} />
-            </button>
-            <span className={pricingAnnual ? styles.pricingToggleActive : styles.pricingToggleLabel}>Annual</span>
-            {pricingAnnual && <span className={styles.pricingSaveBadge}>Save 20%</span>}
-          </motion.div>
-
-          <motion.div className={styles.pricingGrid4} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
-
-            {/* MASTER ARCHITECT — Left anchor */}
-            <div className={styles.pricingCard4}>
-              <div className={styles.pricingCardName}>MASTER ARCHITECT</div>
-              <div className={styles.pricingCardCaption}>Total control. Unlimited scale. Full data privacy for large enterprises.</div>
-              <div className={styles.pricingCardPrice}>
-                <span className={styles.pricingCardAmount} style={{ fontSize: '28px' }}>Custom</span>
+          <motion.div className={styles.engagementGrid} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
+            {/* Card 1: Project-Based */}
+            <div className={styles.engagementCard}>
+              <div>
+                <div className={styles.engagementTag}>SYSTEM BUILD</div>
+                <h3 className={styles.engagementTitle}>Project-Based GTM</h3>
+                <div className={styles.engagementSub}>8&ndash;13 week Sprint</div>
+                <p className={styles.engagementDesc}>
+                  Diagnostic audit + architecture build for 3 key pillars. Delivered with complete technical artifacts, CRM playbooks, and team handoff.
+                </p>
               </div>
-              <div className={styles.pricingCardBilling}>Enterprise SLA</div>
-              <button 
-                type="button" 
-                onClick={() => triggerWaitlist()} 
-                className={styles.pricingCardBtnGhost}
-              >
-                Request Custom Review
-              </button>
-              <div className={styles.pricingCardDivider} />
-              <ul className={styles.pricingCardFeatures}>
-                {[
-                  'Unlimited Autonomous Deployments',
-                  'Private Cloud Inference (AWS Bedrock / Vertex AI)',
-                  'Predictive Semantic Link Graphing',
-                  'Global Multi-Domain Competitor Tracking',
-                  'Dedicated Solutions Architect',
-                ].map(f => (
-                  <li key={f}><span className={styles.pCheck}>✓</span>{f}</li>
-                ))}
-              </ul>
+              <div>
+                <div className={styles.engagementFit}>
+                  <div className={styles.engagementFitLabel}>Best Fit</div>
+                  <div className={styles.engagementFitText}>Founders needing clear category positioning &amp; revenue architecture before scaling.</div>
+                </div>
+                <Link href="/services/gtm-engineering" className={styles.engagementBtn}>
+                  Book a Diagnostic &rarr;
+                </Link>
+              </div>
             </div>
 
-            {/* GROWTH ARCHITECT — Most popular / target */}
-            <div className={`${styles.pricingCard4} ${styles.pricingCard4Popular}`}>
-              <div className={styles.pricingPopularBadge}>✦ RECOMMENDED</div>
-              <div className={styles.pricingCardName}>GROWTH ARCHITECT</div>
-              <div className={styles.pricingCardCaption}>The full AI engine for growth-focused market leaders.</div>
-              <div className={styles.pricingCardPrice}>
-                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$3,800</span>}
-                <span className={styles.pricingCardAmount}>${pricingAnnual ? '3,040' : '3,800'}</span>
-                <span className={styles.pricingCardPer}>/mo</span>
+            {/* Card 2: Fractional GTM (Featured) */}
+            <div className={`${styles.engagementCard} ${styles.engagementCardFeatured}`}>
+              <div className={styles.engagementBadge}>✦ RECOMMENDED</div>
+              <div>
+                <div className={styles.engagementTag}>MOST POPULAR</div>
+                <h3 className={styles.engagementTitle}>Fractional GTM Practice</h3>
+                <div className={styles.engagementSub}>Ongoing Retainer</div>
+                <p className={styles.engagementDesc}>
+                  Embedded GTM leadership and continuous RevOps execution. We run weekly sprints, optimize pipeline velocity, and maintain your growth stack.
+                </p>
               </div>
-              <div className={styles.pricingCardBilling}>
-                {pricingAnnual ? 'Billed $36,480/yr · Save $9,120' : 'Billed monthly'}
+              <div>
+                <div className={styles.engagementFit}>
+                  <div className={styles.engagementFitLabel}>Best Fit</div>
+                  <div className={styles.engagementFitText}>Growth-stage companies requiring strategic oversight without full C-suite OpEx.</div>
+                </div>
+                <Link href="/services/gtm-engineering" className={`${styles.engagementBtn} ${styles.engagementBtnPrimary}`}>
+                  Get Started &rarr;
+                </Link>
               </div>
-              <button 
-                type="button" 
-                onClick={() => triggerWaitlist()} 
-                className={styles.pricingCardBtnPopular}
-              >
-                Start Scaling Now
-              </button>
-              <div className={styles.pricingCardDivider} />
-              <ul className={styles.pricingCardFeatures}>
-                {[
-                  '50 Autonomous Deployments / mo',
-                  'Real-Time Blockchain Verification',
-                  'Autonomous Self-Healing Link Topology',
-                  'Continuous Competitor Vampire Mode',
-                  'Priority Live Support',
-                ].map(f => (
-                  <li key={f}><span className={styles.pCheck}>✓</span>{f}</li>
-                ))}
-              </ul>
             </div>
 
-            {/* FOUNDATION NODE — Entry / decoy */}
-            <div className={styles.pricingCard4}>
-              <div className={styles.pricingCardName}>FOUNDATION NODE</div>
-              <div className={styles.pricingCardCaption}>Core tools for single-domain presence. A starting point.</div>
-              <div className={styles.pricingCardPrice}>
-                {pricingAnnual && <span className={styles.pricingCardOldPrice}>$1,500</span>}
-                <span className={styles.pricingCardAmount}>${pricingAnnual ? '1,200' : '1,500'}</span>
-                <span className={styles.pricingCardPer}>/mo</span>
+            {/* Card 3: Embedded GTM Lead */}
+            <div className={styles.engagementCard}>
+              <div>
+                <div className={styles.engagementTag}>ENTERPRISE TRANSFORMATION</div>
+                <h3 className={styles.engagementTitle}>Embedded Lead &amp; Transfer</h3>
+                <div className={styles.engagementSub}>6&ndash;12 Month Immersion</div>
+                <p className={styles.engagementDesc}>
+                  Full team embedding to rebuild revenue infrastructure, hire key GTM personnel, and transfer complete operational capability to your team.
+                </p>
               </div>
-              <div className={styles.pricingCardBilling}>
-                {pricingAnnual ? 'Billed $14,400/yr · Save $3,600' : 'Billed monthly'}
+              <div>
+                <div className={styles.engagementFit}>
+                  <div className={styles.engagementFitLabel}>Best Fit</div>
+                  <div className={styles.engagementFitText}>Enterprise teams scaling past \$10M ARR undergoing product or market transitions.</div>
+                </div>
+                <Link href="/services/gtm-engineering" className={styles.engagementBtn}>
+                  Request Scope &rarr;
+                </Link>
               </div>
-              <button 
-                type="button" 
-                onClick={() => triggerWaitlist()} 
-                className={styles.pricingCardBtnGhost}
-              >
-                Get Basic Access
-              </button>
-              <div className={styles.pricingCardDivider} />
-              <ul className={styles.pricingCardFeatures}>
-                {[
-                  '15 Autonomous Deployments / mo',
-                  'Monthly Batch Blockchain Verification',
-                  'Static Link Audit (Manual Review)',
-                  'Manual Competitor Gap Analysis',
-                  'Email Support',
-                ].map(f => (
-                  <li key={f}><span className={styles.pCheck}>✓</span>{f}</li>
-                ))}
-              </ul>
             </div>
-
           </motion.div>
         </div>
       </section>
+
       <div className={styles.sectionDivider} />
 
-      {/* 7. FINAL CTA */}
+      {/* 7. WHY CHOOSE US & TESTIMONIALS */}
+      <WhyChooseUsSection />
+      <TestimonialSection />
+
+      <div className={styles.sectionDivider} />
+
+      {/* 8. FINAL CTA */}
       <section className={styles.ctaSection} ref={finalRef}>
         <motion.div
           className={styles.ctaCard}
@@ -1035,33 +1134,32 @@ function LandingPageContent() {
 
           {/* Content */}
           <div className={styles.ctaContent}>
-            <div className={styles.ctaEyebrow}>↗ DEPLOY YOUR ENGINE</div>
+            <div className={styles.ctaEyebrow}>↗ STRATA GTM ENGINEERING</div>
             <h2 className={styles.ctaTitle}>
-              Stop Paying Agencies.<br />
-              <span className={styles.ctaTitleAccent}>Own Your Rankings.</span>
+              Your Product Deserves a Revenue System<br />
+              <span className={styles.ctaTitleAccent}>That Works as Hard as It Does.</span>
             </h2>
             <p className={styles.ctaSubtext}>
-              Strata runs your entire content operation continuously: scanning competitors,<br />
-              publishing verified articles, and deploying directly to your site each month.
+              Start with a forensic GTM Diagnostic. We rank every gap, map every opportunity,<br />
+              and outline your 90-day roadmap before a single dollar moves.
             </p>
             <div className={styles.ctaActions}>
-              <button 
-                type="button" 
-                onClick={() => triggerWaitlist()} 
+              <Link 
+                href="/services/gtm-engineering" 
                 className={styles.ctaPrimaryBtn}
               >
-                Get Started ↗
-              </button>
-              <Link 
-                href="/login?bypass=true" 
+                Book a GTM Diagnostic &rarr;
+              </Link>
+              <a 
+                href="#pipeline" 
                 className={styles.ctaSecondaryBtn}
                 style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
               >
-                Sign In
-              </Link>
+                Explore the Engine &darr;
+              </a>
             </div>
             <div className={styles.ctaTags}>
-              {['Next.js', 'Webflow', 'WordPress', 'JSON-LD', 'Schema.org'].map(t => (
+              {['Fintech', 'Payments', 'B2B SaaS', 'AI Infrastructure', 'Developer Tools'].map(t => (
                 <div key={t} className={styles.ctaTag}>{t}</div>
               ))}
             </div>
@@ -1074,12 +1172,12 @@ function LandingPageContent() {
             </div>
             <div className={styles.ctaMockupBody}>
               {[
-                { c: 'var(--accent)', t: '$ strata deploy --site veeclothing.co' },
-                { c: '#32D74B', t: '✓ 15 articles queued' },
-                { c: '#32D74B', t: '✓ Schema.org injected' },
-                { c: '#32D74B', t: '✓ Internal links patched' },
-                { c: 'rgba(255,255,255,0.3)', t: '> Publishing to Next.js...' },
-                { c: '#32D74B', t: '✓ LIVE : 200 OK' },
+                { c: 'var(--accent)', t: '$ strata gtm --run diagnostic' },
+                { c: '#32D74B', t: '✓ Market & ICP mapped' },
+                { c: '#32D74B', t: '✓ Positioning matrix deployed' },
+                { c: '#32D74B', t: '✓ RevOps & CRM synced' },
+                { c: 'rgba(255,255,255,0.3)', t: '> Running continuous engine...' },
+                { c: '#32D74B', t: '✓ REVENUE SYSTEM LIVE' },
               ].map((l, i) => (
                 <div key={i} style={{ color: l.c, fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: 2 }}>{l.t}</div>
               ))}
