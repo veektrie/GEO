@@ -50,13 +50,13 @@ const fadeUp = {
 
 function PipelineSection() {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-100px' })
-  const [active, setActive] = useState(-1)
+  const inView = useInView(ref, { once: true, amount: 0.1 })
+  const [active, setActive] = useState(2)
 
   useEffect(() => {
     if (!inView) return
     PIPELINE.forEach((_, i) => {
-      setTimeout(() => setActive(i), i * 400)
+      setTimeout(() => setActive(i), i * 350)
     })
   }, [inView])
 
@@ -457,34 +457,34 @@ function FeatureSection() {
 
 const TESTIMONIALS = [
   {
-    quote: 'Our organic pipeline was completely flat until we deployed Strata. By automating competitor gap analysis and instantly shipping fact-verified semantic hubs, our organic traffic increased by 147% in one quarter.',
+    quote: 'Our GTM pipeline was fragmented across three separate agencies. Strata audited our positioning and engineered our RevOps architecture in 9 weeks. Qualified deal velocity increased 3.2x without expanding our sales headcount.',
+    name: 'Alexander Wright',
+    role: 'Managing Director, Cohorte Financial',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Cohorte',
+  },
+  {
+    quote: 'Most growth agencies pitch generic campaign tactics. Strata engineered our category claim and aligned our ICP scoring directly with our product capabilities. Conversion rate from demo to contract doubled.',
+    name: 'Tolu Oladipo',
+    role: 'Head of Revenue, OneDosh Payments',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=OneDosh',
+  },
+  {
+    quote: 'Strata\'s diagnostic audit identified structural deal leakage in our mid-funnel that we had missed for two quarters. Their team built our acquisition throughline and embedded RevOps protocols in 60 days.',
     name: 'Sarah Jenkins',
     role: 'VP of Growth, Orokii',
     image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Orokii',
   },
   {
-    quote: 'I was highly skeptical of automated content, but Strata\'s multi-model fact-checking is incredibly precise. The location-based content adaptation has dramatically improved our conversion rates across West Africa.',
-    name: 'Victory Adugbo',
-    role: 'Head of Growth, Vee Clothing Co.',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Vee',
-  },
-  {
-    quote: 'Most AI content tools are a serious brand liability. Strata\'s multi-model triangulation consensus engine ensures every single claim is fully backed by credible sources, protecting our dev reputation.',
-    name: 'Marcus Thorne',
-    role: 'Director of SEO, Sovereign Frieghts',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=SovereignFrieghts',
-  },
-  {
-    quote: 'The competitor scan alone saved us months of manual research. Strata runs the entire loop autonomously, and we now rank #1 for high-intent logistics search terms in Abuja and Lagos.',
-    name: 'Kola Adeyemi',
-    role: 'Founder, Abuja Freight Specialists',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Abuja',
-  },
-  {
-    quote: 'In fintech, precision and compliance are non-negotiable. Strata replaced our high-end agency retainer and delivered 10x the velocity. The cryptographic blockchain anchoring provides absolute proof of originality.',
+    quote: 'In institutional financial tech, clarity is everything. Strata eliminated vague marketing jargon from our narrative architecture and delivered clean machine-readable documentation. Institutional pipeline expanded past $40M.',
     name: 'Elena Rostova',
-    role: 'Head of Marketing, Food box',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Foodbox',
+    role: 'Chief Commercial Officer, Aegis Protocol',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Aegis',
+  },
+  {
+    quote: 'Strata replaced our fragmented agency stack with a single connected revenue system. Their diagnostic-first model gave us complete clarity on account fit and pricing strategy before we spent a dollar on acquisition.',
+    name: 'Kola Adeyemi',
+    role: 'Founder, AFS Group',
+    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=AFS',
   },
 ]
 
@@ -494,8 +494,6 @@ function TestimonialSection() {
   const next = () => setActiveIdx(i => (i + 1) % TESTIMONIALS.length)
   const prev = () => setActiveIdx(i => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
 
-  // Map 5 testimonials into a 3x3 grid (9 slots). We'll leave some slots empty for aesthetic layout.
-  // Slot layout: [ 0: T0, 1: Empty, 2: T1, 3: Empty, 4: T2, 5: Empty, 6: T3, 7: Empty, 8: T4 ]
   const gridMapping = [0, null, 1, null, 2, null, 3, null, 4]
 
   return (
@@ -543,6 +541,193 @@ function TestimonialSection() {
   )
 }
 
+function AboutStrataSection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.15 })
+
+  return (
+    <section id="about" className={styles.aboutStrataSection} ref={ref}>
+      <div className="container">
+        {/* Top Header Row */}
+        <motion.div
+          className={styles.aboutHeaderRow}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+        >
+          {/* Eyebrow Label on Left */}
+          <div className={styles.aboutEyebrow}>About Strata</div>
+
+          {/* Large Headline on Right with Dual-Color Typography */}
+          <div className={styles.aboutHeadlineWrap}>
+            <h2 className={styles.aboutHeadlineText}>
+              At Strata, we believe revenue growth isn&rsquo;t about activity: it&rsquo;s about architecture. We operate as a GTM Engineering practice built for founders ready to turn product demand into{' '}
+              <span className={styles.aboutHeadlineDim}>
+                repeatable, compounding revenue systems. From forensic positioning audits to embedded RevOps infrastructure, we blend strategy and engineering to turn interest into predictable yield.
+              </span>
+            </h2>
+          </div>
+        </motion.div>
+
+        {/* Bottom Cards & Callout Row */}
+        <motion.div
+          className={styles.aboutBottomRow}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+          custom={2}
+        >
+          {/* Card 1: Image Card (Team / Architects) */}
+          <div className={styles.aboutImageCard}>
+            <img src="/hero-team.jpg" alt="Strata GTM Team" className={styles.aboutCardImg} />
+            <div className={styles.aboutImageOverlay} />
+            <div className={styles.aboutImageBadge}>
+              <span className={styles.aboutBadgeDot} />
+              <span>GTM ARCHITECTURE</span>
+            </div>
+          </div>
+
+          {/* Card 2: Shield Image Card */}
+          <div className={styles.aboutImageCard}>
+            <img src="/hero-shield.jpg" alt="Strata Brand Shield" className={styles.aboutCardImg} />
+            <div className={styles.aboutImageOverlay} />
+            <div className={styles.aboutImageBadge}>
+              <span className={styles.aboutBadgeDot} style={{ background: 'var(--accent)' }} />
+              <span>SYSTEM VERIFICATION</span>
+            </div>
+          </div>
+
+          {/* Right Text Block & Callout */}
+          <div className={styles.aboutCalloutBlock}>
+            <div>
+              <h3 className={styles.aboutCalloutTitle}>
+                Our GTM Architects &amp;<br />System Engineers
+              </h3>
+              <p className={styles.aboutCalloutDesc}>
+                Commercial operators and revenue architects building connected growth stacks for fintech, payments, and B2B AI leaders.
+              </p>
+            </div>
+            <Link href="/services/gtm-engineering" className={styles.aboutPillBtn}>
+              Learn More &rarr;
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+function ProcessAndAudienceSection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.1 })
+
+  return (
+    <section className={styles.section} ref={ref}>
+      <div className="container">
+        {/* Timeline Header */}
+        <motion.div
+          className={styles.sectionHead}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+        >
+          <div className={styles.sectionLabel}>
+            <div className={styles.sectionLabelLine} />
+            <span className={styles.sectionLabelText}>How We Work</span>
+          </div>
+          <h2 className={`display-xl ${styles.displayTitle}`}>From Diagnosis to Repeatable Revenue.</h2>
+          <p className={styles.sectionSubtext}>
+            Every engagement follows a structured 3-phase methodology: auditing commercial friction, standing up revenue architecture, and scaling acquisition velocity.
+          </p>
+        </motion.div>
+
+        {/* 3-Step Timeline Grid */}
+        <div className={styles.processTimelineGrid}>
+          {[
+            {
+              num: 'STEP 01',
+              title: 'Diagnose (Weeks 1:3)',
+              sub: 'Commercial Baseline & Audit',
+              desc: 'Confirm the real commercial baseline, lock ICP scoring parameters, audit category positioning against named competitors, and rank revenue bottlenecks.',
+            },
+            {
+              num: 'STEP 02',
+              title: 'Build (Weeks 4:7)',
+              sub: 'Revenue Architecture & RevOps',
+              desc: 'Stand up CRM pipeline stages, automated deal qualification rules, sales engineering playbooks, and proof/reference infrastructure.',
+            },
+            {
+              num: 'STEP 03',
+              title: 'Activate & Scale (Weeks 8+)',
+              sub: 'Acquisition & Continuous Yield',
+              desc: 'Launch named-account outbound, intent-data pipelines, and referral networks while measuring deal velocity and scaling payback efficiency.',
+            },
+          ].map((step, i) => (
+            <motion.div
+              key={step.num}
+              className={styles.processStepCard}
+              initial="hidden"
+              animate={inView ? 'visible' : 'hidden'}
+              custom={i}
+              variants={fadeUp}
+            >
+              <div className={styles.processStepNum}>{step.num}</div>
+              <h3 className={styles.processStepTitle}>{step.title}</h3>
+              <div className={styles.processStepSub}>{step.sub}</div>
+              <p className={styles.processStepDesc}>{step.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Audience Fit Comparison */}
+        <motion.div
+          className={styles.audienceCompareGrid}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+          custom={3}
+        >
+          <div className={styles.audienceCardFor}>
+            <div className={styles.audienceCardHeader} style={{ color: '#32D74B' }}>
+              <span>✓</span> Designed For
+            </div>
+            <ul className={styles.audienceCardList}>
+              <li className={styles.audienceCardItem}>
+                <span style={{ color: '#32D74B' }}>•</span>
+                Founders with a working product seeking a repeatable, compounding revenue engine.
+              </li>
+              <li className={styles.audienceCardItem}>
+                <span style={{ color: '#32D74B' }}>•</span>
+                Companies with active pipeline data needing to eliminate deal-stage leakage and mid-funnel friction.
+              </li>
+              <li className={styles.audienceCardItem}>
+                <span style={{ color: '#32D74B' }}>•</span>
+                Leadership teams ready to focus on high-LTV target segments rather than marketing to everyone.
+              </li>
+            </ul>
+          </div>
+
+          <div className={styles.audienceCardNotFor}>
+            <div className={styles.audienceCardHeader} style={{ color: '#FF453A' }}>
+              <span>✕</span> Not Designed For
+            </div>
+            <ul className={styles.audienceCardList}>
+              <li className={styles.audienceCardItem}>
+                <span style={{ color: '#FF453A' }}>•</span>
+                Pre-product startups still validating core product-market fit or baseline technology.
+              </li>
+              <li className={styles.audienceCardItem}>
+                <span style={{ color: '#FF453A' }}>•</span>
+                Teams looking strictly for short-term campaign execution (one-off ads, social posts) without underlying system architecture.
+              </li>
+            </ul>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
 function WhyChooseUsSection() {
   return (
     <section className={styles.section} style={{ paddingBottom: '20px' }}>
@@ -552,38 +737,150 @@ function WhyChooseUsSection() {
             <div className={styles.sectionLabelLine} />
             <span className={styles.sectionLabelText}>Why Choose Us</span>
           </div>
-          <h2 className={`display-xl ${styles.displayTitle}`}>Architecture That Earns Authority.</h2>
+          <h2 className={`display-xl ${styles.displayTitle}`}>System Architecture. Clinical Precision.</h2>
           <p className={styles.sectionSubtext}>
-            We combine high-density AI modeling, strategic gap analysis, and autonomous publishing to build search authority that scales compounded growth.
+            We replace fragmented marketing activity with connected revenue infrastructure. Every decision is grounded in data, verified against market signals, and engineered for predictable yield.
           </p>
         </div>
         
         <div className={styles.whyGrid}>
           <div>
-            <div className={styles.featureBentoTitle}>Semantic Authority</div>
-            <p className={styles.featureBentoDesc}>We engineer content for topical depth and search prominence. Every output is calibrated to fortify your brand’s semantic footprint.</p>
+            <div className={styles.featureBentoTitle}>Diagnostic Baseline</div>
+            <p className={styles.featureBentoDesc}>A forensic audit of positioning, ICP scoring, and deal velocity before any execution begins.</p>
           </div>
           <div>
-            <div className={styles.featureBentoTitle}>End-to-End Governance</div>
-            <p className={styles.featureBentoDesc}>From initial intelligence gathering to final deployment, we provide a unified operational stream that ensures consistent, high-fidelity publication.</p>
+            <div className={styles.featureBentoTitle}>Connected Systems</div>
+            <p className={styles.featureBentoDesc}>Positioning, acquisition, RevOps, and retention built to function as one unified revenue engine.</p>
           </div>
           <div>
-            <div className={styles.featureBentoTitle}>Velocity of Deployment</div>
-            <p className={styles.featureBentoDesc}>In modern search landscapes, speed is a requirement. Our pipeline ensures quality, verified content is deployed instantly without accuracy drift.</p>
+            <div className={styles.featureBentoTitle}>Speed-to-Clarity</div>
+            <p className={styles.featureBentoDesc}>Clear strategic diagnosis in weeks 1:2. Full architecture deployed within 8:13 week sprints.</p>
           </div>
           <div>
-            <div className={styles.featureBentoTitle}>Fact-Verified Precision</div>
-            <p className={styles.featureBentoDesc}>Our triangulation engine invalidates hallucinated data, ensuring that your content delivers objective, verifiable value to your audience.</p>
+            <div className={styles.featureBentoTitle}>Algorithmic Precision</div>
+            <p className={styles.featureBentoDesc}>ICP account fit scored using quantitative LTV metrics, switching costs, and buying triggers.</p>
           </div>
           <div>
-            <div className={styles.featureBentoTitle}>Growth-Centric Architecture</div>
-            <p className={styles.featureBentoDesc}>Our systems are configured for result-driven performance, from schema markups to internal cross-linking strategies that capture intent.</p>
+            <div className={styles.featureBentoTitle}>RevOps Integration</div>
+            <p className={styles.featureBentoDesc}>Direct CRM and telemetry integration without disrupting live sales ops or customer workflows.</p>
           </div>
           <div>
-            <div className={styles.featureBentoTitle}>Integration Excellence</div>
-            <p className={styles.featureBentoDesc}>Our protocols interface directly with your existing infrastructure, respecting your staging requirements while automating your publishing lifecycle.</p>
+            <div className={styles.featureBentoTitle}>Capability Transfer</div>
+            <p className={styles.featureBentoDesc}>Full technical playbooks and operational handoff so your internal team retains total ownership.</p>
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+function ServicePillarsSection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.15 })
+  const [activeIdx, setActiveIdx] = useState<number>(1) // Default second card active (popped white card)
+
+  const pillarsData = [
+    {
+      id: 'diagnostic',
+      title: 'Diagnostic Audit',
+      desc: 'Forensic analysis of commercial friction, pipeline gaps, and revenue bottlenecks before capital deployment.',
+      icon: (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+        </svg>
+      )
+    },
+    {
+      id: 'revops',
+      title: 'GTM & RevOps Engine',
+      desc: 'Streamline revenue architecture, CRM deal-stage logic, and automated pipeline execution at scale.',
+      icon: (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      )
+    },
+    {
+      id: 'positioning',
+      title: 'Positioning & Narrative',
+      desc: 'Defensible category positioning and value narrative architecture that closes deals without price discounting.',
+      icon: (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+      )
+    },
+    {
+      id: 'acquisition',
+      title: 'Acquisition Velocity',
+      desc: 'Targeted outbound execution, intent data integration, and high-LTV account penetration systems.',
+      icon: (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+      )
+    }
+  ]
+
+  return (
+    <section id="pillars" className={`${styles.section} ${styles.pillarsSectionWrap}`} ref={ref}>
+      <div className="container">
+        {/* Header Row: Title on Left, Text + CTA on Right */}
+        <motion.div
+          className={styles.pillarsHeaderRow}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+        >
+          <div className={styles.pillarsHeaderLeft}>
+            <h2 className={styles.pillarsHeaderTitle}>
+              Solutions Tailored<br />for Your Growth
+            </h2>
+          </div>
+          <div className={styles.pillarsHeaderRight}>
+            <p className={styles.pillarsHeaderDesc}>
+              We fuel bold commercial engines, driving predictable yield forward with diagnostic precision.
+            </p>
+            <Link href="/services/gtm-engineering" className={styles.pillarsHeaderBtn}>
+              Get Started &rarr;
+            </Link>
+          </div>
+        </motion.div>
+
+        {/* 4-Card Deck Grid */}
+        <motion.div
+          className={styles.pillarsDeckGrid}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+          custom={2}
+        >
+          {pillarsData.map((pillar, idx) => {
+            const isActive = activeIdx === idx
+            return (
+              <div
+                key={pillar.id}
+                className={`${styles.pillarDeckCard} ${isActive ? styles.pillarDeckCardActive : ''}`}
+                onMouseEnter={() => setActiveIdx(idx)}
+                onClick={() => setActiveIdx(idx)}
+              >
+                <div className={styles.pillarDeckCardIcon}>
+                  {pillar.icon}
+                </div>
+                <h3 className={styles.pillarDeckCardTitle}>
+                  {pillar.title}
+                </h3>
+                <p className={styles.pillarDeckCardDesc}>
+                  {pillar.desc}
+                </p>
+              </div>
+            )
+          })}
+        </motion.div>
       </div>
     </section>
   )
@@ -680,20 +977,6 @@ function LandingPageContent() {
 
         <motion.div className="container" style={{ opacity: heroOpacity, y: heroY }}>
           <div className={styles.heroCentered}>
-
-            {/* Top Pill / Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <Link href="/services/gtm-engineering" className={styles.heroPillBadge}>
-                <span className={styles.heroPillNew}>New</span>
-                <span className={styles.heroPillText}>
-                  GTM Engineering · Strata &rarr;
-                </span>
-              </Link>
-            </motion.div>
 
             {/* Title */}
             <motion.h1
@@ -811,6 +1094,11 @@ function LandingPageContent() {
           </div>
         </motion.div>
       </section>
+
+      <div className={styles.sectionDivider} />
+
+      {/* ABOUT STRATA (IMAGE TEMPLATE 1:1) */}
+      <AboutStrataSection />
 
       <div className={styles.sectionDivider} />
 
@@ -933,96 +1221,8 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 4. PIPELINE — Infrastructure Layer */}
-      <PipelineSection />
-
-      <div className={styles.sectionDivider} />
-
-      {/* 4. GTM SERVICE PILLARS TEASER (4-card compact grid) */}
-      <section id="pillars" className={styles.section} ref={pillarsRef}>
-        <div className="container">
-          <motion.div
-            className={styles.sectionHead}
-            initial="hidden"
-            animate={pillarsInView ? 'visible' : 'hidden'}
-            variants={fadeUp}
-          >
-            <div className={styles.sectionLabel}>
-              <div className={styles.sectionLabelLine} />
-              <span className={styles.sectionLabelText}>Service Pillars</span>
-            </div>
-            <h2 className={`display-xl ${styles.displayTitle}`}>Seven Pillars. One Coherent System.</h2>
-            <p className={styles.sectionSubtext}>
-              Each pillar is an independent discipline and an interdependent node. They are sequenced deliberately — each one creates the conditions for the next to compound.
-            </p>
-          </motion.div>
-
-          <div className={styles.pillarsGrid}>
-            {[
-              {
-                num: '01',
-                title: 'GTM Diagnostic Audit',
-                hook: 'A forensic baseline. Every gap, every lever, every priority ranked before a single dollar moves.',
-                kpi: 'Clarity in weeks 1–2',
-                href: '/services/gtm-engineering/diagnostic',
-              },
-              {
-                num: '02',
-                title: 'ICP Development & Segmentation',
-                hook: 'Quantitative account scoring built from LTV history, buying triggers, and switching-cost analysis.',
-                kpi: 'Win Rate by Segment',
-                href: '/services/gtm-engineering/icp-segmentation',
-              },
-              {
-                num: '03',
-                title: 'Positioning & Messaging',
-                hook: 'A defensible category claim, not a tagline. Narrative architecture that closes deals without discounting.',
-                kpi: 'Conversion Lift',
-                href: '/services/gtm-engineering/positioning-messaging',
-              },
-              {
-                num: '04',
-                title: 'Revenue Systems & RevOps',
-                hook: 'CRM architecture, deal-stage logic, and reporting infrastructure built for a company that intends to scale.',
-                kpi: 'Pipeline Visibility',
-                href: '/services/gtm-engineering/revenue-systems',
-              },
-            ].map((pillar, i) => (
-              <motion.div
-                key={pillar.num}
-                className={styles.pillarCard}
-                initial={{ opacity: 0, y: 20 }}
-                animate={pillarsInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.45, delay: 0.05 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <div>
-                  <div className={styles.pillarCardNum}>{pillar.num}</div>
-                  <div className={styles.pillarCardTitle}>{pillar.title}</div>
-                  <p className={styles.pillarCardHook}>{pillar.hook}</p>
-                </div>
-                <div className={styles.pillarCardFooter}>
-                  <span className={styles.pillarCardKpi}>{pillar.kpi}</span>
-                  <Link href={pillar.href} className={styles.pillarCardLink}>
-                    Explore pillar &rarr;
-                  </Link>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            className={styles.pillarsCta}
-            initial={{ opacity: 0, y: 12 }}
-            animate={pillarsInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Link href="/services/gtm-engineering" className={styles.heroCtaPrimaryBtn}>
-              See all 7 service pillars &rarr;
-            </Link>
-            <span className={styles.pillarsCtaNote}>Diagnostic-first &middot; 8&ndash;13 week engagements &middot; Fintech, Payments, B2B AI</span>
-          </motion.div>
-        </div>
-      </section>
+      {/* 4. GTM SERVICE PILLARS (1:1 Deck Card Template Design) */}
+      <ServicePillarsSection />
 
       <div className={styles.sectionDivider} />
 
@@ -1032,91 +1232,164 @@ function LandingPageContent() {
       <div className={styles.sectionDivider} />
 
       {/* 6. ENGAGEMENT MODELS */}
-      <section id="pricing" className={styles.section} ref={pricingRef}>
+      <section id="pricing" className={`${styles.section} ${styles.engagementSectionWrap}`} ref={pricingRef}>
+        {/* Background Watermark */}
+        <div className={styles.engagementWatermark}>MODELS</div>
+
         <div className="container">
           <motion.div className={styles.sectionHead} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp}>
             <div className={styles.sectionLabel}>
               <div className={styles.sectionLabelLine} />
               <span className={styles.sectionLabelText}>Engagement Models</span>
             </div>
-            <h2 className={`display-xl ${styles.displayTitle}`}>Flexible Engagement Architecture.</h2>
+            <h2 className={`display-xl ${styles.displayTitle}`}>Engagement Architecture Tailored to Any Team.</h2>
             <p className={styles.sectionSubtext}>
               Every engagement begins with a GTM Diagnostic. We then embed, advise, or execute based on your team&rsquo;s internal bandwidth and speed-to-market targets.
             </p>
           </motion.div>
 
           <motion.div className={styles.engagementGrid} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
-            {/* Card 1: Project-Based */}
+            
+            {/* Card 1: Project-Based GTM */}
             <div className={styles.engagementCard}>
               <div>
-                <div className={styles.engagementTag}>SYSTEM BUILD</div>
-                <h3 className={styles.engagementTitle}>Project-Based GTM</h3>
-                <div className={styles.engagementSub}>8&ndash;13 week Sprint</div>
-                <p className={styles.engagementDesc}>
-                  Diagnostic audit + architecture build for 3 key pillars. Delivered with complete technical artifacts, CRM playbooks, and team handoff.
-                </p>
-              </div>
-              <div>
-                <div className={styles.engagementFit}>
-                  <div className={styles.engagementFitLabel}>Best Fit</div>
-                  <div className={styles.engagementFitText}>Founders needing clear category positioning &amp; revenue architecture before scaling.</div>
+                <div className={styles.engagementCardTop}>
+                  <div className={styles.engagementIconBadge}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <path d="M3 9h18" />
+                      <path d="M9 21V9" />
+                    </svg>
+                  </div>
+                  <div className={styles.engagementModelLabel}>Fixed Scope / 8&ndash;13 Wks</div>
                 </div>
-                <Link href="/services/gtm-engineering" className={styles.engagementBtn}>
+
+                <h3 className={styles.engagementCardTitle}>Project-Based GTM</h3>
+                <p className={styles.engagementCardDesc}>
+                  Diagnostic audit + architecture build for 3 core pillars. Delivered with complete technical artifacts, CRM playbooks, and team handoff.
+                </p>
+
+                <Link href="/services/gtm-engineering" className={styles.engagementPillBtnWhite}>
                   Book a Diagnostic &rarr;
                 </Link>
               </div>
+
+              <div className={styles.engagementFeaturesWrap}>
+                <div className={styles.engagementFeaturesTitle}>Features</div>
+                <ul className={styles.engagementFeatureList}>
+                  {[
+                    'Forensic commercial baseline audit',
+                    'Quantitative ICP priority & scoring matrix',
+                    'Defensible category positioning playbook',
+                    'RevOps infrastructure & sales playbooks',
+                    'Complete technical artifact & team handoff',
+                  ].map(f => (
+                    <li key={f} className={styles.engagementFeatureItem}>
+                      <span className={styles.engagementCheckIcon}>✓</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            {/* Card 2: Fractional GTM (Featured) */}
+            {/* Card 2: Fractional GTM Practice (Featured Middle Card) */}
             <div className={`${styles.engagementCard} ${styles.engagementCardFeatured}`}>
-              <div className={styles.engagementBadge}>✦ RECOMMENDED</div>
               <div>
-                <div className={styles.engagementTag}>MOST POPULAR</div>
-                <h3 className={styles.engagementTitle}>Fractional GTM Practice</h3>
-                <div className={styles.engagementSub}>Ongoing Retainer</div>
-                <p className={styles.engagementDesc}>
+                <div className={styles.engagementCardTop}>
+                  <div className={styles.engagementIconBadge} style={{ background: 'rgba(212,255,0,0.12)', borderColor: 'rgba(212,255,0,0.3)', color: 'var(--accent)' }}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                      <path d="M2 17l10 5 10-5" />
+                      <path d="M2 12l10 5 10-5" />
+                    </svg>
+                  </div>
+                  <div className={styles.engagementModelLabel} style={{ color: 'var(--accent)', fontWeight: 700 }}>Ongoing / Retainer</div>
+                </div>
+
+                <h3 className={styles.engagementCardTitle}>Fractional GTM Practice</h3>
+                <p className={styles.engagementCardDesc}>
                   Embedded GTM leadership and continuous RevOps execution. We run weekly sprints, optimize pipeline velocity, and maintain your growth stack.
                 </p>
-              </div>
-              <div>
-                <div className={styles.engagementFit}>
-                  <div className={styles.engagementFitLabel}>Best Fit</div>
-                  <div className={styles.engagementFitText}>Growth-stage companies requiring strategic oversight without full C-suite OpEx.</div>
-                </div>
-                <Link href="/services/gtm-engineering" className={`${styles.engagementBtn} ${styles.engagementBtnPrimary}`}>
+
+                <Link href="/services/gtm-engineering" className={styles.engagementPillBtnLime}>
                   Get Started &rarr;
                 </Link>
               </div>
+
+              <div className={styles.engagementFeaturesWrap}>
+                <div className={styles.engagementFeaturesTitle}>Features</div>
+                <ul className={styles.engagementFeatureList}>
+                  {[
+                    'Everything in Project-Based GTM',
+                    'Direct execution & weekly sprint ownership',
+                    'CRM deal velocity & pipeline optimization',
+                    'Outbound & partnership channel systems',
+                    'Executive revenue ledger & forecast accuracy',
+                  ].map(f => (
+                    <li key={f} className={styles.engagementFeatureItem}>
+                      <span className={`${styles.engagementCheckIcon} ${styles.engagementCheckIconLime}`}>✓</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            {/* Card 3: Embedded GTM Lead */}
+            {/* Card 3: Embedded Lead & Transfer */}
             <div className={styles.engagementCard}>
               <div>
-                <div className={styles.engagementTag}>ENTERPRISE TRANSFORMATION</div>
-                <h3 className={styles.engagementTitle}>Embedded Lead &amp; Transfer</h3>
-                <div className={styles.engagementSub}>6&ndash;12 Month Immersion</div>
-                <p className={styles.engagementDesc}>
+                <div className={styles.engagementCardTop}>
+                  <div className={styles.engagementIconBadge}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="8.5" cy="7" r="4" />
+                      <polyline points="17 11 19 13 23 9" />
+                    </svg>
+                  </div>
+                  <div className={styles.engagementModelLabel}>Embedded / Custom</div>
+                </div>
+
+                <h3 className={styles.engagementCardTitle}>Embedded Lead &amp; Transfer</h3>
+                <p className={styles.engagementCardDesc}>
                   Full team embedding to rebuild revenue infrastructure, hire key GTM personnel, and transfer complete operational capability to your team.
                 </p>
-              </div>
-              <div>
-                <div className={styles.engagementFit}>
-                  <div className={styles.engagementFitLabel}>Best Fit</div>
-                  <div className={styles.engagementFitText}>Enterprise teams scaling past \$10M ARR undergoing product or market transitions.</div>
-                </div>
-                <Link href="/services/gtm-engineering" className={styles.engagementBtn}>
+
+                <Link href="/services/gtm-engineering" className={styles.engagementPillBtnWhite}>
                   Request Scope &rarr;
                 </Link>
               </div>
+
+              <div className={styles.engagementFeaturesWrap}>
+                <div className={styles.engagementFeaturesTitle}>Features</div>
+                <ul className={styles.engagementFeatureList}>
+                  {[
+                    'Full-time embedded revenue leadership',
+                    'Custom RevOps & CRM infrastructure build',
+                    'Hiring & onboarding of internal GTM team',
+                    'Multi-segment market & expansion mapping',
+                    'Complete operational capability transfer',
+                  ].map(f => (
+                    <li key={f} className={styles.engagementFeatureItem}>
+                      <span className={styles.engagementCheckIcon}>✓</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
+
           </motion.div>
         </div>
       </section>
 
       <div className={styles.sectionDivider} />
 
-      {/* 7. WHY CHOOSE US & TESTIMONIALS */}
+      {/* 7. WHY CHOOSE US, PROCESS TIMELINE & TESTIMONIALS */}
       <WhyChooseUsSection />
+      <div className={styles.sectionDivider} />
+      <ProcessAndAudienceSection />
+      <div className={styles.sectionDivider} />
       <TestimonialSection />
 
       <div className={styles.sectionDivider} />

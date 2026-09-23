@@ -3351,4 +3351,875 @@
   border-color: #c2eb00;
 }
 
+/* ── ENGAGEMENT MODELS (IMAGE TEMPLATE 1:1 MATCH) ───────────────────── */
+.engagementSectionWrap {
+  position: relative;
+}
+
+.engagementWatermark {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 140px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.02);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.engagementGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 48px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 980px) {
+  .engagementGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.engagementCard {
+  background: #111317;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 36px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.engagementCard:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.engagementCardFeatured {
+  background: linear-gradient(180deg, #13161a 0%, rgba(212, 255, 0, 0.07) 100%);
+  border-color: rgba(212, 255, 0, 0.3);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.engagementCardFeatured:hover {
+  border-color: var(--accent);
+  box-shadow: 0 20px 48px rgba(212, 255, 0, 0.2);
+}
+
+.engagementCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.engagementIconBadge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+
+.engagementModelLabel {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.engagementCardTitle {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.engagementCardDesc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  min-height: 42px;
+}
+
+.engagementPillBtnWhite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 0;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+  margin-bottom: 32px;
+}
+
+.engagementPillBtnWhite:hover {
+  background: #e6e6e6;
+  transform: translateY(-1px);
+}
+
+.engagementPillBtnLime {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 0;
+  background: var(--accent);
+  color: #000000;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 32px;
+}
+
+.engagementPillBtnLime:hover {
+  background: #c2eb00;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(212, 255, 0, 0.35);
+}
+
+.engagementFeaturesWrap {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 24px;
+}
+
+.engagementFeaturesTitle {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.engagementFeatureList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.engagementFeatureItem {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.engagementCheckIcon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.engagementCheckIconLime {
+  background: rgba(212, 255, 0, 0.12);
+  border-color: rgba(212, 255, 0, 0.35);
+  color: var(--accent);
+}
+
+/* ── SERVICE PILLARS (IMAGE TEMPLATE 1:1 MATCH) ──────────────── */
+.pillarsHeaderRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+
+@media (max-width: 900px) {
+  .pillarsHeaderRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+}
+
+.pillarsTitleWrap {
+  max-width: 600px;
+}
+
+.pillarsHeaderRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  max-width: 380px;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .pillarsHeaderRight {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.pillarsHeaderSub {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.pillarsHeaderBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pillarsHeaderBtn:hover {
+  background: #c2eb00;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(212, 255, 0, 0.35);
+}
+
+.pillarsDeckGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 20px 0 30px;
+}
+
+@media (max-width: 1024px) {
+  .pillarsDeckGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pillarsDeckGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.pillarDeckCard {
+  background: #111317;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 36px 24px 32px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pillarDeckCardActive {
+  background: #ffffff !important;
+  color: #0a0b0d !important;
+  border-color: #ffffff !important;
+  transform: rotate(-3deg) translateY(-10px) scale(1.03);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 255, 255, 0.2);
+  z-index: 10;
+}
+
+.pillarDeckCardActive .pillarDeckIcon {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #000000;
+}
+
+.pillarDeckCardActive .pillarDeckTitle {
+  color: #0a0b0d !important;
+}
+
+.pillarDeckCardActive .pillarDeckHook {
+  color: #555555 !important;
+}
+
+.pillarDeckTop {
+  margin-bottom: 40px;
+}
+
+.pillarDeckIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.pillarDeckBody {
+  margin-top: auto;
+}
+
+.pillarDeckTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 16px;
+  transition: color 0.3s ease;
+}
+
+.pillarDeckHook {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+
+
+/* ── PROCESS TIMELINE & AUDIENCE FIT SECTION ────────────── */
+.processTimelineGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 900px) {
+  .processTimelineGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.processStepCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.processStepCard:hover {
+  border-color: rgba(212, 255, 0, 0.3);
+}
+
+.processStepNum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+
+.processStepTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.processStepSub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.processStepDesc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.audienceCompareGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+  .audienceCompareGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.audienceCardFor {
+  background: rgba(50, 215, 75, 0.03);
+  border: 1px solid rgba(50, 215, 75, 0.2);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+}
+
+.audienceCardNotFor {
+  background: rgba(255, 69, 58, 0.03);
+  border: 1px solid rgba(255, 69, 58, 0.2);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+}
+
+.audienceCardHeader {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.audienceCardList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.audienceCardItem {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* ── ABOUT STRATA SECTION (IMAGE TEMPLATE 1:1) ───────────────── */
+.aboutStrataSection {
+  padding: 100px 0;
+  position: relative;
+}
+
+.aboutHeaderRow {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  margin-bottom: 64px;
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .aboutHeaderRow {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+}
+
+.aboutEyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  padding-top: 6px;
+}
+
+.aboutHeadlineWrap {
+  max-width: 940px;
+}
+
+.aboutHeadlineText {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .aboutHeadlineText {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+}
+
+.aboutHeadlineDim {
+  color: rgba(255, 255, 255, 0.38);
+  font-weight: 400;
+}
+
+.aboutBottomRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 260px;
+  gap: 28px;
+  align-items: stretch;
+}
+
+@media (max-width: 1100px) {
+  .aboutBottomRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .aboutBottomRow {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.aboutImageCard {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 280px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-card);
+}
+
+.aboutCardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.aboutImageCard:hover .aboutCardImg {
+  filter: grayscale(30%) contrast(1.05);
+  transform: scale(1.03);
+}
+
+.aboutImageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+}
+
+.aboutImageBadge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-primary);
+  letter-spacing: 0.08em;
+}
+
+.aboutBadgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #32D74B;
+}
+
+.aboutCalloutBlock {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 12px 0;
+}
+
+@media (max-width: 1100px) {
+  .aboutCalloutBlock {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .aboutCalloutBlock {
+    grid-column: span 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.aboutCalloutTitle {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.aboutCalloutDesc {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.aboutPillBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aboutPillBtn:hover {
+  background: #c2eb00;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(212, 255, 0, 0.3);
+}
+
+/* ── SERVICE PILLARS (1:1 DECK CARD TEMPLATE) ── */
+.pillarsSectionWrap {
+  padding: 100px 0 120px;
+  position: relative;
+}
+
+.pillarsHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 64px;
+  gap: 40px;
+}
+
+.pillarsHeaderLeft {
+  max-width: 620px;
+}
+
+.pillarsHeaderTitle {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.pillarsHeaderRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  max-width: 380px;
+  gap: 20px;
+}
+
+.pillarsHeaderDesc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: #9ea4b0;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.pillarsHeaderBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--accent);
+  color: #08090a;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(212, 255, 0, 0.25);
+}
+
+.pillarsHeaderBtn:hover {
+  background: #c5ee00;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(212, 255, 0, 0.4);
+}
+
+/* 4-Card Deck Grid */
+.pillarsDeckGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 20px 0 40px;
+}
+
+.pillarDeckCard {
+  background: #111317;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 40px 32px 36px;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+.pillarDeckCard:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.pillarDeckCardIcon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  margin-bottom: 24px;
+  transition: color 0.3s ease;
+}
+
+.pillarDeckCardTitle {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: auto;
+  transition: color 0.3s ease;
+}
+
+.pillarDeckCardDesc {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: #7d8593;
+  line-height: 1.55;
+  margin-top: 40px;
+  transition: color 0.3s ease;
+}
+
+/* Floating White Active Pop Card */
+.pillarDeckCardActive {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #0a0b0d !important;
+  transform: translateY(-14px) rotate(-3.5deg) scale(1.03);
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(255, 255, 255, 0.2);
+  z-index: 10;
+}
+
+.pillarDeckCardActive .pillarDeckCardIcon {
+  color: #0a0b0d !important;
+}
+
+.pillarDeckCardActive .pillarDeckCardTitle {
+  color: #0a0b0d !important;
+}
+
+.pillarDeckCardActive .pillarDeckCardDesc {
+  color: #4a5260 !important;
+}
+
+@media (max-width: 1100px) {
+  .pillarsDeckGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .pillarsHeaderRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pillarsHeaderRight {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .pillarDeckCardActive {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+@media (max-width: 768px) {
+  .pillarsDeckGrid {
+    grid-template-columns: 1fr;
+  }
+  .pillarDeckCardActive {
+    transform: translateY(-4px);
+  }
+}
+
+
+
+
 
