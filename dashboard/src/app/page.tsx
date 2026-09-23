@@ -235,6 +235,25 @@ function PipelineSection() {
             </div>
           ))}
         </motion.div>
+
+        {/* CTA Row to Engine Architecture, Proof Case Studies & RevOps Systems */}
+        <motion.div
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          custom={5}
+          variants={fadeUp}
+          style={{ marginTop: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}
+        >
+          <Link href="/pipeline" className={styles.heroCtaPrimaryBtn}>
+            Explore Engine Architecture &rarr;
+          </Link>
+          <Link href="/proof" className={styles.heroCtaSecondaryBtn}>
+            View Proof &amp; Case Studies &rarr;
+          </Link>
+          <Link href="/services/gtm-engineering/revenue-systems" className={styles.heroCtaSecondaryBtn}>
+            View RevOps System &rarr;
+          </Link>
+        </motion.div>
       </div>
     </section>
   )
@@ -728,51 +747,7 @@ function ProcessAndAudienceSection() {
   )
 }
 
-function WhyChooseUsSection() {
-  return (
-    <section className={styles.section} style={{ paddingBottom: '20px' }}>
-      <div className="container">
-        <div className={styles.sectionHead}>
-          <div className={styles.sectionLabel}>
-            <div className={styles.sectionLabelLine} />
-            <span className={styles.sectionLabelText}>Why Choose Us</span>
-          </div>
-          <h2 className={`display-xl ${styles.displayTitle}`}>System Architecture. Clinical Precision.</h2>
-          <p className={styles.sectionSubtext}>
-            We replace fragmented marketing activity with connected revenue infrastructure. Every decision is grounded in data, verified against market signals, and engineered for predictable yield.
-          </p>
-        </div>
-        
-        <div className={styles.whyGrid}>
-          <div>
-            <div className={styles.featureBentoTitle}>Diagnostic Baseline</div>
-            <p className={styles.featureBentoDesc}>A forensic audit of positioning, ICP scoring, and deal velocity before any execution begins.</p>
-          </div>
-          <div>
-            <div className={styles.featureBentoTitle}>Connected Systems</div>
-            <p className={styles.featureBentoDesc}>Positioning, acquisition, RevOps, and retention built to function as one unified revenue engine.</p>
-          </div>
-          <div>
-            <div className={styles.featureBentoTitle}>Speed-to-Clarity</div>
-            <p className={styles.featureBentoDesc}>Clear strategic diagnosis in weeks 1:2. Full architecture deployed within 8:13 week sprints.</p>
-          </div>
-          <div>
-            <div className={styles.featureBentoTitle}>Algorithmic Precision</div>
-            <p className={styles.featureBentoDesc}>ICP account fit scored using quantitative LTV metrics, switching costs, and buying triggers.</p>
-          </div>
-          <div>
-            <div className={styles.featureBentoTitle}>RevOps Integration</div>
-            <p className={styles.featureBentoDesc}>Direct CRM and telemetry integration without disrupting live sales ops or customer workflows.</p>
-          </div>
-          <div>
-            <div className={styles.featureBentoTitle}>Capability Transfer</div>
-            <p className={styles.featureBentoDesc}>Full technical playbooks and operational handoff so your internal team retains total ownership.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
+
 
 function ServicePillarsSection() {
   const ref = useRef<HTMLDivElement>(null)
@@ -784,6 +759,7 @@ function ServicePillarsSection() {
       id: 'diagnostic',
       title: 'Diagnostic Audit',
       desc: 'Forensic analysis of commercial friction, pipeline gaps, and revenue bottlenecks before capital deployment.',
+      href: '/services/gtm-engineering/diagnostic',
       icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="3" width="7" height="7" />
@@ -797,6 +773,7 @@ function ServicePillarsSection() {
       id: 'revops',
       title: 'GTM & RevOps Engine',
       desc: 'Streamline revenue architecture, CRM deal-stage logic, and automated pipeline execution at scale.',
+      href: '/services/gtm-engineering/revenue-systems',
       icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="3" />
@@ -808,6 +785,7 @@ function ServicePillarsSection() {
       id: 'positioning',
       title: 'Positioning & Narrative',
       desc: 'Defensible category positioning and value narrative architecture that closes deals without price discounting.',
+      href: '/services/gtm-engineering/positioning-messaging',
       icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -818,6 +796,7 @@ function ServicePillarsSection() {
       id: 'acquisition',
       title: 'Acquisition Velocity',
       desc: 'Targeted outbound execution, intent data integration, and high-LTV account penetration systems.',
+      href: '/services/gtm-engineering/acquisition-partnerships',
       icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
@@ -862,11 +841,12 @@ function ServicePillarsSection() {
           {pillarsData.map((pillar, idx) => {
             const isActive = activeIdx === idx
             return (
-              <div
+              <Link
                 key={pillar.id}
+                href={pillar.href}
                 className={`${styles.pillarDeckCard} ${isActive ? styles.pillarDeckCardActive : ''}`}
                 onMouseEnter={() => setActiveIdx(idx)}
-                onClick={() => setActiveIdx(idx)}
+                style={{ textDecoration: 'none' }}
               >
                 <div className={styles.pillarDeckCardIcon}>
                   {pillar.icon}
@@ -877,7 +857,11 @@ function ServicePillarsSection() {
                 <p className={styles.pillarDeckCardDesc}>
                   {pillar.desc}
                 </p>
-              </div>
+                <div style={{ marginTop: 'auto', paddingTop: '20px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
+                  <span>Explore Pillar</span>
+                  <span>&rarr;</span>
+                </div>
+              </Link>
             )
           })}
         </motion.div>
@@ -903,7 +887,7 @@ function ProblemAndWhySection() {
           <div className={styles.metricsHeaderLeft}>
             <div className={styles.sectionLabel} style={{ marginBottom: 16 }}>
               <div className={styles.sectionLabelLine} />
-              <span className={styles.sectionLabelText}>The Problem &amp; Why Choose Us</span>
+              <span className={styles.sectionLabelText}>The Problem</span>
             </div>
             <h2 className={styles.metricsHeaderTitle}>
               The Numbers<br />Behind Success
@@ -958,6 +942,83 @@ function ProblemAndWhySection() {
             <p className={styles.metricCardDesc}>
               Full technical playbooks and operational RevOps handoff so your internal commercial team retains total system control.
             </p>
+          </div>
+        </motion.div>
+
+        {/* Restored Full 3-Column Comparison Matrix */}
+        <motion.div
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+          custom={3}
+          style={{ marginTop: '64px' }}
+        >
+          <div className={styles.sectionHead} style={{ marginBottom: '32px' }}>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '8px' }}>
+              Why Choose Strata: The Structural Contrast
+            </h3>
+            <p className={styles.sectionSubtext}>
+              Most companies don&rsquo;t have a marketing problem. They have a systems problem. Running more activity on top of a broken system produces more expensive noise.
+            </p>
+          </div>
+
+          <div className={styles.matrixWrap}>
+            <div className={styles.matrixHeader}>
+              {[
+                { label: 'Traditional Agency', active: false },
+                { label: 'Fragmented GTM Stack', active: false },
+                { label: 'Strata GTM Engineering', active: true },
+              ].map(col => (
+                <div key={col.label} className={`${styles.matrixHeaderCell} ${col.active ? styles.active : styles.obsolete}`}>
+                  <div className={styles.matrixStatusDot} style={{ background: col.active ? 'var(--accent)' : 'var(--text-muted)' }} />
+                  <h3>{col.label}</h3>
+                </div>
+              ))}
+            </div>
+            <div className={styles.matrixBody}>
+              {[
+                {
+                  rows: [
+                    { label: 'Approach', val: 'Campaign execution' },
+                    { label: 'System Coverage', val: 'Activity, not architecture' },
+                    { label: 'Time to Results', val: '3–6 months' },
+                    { label: 'Commercial Model', val: 'High OpEx retainer' },
+                  ],
+                },
+                {
+                  rows: [
+                    { label: 'Approach', val: 'Tools without strategy' },
+                    { label: 'System Coverage', val: 'Siloed, no throughline' },
+                    { label: 'Time to Results', val: 'Unclear' },
+                    { label: 'Commercial Model', val: 'Unpredictable ROI' },
+                  ],
+                },
+                {
+                  active: true,
+                  rows: [
+                    { label: 'Approach', val: 'System architecture', accent: true },
+                    { label: 'System Coverage', val: 'Market → Revenue, end-to-end', accent: true },
+                    { label: 'Time to Results', val: 'Clarity in weeks 1–3', accent: true },
+                    { label: 'Commercial Model', val: 'Diagnostic-first engagement', accent: true },
+                  ],
+                },
+              ].map((col, ci) => (
+                <div key={ci} className={`${styles.matrixColumn} ${col.active ? styles.active : styles.obsolete}`}>
+                  {col.rows.map(row => (
+                    <div key={row.label} className={styles.matrixRow}>
+                      <div className={styles.matrixRowLabel}>{row.label}</div>
+                      <div className={`${styles.matrixRowValue} ${(row as {label:string;val:string;accent?:boolean}).accent ? styles.matrixRowAccent : ''}`}>{row.val}</div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ marginTop: '24px', textAlign: 'right' }}>
+            <Link href="/paradigm" className={styles.aboutPillBtn}>
+              Explore Full Paradigm Analysis &rarr;
+            </Link>
           </div>
         </motion.div>
       </div>
@@ -1109,25 +1170,34 @@ function LandingPageContent() {
               transition={{ duration: 0.7, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
             >
               {/* Card 1: Team Photo Card */}
-              <div 
+              <Link 
+                href="/services/gtm-engineering"
                 className={`${styles.heroShowcaseCard} ${styles.cardTeam}`}
-                style={{ backgroundImage: 'url(/hero-team.jpg)' }}
+                style={{ backgroundImage: 'url(/hero-team.jpg)', textDecoration: 'none' }}
               >
                 <div className={styles.cardTeamOverlay} />
                 <div className={styles.cardTeamBadge}>
                   <span className={styles.cardTeamDot} />
                   <span>Marketing Team</span>
                 </div>
-              </div>
+              </Link>
 
               {/* Card 2: White Stat Card */}
-              <div className={`${styles.heroShowcaseCard} ${styles.cardWhiteStat}`}>
+              <Link 
+                href="/proof"
+                className={`${styles.heroShowcaseCard} ${styles.cardWhiteStat}`}
+                style={{ textDecoration: 'none' }}
+              >
                 <div className={styles.cardWhiteStatNumber}>100+</div>
                 <div className={styles.cardWhiteStatLabel}>Our Esteemed Clients and Partners</div>
-              </div>
+              </Link>
 
               {/* Card 3: Dark Shield Card */}
-              <div className={`${styles.heroShowcaseCard} ${styles.cardDarkShield}`}>
+              <Link 
+                href="/services/gtm-engineering"
+                className={`${styles.heroShowcaseCard} ${styles.cardDarkShield}`}
+                style={{ textDecoration: 'none' }}
+              >
                 <div className={styles.cardDarkShieldTitle}>
                   Trusted &amp;<br />Transparent<br />Growth
                 </div>
@@ -1135,10 +1205,14 @@ function LandingPageContent() {
                   className={styles.cardDarkShieldVisual}
                   style={{ backgroundImage: 'url(/hero-shield.jpg)' }}
                 />
-              </div>
+              </Link>
 
               {/* Card 4: Dark Bar Chart Card */}
-              <div className={`${styles.heroShowcaseCard} ${styles.cardDarkChart}`}>
+              <Link 
+                href="/services/gtm-engineering/diagnostic"
+                className={`${styles.heroShowcaseCard} ${styles.cardDarkChart}`}
+                style={{ textDecoration: 'none' }}
+              >
                 <div className={styles.cardDarkChartHeader}>
                   <div className={styles.cardDarkChartStat}>98.5%</div>
                   <div className={styles.cardDarkChartLabel}>
@@ -1151,10 +1225,14 @@ function LandingPageContent() {
                   <div className={`${styles.chartBar} ${styles.chartBarActive}`} style={{ height: '94%' }} />
                   <div className={styles.chartBar} style={{ height: '52%' }} />
                 </div>
-              </div>
+              </Link>
 
               {/* Card 5: White Globe Card */}
-              <div className={`${styles.heroShowcaseCard} ${styles.cardWhiteGlobe}`}>
+              <Link 
+                href="/services/gtm-engineering/icp-segmentation"
+                className={`${styles.heroShowcaseCard} ${styles.cardWhiteGlobe}`}
+                style={{ textDecoration: 'none' }}
+              >
                 <div className={styles.cardWhiteGlobeHeader}>
                   <div className={styles.cardWhiteGlobeStat}>20+</div>
                   <div className={styles.cardWhiteGlobeLabel}>Global Enterprise drives innovation</div>
@@ -1167,7 +1245,7 @@ function LandingPageContent() {
                   className={styles.cardGlobeVisual}
                   style={{ backgroundImage: 'url(/hero-globe.jpg)' }}
                 />
-              </div>
+              </Link>
             </motion.div>
 
           </div>
@@ -1397,9 +1475,7 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 7. WHY CHOOSE US, PROCESS TIMELINE & TESTIMONIALS */}
-      <WhyChooseUsSection />
-      <div className={styles.sectionDivider} />
+      {/* 7. PROCESS TIMELINE & TESTIMONIALS */}
       <ProcessAndAudienceSection />
       <div className={styles.sectionDivider} />
       <TestimonialSection />
