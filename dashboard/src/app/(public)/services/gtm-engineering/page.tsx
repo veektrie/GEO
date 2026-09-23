@@ -245,8 +245,8 @@ export default function GtmEngineeringPage() {
           </p>
           <div className={styles.heroBtns}>
             <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary} id="cta-hero-diagnostic">
-              Get a GTM Diagnostic
-            </a>
+                Get a GTM Diagnostic
+              </a>
             <Link href="#service-pillars" className={styles.ctaBtnGhost}>
               Explore the system ↓
             </Link>

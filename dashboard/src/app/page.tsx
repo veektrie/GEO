@@ -10,15 +10,15 @@ import SiteFooter from '@/components/SiteFooter'
 import EchelonWaitlistModal from '@/components/EchelonWaitlistModal'
 
 const TERMINAL_SEQUENCE = [
-  { text: '$ strata init --target https://example.com', type: 'cmd' },
-  { text: '> Connecting to your domain...', type: 'prompt' },
-  { text: '✓ Domain connected. Scan started.', type: 'ok' },
-  { text: '> Scanning competitors [████████░░] 80%', type: 'prompt' },
-  { text: '> Finding content gaps...', type: 'prompt' },
-  { text: '✓ 47 content gaps found. 12 high-priority topics.', type: 'ok' },
-  { text: '> Building your content plan...', type: 'accent' },
-  { text: '✓ Articles ready. Publishing to your site...', type: 'ok' },
-  { text: '> STATUS: CONTENT LIVE AND INDEXED.', type: 'accent' },
+  { text: '$ strata gtm --run diagnostic --client acme.io', type: 'cmd' },
+  { text: '> Loading pipeline data...', type: 'prompt' },
+  { text: '✓ ICP profile confirmed. 3 target segments identified.', type: 'ok' },
+  { text: '> Auditing positioning vs. 6 named competitors...', type: 'prompt' },
+  { text: '✓ Bottleneck: positioning gap at mid-funnel. Win rate: 28%.', type: 'ok' },
+  { text: '> Mapping CRM coverage and deal-stage leakage...', type: 'prompt' },
+  { text: '✓ 4 friction points flagged. Roadmap generated.', type: 'ok' },
+  { text: '> Deploying GTM Engine: acquisition + lifecycle systems live.', type: 'accent' },
+  { text: '> STATUS: REVENUE SYSTEM ACTIVE.', type: 'accent' },
 ]
 
 const PIPELINE = [
@@ -628,29 +628,6 @@ function LandingPageContent() {
   const paradigmRef = useRef<HTMLDivElement>(null)
   const paradigmInView = useInView(paradigmRef, { once: true, margin: '-80px' })
 
-  // Automatically open waitlist form after the Problem section scrolls past (session-capped)
-  useEffect(() => {
-    const hasPopped = sessionStorage.getItem('waitlist_scroll_pop_triggered')
-    if (hasPopped) return
-
-    const node = paradigmRef.current
-    if (!node) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // Fire when the section leaves the viewport scrolling downward
-        if (!entry.isIntersecting && entry.boundingClientRect.bottom < 0) {
-          setIsWaitlistOpen(true)
-          sessionStorage.setItem('waitlist_scroll_pop_triggered', 'true')
-          observer.disconnect()
-        }
-      },
-      { threshold: 0 }
-    )
-
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [paradigmRef])
 
   const pricingRef = useRef<HTMLDivElement>(null)
   const pricingInView = useInView(pricingRef, { once: true, margin: '-80px' })
@@ -677,84 +654,159 @@ function LandingPageContent() {
       {/* NAV */}
       <SiteNav onOpenWaitlist={() => triggerWaitlist()} />
 
-      {/* 1. HERO */}
+      {/* 1. HERO (SHOWCASE STYLE) */}
       <section className={styles.hero} ref={heroRef}>
-        <motion.div className="container" style={{ opacity: heroOpacity, y: heroY }}>
-          <div className={styles.heroGrid}>
-            <div className={styles.heroContent}>
-              <motion.h1 className={`display-2xl ${styles.heroTitle}`} initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}>
-                Engineer<br />Absolute<br /><span className="accent-text">Search Authority.</span>
-              </motion.h1>
-              <motion.p className={styles.heroSub} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}>
-                Strata deploys an autonomous engine to scan your market, generate verified semantic content, and publish continuously to your domain. No agencies, no manual friction. Just ranked authority.
-              </motion.p>
-              <motion.div className={styles.heroActions} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4, ease: 'linear' }}>
-                <div className={styles.heroInputRow}>
-                  <input 
-                    type="email" 
-                    placeholder="corporate@email.com" 
-                    value={email} 
-                    onChange={e => setEmail(e.target.value)} 
-                    required
-                  />
-                  <div className={styles.heroInputDivider} />
-                  <input 
-                    type="text" 
-                    placeholder="yourdomain.com" 
-                    value={url} 
-                    onChange={e => setUrl(e.target.value)} 
-                    onBlur={() => {
-                      if (url.trim() && !/^https?:\/\//i.test(url.trim())) {
-                        setUrl(`https://${url.trim()}`)
-                      }
-                    }}
-                  />
-                  <button 
-                    type="button" 
-                    onClick={handleWaitlistSubmit} 
-                    className="btn btn-primary"
-                  >
-                    Join Waitlist ↗
-                  </button>
-                </div>
-                <div className={styles.heroNote}>
-                  <span>Exclusive bandwidth</span>
-                  <span style={{ color: 'var(--border-light)' }}>·</span>
-                  <span>Interactive terminal audit</span>
-                  <span style={{ color: 'var(--border-light)' }}>·</span>
-                  <span>Onboarding by selection</span>
-                </div>
-              </motion.div>
-            </div>
+        {/* Background Atmosphere: Orbital rings & sparkles */}
+        <div className={styles.heroOrbsBackground} aria-hidden="true">
+          <div className={styles.heroOrbRing1} />
+          <div className={styles.heroOrbRing2} />
+        </div>
 
-            <motion.div className={styles.heroVisual} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}>
-              <div className={styles.terminal}>
-                <div className={styles.terminalHeader}>
-                  <div className={styles.terminalDots}>
-                    <span style={{ background: '#FF3B30' }} />
-                    <span style={{ background: '#FF9F0A' }} />
-                    <span style={{ background: '#30D158' }} />
-                  </div>
-                  <span className={styles.terminalTitle}>strata-core : extraction-engine</span>
-                  <span className={styles.terminalBadge}>LIVE</span>
-                </div>
-                <div className={styles.terminalBody}>
-                  {shownLines.map((line, i) => (
-                    <motion.div key={i} className={`${styles.terminalLine} ${styles[`terminalLine${line.type.charAt(0).toUpperCase() + line.type.slice(1)}`]}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2, ease: 'linear' }}>
-                      {line.text}
-                    </motion.div>
-                  ))}
-                  {termIdx < TERMINAL_SEQUENCE.length && <span className={styles.terminalCursor} />}
+        {/* Delicate Sparkles */}
+        <svg className={styles.heroSparkleLeft} width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+        </svg>
+        <svg className={styles.heroSparkleRight} width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+        </svg>
+
+        <motion.div className="container" style={{ opacity: heroOpacity, y: heroY }}>
+          <div className={styles.heroCentered}>
+
+            {/* Top Pill / Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Link href="/services/gtm-engineering" className={styles.heroPillBadge}>
+                <span className={styles.heroPillNew}>New</span>
+                <span className={styles.heroPillText}>
+                  GTM Engineering · Strata &rarr;
+                </span>
+              </Link>
+            </motion.div>
+
+            {/* Title */}
+            <motion.h1
+              className={styles.heroTitleCentered}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            >
+              Your Revenue System Is the <span className="accent-text">Missing Product.</span>
+            </motion.h1>
+
+            {/* Subhead */}
+            <motion.p
+              className={styles.heroSubCentered}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            >
+              GTM Engineering for founders who are done running more marketing activity and ready to build the system that turns product demand into repeatable, compounding revenue.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              className={styles.heroCtaRowCentered}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Link
+                href="/services/gtm-engineering"
+                className={styles.heroCtaPrimaryBtn}
+              >
+                Get a GTM Diagnostic &rarr;
+              </Link>
+              <a
+                href="#pipeline"
+                className={styles.heroCtaSecondaryBtn}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
+                </svg>
+                See the Engine &darr;
+              </a>
+            </motion.div>
+
+            {/* 5 Showcase Cards Strip */}
+            <motion.div
+              className={styles.heroCardsStrip}
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {/* Card 1: Team Photo Card */}
+              <div 
+                className={`${styles.heroShowcaseCard} ${styles.cardTeam}`}
+                style={{ backgroundImage: 'url(/hero-team.jpg)' }}
+              >
+                <div className={styles.cardTeamOverlay} />
+                <div className={styles.cardTeamBadge}>
+                  <span className={styles.cardTeamDot} />
+                  <span>Marketing Team</span>
                 </div>
               </div>
+
+              {/* Card 2: White Stat Card */}
+              <div className={`${styles.heroShowcaseCard} ${styles.cardWhiteStat}`}>
+                <div className={styles.cardWhiteStatNumber}>100+</div>
+                <div className={styles.cardWhiteStatLabel}>Our Esteemed Clients and Partners</div>
+              </div>
+
+              {/* Card 3: Dark Shield Card */}
+              <div className={`${styles.heroShowcaseCard} ${styles.cardDarkShield}`}>
+                <div className={styles.cardDarkShieldTitle}>
+                  Trusted &amp;<br />Transparent<br />Growth
+                </div>
+                <div 
+                  className={styles.cardDarkShieldVisual}
+                  style={{ backgroundImage: 'url(/hero-shield.jpg)' }}
+                />
+              </div>
+
+              {/* Card 4: Dark Bar Chart Card */}
+              <div className={`${styles.heroShowcaseCard} ${styles.cardDarkChart}`}>
+                <div className={styles.cardDarkChartHeader}>
+                  <div className={styles.cardDarkChartStat}>98.5%</div>
+                  <div className={styles.cardDarkChartLabel}>
+                    Marketing campaigns have achieved 98% success
+                  </div>
+                </div>
+                <div className={styles.cardDarkBars}>
+                  <div className={styles.chartBar} style={{ height: '42%' }} />
+                  <div className={styles.chartBar} style={{ height: '62%' }} />
+                  <div className={`${styles.chartBar} ${styles.chartBarActive}`} style={{ height: '94%' }} />
+                  <div className={styles.chartBar} style={{ height: '52%' }} />
+                </div>
+              </div>
+
+              {/* Card 5: White Globe Card */}
+              <div className={`${styles.heroShowcaseCard} ${styles.cardWhiteGlobe}`}>
+                <div className={styles.cardWhiteGlobeHeader}>
+                  <div className={styles.cardWhiteGlobeStat}>20+</div>
+                  <div className={styles.cardWhiteGlobeLabel}>Global Enterprise drives innovation</div>
+                  <div className={styles.cardWhiteGlobePills}>
+                    <span className={styles.cardGlobeTag}>Mexico</span>
+                    <span className={styles.cardGlobeTag}>Australia</span>
+                  </div>
+                </div>
+                <div 
+                  className={styles.cardGlobeVisual}
+                  style={{ backgroundImage: 'url(/hero-globe.jpg)' }}
+                />
+              </div>
             </motion.div>
+
           </div>
         </motion.div>
       </section>
 
       <div className={styles.sectionDivider} />
 
-      {/* 2. PARADIGM SHIFT */}
+      {/* 2. THE PROBLEM */}
       <section id="paradigm" className={styles.section} ref={paradigmRef}>
         <div className="container">
           <motion.div className={styles.sectionHead} initial="hidden" animate={paradigmInView ? 'visible' : 'hidden'} variants={fadeUp}>
@@ -762,13 +814,19 @@ function LandingPageContent() {
               <div className={styles.sectionLabelLine} />
               <span className={styles.sectionLabelText}>The Problem</span>
             </div>
-            <h2 className={`display-xl ${styles.displayTitle}`}>Search engines changed. Most sites didn’t.</h2>
-            <p className={styles.sectionSubtext}>Agencies are slow and expensive. Generic AI tools invent facts. Neither produces the structured, machine-readable content that AI answer engines actually cite.</p>
+            <h2 className={`display-xl ${styles.displayTitle}`}>More Activity Isn&rsquo;t the Answer.</h2>
+            <p className={styles.sectionSubtext}>
+              Most companies don&rsquo;t have a marketing problem. They have a systems problem: no clear positioning, no repeatable acquisition engine, no pricing that converts, no CRM that tells them what&rsquo;s working, and no path from a closed deal to an expanded one. Running more activity on top of a broken system produces more expensive noise.
+            </p>
           </motion.div>
           <motion.div initial="hidden" animate={paradigmInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
             <div className={styles.matrixWrap}>
               <div className={styles.matrixHeader}>
-                {[{ label: 'Traditional Agency', active: false }, { label: 'Generic AI', active: false }, { label: 'Strata', active: true }].map(col => (
+                {[
+                  { label: 'Traditional Agency', active: false },
+                  { label: 'Fragmented GTM Stack', active: false },
+                  { label: 'Strata GTM Engineering', active: true },
+                ].map(col => (
                   <div key={col.label} className={`${styles.matrixHeaderCell} ${col.active ? styles.active : styles.obsolete}`}>
                     <div className={styles.matrixStatusDot} style={{ background: col.active ? 'var(--accent)' : 'var(--text-muted)' }} />
                     <h3>{col.label}</h3>
@@ -777,9 +835,31 @@ function LandingPageContent() {
               </div>
               <div className={styles.matrixBody}>
                 {[
-                  { rows: [{ label: 'Time to Deploy', val: '3–6 Weeks' }, { label: 'Output Type', val: 'Generalist Content' }, { label: 'Schema Integration', val: 'Manual / None' }, { label: 'Capital Model', val: 'High OpEx Retainer' }] },
-                  { rows: [{ label: 'Time to Deploy', val: '3 Seconds' }, { label: 'Output Type', val: 'Hallucinated Facts' }, { label: 'Schema Integration', val: 'Zero Structure' }, { label: 'Capital Model', val: 'Unpredictable Output' }] },
-                  { rows: [{ label: 'Time to Deploy', val: '72 Hours', accent: true }, { label: 'Output Type', val: 'Semantic Triangulation', accent: true }, { label: 'Schema Integration', val: 'Dynamic JSON-LD', accent: true }, { label: 'Capital Model', val: 'Predictable Subscription', accent: true }], active: true },
+                  {
+                    rows: [
+                      { label: 'Approach', val: 'Campaign execution' },
+                      { label: 'System Coverage', val: 'Activity, not architecture' },
+                      { label: 'Time to Results', val: '3–6 months' },
+                      { label: 'Commercial Model', val: 'High OpEx retainer' },
+                    ],
+                  },
+                  {
+                    rows: [
+                      { label: 'Approach', val: 'Tools without strategy' },
+                      { label: 'System Coverage', val: 'Siloed, no throughline' },
+                      { label: 'Time to Results', val: 'Unclear' },
+                      { label: 'Commercial Model', val: 'Unpredictable ROI' },
+                    ],
+                  },
+                  {
+                    active: true,
+                    rows: [
+                      { label: 'Approach', val: 'System architecture', accent: true },
+                      { label: 'System Coverage', val: 'Market → Revenue, end-to-end', accent: true },
+                      { label: 'Time to Results', val: 'Clarity in weeks 1–3', accent: true },
+                      { label: 'Commercial Model', val: 'Diagnostic-first engagement', accent: true },
+                    ],
+                  },
                 ].map((col, ci) => (
                   <div key={ci} className={`${styles.matrixColumn} ${col.active ? styles.active : styles.obsolete}`}>
                     {col.rows.map(row => (
