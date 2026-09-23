@@ -8,6 +8,7 @@ import styles from '@/app/landing.module.css'
 
 const NAV_ITEMS = [
   { label: 'GTM Engineering', href: '/services/gtm-engineering' },
+  { label: 'The Engine',      href: '/pipeline' },
   { label: 'Pricing',         href: '/pricing'  },
   { label: 'Insights',        href: '/insights' },
 ]

@@ -14,11 +14,11 @@ const OG_IMAGE = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'Strata | Autonomous Authority Engine',
+    default: 'Strata | GTM Engineering & Autonomous Revenue Architecture',
     template: '%s | Strata',
   },
   description:
-    'Strata maps your competitors\' entire knowledge graph, identifies every content gap, generates verified technical content, and deploys it directly to your CMS. Every asset is fact-checked via multi-model triangulation and anchored on-chain.',
+    'Strata combines strategic GTM Engineering practices with autonomous software intelligence to turn product demand into compounding revenue for fintech, payments, and enterprise software leaders.',
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: SITE_URL,
@@ -26,18 +26,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Strata',
-    title: 'Strata | Autonomous Authority Engine',
+    title: 'Strata | GTM Engineering & Autonomous Revenue Architecture',
     description:
-      'Autonomous content authority engine. Competitive intelligence, verified content generation, automated CMS deployment, and blockchain anchoring for enterprise brands.',
+      'GTM Engineering practice & autonomous content authority engine. Commercial baseline audits, RevOps infrastructure, positioning, and onchain verified software crawling.',
     url: SITE_URL,
     images: [OG_IMAGE],
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Strata | Autonomous Authority Engine',
+    title: 'Strata | GTM Engineering & Autonomous Revenue Architecture',
     description:
-      'Autonomous content authority engine. Competitive intelligence, verified content generation, automated CMS deployment, and blockchain anchoring for enterprise brands.',
+      'GTM Engineering practice & autonomous content authority engine. Commercial baseline audits, RevOps infrastructure, positioning, and onchain verified software crawling.',
     images: ['/logo-horizontal.jpeg'],
   },
   icons: {
@@ -60,7 +60,7 @@ const LD_ORGANIZATION = {
   name: 'Strata',
   url: SITE_URL,
   logo: `${SITE_URL}/logo-dark.jpeg`,
-  description: 'Autonomous content authority engine for enterprise brands. Competitive intelligence, verified content generation, automated CMS deployment, and blockchain anchoring.',
+  description: 'GTM Engineering practice & autonomous content authority engine for enterprise brands. Commercial baseline audits, positioning playbooks, RevOps infrastructure, and onchain verified software crawling.',
   contactPoint: [
     { '@type': 'ContactPoint', email: 'sales@aeostrata.com', contactType: 'sales' },
     { '@type': 'ContactPoint', email: 'help@aeostrata.com', contactType: 'customer support' },

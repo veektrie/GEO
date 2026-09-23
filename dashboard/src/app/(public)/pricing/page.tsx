@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import styles from "./pricing.module.css";
+import landingStyles from "@/app/landing.module.css";
 
 // ─── Plan Data ────────────────────────────────────────────────────────────────
 
@@ -338,6 +339,161 @@ function DataSovereigntySection() {
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
+function GtmServicesPricingSection() {
+  return (
+    <section className={landingStyles.engagementSectionWrap} style={{ position: 'relative', overflow: 'hidden', padding: '60px 0 80px', marginBottom: '80px' }}>
+      {/* Background Watermark */}
+      <div className={landingStyles.engagementWatermark}>MODELS</div>
+
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+        <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+          <div className={landingStyles.sectionLabel} style={{ justifyContent: 'center', marginBottom: '16px' }}>
+            <div className={landingStyles.sectionLabelLine} />
+            <span className={landingStyles.sectionLabelText}>GTM Services &amp; Engagements</span>
+          </div>
+          <h2 className="display-xl" style={{ marginBottom: '16px' }}>
+            Engagement Architecture Tailored to Any Team.
+          </h2>
+          <p className={landingStyles.heroSub} style={{ maxWidth: '640px', margin: '0 auto' }}>
+            Every engagement begins with a GTM Diagnostic. We then embed, advise, or execute based on your team&rsquo;s internal bandwidth and speed-to-market targets.
+          </p>
+        </div>
+
+        <div className={landingStyles.engagementGrid}>
+          {/* Card 1: Project-Based GTM */}
+          <div className={landingStyles.engagementCard}>
+            <div>
+              <div className={landingStyles.engagementCardTop}>
+                <div className={landingStyles.engagementIconBadge}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M3 9h18" />
+                    <path d="M9 21V9" />
+                  </svg>
+                </div>
+                <div className={landingStyles.engagementModelLabel}>Fixed Scope / 8&ndash;13 Wks</div>
+              </div>
+
+              <h3 className={landingStyles.engagementCardTitle}>Project-Based GTM</h3>
+              <p className={landingStyles.engagementCardDesc}>
+                Diagnostic audit + architecture build for 3 core pillars. Delivered with complete technical artifacts, CRM playbooks, and team handoff.
+              </p>
+
+              <Link href="/services/gtm-engineering" className={landingStyles.engagementPillBtnWhite}>
+                Book a Diagnostic &rarr;
+              </Link>
+            </div>
+
+            <div className={landingStyles.engagementFeaturesWrap}>
+              <div className={landingStyles.engagementFeaturesTitle}>Features</div>
+              <ul className={landingStyles.engagementFeatureList}>
+                {[
+                  'Forensic commercial baseline audit',
+                  'Quantitative ICP priority & scoring matrix',
+                  'Defensible category positioning playbook',
+                  'RevOps infrastructure & sales playbooks',
+                  'Complete technical artifact & team handoff',
+                ].map(f => (
+                  <li key={f} className={landingStyles.engagementFeatureItem}>
+                    <span className={landingStyles.engagementCheckIcon}>✓</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Card 2: Fractional GTM Practice (Featured Middle Card) */}
+          <div className={`${landingStyles.engagementCard} ${landingStyles.engagementCardFeatured}`}>
+            <div>
+              <div className={landingStyles.engagementCardTop}>
+                <div className={landingStyles.engagementIconBadge} style={{ background: 'rgba(212,255,0,0.12)', borderColor: 'rgba(212,255,0,0.3)', color: 'var(--accent)' }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                    <path d="M2 17l10 5 10-5" />
+                    <path d="M2 12l10 5 10-5" />
+                  </svg>
+                </div>
+                <div className={landingStyles.engagementModelLabel} style={{ color: 'var(--accent)', fontWeight: 700 }}>Ongoing / Retainer</div>
+              </div>
+
+              <h3 className={landingStyles.engagementCardTitle}>Fractional GTM Practice</h3>
+              <p className={landingStyles.engagementCardDesc}>
+                Embedded GTM leadership and continuous RevOps execution. We run weekly sprints, optimize pipeline velocity, and maintain your growth stack.
+              </p>
+
+              <Link href="/services/gtm-engineering" className={landingStyles.engagementPillBtnLime}>
+                Get Started &rarr;
+              </Link>
+            </div>
+
+            <div className={landingStyles.engagementFeaturesWrap}>
+              <div className={landingStyles.engagementFeaturesTitle}>Features</div>
+              <ul className={landingStyles.engagementFeatureList}>
+                {[
+                  'Everything in Project-Based GTM',
+                  'Direct execution & weekly sprint ownership',
+                  'CRM deal velocity & pipeline optimization',
+                  'Outbound & partnership channel systems',
+                  'Executive revenue ledger & forecast accuracy',
+                ].map(f => (
+                  <li key={f} className={landingStyles.engagementFeatureItem}>
+                    <span className={`${landingStyles.engagementCheckIcon} ${landingStyles.engagementCheckIconLime}`}>✓</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Card 3: Embedded Lead & Transfer */}
+          <div className={landingStyles.engagementCard}>
+            <div>
+              <div className={landingStyles.engagementCardTop}>
+                <div className={landingStyles.engagementIconBadge}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="8.5" cy="7" r="4" />
+                    <polyline points="17 11 19 13 23 9" />
+                  </svg>
+                </div>
+                <div className={landingStyles.engagementModelLabel}>Hybrid / Custom SLA</div>
+              </div>
+
+              <h3 className={landingStyles.engagementCardTitle}>Embedded Lead &amp; Transfer</h3>
+              <p className={landingStyles.engagementCardDesc}>
+                We build, operate, and recruit your permanent internal RevOps &amp; GTM team. Complete capability transfer upon target revenue milestones.
+              </p>
+
+              <Link href="/services/gtm-engineering/engagement-models" className={landingStyles.engagementPillBtnWhite}>
+                Explore Models &rarr;
+              </Link>
+            </div>
+
+            <div className={landingStyles.engagementFeaturesWrap}>
+              <div className={landingStyles.engagementFeaturesTitle}>Features</div>
+              <ul className={landingStyles.engagementFeatureList}>
+                {[
+                  'Everything in Fractional GTM Practice',
+                  'Dedicated RevOps & GTM Systems Engineer',
+                  'Custom telemetry integrations & API routing',
+                  'Daily async standups & dedicated Slack channel',
+                  'Enterprise SLA & guaranteed response time',
+                ].map(f => (
+                  <li key={f} className={landingStyles.engagementFeatureItem}>
+                    <span className={landingStyles.engagementCheckIcon}>✓</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function PricingPage() {
   const [annual, setAnnual] = useState(false);
 
@@ -348,30 +504,30 @@ export default function PricingPage() {
     <main className={styles.main}>
       <div className="container">
 
-        {/* ── Header ── */}
-        <header className={styles.header}>
-          <div className={styles.sectionLabel}>
-            <span className={styles.sectionLabelLine} />
-            <span className={styles.sectionLabelText}>Protocol Access</span>
-          </div>
-          <h1 className={`display-xl ${styles.heroTitle}`}>
-            Replace your agency.<br />Run an engine.
-          </h1>
-          <p className={styles.heroSub}>
-            Strata autonomously maps your knowledge graph, establishes machine-readable authority,
-            and deploys validated assets. Continuously. Programmatically.
-          </p>
+        {/* ── 1. GTM SERVICES ENGAGEMENT MODELS (TOP) ── */}
+        <GtmServicesPricingSection />
 
-          {/* Billing toggle */}
-          <div className={styles.toggle}>
-            <span className={annual ? styles.toggleLabelOff : styles.toggleLabelOn}>Monthly</span>
-            <button role="switch" aria-checked={annual} onClick={() => setAnnual(!annual)} className={styles.toggleBtn}>
-              <span className={`${styles.toggleThumb} ${annual ? styles.toggleThumbOn : ""}`} />
-            </button>
-            <span className={annual ? styles.toggleLabelOn : styles.toggleLabelOff}>Annually</span>
-            <span className={styles.saveBadge}>Save 20%</span>
-          </div>
-        </header>
+        {/* ── 2. AUTONOMOUS ENGINE SOFTWARE SUBSCRIPTIONS ── */}
+        <div className={styles.sectionLabel} style={{ justifyContent: 'center', marginBottom: '20px' }}>
+          <span className={styles.sectionLabelLine} />
+          <span className={styles.sectionLabelText}>Autonomous Software Engine Access</span>
+        </div>
+        <h2 className={`display-lg`} style={{ textAlign: 'center', marginBottom: '12px' }}>
+          Software Engine Plans &amp; Compute Credits
+        </h2>
+        <p className={styles.heroSub} style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto 36px' }}>
+          Autonomous market crawling, multi-model fact synthesis, and onchain verification software tiers.
+        </p>
+
+        {/* Billing toggle */}
+        <div className={styles.toggle} style={{ marginBottom: '48px' }}>
+          <span className={annual ? styles.toggleLabelOff : styles.toggleLabelOn}>Monthly</span>
+          <button role="switch" aria-checked={annual} onClick={() => setAnnual(!annual)} className={styles.toggleBtn}>
+            <span className={`${styles.toggleThumb} ${annual ? styles.toggleThumbOn : ""}`} />
+          </button>
+          <span className={annual ? styles.toggleLabelOn : styles.toggleLabelOff}>Annually</span>
+          <span className={styles.saveBadge}>Save 20%</span>
+        </div>
 
         {/* ── Pricing Cards Grid ── */}
         <section className={styles.grid} aria-label="Pricing plans">

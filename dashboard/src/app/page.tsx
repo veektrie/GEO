@@ -1118,6 +1118,20 @@ function LandingPageContent() {
         <motion.div className="container" style={{ opacity: heroOpacity, y: heroY }}>
           <div className={styles.heroCentered}>
 
+            {/* Top Pill / Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Link href="/pricing" className={styles.heroPillBadge}>
+                <span className={styles.heroPillNew}>New</span>
+                <span className={styles.heroPillText}>
+                  No Hidden Pricing &rarr;
+                </span>
+              </Link>
+            </motion.div>
+
             {/* Title */}
             <motion.h1
               className={styles.heroTitleCentered}
@@ -1125,7 +1139,7 @@ function LandingPageContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             >
-              Your Revenue System Is the <span className="accent-text">Missing Product.</span>
+              Fueling the Next<br /><span className="accent-text">Generation of Brands</span>
             </motion.h1>
 
             {/* Subhead */}
@@ -1135,7 +1149,7 @@ function LandingPageContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
-              GTM Engineering for founders who are done running more marketing activity and ready to build the system that turns product demand into repeatable, compounding revenue.
+              Powering bold ideas with strategy, creativity, and revenue architecture.
             </motion.p>
 
             {/* CTAs */}
@@ -1149,7 +1163,7 @@ function LandingPageContent() {
                 href="/services/gtm-engineering"
                 className={styles.heroCtaPrimaryBtn}
               >
-                Get a GTM Diagnostic &rarr;
+                Get Started &rarr;
               </Link>
               <a
                 href="#pipeline"
@@ -1158,7 +1172,7 @@ function LandingPageContent() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
                 </svg>
-                See the Engine &darr;
+                Watch Demo
               </a>
             </motion.div>
 
@@ -1558,9 +1572,89 @@ function LandingPageContent() {
         prefilledEmail={waitlistPrefillEmail || email}
       />
 
+      {/* ── SEO / AEO Structured Data (JSON-LD) ── */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_HOME_FAQ) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_HOME_SERVICE) }}
+      />
+
     </main>
   )
 }
+
+const LD_HOME_FAQ = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Strata GTM Engineering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Strata is a GTM Engineering practice and autonomous revenue software engine that replaces traditional agency retainers with deterministic growth architecture."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between GTM Services and the Software Engine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Strata GTM Services provide forensic diagnostic audits, positioning playbooks, and RevOps engineering (8-13 week engagements or fractional retainers). The Software Engine provides autonomous market crawling, multi-model fact synthesis, and blockchain verification software access."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast can Strata deploy GTM revenue architecture?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Diagnostic findings and commercial baselines are established in Weeks 1-3. Complete RevOps infrastructure and sales playbooks are deployed in Weeks 4-7."
+      }
+    }
+  ]
+};
+
+const LD_HOME_SERVICE = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Strata GTM Engineering",
+  "url": "https://aeostrata.com",
+  "description": "Commercial revenue architecture, diagnostic audits, RevOps infrastructure, and autonomous market intelligence for tech companies.",
+  "areaServed": "Global",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "GTM Engineering & Software Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "GTM Diagnostic Audit",
+          "description": "Forensic analysis of commercial friction, pipeline gaps, and revenue bottlenecks."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Fractional GTM Practice",
+          "description": "Embedded GTM leadership and continuous RevOps execution."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "SoftwareApplication",
+          "name": "Autonomous Authority Engine",
+          "description": "Market intelligence crawling, multi-model content generation, and blockchain verification."
+        }
+      }
+    ]
+  }
+};
 
 export default function LandingPage() {
   return (

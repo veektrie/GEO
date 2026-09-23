@@ -27,7 +27,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
             />
           </Link>
           <p className={styles.newFooterTagline}>
-            Autonomous content authority for businesses that want to own their search rankings, not rent them.
+            Autonomous revenue architecture &amp; machine-readable content authority built for category leaders.
           </p>
           <div className={styles.newFooterSocials}>
             {SOCIALS.map(s => (
@@ -36,46 +36,39 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           </div>
         </div>
 
-        {/* Col 2 — Quick Links */}
+        {/* Col 2 — GTM Services */}
         <div className={styles.newFooterCol}>
-          <div className={styles.newFooterColTitle}>Quick Links</div>
-          <Link href="/paradigm"          className={styles.newFooterLink}>Paradigm</Link>
-          <Link href="/pipeline"           className={styles.newFooterLink}>Pipeline</Link>
-          <Link href="/proof"              className={styles.newFooterLink}>Proof</Link>
-          <Link href="/proof/case-studies" className={styles.newFooterLink}>Case Studies</Link>
-          <Link href="/insights"           className={styles.newFooterLink}>Insights</Link>
-          <Link href="/pricing"            className={styles.newFooterLink}>Pricing</Link>
+          <div className={styles.newFooterColTitle}>GTM Services</div>
           <Link href="/services/gtm-engineering" className={styles.newFooterLink}>GTM Engineering</Link>
-          <Link href="/careers"            className={styles.newFooterLink}>Careers</Link>
-          <Link 
-            href="/onboarding"         
-            className={styles.newFooterLink}
-            onClick={(e) => {
-              if (onOpenWaitlist) {
-                e.preventDefault()
-                onOpenWaitlist()
-              }
-            }}
-          >
-            Get Started
-          </Link>
+          <Link href="/services/gtm-engineering/diagnostic" className={styles.newFooterLink}>Diagnostic Audit</Link>
+          <Link href="/services/gtm-engineering/revenue-systems" className={styles.newFooterLink}>RevOps Engine</Link>
+          <Link href="/services/gtm-engineering/positioning-messaging" className={styles.newFooterLink}>Positioning &amp; Narrative</Link>
+          <Link href="/services/gtm-engineering/acquisition-partnerships" className={styles.newFooterLink}>Acquisition Velocity</Link>
+          <Link href="/services/gtm-engineering/engagement-models" className={styles.newFooterLink}>Engagement Models</Link>
         </div>
 
-        {/* Col 3 — Legal & Support */}
+        {/* Col 3 — Software & Proof */}
         <div className={styles.newFooterCol}>
-          <div className={styles.newFooterColTitle}>Legal &amp; Support</div>
-          <Link href="/terms"   className={styles.newFooterLink}>Terms of Service</Link>
-          <Link href="/privacy" className={styles.newFooterLink}>Privacy Policy</Link>
-          <Link href="/docs" className={styles.newFooterLink}>Documentation</Link>
-          <Link 
-            href="/login?bypass=true"   
-            className={styles.newFooterLink}
-          >
-            Sign In
-          </Link>
+          <div className={styles.newFooterColTitle}>Engine &amp; Proof</div>
+          <Link href="/pipeline" className={styles.newFooterLink}>Software Engine</Link>
+          <Link href="/paradigm" className={styles.newFooterLink}>Paradigm Analysis</Link>
+          <Link href="/proof" className={styles.newFooterLink}>Cryptographic Proof</Link>
+          <Link href="/proof/case-studies" className={styles.newFooterLink}>Case Studies</Link>
+          <Link href="/insights" className={styles.newFooterLink}>Insights &amp; Research</Link>
+          <Link href="/pricing" className={styles.newFooterLink}>Plans &amp; Pricing</Link>
         </div>
 
-        {/* Col 4 — Contact */}
+        {/* Col 4 — Resources & Legal */}
+        <div className={styles.newFooterCol}>
+          <div className={styles.newFooterColTitle}>Resources &amp; Legal</div>
+          <Link href="/docs" className={styles.newFooterLink}>Documentation</Link>
+          <Link href="/careers" className={styles.newFooterLink}>Careers</Link>
+          <Link href="/terms" className={styles.newFooterLink}>Terms of Service</Link>
+          <Link href="/privacy" className={styles.newFooterLink}>Privacy Policy</Link>
+          <Link href="/login?bypass=true" className={styles.newFooterLink}>Platform Sign In</Link>
+        </div>
+
+        {/* Col 5 — Contact */}
         <div className={styles.newFooterCol}>
           <div className={styles.newFooterColTitle}>Contact</div>
           <div className={styles.newFooterContact}>
@@ -94,13 +87,28 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
               sales@aeostrata.com
             </a>
           </div>
+          <div style={{ marginTop: '8px' }}>
+            <Link 
+              href="/onboarding"         
+              className={styles.newFooterLink}
+              style={{ color: 'var(--accent)', fontWeight: 700 }}
+              onClick={(e) => {
+                if (onOpenWaitlist) {
+                  e.preventDefault()
+                  onOpenWaitlist()
+                }
+              }}
+            >
+              Get Started &rarr;
+            </Link>
+          </div>
         </div>
 
       </div>
 
       <div className={styles.newFooterBottom}>
         <div className="container">
-          <span>© 2026 Strata. Autonomous content authority engine.</span>
+          <span>© 2026 Strata. Autonomous content authority engine &amp; GTM practice.</span>
           <span>aeostrata.com</span>
         </div>
       </div>

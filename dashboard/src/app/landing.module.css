@@ -129,7 +129,7 @@
 
 /* ── HERO (CENTERED SHOWCASE STYLE) ────────────────────────────────────────── */
 .hero {
-  padding-top: 150px;
+  padding-top: 185px;
   padding-bottom: 90px;
   min-height: 100vh;
   display: flex;
@@ -2009,9 +2009,23 @@
 
 .newFooterInner {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
+  gap: 32px;
   padding-bottom: 56px;
+}
+
+@media (max-width: 1024px) {
+  .newFooterInner {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .newFooterInner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 }
 
 .newFooterBrand {
