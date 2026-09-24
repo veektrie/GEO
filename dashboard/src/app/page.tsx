@@ -502,6 +502,116 @@ const TESTIMONIALS = [
   },
 ]
 
+// ── FAQ Data (copied from GTM Engineering page) ─────────────────────────────
+const HOME_FAQS = [
+  {
+    q: "How does this relate to Strata's other offerings?",
+    a: 'GTM Engineering is a distinct practice within Strata. While our core platform focuses on AEO and autonomous content authority, the GTM Engineering team builds the broader revenue systems required to convert that authority into pipeline.',
+  },
+  {
+    q: 'How is this different from hiring a marketing agency?',
+    a: 'Marketing agencies optimise for campaign activity and lead volume. GTM Engineering optimises for system architecture: we build the CRM workflows, pricing structures, and positioning logic required for revenue to scale efficiently.',
+  },
+  {
+    q: 'Do you work with early-stage or only growth-stage companies?',
+    a: 'We work with companies that have a validated product and early pipeline data. Pre-product teams should focus on initial validation. We step in when the system needs to scale.',
+  },
+  {
+    q: 'What industries do you specialise in?',
+    a: 'Our core expertise is in deeply technical B2B infrastructure: fintech, payments, B2B AI, and logistics-adjacent platforms, with specific fluency in African and emerging market operations.',
+  },
+  {
+    q: 'What do I need to have in place before starting?',
+    a: 'You need an active product, a baseline of historical pipeline data (even if messy), and a commitment from leadership to restructure processes based on evidence.',
+  },
+  {
+    q: 'How long until we see results?',
+    a: 'The diagnostic phase completes in weeks 1–3. System build-out occurs in weeks 4–7. Early conversion improvements typically surface within the first 60 days of the new system going live.',
+  },
+]
+
+function FaqSection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.1 })
+
+  return (
+    <section className={styles.section} ref={ref}>
+      <div className="container">
+        <motion.div
+          className={styles.sectionHead}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+        >
+          <h2 className={`display-xl ${styles.displayTitle}`}>Frequently Asked Questions</h2>
+          <p className={styles.sectionSubtext}>
+            Everything you need to know about how Strata GTM Engineering works.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={fadeUp}
+          custom={2}
+          style={{ maxWidth: 760, margin: '0 auto' }}
+        >
+          {HOME_FAQS.map((faq, i) => (
+            <details
+              key={i}
+              style={{
+                borderBottom: '1px solid rgba(255,255,255,0.08)',
+                padding: '0',
+              }}
+            >
+              <summary
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  padding: '20px 0',
+                  cursor: 'pointer',
+                  listStyle: 'none',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '16px',
+                  fontWeight: 600,
+                  color: 'var(--text-primary)',
+                  gap: '16px',
+                }}
+              >
+                <span>{faq.q}</span>
+                <span style={{
+                  flexShrink: 0,
+                  width: 24,
+                  height: 24,
+                  borderRadius: '50%',
+                  border: '1.5px solid rgba(255,255,255,0.2)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: 16,
+                  color: 'var(--accent)',
+                  fontWeight: 300,
+                }}>+</span>
+              </summary>
+              <p style={{
+                padding: '0 0 20px 0',
+                margin: 0,
+                fontSize: '15px',
+                lineHeight: 1.7,
+                color: 'var(--text-secondary)',
+                fontFamily: 'var(--font-sans)',
+              }}>
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
 function TestimonialSection() {
   const [activeIdx, setActiveIdx] = useState(0)
 
@@ -1277,7 +1387,12 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 8. FINAL CTA */}
+      {/* 8. FAQ */}
+      <FaqSection />
+
+      <div className={styles.sectionDivider} />
+
+      {/* 9. FINAL CTA */}
       <section className={styles.ctaSection} ref={finalRef}>
         <motion.div
           className={styles.ctaCard}
