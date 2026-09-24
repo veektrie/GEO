@@ -141,9 +141,9 @@
   position: absolute;
   top: 16%;
   left: 8%;
-  color: var(--accent);
+  color: var(--strata-green);
   opacity: 0.8;
-  filter: drop-shadow(0 0 8px var(--accent));
+  filter: drop-shadow(0 0 8px var(--strata-green));
   animation: pulseSparkle 4s ease-in-out infinite;
 }
 
@@ -151,9 +151,9 @@
   position: absolute;
   top: 36%;
   right: 10%;
-  color: var(--accent);
+  color: var(--strata-green);
   opacity: 0.7;
-  filter: drop-shadow(0 0 8px var(--accent));
+  filter: drop-shadow(0 0 8px var(--strata-green));
   animation: pulseSparkle 4s ease-in-out infinite 2s;
 }
 
@@ -251,7 +251,7 @@
   justify-content: center;
   gap: 8px;
   padding: 13px 30px;
-  background: var(--accent);
+  background: var(--strata-green);
   color: #000000;
   font-family: var(--font-body);
   font-size: 14px;

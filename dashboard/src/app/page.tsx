@@ -8,6 +8,7 @@ import styles from './landing.module.css'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import EchelonWaitlistModal from '@/components/EchelonWaitlistModal'
+import SolarHero from '@/components/SolarHero'
 import FrameworkDiagram from '@/app/(public)/services/gtm-engineering/FrameworkDiagram'
 
 const TERMINAL_SEQUENCE = [
@@ -1111,158 +1112,8 @@ function LandingPageContent() {
       {/* NAV */}
       <SiteNav onOpenWaitlist={() => triggerWaitlist()} />
 
-      {/* 1. HERO (SHOWCASE STYLE) */}
-      <section className={styles.hero} ref={heroRef}>
-        {/* Background Atmosphere: Orbital rings & sparkles */}
-        <div className={styles.heroOrbsBackground} aria-hidden="true">
-          <div className={styles.heroOrbRing1} />
-          <div className={styles.heroOrbRing2} />
-        </div>
-
-        {/* Delicate Sparkles */}
-        <svg className={styles.heroSparkleLeft} width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
-        </svg>
-        <svg className={styles.heroSparkleRight} width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
-        </svg>
-
-        <motion.div className="container" style={{ opacity: heroOpacity, y: heroY }}>
-          <div className={styles.heroCentered}>
-
-            {/* Title */}
-            <motion.h1
-              className={styles.heroTitleCentered}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            >
-              Your Revenue System Is the<br /><span className="accent-text">Missing Product.</span>
-            </motion.h1>
-
-            {/* Subhead */}
-            <motion.p
-              className={styles.heroSubCentered}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            >
-              GTM Engineering for founders who are done running more marketing activity and ready to build the system that turns product demand into repeatable, compounding revenue.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              className={styles.heroCtaRowCentered}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <Link
-                href="/services/gtm-engineering"
-                className={styles.heroCtaPrimaryBtn}
-              >
-                Book a GTM Diagnostic &rarr;
-              </Link>
-              <a
-                href="#pipeline"
-                className={styles.heroCtaSecondaryBtn}
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
-                </svg>
-                Watch Demo
-              </a>
-            </motion.div>
-
-            {/* 5 Showcase Cards Strip */}
-            <motion.div
-              className={styles.heroCardsStrip}
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {/* Card 1: Team Photo Card */}
-              <Link 
-                href="/services/gtm-engineering"
-                className={`${styles.heroShowcaseCard} ${styles.cardTeam}`}
-                style={{ backgroundImage: 'url(/hero-team.jpg)', textDecoration: 'none' }}
-              >
-                <div className={styles.cardTeamOverlay} />
-                <div className={styles.cardTeamBadge}>
-                  <span className={styles.cardTeamDot} />
-                  <span>Marketing Team</span>
-                </div>
-              </Link>
-
-              {/* Card 2: White Stat Card */}
-              <Link 
-                href="/proof"
-                className={`${styles.heroShowcaseCard} ${styles.cardWhiteStat}`}
-                style={{ textDecoration: 'none' }}
-              >
-                <div className={styles.cardWhiteStatNumber}>100+</div>
-                <div className={styles.cardWhiteStatLabel}>Our Esteemed Clients and Partners</div>
-              </Link>
-
-              {/* Card 3: Dark Shield Card */}
-              <Link 
-                href="/services/gtm-engineering"
-                className={`${styles.heroShowcaseCard} ${styles.cardDarkShield}`}
-                style={{ textDecoration: 'none' }}
-              >
-                <div className={styles.cardDarkShieldTitle}>
-                  Trusted &amp;<br />Transparent<br />Growth
-                </div>
-                <div 
-                  className={styles.cardDarkShieldVisual}
-                  style={{ backgroundImage: 'url(/hero-shield.jpg)' }}
-                />
-              </Link>
-
-              {/* Card 4: Dark Bar Chart Card */}
-              <Link 
-                href="/services/gtm-engineering/diagnostic"
-                className={`${styles.heroShowcaseCard} ${styles.cardDarkChart}`}
-                style={{ textDecoration: 'none' }}
-              >
-                <div className={styles.cardDarkChartHeader}>
-                  <div className={styles.cardDarkChartStat}>98.5%</div>
-                  <div className={styles.cardDarkChartLabel}>
-                    Marketing campaigns have achieved 98% success
-                  </div>
-                </div>
-                <div className={styles.cardDarkBars}>
-                  <div className={styles.chartBar} style={{ height: '42%' }} />
-                  <div className={styles.chartBar} style={{ height: '62%' }} />
-                  <div className={`${styles.chartBar} ${styles.chartBarActive}`} style={{ height: '94%' }} />
-                  <div className={styles.chartBar} style={{ height: '52%' }} />
-                </div>
-              </Link>
-
-              {/* Card 5: White Globe Card */}
-              <Link 
-                href="/services/gtm-engineering/icp-segmentation"
-                className={`${styles.heroShowcaseCard} ${styles.cardWhiteGlobe}`}
-                style={{ textDecoration: 'none' }}
-              >
-                <div className={styles.cardWhiteGlobeHeader}>
-                  <div className={styles.cardWhiteGlobeStat}>20+</div>
-                  <div className={styles.cardWhiteGlobeLabel}>Global Enterprise drives innovation</div>
-                  <div className={styles.cardWhiteGlobePills}>
-                    <span className={styles.cardGlobeTag}>Mexico</span>
-                    <span className={styles.cardGlobeTag}>Australia</span>
-                  </div>
-                </div>
-                <div 
-                  className={styles.cardGlobeVisual}
-                  style={{ backgroundImage: 'url(/hero-globe.jpg)' }}
-                />
-              </Link>
-            </motion.div>
-
-          </div>
-        </motion.div>
-      </section>
+      {/* 1. HERO (SOLAR TEMPLATE) */}
+      <SolarHero />
 
       <div className={styles.sectionDivider} />
 
