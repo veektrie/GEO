@@ -898,7 +898,7 @@ function ProblemAndWhySection() {
             <p className={styles.metricsHeaderDesc}>
               Traditional retainers burn capital on unintegrated activity. Strata replaces guesswork with quantitative revenue architecture.
             </p>
-            <Link href="/services/gtm-engineering" className={styles.metricsHeaderBtn}>
+            <Link href="/services/gtm-engineering/diagnostic" className={styles.metricsHeaderBtn}>
               Get Started &rarr;
             </Link>
           </div>
@@ -1156,7 +1156,7 @@ function LandingPageContent() {
                   Diagnostic audit + architecture build for 3 core pillars. Delivered with complete technical artifacts, CRM playbooks, and team handoff.
                 </p>
 
-                <Link href="/services/gtm-engineering" className={styles.engagementPillBtnWhite}>
+                <Link href="/services/gtm-engineering/diagnostic" className={styles.engagementPillBtnWhite}>
                   Book a Diagnostic &rarr;
                 </Link>
               </div>
@@ -1199,7 +1199,7 @@ function LandingPageContent() {
                   Embedded GTM leadership and continuous RevOps execution. We run weekly sprints, optimize pipeline velocity, and maintain your growth stack.
                 </p>
 
-                <Link href="/services/gtm-engineering" className={styles.engagementPillBtnLime}>
+                <Link href="/services/gtm-engineering/engagement-models" className={styles.engagementPillBtnLime}>
                   Get Started &rarr;
                 </Link>
               </div>
@@ -1242,7 +1242,7 @@ function LandingPageContent() {
                   Full team embedding to rebuild revenue infrastructure, hire key GTM personnel, and transfer complete operational capability to your team.
                 </p>
 
-                <Link href="/services/gtm-engineering" className={styles.engagementPillBtnWhite}>
+                <Link href="/services/gtm-engineering/engagement-models" className={styles.engagementPillBtnWhite}>
                   Request Scope &rarr;
                 </Link>
               </div>
@@ -1301,7 +1301,7 @@ function LandingPageContent() {
             </p>
             <div className={styles.ctaActions}>
               <Link 
-                href="/services/gtm-engineering" 
+                href="/services/gtm-engineering/diagnostic" 
                 className={styles.ctaPrimaryBtn}
               >
                 Book a GTM Diagnostic &rarr;
