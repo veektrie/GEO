@@ -9,7 +9,7 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import EchelonWaitlistModal from '@/components/EchelonWaitlistModal'
 import SolarHero from '@/components/SolarHero'
-import FrameworkDiagram from '@/app/(public)/services/gtm-engineering/FrameworkDiagram'
+
 
 const TERMINAL_SEQUENCE = [
   { text: '$ strata gtm --run diagnostic --client acme.io', type: 'cmd' },
@@ -71,10 +71,7 @@ function PipelineSection() {
     <section id="pipeline" className={styles.section} ref={ref}>
       <div className="container">
         <motion.div className={styles.sectionHead} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp}>
-          <div className={styles.sectionLabel}>
-            <div className={styles.sectionLabelLine} />
-            <span className={styles.sectionLabelText}>The Infrastructure Layer</span>
-          </div>
+
           <h2 className={`display-xl ${styles.displayTitle}`}>Proprietary Intelligence. Built In.</h2>
           <p className={styles.sectionSubtext}>
             While our GTM practice builds your revenue architecture, the engine runs the continuous intelligence layer: scanning market signals, verifying claims, and automating deployment.
@@ -296,10 +293,7 @@ function FeatureSection() {
       <div className="container">
         <motion.div className={styles.dualHeader} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp}>
           <div className={styles.dualHeaderLeft}>
-            <div className={styles.sectionLabel}>
-              <div className={styles.sectionLabelLine} />
-              <span className={styles.sectionLabelText}>What Makes It Different</span>
-            </div>
+
             <h2 className={`display-xl ${styles.displayTitle}`} style={{ margin: 0 }}>Persistent<br />Optimization.</h2>
           </div>
           <div className={styles.dualHeaderRight}>
@@ -651,10 +645,7 @@ function ProcessAndAudienceSection() {
           animate={inView ? 'visible' : 'hidden'}
           variants={fadeUp}
         >
-          <div className={styles.sectionLabel}>
-            <div className={styles.sectionLabelLine} />
-            <span className={styles.sectionLabelText}>How We Work</span>
-          </div>
+
           <h2 className={`display-xl ${styles.displayTitle}`}>From Diagnosis to Repeatable Revenue.</h2>
           <p className={styles.sectionSubtext}>
             Every engagement follows a structured 3-phase methodology: auditing commercial friction, standing up revenue architecture, and scaling acquisition velocity.
@@ -898,10 +889,7 @@ function ProblemAndWhySection() {
           variants={fadeUp}
         >
           <div className={styles.metricsHeaderLeft}>
-            <div className={styles.sectionLabel} style={{ marginBottom: 16 }}>
-              <div className={styles.sectionLabelLine} />
-              <span className={styles.sectionLabelText}>The Problem</span>
-            </div>
+
             <h2 className={styles.metricsHeaderTitle}>
               The Numbers<br />Behind Success
             </h2>
@@ -1081,8 +1069,6 @@ function LandingPageContent() {
   const paradigmRef = useRef<HTMLDivElement>(null)
   const paradigmInView = useInView(paradigmRef, { once: true, margin: '-80px' })
 
-  const frameworkRef = useRef<HTMLDivElement>(null)
-  const frameworkInView = useInView(frameworkRef, { once: true, margin: '-100px' })
 
   const pillarsRef = useRef<HTMLDivElement>(null)
   const pillarsInView = useInView(pillarsRef, { once: true, margin: '-80px' })
@@ -1125,56 +1111,7 @@ function LandingPageContent() {
       {/* 2. THE PROBLEM & WHY CHOOSE US (Combined 3-Metric Cards Template Design) */}
       <ProblemAndWhySection />
 
-      <div className={styles.sectionDivider} />
-
-      {/* 3. THE SYSTEM — Framework Diagram */}
-      <section id="framework" className={styles.section} ref={frameworkRef}>
-        <div className="container">
-          <motion.div
-            className={styles.sectionHead}
-            initial="hidden"
-            animate={frameworkInView ? 'visible' : 'hidden'}
-            variants={fadeUp}
-          >
-            <div className={styles.sectionLabel}>
-              <div className={styles.sectionLabelLine} />
-              <span className={styles.sectionLabelText}>The System</span>
-            </div>
-            <h2 className={`display-xl ${styles.displayTitle}`}>The Framework Behind Every Engagement.</h2>
-            <p className={styles.sectionSubtext}>
-              Every Strata engagement runs through the same 8-node architecture. Each pillar is a system component, not a standalone deliverable. They are designed to connect.
-            </p>
-          </motion.div>
-
-          {/* Interactive 8-Node Framework Diagram */}
-          <motion.div
-            initial="hidden"
-            animate={frameworkInView ? 'visible' : 'hidden'}
-            variants={fadeUp}
-            custom={2}
-          >
-            <FrameworkDiagram />
-          </motion.div>
-
-          {/* CTA row */}
-          <motion.div
-            className={styles.frameworkCta}
-            initial={{ opacity: 0, y: 12 }}
-            animate={frameworkInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Link href="/services/gtm-engineering" className={styles.frameworkCtaLink}>
-              Explore all 7 service pillars &rarr;
-            </Link>
-            <span className={styles.frameworkCtaDivider}>·</span>
-            <span className={styles.frameworkCtaNote}>Diagnostic-first. 8&ndash;13 week engagements.</span>
-          </motion.div>
-        </div>
-      </section>
-
-      <div className={styles.sectionDivider} />
-
-      {/* 4. GTM SERVICE PILLARS (1:1 Deck Card Template Design) */}
+      {/* 3. GTM SERVICE PILLARS (1:1 Deck Card Template Design) */}
       <ServicePillarsSection />
 
       <div className={styles.sectionDivider} />
@@ -1191,10 +1128,7 @@ function LandingPageContent() {
 
         <div className="container">
           <motion.div className={styles.sectionHead} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp}>
-            <div className={styles.sectionLabel}>
-              <div className={styles.sectionLabelLine} />
-              <span className={styles.sectionLabelText}>Engagement Models</span>
-            </div>
+
             <h2 className={`display-xl ${styles.displayTitle}`}>Engagement Architecture Tailored to Any Team.</h2>
             <p className={styles.sectionSubtext}>
               Every engagement begins with a GTM Diagnostic. We then embed, advise, or execute based on your team&rsquo;s internal bandwidth and speed-to-market targets.
@@ -1338,9 +1272,7 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 7. PROCESS TIMELINE & TESTIMONIALS */}
-      <ProcessAndAudienceSection />
-      <div className={styles.sectionDivider} />
+      {/* 7. TESTIMONIALS */}
       <TestimonialSection />
 
       <div className={styles.sectionDivider} />

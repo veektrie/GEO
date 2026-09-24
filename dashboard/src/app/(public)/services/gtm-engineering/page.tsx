@@ -616,6 +616,20 @@ export default function GtmEngineeringPage() {
             </div>
           </div>
 
+          {/* ── THE FRAMEWORK ── */}
+          <div className={styles.sectionHead} id="framework">
+            <h2 className={styles.sectionTitle}>The Framework Behind Every Engagement</h2>
+            <p className={styles.sectionDesc}>
+              Every Strata engagement runs through the same 8-node architecture. Each pillar is a system component, not a standalone deliverable — they are designed to connect.
+            </p>
+            <FrameworkDiagram />
+            <div style={{ marginTop: '24px' }}>
+              <a href="#how-it-works" className={styles.ctaBtnGhost} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
+                See how it works in practice →
+              </a>
+            </div>
+          </div>
+
           {/* ── 7. HOW IT WORKS ── */}
           <div className={styles.sectionHead} id="how-it-works">
             <h2 className={styles.sectionTitle}>From Diagnosis to Repeatable Revenue</h2>
