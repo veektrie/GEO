@@ -136,13 +136,35 @@
 
 .activeTab {
   color: #2563EB;
+  border: none;
+  background: none;
+  cursor: pointer;
   border-bottom: 2px solid #2563EB;
   padding-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: color 0.2s;
 }
 
 .inactiveTab {
   color: #9CA3AF;
+  border: none;
+  background: none;
+  cursor: pointer;
   padding-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: color 0.2s;
+}
+
+.inactiveTab:hover {
+  color: #4B5563;
+}
+
+.panelContainer {
+  overflow: hidden;
 }
 
 .mockBody {
@@ -313,4 +335,78 @@
   .bottomGrid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Acquisition Engine Panel ─────────────────────────────── */
+
+.acquisitionChannels {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.channelRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.channelLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.channelBarTrack {
+  flex: 1;
+  height: 6px;
+  background: #F3F4F6;
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.channelBarFill {
+  height: 100%;
+  border-radius: 100px;
+}
+
+.channelPct {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6B7280;
+  width: 30px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.accountsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.accountRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.accountName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  flex: 1;
+}
+
+.accountStage {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6B7280;
+  background: #F3F4F6;
+  padding: 2px 8px;
+  border-radius: 100px;
 }
