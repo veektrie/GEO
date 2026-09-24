@@ -691,15 +691,18 @@
 /* ── Responsive tweaks ────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
-  .main { padding-top: 80px; padding-bottom: 80px; }
+  .main { padding-top: 100px; padding-bottom: 80px; }
   .header { margin-bottom: 48px; }
   .priceNum { font-size: 36px; }
   .priceCustom { font-size: 32px; }
   .card { padding: 28px 24px 24px; }
+  .heroSub { font-size: 14px; }
 }
 
 @media (max-width: 480px) {
+  .main { padding-top: 90px; }
   .card { padding: 24px 20px 20px; }
+  .header { max-width: 100%; }
 }
 
 /* ── ROI Calculator ──────────────────────────────────────────────────────── */

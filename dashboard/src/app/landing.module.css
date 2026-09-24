@@ -1326,7 +1326,7 @@
   font-size: 72px;
   line-height: 1;
   color: rgba(212,255,0,0.12);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   align-self: flex-start;
   flex-shrink: 0;
 }
@@ -1554,7 +1554,7 @@
   color: #0a0a0a;
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   padding: 4px 10px;
   border-radius: 999px;
@@ -1633,7 +1633,7 @@
 .pricingCardName {
   font-family: var(--font-display);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-primary);
   letter-spacing: 0.06em;
   margin-bottom: 6px;
@@ -1677,7 +1677,7 @@
 .pricingCardAmount {
   font-family: var(--font-display);
   font-size: 38px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-primary);
   letter-spacing: -0.03em;
   line-height: 1;
@@ -2228,6 +2228,7 @@
 
   /* Footer */
   .newFooterInner { grid-template-columns: 1fr; }
+  .newFooterBottom div { flex-direction: column; gap: 6px; text-align: center; }
 }
 
 /* ── Small phones: ≤480px ── */
@@ -2235,15 +2236,29 @@
 
   /* Section padding tighten */
   .section { padding: 56px 0; }
-  .hero { padding-top: 100px; }
+  .hero { padding-top: 100px; padding-bottom: 60px; }
 
-  /* Hero */
+  /* Hero centered variant */
+  .heroTitleCentered { font-size: clamp(28px, 8vw, 44px); }
+  .heroSubCentered   { font-size: 14px; }
+  .heroCtaRowCentered { flex-direction: column; align-items: stretch; gap: 12px; }
+  .heroCtaPrimaryBtn  { width: 100%; justify-content: center; }
+  .heroCtaSecondaryBtn { width: 100%; justify-content: center; }
+
+  /* Hero cards strip: full width, 1 col */
+  .heroCardsStrip { grid-template-columns: 1fr; max-width: 100%; }
+
+  /* Hero classic */
   .heroTag { margin-bottom: 20px; }
   .heroTitle { margin-bottom: 20px; }
   .heroSub { font-size: 15px; margin-bottom: 32px; }
   .terminalTitle { display: none; }  /* Less chrome on tiny screens */
 
-  /* How it works */
+  /* Synthesis panel — stack */
+  .synthesisPanel { flex-direction: column !important; gap: 24px !important; }
+  .synthesisDivider { width: 100% !important; height: 1px !important; }
+
+  /* How strip — already stacks via howStripItem, tighten text */
   .howBadge { margin: 16px 16px 0; }
   .howTitle { font-size: 16px; margin: 8px 16px 0; }
   .howDesc { font-size: 13px; margin: 6px 16px 20px; }
@@ -2263,6 +2278,9 @@
   /* Matrix show Strata only at this size too */
   .matrixColumn.obsolete { display: none; }
   .matrixHeaderCell.obsolete { display: none; }
+
+  /* Pill badge */
+  .heroPillBadge { flex-wrap: wrap; justify-content: center; }
 }
 
 
@@ -2356,6 +2374,9 @@
 
 /* ── Logo inside sheet ── */
 .navMobileSheetLogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 600;
@@ -2435,17 +2456,28 @@
 }
 .navMobileBtnPrimary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
+/* ── Intermediate tablet (≤875px): tighten nav links before hamburger kicks in ── */
+@media (max-width: 875px) {
+  .glassNavLinks { gap: 20px; }
+  .glassNavLinkItem { font-size: 14px; }
+  .glassCtaWhite { font-size: 13px; padding: 8px 14px; }
+}
+
 /* ── Activate hamburger on mobile ── */
 @media (max-width: 768px) {
   .navDesktopOnly { display: none !important; }
   .navHamburger   { display: flex; }
-  .glassNavWrapper { max-width: calc(100% - 32px); top: 16px; }
+  .glassNavWrapper { max-width: calc(100% - 32px); top: 16px; padding: 0; }
+  .glassBarInner  { border-radius: 12px; padding: 10px 14px; }
   .glassNavTop     { padding: 10px 16px; border-radius: 12px; }
   .glassLogo       { font-size: 18px; }
+  .glassBrandName  { font-size: 18px; }
 }
 
 @media (max-width: 480px) {
-  .glassNavWrapper { max-width: calc(100% - 24px); top: 12px; }
+  .glassNavWrapper { max-width: calc(100% - 24px); top: 12px; padding: 0; }
+  .glassBarInner  { padding: 9px 12px; }
+  .glassBrandName { font-size: 16px; }
   .navMobileSheet  { padding: 28px 24px 32px; }
   .navMobileLink   { font-size: 22px; padding: 18px 0; }
   .navMobileSheetLogo { font-size: 18px; margin-bottom: 32px; }
@@ -2846,19 +2878,20 @@
   flex-direction: column;
 }
 .testoQuoteIcon {
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 80px;
   line-height: 0.8;
   color: rgba(255,255,255,0.08);
   margin-bottom: 10px;
 }
 .testoText {
-  font-family: var(--font-display);
-  font-size: 22px;
-  line-height: 1.5;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.6;
   color: var(--text-primary);
   font-weight: 400;
   margin-bottom: 32px;
+  letter-spacing: -0.01em;
 }
 .testoAuthorWrap {
   margin-bottom: 24px;
@@ -3343,7 +3376,7 @@
   transform: translateX(-50%);
   font-family: var(--font-display);
   font-size: 140px;
-  font-weight: 900;
+  font-weight: 700;
   color: rgba(255, 255, 255, 0.02);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -4298,7 +4331,7 @@
 .metricCardVal {
   font-family: var(--font-display);
   font-size: clamp(52px, 5.5vw, 80px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 0.95;
 }

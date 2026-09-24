@@ -109,7 +109,7 @@
   color: #F8FAFC;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   min-height: 100vh;
-  padding: 80px 24px 120px;
+  padding: 100px 24px 120px;
 }
 
 
@@ -572,4 +572,11 @@
   .openApplyBtn {
     width: 100%;
   }
+}
+
+@media (max-width: 480px) {
+  .pageWrap { padding: 90px 16px 80px; }
+  .heroTitle { font-size: 28px; }
+  .formCard { padding: 24px 20px; }
+  .jdColumns { gap: 16px; }
 }
