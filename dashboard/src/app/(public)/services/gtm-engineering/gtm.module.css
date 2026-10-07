@@ -945,26 +945,132 @@
   line-height: 1.7;
 }
 
-/* CTA BANNER */
+/* CTA BANNER (NEXTGEN TEMPLATE) */
 .cta {
-  padding: 80px 32px;
-  max-width: 860px;
-  margin: 0 auto;
-  text-align: center;
+  border-radius: 28px;
+  background: linear-gradient(90deg, rgba(8, 12, 17, 0.94) 0%, rgba(9, 13, 19, 0.85) 55%, rgba(9, 14, 20, 0.72) 100%), url('/hero-globe.jpg') center/cover no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  padding: 56px 64px;
+  max-width: 1200px;
+  margin: 80px auto 40px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 48px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
+
+.cta:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 36px 90px -16px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
 .ctaTitle {
   font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 44px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-  margin-bottom: 16px;
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+  line-height: 1.12;
 }
+
 .ctaSubtext {
-  font-size: 16px;
-  color: var(--text-muted);
-  margin-bottom: 36px;
-  line-height: 1.7;
+  font-size: clamp(14px, 1.15vw, 16px);
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.6;
+  margin-bottom: 0;
+  max-width: 520px;
+}
+
+.ctaBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 400px;
+  margin-left: auto;
+}
+
+.cta .ctaBtnPrimary {
+  background: #FFFFFF;
+  color: #0B0F12;
+  border-radius: 9999px;
+  height: 52px;
+  padding: 0 28px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+}
+
+.cta .ctaBtnPrimary:hover {
+  background: #F2F4F7;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
+  opacity: 1;
+}
+
+.cta .ctaBtnGhost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  height: 44px;
+  padding: 0 24px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  width: 100%;
+}
+
+.cta .ctaBtnGhost:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+}
+
+@media (max-width: 960px) {
+  .cta {
+    grid-template-columns: 1fr;
+    padding: 48px 32px;
+    gap: 36px;
+    text-align: center;
+    margin: 48px 16px;
+  }
+  .ctaSubtext {
+    margin: 0 auto;
+  }
+  .ctaBtns {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .cta {
+    padding: 36px 20px;
+    border-radius: 22px;
+  }
+  .ctaTitle {
+    font-size: 26px;
+  }
 }
 
 /* RESPONSIVE */

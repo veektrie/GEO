@@ -1,8 +1,7 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
-import GlobeNetworkGraphic from './GlobeNetworkGraphic'
 import styles from './FloatingGlobeCta.module.css'
 
 interface FloatingGlobeCtaProps {
@@ -32,6 +31,24 @@ export default function FloatingGlobeCta({
   dataBadge,
   className,
 }: FloatingGlobeCtaProps) {
+  const [email, setEmail] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (onPrimaryClick) {
+      onPrimaryClick()
+    } else if (primaryHref) {
+      if (email.trim()) {
+        const separator = primaryHref.includes('?') ? '&' : '?'
+        window.location.href = `${primaryHref}${separator}email=${encodeURIComponent(email)}`
+      } else {
+        window.location.href = primaryHref
+      }
+    }
+    setSubmitted(true)
+  }
+
   return (
     <section className={`${styles.ctaSectionWrap} ${className || ''}`}>
       <div className={styles.ctaOuterContainer}>
@@ -53,22 +70,56 @@ export default function FloatingGlobeCta({
                 <span>{dataBadge}</span>
               </div>
             )}
+          </div>
 
-            <div className={styles.actionRow}>
-              {primaryHref ? (
-                <Link href={primaryHref} className={styles.primaryPillBtn}>
-                  {primaryText}
+          {/* Right Column: Stacked Pill Form matching Nextgen Template */}
+          <div className={styles.actionCol}>
+            <form onSubmit={handleSubmit} className={styles.pillStack}>
+              {/* Top Pill: Rounded input with mail icon */}
+              <div className={styles.inputPill}>
+                <svg
+                  className={styles.mailIcon}
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email here"
+                  className={styles.inputField}
+                  aria-label="Enter your email"
+                />
+              </div>
+
+              {/* Action Pill: Rounded button */}
+              {primaryHref && !onPrimaryClick ? (
+                <Link
+                  href={email.trim() ? `${primaryHref}${primaryHref.includes('?') ? '&' : '?'}email=${encodeURIComponent(email)}` : primaryHref}
+                  className={styles.primaryPillBtn}
+                >
+                  {submitted ? 'Request Received ✓' : primaryText}
                 </Link>
               ) : (
                 <button
                   type="button"
-                  onClick={onPrimaryClick}
+                  onClick={onPrimaryClick || handleSubmit}
                   className={styles.primaryPillBtn}
                 >
-                  {primaryText}
+                  {submitted ? 'Request Received ✓' : primaryText}
                 </button>
               )}
 
+              {/* Secondary Pill Link */}
               {secondaryText && (
                 secondaryHref ? (
                   <Link href={secondaryHref} className={styles.secondaryPillBtn}>
@@ -84,12 +135,7 @@ export default function FloatingGlobeCta({
                   </button>
                 )
               )}
-            </div>
-          </div>
-
-          {/* Right Column: Telemetry Globe */}
-          <div className={styles.globeCol}>
-            <GlobeNetworkGraphic className={styles.globeGraphic} />
+            </form>
           </div>
         </div>
       </div>
