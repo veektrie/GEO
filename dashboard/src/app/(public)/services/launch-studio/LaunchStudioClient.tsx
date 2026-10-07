@@ -44,7 +44,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
       />
 
       <div className={styles.page}>
-        {/* ── 1. HERO ── */}
+        {/* ── ACT I : 1. HERO ── */}
         <div className={styles.hero}>
           <div className={styles.heroLabel}>LAUNCH STUDIO · STRATA</div>
           <h1 className={styles.heroTitle}>
@@ -68,9 +68,23 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
           </div>
         </div>
 
+        {/* ── STICKY ANCHOR STRIP ── */}
+        <nav className={styles.anchorBar} aria-label="Page section navigation">
+          <div className={styles.anchorBarInner}>
+            <a href="#pillars" className={styles.anchorLink}>Pillars</a>
+            <a href="#process" className={styles.anchorLink}>Process &amp; Blueprint</a>
+            <a href="#stack" className={styles.anchorLink}>Tech Stack</a>
+            <a href="#teardowns" className={styles.anchorLink}>Case Studies</a>
+            <a href="#audience" className={styles.anchorLink}>Who It&rsquo;s For</a>
+            <a href="#estimator" className={styles.anchorLink}>Scope Estimator</a>
+            <a href="#engagement-models" className={styles.anchorLink}>Tiers</a>
+            <a href="#faqs" className={styles.anchorLink}>FAQs</a>
+          </div>
+        </nav>
+
         {/* ── BODY ── */}
         <div className={styles.body}>
-          {/* ── 2. THE PROBLEM ── */}
+          {/* ── ACT I : 2. THE PROBLEM & STAT STRIP ── */}
           <div className={styles.sectionHead}>
             <h2 className={styles.sectionTitle}>Most Founders Don&rsquo;t Fail Because the Idea Is Bad</h2>
             <div className={styles.prose}>
@@ -106,7 +120,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
             </div>
           </div>
 
-          {/* ── 3. SERVICE PILLARS ── */}
+          {/* ── ACT I : 3. SERVICE PILLARS ── */}
           <div className={styles.sectionHead} id="pillars">
             <h2 className={styles.sectionTitle}>What We Build With You</h2>
             <p className={styles.sectionDesc}>
@@ -160,72 +174,14 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
             </div>
           </div>
 
-          {/* ── 4. TECH STACK ── */}
-          <div className={styles.sectionHead}>
-            <h2 className={styles.sectionTitle}>The Stack We Build On</h2>
-            <p className={styles.sectionDesc}>
-              A production engineering stack covering web apps, native mobile, fintech integrations, and onchain infrastructure.
-            </p>
-            <div className={styles.techGrid}>
-              <div className={styles.techCell}>
-                <div className={styles.techCellLabel}>Web Applications</div>
-                <div className={styles.techItems}>
-                  {['Next.js', 'React', 'Webflow', 'TypeScript', 'Node.js'].map(t => (
-                    <span key={t} className={styles.techPill}>{t}</span>
-                  ))}
-                </div>
-              </div>
-              <div className={styles.techCell}>
-                <div className={styles.techCellLabel}>Mobile (iOS &amp; Android)</div>
-                <div className={styles.techItems}>
-                  {['Flutter', 'React Native', 'Swift', 'Kotlin', 'Expo'].map(t => (
-                    <span key={t} className={styles.techPill}>{t}</span>
-                  ))}
-                </div>
-              </div>
-              <div className={styles.techCell}>
-                <div className={styles.techCellLabel}>Backend & Data</div>
-                <div className={styles.techItems}>
-                  {['Supabase', 'Firebase', 'PostgreSQL', 'Redis', 'Prisma'].map(t => (
-                    <span key={t} className={styles.techPill}>{t}</span>
-                  ))}
-                </div>
-              </div>
-              <div className={styles.techCell}>
-                <div className={styles.techCellLabel}>Fintech & Payments</div>
-                <div className={styles.techItems}>
-                  {['Paystack', 'Flutterwave', 'Stripe', 'Open Banking APIs', 'NIBSS'].map(t => (
-                    <span key={t} className={styles.techPill}>{t}</span>
-                  ))}
-                </div>
-              </div>
-              <div className={styles.techCell}>
-                <div className={styles.techCellLabel}>Web3 & On-Chain</div>
-                <div className={styles.techItems}>
-                  {['Solidity', 'ethers.js', 'Hardhat', 'Base L2', 'IPFS'].map(t => (
-                    <span key={t} className={styles.techPill}>{t}</span>
-                  ))}
-                </div>
-              </div>
-              <div className={styles.techCell}>
-                <div className={styles.techCellLabel}>AI & Intelligence</div>
-                <div className={styles.techItems}>
-                  {['OpenAI API', 'Gemini API', 'LangChain', 'Pinecone', 'RAG Pipelines'].map(t => (
-                    <span key={t} className={styles.techPill}>{t}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* ── 5. PROCESS TIMELINE ── */}
+          {/* ── ACT II : 4. PROCESS TIMELINE & BLUEPRINT DIAGRAM ── */}
           <div className={styles.sectionHead} id="process">
             <h2 className={styles.sectionTitle}>From Idea to First Customer</h2>
             <p className={styles.sectionDesc}>
               A structured 10–16 week engagement that runs product engineering and GTM research in parallel: launch with a product and verified customer demand simultaneously.
             </p>
 
-            {/* ── INTERACTIVE PARALLEL-TRACK BLUEPRINT DIAGRAM (TRANCHE C) ── */}
+            {/* Bespoke Parallel-Track Blueprint Diagram */}
             <StudioArchitectureDiagram />
 
             <div className={styles.phasedTimelineGrid}>
@@ -291,10 +247,160 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
             </div>
           </div>
 
-          {/* ── INTERACTIVE BUILD ESTIMATOR (TRANCHE B) ── */}
-          <StudioEstimator />
+          {/* ── ACT II : 5. TECH STACK ── */}
+          <div className={styles.sectionHead} id="stack">
+            <h2 className={styles.sectionTitle}>The Stack We Build On</h2>
+            <p className={styles.sectionDesc}>
+              A production engineering stack covering web apps, native mobile, fintech integrations, and onchain infrastructure.
+            </p>
+            <div className={styles.techGrid}>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>Web Applications</div>
+                <div className={styles.techItems}>
+                  {['Next.js', 'React', 'Webflow', 'TypeScript', 'Node.js'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>Mobile (iOS &amp; Android)</div>
+                <div className={styles.techItems}>
+                  {['Flutter', 'React Native', 'Swift', 'Kotlin', 'Expo'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>Backend & Data</div>
+                <div className={styles.techItems}>
+                  {['Supabase', 'Firebase', 'PostgreSQL', 'Redis', 'Prisma'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>Fintech & Payments</div>
+                <div className={styles.techItems}>
+                  {['Paystack', 'Flutterwave', 'Stripe', 'Open Banking APIs', 'NIBSS'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>Web3 & On-Chain</div>
+                <div className={styles.techItems}>
+                  {['Solidity', 'ethers.js', 'Hardhat', 'Base L2', 'IPFS'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>AI & Intelligence</div>
+                <div className={styles.techItems}>
+                  {['OpenAI API', 'Gemini API', 'LangChain', 'Pinecone', 'RAG Pipelines'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
 
-          {/* ── 6. ENGAGEMENT MODELS ── */}
+          {/* ── ACT II : 6. ARCHITECTURAL TEARDOWNS & REFERENCE BUILDS (PROMOTED BEFORE COMMERCIALS) ── */}
+          <div className={styles.sectionHead} id="teardowns">
+            <h2 className={styles.sectionTitle}>Architectural Teardowns &amp; Reference Builds</h2>
+            <p className={styles.sectionDesc}>
+              Explore forensic technical blueprints of how we engineered and launched high-volume fintech rails, zero-hallucination enterprise AI systems, and compliant Base L2 protocols in 90-day sprints.
+            </p>
+
+            <div className={styles.teardownGrid}>
+              <Link href="/services/launch-studio/archetypes/fintech-cross-border" className={styles.teardownCard}>
+                <div>
+                  <div className={styles.teardownTag}>FINTECH · RAILS &amp; LEDGER</div>
+                  <div className={styles.teardownCardTitle}>African Settlement &amp; Double-Entry Ledger Engine</div>
+                  <div className={styles.teardownCardDesc}>
+                    NIBSS virtual accounts, Tier-3 automated KYC, double-entry ledger with zero balance variance, and $2.4M initial transaction flow.
+                  </div>
+                </div>
+                <div>
+                  <div className={styles.teardownMetrics}>
+                    <span className={styles.teardownMetricLabel}>Delivery Window</span>
+                    <span className={styles.teardownMetricVal}>90 Days</span>
+                  </div>
+                  <div className={styles.teardownLinkText}>Read Technical Blueprint →</div>
+                </div>
+              </Link>
+
+              <Link href="/services/launch-studio/archetypes/enterprise-ai-rag" className={styles.teardownCard}>
+                <div>
+                  <div className={styles.teardownTag}>AI SYSTEMS · PGVECTOR RAG</div>
+                  <div className={styles.teardownCardTitle}>Zero-Hallucination Enterprise Knowledge RAG Engine</div>
+                  <div className={styles.teardownCardDesc}>
+                    Hierarchical AST document parser, pgvector hybrid search, adversarial verification loop, and 14 signed enterprise legal pilots.
+                  </div>
+                </div>
+                <div>
+                  <div className={styles.teardownMetrics}>
+                    <span className={styles.teardownMetricLabel}>Delivery Window</span>
+                    <span className={styles.teardownMetricVal}>90 Days</span>
+                  </div>
+                  <div className={styles.teardownLinkText}>Read Technical Blueprint →</div>
+                </div>
+              </Link>
+
+              <Link href="/services/launch-studio/archetypes/rwa-tokenization" className={styles.teardownCard}>
+                <div>
+                  <div className={styles.teardownTag}>WEB3 · BASE L2 PROTOCOL</div>
+                  <div className={styles.teardownCardTitle}>Institutional RWA Tokenization Protocol on Base L2</div>
+                  <div className={styles.teardownCardDesc}>
+                    ERC-3643 permissioned smart contracts, Chainlink Proof-of-Reserve oracles, ERC-4337 investor portal, and $5.8M syndication close.
+                  </div>
+                </div>
+                <div>
+                  <div className={styles.teardownMetrics}>
+                    <span className={styles.teardownMetricLabel}>Delivery Window</span>
+                    <span className={styles.teardownMetricVal}>90 Days</span>
+                  </div>
+                  <div className={styles.teardownLinkText}>Read Technical Blueprint →</div>
+                </div>
+              </Link>
+            </div>
+          </div>
+
+          {/* ── ACT III : 7. WHO THIS IS FOR (QUALIFICATION BEFORE SCOPING) ── */}
+          <div className={styles.sectionHead} id="audience">
+            <h2 className={styles.sectionTitle}>Who Launch Studio Is Built For</h2>
+            <p className={styles.sectionDesc}>
+              We build for founders ready to execute with clinical discipline.
+            </p>
+            <div className={styles.contrastBox}>
+              <div className={`${styles.contrastCell} ${styles.good}`}>
+                <div className={styles.contrastCellLabel}>WE BUILD FOR</div>
+                <ul>
+                  <li>Non-technical founders with a validated idea who need the product built without hiring a team</li>
+                  <li>Serial entrepreneurs who need a 60-day build sprint and full handoff without long-term commitment</li>
+                  <li>Corporate founders leaving a job who want to de-risk launch before going full time</li>
+                  <li>Deep-tech or research founders who need their IP wrapped in a commercial product</li>
+                  <li>International founders entering the African market needing local GTM intelligence</li>
+                  <li>Funded startups that lost a technical co-founder and need MVP rescue + relaunch</li>
+                </ul>
+              </div>
+              <div className={`${styles.contrastCell} ${styles.bad}`}>
+                <div className={styles.contrastCellLabel}>NOT FOR</div>
+                <ul>
+                  <li>Teams in the pre-ideation stage with no concept or domain defined yet</li>
+                  <li>Companies looking only for ongoing social media management or campaign execution</li>
+                  <li>Founders unwilling to be involved in weekly check-ins and decision-making during the build</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* ── ACT III : 8. INTERACTIVE BUILD & SPRINT ESTIMATOR (DIRECTLY ABOVE TIERS) ── */}
+          <div id="estimator">
+            <StudioEstimator />
+          </div>
+
+          {/* ── ACT IV : 9. ENGAGEMENT MODELS & TIERS ── */}
           <div className={styles.sectionHead} id="engagement-models">
             <h2 className={styles.sectionTitle}>Engagement Models</h2>
             <p className={styles.sectionDesc}>
@@ -433,97 +539,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
             </div>
           </div>
 
-          {/* ── 7. WHO THIS IS FOR ── */}
-          <div className={styles.sectionHead}>
-            <h2 className={styles.sectionTitle}>Who Launch Studio Is Built For</h2>
-            <p className={styles.sectionDesc}>
-              We build for founders ready to execute with clinical discipline.
-            </p>
-            <div className={styles.contrastBox}>
-              <div className={`${styles.contrastCell} ${styles.good}`}>
-                <div className={styles.contrastCellLabel}>WE BUILD FOR</div>
-                <ul>
-                  <li>Non-technical founders with a validated idea who need the product built without hiring a team</li>
-                  <li>Serial entrepreneurs who need a 60-day build sprint and full handoff without long-term commitment</li>
-                  <li>Corporate founders leaving a job who want to de-risk launch before going full time</li>
-                  <li>Deep-tech or research founders who need their IP wrapped in a commercial product</li>
-                  <li>International founders entering the African market needing local GTM intelligence</li>
-                  <li>Funded startups that lost a technical co-founder and need MVP rescue + relaunch</li>
-                </ul>
-              </div>
-              <div className={`${styles.contrastCell} ${styles.bad}`}>
-                <div className={styles.contrastCellLabel}>NOT FOR</div>
-                <ul>
-                  <li>Teams in the pre-ideation stage with no concept or domain defined yet</li>
-                  <li>Companies looking only for ongoing social media management or campaign execution</li>
-                  <li>Founders unwilling to be involved in weekly check-ins and decision-making during the build</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* ── 8. ARCHITECTURAL TEARDOWNS (TRANCHE D) ── */}
-          <div className={styles.sectionHead} id="teardowns">
-            <h2 className={styles.sectionTitle}>Architectural Teardowns &amp; Reference Builds</h2>
-            <p className={styles.sectionDesc}>
-              Explore forensic technical blueprints of how we engineered and launched high-volume fintech rails, zero-hallucination enterprise AI systems, and compliant Base L2 protocols in 90-day sprints.
-            </p>
-
-            <div className={styles.teardownGrid}>
-              <Link href="/services/launch-studio/archetypes/fintech-cross-border" className={styles.teardownCard}>
-                <div>
-                  <div className={styles.teardownTag}>FINTECH · RAILS &amp; LEDGER</div>
-                  <div className={styles.teardownCardTitle}>African Settlement &amp; Double-Entry Ledger Engine</div>
-                  <div className={styles.teardownCardDesc}>
-                    NIBSS virtual accounts, Tier-3 automated KYC, double-entry ledger with zero balance variance, and $2.4M initial transaction flow.
-                  </div>
-                </div>
-                <div>
-                  <div className={styles.teardownMetrics}>
-                    <span className={styles.teardownMetricLabel}>Delivery Window</span>
-                    <span className={styles.teardownMetricVal}>90 Days</span>
-                  </div>
-                  <div className={styles.teardownLinkText}>Read Technical Blueprint →</div>
-                </div>
-              </Link>
-
-              <Link href="/services/launch-studio/archetypes/enterprise-ai-rag" className={styles.teardownCard}>
-                <div>
-                  <div className={styles.teardownTag}>AI SYSTEMS · PGVECTOR RAG</div>
-                  <div className={styles.teardownCardTitle}>Zero-Hallucination Enterprise Knowledge RAG Engine</div>
-                  <div className={styles.teardownCardDesc}>
-                    Hierarchical AST document parser, pgvector hybrid search, adversarial verification loop, and 14 signed enterprise legal pilots.
-                  </div>
-                </div>
-                <div>
-                  <div className={styles.teardownMetrics}>
-                    <span className={styles.teardownMetricLabel}>Delivery Window</span>
-                    <span className={styles.teardownMetricVal}>90 Days</span>
-                  </div>
-                  <div className={styles.teardownLinkText}>Read Technical Blueprint →</div>
-                </div>
-              </Link>
-
-              <Link href="/services/launch-studio/archetypes/rwa-tokenization" className={styles.teardownCard}>
-                <div>
-                  <div className={styles.teardownTag}>WEB3 · BASE L2 PROTOCOL</div>
-                  <div className={styles.teardownCardTitle}>Institutional RWA Tokenization Protocol on Base L2</div>
-                  <div className={styles.teardownCardDesc}>
-                    ERC-3643 permissioned smart contracts, Chainlink Proof-of-Reserve oracles, ERC-4337 investor portal, and $5.8M syndication close.
-                  </div>
-                </div>
-                <div>
-                  <div className={styles.teardownMetrics}>
-                    <span className={styles.teardownMetricLabel}>Delivery Window</span>
-                    <span className={styles.teardownMetricVal}>90 Days</span>
-                  </div>
-                  <div className={styles.teardownLinkText}>Read Technical Blueprint →</div>
-                </div>
-              </Link>
-            </div>
-          </div>
-
-          {/* ── 9. FAQ ── */}
+          {/* ── ACT IV : 10. FAQ ── */}
           <div className={styles.sectionHead} id="faqs">
             <h2 className={styles.sectionTitle}>Frequently Asked Questions</h2>
             <div className={styles.faqAccordion}>
@@ -542,7 +558,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
           </div>
         </div>
 
-        {/* ── 9. FINAL CTA ── */}
+        {/* ── ACT IV : 11. FINAL CTA & TERMINAL MOCKUP ── */}
         <div className={styles.cta}>
           <h2 className={styles.ctaTitle}>
             Your idea is ready.<br />Your market is waiting.
