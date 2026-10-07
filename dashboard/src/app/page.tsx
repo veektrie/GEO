@@ -9,6 +9,8 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import EchelonWaitlistModal from '@/components/EchelonWaitlistModal'
 import SolarHero from '@/components/SolarHero'
+import ExecutiveEnquirySection from '@/components/ExecutiveEnquirySection'
+import FloatingGlobeCta from '@/components/FloatingGlobeCta'
 
 
 const TERMINAL_SEQUENCE = [
@@ -1229,8 +1231,6 @@ function LandingPageContent() {
 
   const pricingRef = useRef<HTMLDivElement>(null)
   const pricingInView = useInView(pricingRef, { once: true, margin: '-80px' })
-  const finalRef = useRef<HTMLDivElement>(null)
-  const finalInView = useInView(finalRef, { once: true, margin: '-80px' })
 
   const triggerWaitlist = (prefillDomain: string = '', prefillEmail: string = '') => {
     setWaitlistPrefillUrl(prefillDomain)
@@ -1259,6 +1259,9 @@ function LandingPageContent() {
 
       {/* ABOUT STRATA (IMAGE TEMPLATE 1:1) */}
       <AboutStrataSection />
+
+      {/* EXECUTIVE ENQUIRY FORM (DIRECT LINE TO CTO / PRINCIPAL ARCHITECTS) */}
+      <ExecutiveEnquirySection />
 
       <div className={styles.sectionDivider} />
 
@@ -1436,70 +1439,17 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 9. FINAL CTA */}
-      <section className={styles.ctaSection} ref={finalRef}>
-        <motion.div
-          className={styles.ctaCard}
-          initial="hidden"
-          animate={finalInView ? 'visible' : 'hidden'}
-          variants={fadeUp}
-        >
-          {/* Background glow */}
-          <div className={styles.ctaGlow} />
-
-          {/* Content */}
-          <div className={styles.ctaContent}>
-            <div className={styles.ctaEyebrow}>↗ STRATA GTM ENGINEERING</div>
-            <h2 className={styles.ctaTitle}>
-              Your Product Deserves a Revenue System<br />
-              <span className={styles.ctaTitleAccent}>That Works as Hard as It Does.</span>
-            </h2>
-            <p className={styles.ctaSubtext}>
-              Start with a forensic GTM Diagnostic. We rank every gap, map every opportunity,<br />
-              and outline your 90-day roadmap before a single dollar moves.
-            </p>
-            <div className={styles.ctaActions}>
-              <Link 
-                href="/services/gtm-engineering/diagnostic" 
-                className={styles.ctaPrimaryBtn}
-              >
-                Book a GTM Diagnostic &rarr;
-              </Link>
-              <a 
-                href="#pipeline" 
-                className={styles.ctaSecondaryBtn}
-                style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
-              >
-                Explore the Engine &darr;
-              </a>
-            </div>
-            <div className={styles.ctaTags}>
-              {['Launch Studio', 'MVP Build', 'Fintech', 'Payments', 'B2B SaaS', 'AI Infrastructure', 'Pan-Africa'].map(t => (
-                <div key={t} className={styles.ctaTag}>{t}</div>
-              ))}
-            </div>
-          </div>
-
-          {/* Floating terminal mockup */}
-          <div className={styles.ctaMockup}>
-            <div className={styles.ctaMockupBar}>
-              <span /><span /><span />
-            </div>
-            <div className={styles.ctaMockupBody}>
-              {[
-                { c: 'var(--accent)', t: '$ strata gtm --run diagnostic' },
-                { c: '#32D74B', t: '✓ Market & ICP mapped' },
-                { c: '#32D74B', t: '✓ Positioning matrix deployed' },
-                { c: '#32D74B', t: '✓ RevOps & CRM synced' },
-                { c: 'rgba(255,255,255,0.3)', t: '> Running continuous engine...' },
-                { c: '#32D74B', t: '✓ REVENUE SYSTEM LIVE' },
-              ].map((l, i) => (
-                <div key={i} style={{ color: l.c, fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: 2 }}>{l.t}</div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      </section>
+      {/* 9. FINAL CTA (FLOATING GLOBE TEMPLATE) */}
+      <FloatingGlobeCta
+        eyebrow="STRATA GTM ENGINEERING"
+        title="Your Product Deserves a Revenue System That Works as Hard as It Does."
+        description="Start with a forensic GTM Diagnostic. We rank every pipeline gap, map every commercial opportunity, and outline your 90-day roadmap before a single dollar moves."
+        primaryText="Book a GTM Diagnostic →"
+        primaryHref="/services/gtm-engineering/diagnostic"
+        secondaryText="Explore the Engine ↓"
+        secondaryHref="#pipeline"
+        dataBadge="150+ telemetry nodes active across global markets."
+      />
 
       {/* FOOTER */}
       <SiteFooter onOpenWaitlist={() => triggerWaitlist()} />

@@ -1,11 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import styles from './studio.module.css'
 import LaunchStudioIntakeModal from '@/components/LaunchStudioIntakeModal'
 import StudioEstimator from '@/components/StudioEstimator'
 import StudioArchitectureDiagram from '@/components/StudioArchitectureDiagram'
+import FloatingGlobeCta from '@/components/FloatingGlobeCta'
 
 interface LaunchStudioClientProps {
   pillars: Array<{
@@ -27,6 +28,36 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
   const [modalOpen, setModalOpen] = useState(false)
   const [modalPillars, setModalPillars] = useState<string[]>([])
   const [modalTimeline, setModalTimeline] = useState<string>('')
+  const [activeSection, setActiveSection] = useState('problem')
+
+  useEffect(() => {
+    const sectionIds = [
+      'problem',
+      'pillars',
+      'process',
+      'stack',
+      'teardowns',
+      'audience',
+      'estimator',
+      'engagement-models',
+      'faqs',
+    ]
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY + 160
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sectionIds[i])
+        if (el && el.offsetTop <= scrollY) {
+          setActiveSection(sectionIds[i])
+          break
+        }
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   const handleOpenModal = (presetPillars: string[] = [], presetTimeline = '') => {
     setModalPillars(presetPillars)
@@ -45,8 +76,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
 
       <div className={styles.page}>
         {/* ── ACT I : 1. HERO ── */}
-        <div className={styles.hero}>
-          <div className={styles.heroLabel}>LAUNCH STUDIO · STRATA</div>
+        <div className={styles.hero} id="hero">
           <h1 className={styles.heroTitle}>
             Your Founding Team<br />for the First 90 Days.
           </h1>
@@ -68,24 +98,105 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
           </div>
         </div>
 
-        {/* ── STICKY ANCHOR STRIP ── */}
-        <nav className={styles.anchorBar} aria-label="Page section navigation">
-          <div className={styles.anchorBarInner}>
-            <a href="#pillars" className={styles.anchorLink}>Pillars</a>
-            <a href="#process" className={styles.anchorLink}>Process &amp; Blueprint</a>
-            <a href="#stack" className={styles.anchorLink}>Tech Stack</a>
-            <a href="#teardowns" className={styles.anchorLink}>Case Studies</a>
-            <a href="#audience" className={styles.anchorLink}>Who It&rsquo;s For</a>
-            <a href="#estimator" className={styles.anchorLink}>Scope Estimator</a>
-            <a href="#engagement-models" className={styles.anchorLink}>Tiers</a>
-            <a href="#faqs" className={styles.anchorLink}>FAQs</a>
-          </div>
-        </nav>
+        {/* ── DOCUSAURUS-STYLE LAYOUT (LEFT SIDEBAR + MAIN CONTENT) ── */}
+        <div className={styles.docLayout}>
+          {/* ── LEFT DOCUSAURUS SIDEBAR ── */}
+          <aside className={styles.docSidebar} aria-label="Launch Studio Navigation">
+            <div className={styles.sidebarInner}>
+              <div className={styles.sidebarCategory}>
+                <span className={styles.sidebarCategoryTitle}>ACT I · FOUNDATIONS</span>
+                <nav className={styles.sidebarNav}>
+                  <a
+                    href="#problem"
+                    className={`${styles.sidebarLink} ${activeSection === 'problem' ? styles.sidebarLinkActive : ''}`}
+                  >
+                    Problem &amp; Stats
+                  </a>
+                  <a
+                    href="#pillars"
+                    className={`${styles.sidebarLink} ${activeSection === 'pillars' ? styles.sidebarLinkActive : ''}`}
+                  >
+                    What We Build
+                  </a>
+                </nav>
+              </div>
 
-        {/* ── BODY ── */}
-        <div className={styles.body}>
-          {/* ── ACT I : 2. THE PROBLEM & STAT STRIP ── */}
-          <div className={styles.sectionHead}>
+              <div className={styles.sidebarCategory}>
+                <span className={styles.sidebarCategoryTitle}>ACT II · BLUEPRINT</span>
+                <nav className={styles.sidebarNav}>
+                  <a
+                    href="#process"
+                    className={`${styles.sidebarLink} ${activeSection === 'process' ? styles.sidebarLinkActive : ''}`}
+                  >
+                    Process &amp; Timeline
+                  </a>
+                  <a
+                    href="#stack"
+                    className={`${styles.sidebarLink} ${activeSection === 'stack' ? styles.sidebarLinkActive : ''}`}
+                  >
+                    Tech Stack
+                  </a>
+                  <a
+                    href="#teardowns"
+                    className={`${styles.sidebarLink} ${activeSection === 'teardowns' ? styles.sidebarLinkActive : ''}`}
+                  >
+                    Case Studies
+                  </a>
+                </nav>
+              </div>
+
+              <div className={styles.sidebarCategory}>
+                <span className={styles.sidebarCategoryTitle}>ACT III · EVALUATION</span>
+                <nav className={styles.sidebarNav}>
+                  <a
+                    href="#audience"
+                    className={`${styles.sidebarLink} ${activeSection === 'audience' ? styles.sidebarLinkActive : ''}`}
+                  >
+                    Who It&rsquo;s For
+                  </a>
+                  <a
+                    href="#estimator"
+                    className={`${styles.sidebarLink} ${activeSection === 'estimator' ? styles.sidebarLinkActive : ''}`}
+                  >
+                    Scope Estimator
+                  </a>
+                </nav>
+              </div>
+
+              <div className={styles.sidebarCategory}>
+                <span className={styles.sidebarCategoryTitle}>ACT IV · COMMERCIALS</span>
+                <nav className={styles.sidebarNav}>
+                  <a
+                    href="#engagement-models"
+                    className={`${styles.sidebarLink} ${activeSection === 'engagement-models' ? styles.sidebarLinkActive : ''}`}
+                  >
+                    Engagement Tiers
+                  </a>
+                  <a
+                    href="#faqs"
+                    className={`${styles.sidebarLink} ${activeSection === 'faqs' ? styles.sidebarLinkActive : ''}`}
+                  >
+                    FAQs
+                  </a>
+                </nav>
+              </div>
+
+              <div className={styles.sidebarActionBox}>
+                <button
+                  type="button"
+                  onClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
+                  className={styles.sidebarActionBtn}
+                >
+                  Book Studio Call →
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          {/* ── MAIN CONTENT AREA ── */}
+          <main className={styles.docMain}>
+            {/* ── ACT I : 2. THE PROBLEM & STAT STRIP ── */}
+            <div className={styles.sectionHead} id="problem">
             <h2 className={styles.sectionTitle}>Most Founders Don&rsquo;t Fail Because the Idea Is Bad</h2>
             <div className={styles.prose}>
               <p>
@@ -138,22 +249,6 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                   <div className={styles.pillarBody}>
                     <div className={styles.pillarTitle}>
                       {pillar.title}
-                      {pillar.tag && (
-                        <span style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: 9,
-                          letterSpacing: '0.12em',
-                          color: '#0a0a0a',
-                          background: 'var(--accent)',
-                          padding: '2px 8px',
-                          borderRadius: 4,
-                          fontWeight: 700,
-                          textTransform: 'uppercase' as const,
-                          flexShrink: 0,
-                        }}>
-                          {pillar.tag}
-                        </span>
-                      )}
                       <span style={{
                         fontFamily: 'var(--font-mono)',
                         fontSize: 10,
@@ -556,50 +651,18 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               ))}
             </div>
           </div>
-        </div>
+        </main>
+      </div>
 
-        {/* ── ACT IV : 11. FINAL CTA & TERMINAL MOCKUP ── */}
-        <div className={styles.cta}>
-          <h2 className={styles.ctaTitle}>
-            Your idea is ready.<br />Your market is waiting.
-          </h2>
-          <p className={styles.ctaSubtext}>
-            Send us what you are building. We will map out exactly how to take it to market and who will buy it upon release.
-          </p>
-          <div className={styles.ctaBtns}>
-            <button
-              onClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
-              className={styles.ctaBtnPrimary}
-              id="cta-footer-studio"
-              style={{ cursor: 'pointer', border: 'none' }}
-            >
-              Book a Studio Call →
-            </button>
-            <Link href="/services/gtm-engineering" className={styles.ctaBtnGhost}>
-              Already have a product? GTM Engineering →
-            </Link>
-          </div>
-
-          {/* Terminal mockup */}
-          <div className={styles.ctaTerminal}>
-            <div className={styles.ctaTerminalBar}>
-              <span /><span /><span />
-            </div>
-            <div className={styles.ctaTerminalBody}>
-              {[
-                { c: 'var(--accent)', t: '$ strata launch --init founder-brief' },
-                { c: '#32D74B', t: '✓ Idea brief received' },
-                { c: '#32D74B', t: '✓ Tech stack selected: Next.js + Flutter' },
-                { c: '#32D74B', t: '✓ Market: Lagos → Pan-Africa' },
-                { c: '#32D74B', t: '✓ GTM research: queued' },
-                { c: 'rgba(255,255,255,0.35)', t: '> Building your founding team...' },
-                { c: '#32D74B', t: '✓ STUDIO ENGAGEMENT ACTIVE' },
-              ].map((l, i) => (
-                <div key={i} className={styles.ctaTerminalLine} style={{ color: l.c }}>{l.t}</div>
-              ))}
-            </div>
-          </div>
-        </div>
+        {/* ── ACT IV : 11. FINAL CTA (FLOATING GLOBE TEMPLATE — NO PILLS) ── */}
+        <FloatingGlobeCta
+          title="Your idea is ready. Your market is waiting."
+          description="Send us what you are building. We will map out exactly how to take it to market, engineer your MVP, and capture initial paying customer density."
+          primaryText="Book a Studio Call →"
+          onPrimaryClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
+          secondaryText="Have a product? GTM Engineering →"
+          secondaryHref="/services/gtm-engineering"
+        />
       </div>
     </>
   )

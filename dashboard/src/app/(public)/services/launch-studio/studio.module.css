@@ -285,10 +285,10 @@
 .techPill {
   font-family: var(--font-mono);
   font-size: 11px;
-  padding: 4px 10px;
+  padding: 4px 8px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
   color: var(--text-secondary);
 }
 
@@ -368,12 +368,18 @@
 
 .deliverablePill {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  padding: 3px 8px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  color: var(--text-muted);
+  font-size: 11px;
+  padding: 2px 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.deliverablePill::before {
+  content: '•';
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .phasedLink {
@@ -894,50 +900,193 @@
 }
 .backLink:hover { color: var(--accent); }
 
-/* ── STICKY ANCHOR STRIP ───────────────────────────────────────────────────*/
-.anchorBar {
+/* ── DOCUSAURUS-STYLE LEFT SIDEBAR & LAYOUT ────────────────────────────────*/
+.docLayout {
+  display: flex;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+  gap: 48px;
+  position: relative;
+}
+
+.docSidebar {
+  width: 250px;
+  flex-shrink: 0;
   position: sticky;
-  top: 72px;
-  z-index: 30;
-  background: rgba(11, 15, 18, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 32px;
-  display: flex;
-  justify-content: center;
+  top: 96px;
+  height: calc(100vh - 120px);
+  overflow-y: auto;
+  padding-right: 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  scrollbar-width: thin;
 }
 
-.anchorBarInner {
-  max-width: 1040px;
-  width: 100%;
+.docSidebar::-webkit-scrollbar {
+  width: 3px;
+}
+.docSidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.sidebarInner {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 24px;
-  overflow-x: auto;
-  white-space: nowrap;
-  padding: 14px 0;
-  scrollbar-width: none;
-}
-.anchorBarInner::-webkit-scrollbar {
-  display: none;
 }
 
-.anchorLink {
+.sidebarCategory {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebarCategoryTitle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebarLink {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  border-radius: 0 4px 4px 0;
+  transition: all 0.15s ease;
+}
+
+.sidebarLink:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.03);
+  border-left-color: rgba(255, 255, 255, 0.3);
+}
+
+.sidebarLinkActive {
+  color: var(--accent) !important;
+  font-weight: 600;
+  background: rgba(212, 255, 0, 0.05);
+  border-left-color: var(--accent) !important;
+}
+
+.sidebarActionBox {
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebarActionBtn {
+  width: 100%;
+  background: rgba(212, 255, 0, 0.08);
+  border: 1px solid rgba(212, 255, 0, 0.25);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.15s ease;
-  flex-shrink: 0;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
 }
-.anchorLink:hover {
-  color: var(--accent);
+
+.sidebarActionBtn:hover {
+  background: var(--accent);
+  color: #0b0f12;
+}
+
+.docMain {
+  flex: 1;
+  min-width: 0;
+  max-width: 980px;
 }
 
 /* ── RESPONSIVE ─────────────────────────────────────────────────────────────*/
+@media (max-width: 1024px) {
+  .docLayout {
+    flex-direction: column;
+    padding: 24px 20px 60px;
+    gap: 32px;
+  }
+
+  .docSidebar {
+    width: 100%;
+    position: sticky;
+    top: 72px;
+    height: auto;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(11, 15, 18, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 25;
+    padding: 12px 0;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .docSidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebarInner {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    white-space: nowrap;
+  }
+
+  .sidebarCategory {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sidebarCategoryTitle {
+    display: none;
+  }
+
+  .sidebarNav {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .sidebarLink {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 4px;
+    font-size: 12px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  .sidebarLinkActive {
+    border-left: none !important;
+    border-bottom-color: var(--accent) !important;
+  }
+
+  .sidebarActionBox {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
   .engagementGrid { grid-template-columns: 1fr; }
   .engagementCardFeatured { grid-column: span 1; }

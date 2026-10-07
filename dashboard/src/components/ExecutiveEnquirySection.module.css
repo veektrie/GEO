@@ -1,0 +1,435 @@
+.enquirySection {
+  padding: 60px 24px;
+  position: relative;
+  z-index: 4;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.consoleCard {
+  position: relative;
+  background: rgba(11, 15, 19, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 24px;
+  padding: 56px 56px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.glowCorner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(212, 255, 0, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.authorityCol {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.deskBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent, #D4FF00);
+  background: rgba(212, 255, 0, 0.07);
+  border: 1px solid rgba(212, 255, 0, 0.2);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  width: fit-content;
+  margin-bottom: 24px;
+}
+
+.deskDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, #D4FF00);
+  box-shadow: 0 0 8px var(--accent, #D4FF00);
+}
+
+.deskTitle {
+  font-family: var(--font-display, inherit);
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.deskSubtext {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.7;
+  margin: 0 0 32px;
+}
+
+.telemetryList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.telemetryItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+}
+
+.telemetryItem strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.telemetryIcon {
+  color: var(--accent, #D4FF00);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.deskDispatch {
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.dispatchLabel {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 6px;
+}
+
+.dispatchEmail {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  color: var(--accent, #D4FF00);
+  letter-spacing: 0.02em;
+}
+
+.formCol {
+  position: relative;
+  z-index: 1;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formRowDual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+}
+
+.required {
+  color: var(--accent, #D4FF00);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 14px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  font-family: var(--font-body, inherit);
+}
+
+.select option {
+  background: #0f1318;
+  color: #ffffff;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--accent, #D4FF00);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(212, 255, 0, 0.15);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.trackGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.trackBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.trackBtn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.trackBtnActive {
+  background: rgba(212, 255, 0, 0.08);
+  border-color: var(--accent, #D4FF00);
+  color: #ffffff;
+}
+
+.trackRadio {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trackBtnActive .trackRadio {
+  border-color: var(--accent, #D4FF00);
+}
+
+.trackRadioInner {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, #D4FF00);
+}
+
+.submitBtn {
+  width: 100%;
+  background: var(--accent, #D4FF00);
+  color: #0b0f12;
+  font-family: var(--font-display, inherit);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 15px 24px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 8px;
+}
+
+.submitBtn:hover:not(:disabled) {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(212, 255, 0, 0.25);
+}
+
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submittingState {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.spinDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid #0b0f12;
+  border-top-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorNotice {
+  font-size: 12px;
+  color: #FF453A;
+  background: rgba(255, 69, 58, 0.1);
+  border: 1px solid rgba(255, 69, 58, 0.3);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+/* Receipt Display */
+.receiptBox {
+  background: #080a0e;
+  border: 1px solid rgba(212, 255, 0, 0.3);
+  border-radius: 14px;
+  padding: 32px 28px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+}
+
+.receiptTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.receiptStatusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: #32D74B;
+  letter-spacing: 0.08em;
+}
+
+.greenPulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #32D74B;
+  box-shadow: 0 0 8px #32D74B;
+}
+
+.receiptIdText {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.receiptBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.receiptRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.receiptLabel {
+  color: rgba(255, 255, 255, 0.45);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+}
+
+.receiptVal {
+  color: #ffffff;
+  font-weight: 500;
+  text-align: right;
+}
+
+.receiptNote {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.resetBtn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--accent, #D4FF00);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.resetBtn:hover {
+  background: rgba(212, 255, 0, 0.08);
+  border-color: var(--accent, #D4FF00);
+}
+
+@media (max-width: 990px) {
+  .consoleCard {
+    grid-template-columns: 1fr;
+    padding: 40px 28px;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .enquirySection {
+    padding: 40px 16px;
+  }
+
+  .consoleCard {
+    padding: 32px 18px;
+  }
+
+  .formRowDual,
+  .trackGrid {
+    grid-template-columns: 1fr;
+  }
+}
