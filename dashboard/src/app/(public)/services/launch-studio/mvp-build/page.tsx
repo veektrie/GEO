@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Script from 'next/script'
 import styles from '../studio.module.css'
+import StudioSubpageInteractiveCTA from '@/components/StudioSubpageInteractiveCTA'
 
 // ── SEO Metadata ─────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
@@ -57,7 +58,7 @@ const MVP_CAPABILITIES = [
   {
     num: '02',
     title: 'Cross-Platform Mobile',
-    desc: 'Flutter and React Native builds that compile to native iOS and Android apps simultaneously — cutting development time and maintenance cost in half.',
+    desc: 'Flutter and React Native builds that compile to native iOS and Android apps simultaneously: cutting development time and maintenance overhead in half.',
   },
   {
     num: '03',
@@ -137,16 +138,18 @@ export default function MVPBuildPage() {
             Scoped to the Core Value Loop. Engineered to Scale.
           </h1>
           <p className={styles.heroSubtext}>
-            We build minimum viable products that prove your thesis and delight early adopters — web apps, iOS & Android mobile products, fintech payment engines, and Web3 infrastructure in 6–10 weeks.
+            We build minimum viable products that prove your thesis and delight early adopters: web apps, iOS & Android mobile products, fintech payment engines, and Web3 infrastructure in 6–10 weeks.
           </p>
           <div className={styles.heroBtns}>
-            <a
-              href="mailto:adugbovictory@aeostrata.com?subject=Launch Studio — MVP Build Enquiry"
+            <StudioSubpageInteractiveCTA
+              buttonText="Book an MVP Discovery Call"
+              icon="→"
               className={styles.ctaBtnPrimary}
               id="cta-mvp-build-primary"
-            >
-              Book an MVP Discovery Call →
-            </a>
+              pillarId="mvp-build"
+              initialPlatforms={['web-nextjs', 'mobile-flutter']}
+              initialTimeline="60_90_days"
+            />
             <Link href="#capabilities" className={styles.ctaBtnGhost}>
               Explore engineering stack ↓
             </Link>
@@ -163,7 +166,7 @@ export default function MVPBuildPage() {
             </div>
             <div className={styles.statStripCell}>
               <div className={styles.statStripNum}>0%</div>
-              <div className={styles.statStripLabel}>Equity taken — you retain 100% intellectual property and code ownership</div>
+              <div className={styles.statStripLabel}>Equity taken (you retain 100% intellectual property and code ownership)</div>
             </div>
             <div className={styles.statStripCell}>
               <div className={styles.statStripNum}>Cross-Platform</div>
@@ -269,13 +272,15 @@ export default function MVPBuildPage() {
             Schedule an engineering scope call. We will review your product requirements and outline a concrete build sprint.
           </p>
           <div className={styles.ctaBtns}>
-            <a
-              href="mailto:adugbovictory@aeostrata.com?subject=Launch Studio — MVP Build Enquiry"
+            <StudioSubpageInteractiveCTA
+              buttonText="Book an MVP Scope Call"
+              icon="→"
               className={styles.ctaBtnPrimary}
               id="cta-mvp-build-footer"
-            >
-              Book an MVP Scope Call →
-            </a>
+              pillarId="mvp-build"
+              initialPlatforms={['web-nextjs', 'mobile-flutter']}
+              initialTimeline="60_90_days"
+            />
             <Link href="/services/launch-studio/gtm-research" className={styles.ctaBtnGhost}>
               Next: GTM Research &amp; Market Intelligence →
             </Link>

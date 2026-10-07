@@ -73,6 +73,35 @@ export async function POST(req: Request) {
       .select()
 
     if (error) throw error
+
+    // Mirror notification via Web3Forms using global key
+    const web3Key = process.env.WEB3FORMS_ACCESS_KEY || 'db2f6226-2184-4663-a0a1-da0fcf4c7b3f'
+    try {
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3Key,
+          subject: `[Strata Careers] New Candidate Application: ${name} (${roleApplied || 'Open Role'})`,
+          from_name: 'Strata Careers Portal',
+          to_email: 'adugbovictory@aeostrata.com',
+          name,
+          email,
+          role_applied: roleApplied || 'Open Application',
+          department: department || 'General',
+          expected_salary: expectedSalary || 'Not specified',
+          resume_url: resumeUrl || 'None attached',
+          is_open_application: isOpenApplication ? 'Yes' : 'No',
+          submission_time: new Date().toISOString(),
+        }),
+      })
+    } catch (notifyErr) {
+      console.warn('Web3Forms career notification forward failed:', notifyErr)
+    }
+
     return NextResponse.json({ success: true, data })
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 })

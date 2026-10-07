@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Script from 'next/script'
 import styles from '../studio.module.css'
+import StudioSubpageInteractiveCTA from '@/components/StudioSubpageInteractiveCTA'
 
 // ── SEO Metadata ─────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
@@ -136,16 +137,17 @@ export default function LaunchExecutionPage() {
             Your First 100 Customers Do Not Come from a Tweet.
           </h1>
           <p className={styles.heroSubtext}>
-            We execute your market entry with you or for you. From high-converting waitlists and cold outbound sequences to founder brand distribution and strategic partnerships — we engineer your initial traction into a repeatable system.
+            We execute your market entry with you or for you. From high-converting waitlists and cold outbound sequences to founder brand distribution and strategic partnerships: we engineer your initial traction into a repeatable system.
           </p>
           <div className={styles.heroBtns}>
-            <a
-              href="mailto:adugbovictory@aeostrata.com?subject=Launch Studio — Launch Execution Enquiry"
+            <StudioSubpageInteractiveCTA
+              buttonText="Plan Your Launch Execution"
+              icon="→"
               className={styles.ctaBtnPrimary}
               id="cta-launch-execution-primary"
-            >
-              Plan Your Launch Execution →
-            </a>
+              pillarId="launch-execution"
+              initialTimeline="30_days"
+            />
             <Link href="#execution" className={styles.ctaBtnGhost}>
               Explore execution levers ↓
             </Link>
@@ -268,13 +270,14 @@ export default function LaunchExecutionPage() {
             Let&rsquo;s design your launch campaign. We will map your outbound channels, write your founder narrative, and begin booking your first customer meetings.
           </p>
           <div className={styles.ctaBtns}>
-            <a
-              href="mailto:adugbovictory@aeostrata.com?subject=Launch Studio — Launch Execution Enquiry"
+            <StudioSubpageInteractiveCTA
+              buttonText="Book a Launch Strategy Call"
+              icon="→"
               className={styles.ctaBtnPrimary}
               id="cta-launch-execution-footer"
-            >
-              Book a Launch Strategy Call →
-            </a>
+              pillarId="launch-execution"
+              initialTimeline="30_days"
+            />
             <Link href="/services/launch-studio" className={styles.ctaBtnGhost}>
               Explore Launch Studio Overview →
             </Link>

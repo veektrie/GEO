@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Script from 'next/script'
 import styles from '../studio.module.css'
+import StudioSubpageInteractiveCTA from '@/components/StudioSubpageInteractiveCTA'
 
 // ── SEO Metadata ─────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
@@ -139,13 +140,15 @@ export default function WebPresencePage() {
             Before your first customer uses your product, they visit your website. We build custom, high-velocity Next.js and Webflow web presences engineered with clear positioning, Answer Engine Optimization (AEO), and instant credibility.
           </p>
           <div className={styles.heroBtns}>
-            <a
-              href="mailto:adugbovictory@aeostrata.com?subject=Launch Studio — Web Presence Enquiry"
+            <StudioSubpageInteractiveCTA
+              buttonText="Start Web Presence Sprint"
+              icon="→"
               className={styles.ctaBtnPrimary}
               id="cta-web-presence-primary"
-            >
-              Start Web Presence Sprint →
-            </a>
+              pillarId="web-presence"
+              initialPlatforms={['web-nextjs']}
+              initialTimeline="30_days"
+            />
             <Link href="#architecture" className={styles.ctaBtnGhost}>
               See what we build ↓
             </Link>
@@ -268,13 +271,15 @@ export default function WebPresencePage() {
             Let&rsquo;s discuss your concept, target market, and timeline. We will deliver a scoped proposal and get your build started immediately.
           </p>
           <div className={styles.ctaBtns}>
-            <a
-              href="mailto:adugbovictory@aeostrata.com?subject=Launch Studio — Web Presence Enquiry"
+            <StudioSubpageInteractiveCTA
+              buttonText="Book a Web Sprint Call"
+              icon="→"
               className={styles.ctaBtnPrimary}
               id="cta-web-presence-footer"
-            >
-              Book a Web Sprint Call →
-            </a>
+              pillarId="web-presence"
+              initialPlatforms={['web-nextjs']}
+              initialTimeline="30_days"
+            />
             <Link href="/services/launch-studio/mvp-build" className={styles.ctaBtnGhost}>
               Next: MVP Development →
             </Link>

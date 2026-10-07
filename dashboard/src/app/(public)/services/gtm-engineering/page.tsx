@@ -627,7 +627,7 @@ export default function GtmEngineeringPage() {
           <div className={styles.sectionHead} id="framework">
             <h2 className={styles.sectionTitle}>The Framework Behind Every Engagement</h2>
             <p className={styles.sectionDesc}>
-              Every Strata engagement runs through the same 8-node architecture. Each pillar is a system component, not a standalone deliverable — they are designed to connect.
+              Every Strata engagement runs through the same 8-node architecture. Each pillar is a system component, not a standalone deliverable: they are designed to connect.
             </p>
             <FrameworkDiagram />
             <div style={{ marginTop: '24px' }}>

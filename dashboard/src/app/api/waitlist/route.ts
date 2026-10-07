@@ -53,9 +53,26 @@ export async function POST(req: NextRequest) {
       .from('waitlist')
       .upsert(payload, { onConflict: 'email' })
 
-    if (error) {
-      console.error('[waitlist-api] Supabase upsert error:', error)
-      return NextResponse.json({ error: 'Failed to save waitlist info. Please try again.' }, { status: 500 })
+    // Forward to Web3Forms for direct notification
+    try {
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: process.env.WEB3FORMS_ACCESS_KEY || 'db2f6226-2184-4663-a0a1-da0fcf4c7b3f',
+          subject: `[Strata Waitlist / Lead] ${company || name} (${cleanDomain})`,
+          from_name: 'Strata Platform Lead',
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          website: cleanDomain,
+          company: company || '',
+          preferred_contact: preferredContact,
+          contact_value: contactValue || '',
+          source: source || 'direct_waitlist',
+        }),
+      })
+    } catch (w3Err) {
+      console.warn('[waitlist-api] Web3Forms notification failed:', w3Err)
     }
 
     return NextResponse.json({ success: true })

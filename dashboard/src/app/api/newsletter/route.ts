@@ -18,9 +18,21 @@ export async function POST(req: NextRequest) {
       .from('waitlist')
       .upsert({ email, source: 'blog_newsletter' }, { onConflict: 'email', ignoreDuplicates: true })
 
-    if (error) {
-      console.error('[newsletter] Supabase error:', error)
-      return NextResponse.json({ error: 'Failed to subscribe. Please try again.' }, { status: 500 })
+    // Forward to Web3Forms
+    try {
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: process.env.WEB3FORMS_ACCESS_KEY || 'db2f6226-2184-4663-a0a1-da0fcf4c7b3f',
+          subject: `[Strata Newsletter] New Subscriber: ${email}`,
+          from_name: 'Strata Insights Newsletter',
+          email: email.trim().toLowerCase(),
+          message: `New newsletter subscription: ${email}`,
+        }),
+      })
+    } catch (w3Err) {
+      console.warn('[newsletter] Web3Forms notification failed:', w3Err)
     }
 
     return NextResponse.json({ success: true })

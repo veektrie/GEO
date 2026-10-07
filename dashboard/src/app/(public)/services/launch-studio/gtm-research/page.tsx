@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Script from 'next/script'
 import styles from '../studio.module.css'
+import StudioSubpageInteractiveCTA from '@/components/StudioSubpageInteractiveCTA'
 
 // ── SEO Metadata ─────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
@@ -136,16 +137,17 @@ export default function GTMResearchPage() {
             Know Who Buys Before You Spend a Single Dollar.
           </h1>
           <p className={styles.heroSubtext}>
-            We conduct Africa-first market intelligence, define your highest-margin Ideal Customer Profile (ICP), and pressure-test pricing models — delivering a concrete 90-day acquisition roadmap tied to empirical demand.
+            We conduct Africa-first market intelligence, define your highest-margin Ideal Customer Profile (ICP), and pressure-test pricing models: delivering a concrete 90-day acquisition roadmap tied to empirical demand.
           </p>
           <div className={styles.heroBtns}>
-            <a
-              href="mailto:adugbovictory@aeostrata.com?subject=Launch Studio — GTM Research Enquiry"
+            <StudioSubpageInteractiveCTA
+              buttonText="Commission Market Research"
+              icon="→"
               className={styles.ctaBtnPrimary}
               id="cta-gtm-research-primary"
-            >
-              Commission Market Research →
-            </a>
+              pillarId="gtm-research"
+              initialTimeline="30_days"
+            />
             <Link href="#dimensions" className={styles.ctaBtnGhost}>
               Explore research methodology ↓
             </Link>
@@ -208,7 +210,7 @@ export default function GTMResearchPage() {
             <h2 className={styles.chapterTitle}>What You Receive at the End</h2>
             <div className={styles.prose}>
               <p>
-                Our deliverables are engineered for immediate tactical execution — not theoretical academic study.
+                Our deliverables are engineered for immediate tactical execution, not theoretical academic study.
               </p>
             </div>
             <div className={styles.deliverableList}>
@@ -268,13 +270,14 @@ export default function GTMResearchPage() {
             Commission your GTM Research Dossier. Get the clarity and commercial confidence you need before committing your build budget.
           </p>
           <div className={styles.ctaBtns}>
-            <a
-              href="mailto:adugbovictory@aeostrata.com?subject=Launch Studio — GTM Research Enquiry"
+            <StudioSubpageInteractiveCTA
+              buttonText="Request Research Scoping"
+              icon="→"
               className={styles.ctaBtnPrimary}
               id="cta-gtm-research-footer"
-            >
-              Request Research Scoping →
-            </a>
+              pillarId="gtm-research"
+              initialTimeline="30_days"
+            />
             <Link href="/services/launch-studio/launch-execution" className={styles.ctaBtnGhost}>
               Next: Launch Execution →
             </Link>

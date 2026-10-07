@@ -1,0 +1,590 @@
+'use client'
+
+import { useState } from 'react'
+import Link from 'next/link'
+import styles from './studio.module.css'
+import LaunchStudioIntakeModal from '@/components/LaunchStudioIntakeModal'
+import StudioEstimator from '@/components/StudioEstimator'
+import StudioArchitectureDiagram from '@/components/StudioArchitectureDiagram'
+
+interface LaunchStudioClientProps {
+  pillars: Array<{
+    num: string
+    title: string
+    hook: string
+    summary: string
+    href: string
+    tag: string | null
+    timeline: string
+  }>
+  faqs: Array<{
+    q: string
+    a: string
+  }>
+}
+
+export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClientProps) {
+  const [modalOpen, setModalOpen] = useState(false)
+  const [modalPillars, setModalPillars] = useState<string[]>([])
+  const [modalTimeline, setModalTimeline] = useState<string>('')
+
+  const handleOpenModal = (presetPillars: string[] = [], presetTimeline = '') => {
+    setModalPillars(presetPillars)
+    setModalTimeline(presetTimeline)
+    setModalOpen(true)
+  }
+
+  return (
+    <>
+      <LaunchStudioIntakeModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        preselectedPillars={modalPillars}
+        preselectedTimeline={modalTimeline}
+      />
+
+      <div className={styles.page}>
+        {/* ── 1. HERO ── */}
+        <div className={styles.hero}>
+          <div className={styles.heroLabel}>LAUNCH STUDIO · STRATA</div>
+          <h1 className={styles.heroTitle}>
+            Your Founding Team<br />for the First 90 Days.
+          </h1>
+          <p className={styles.heroSubtext}>
+            We build your website, engineer your MVP, and map your Africa-first market entry: focus on the work only you can do. Idea-stage to market-ready in one engagement.
+          </p>
+          <div className={styles.heroBtns}>
+            <button
+              onClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
+              className={styles.ctaBtnPrimary}
+              id="cta-hero-studio"
+              style={{ cursor: 'pointer', border: 'none' }}
+            >
+              Book a Studio Call →
+            </button>
+            <Link href="#pillars" className={styles.ctaBtnGhost}>
+              Explore what we build ↓
+            </Link>
+          </div>
+        </div>
+
+        {/* ── BODY ── */}
+        <div className={styles.body}>
+          {/* ── 2. THE PROBLEM ── */}
+          <div className={styles.sectionHead}>
+            <h2 className={styles.sectionTitle}>Most Founders Don&rsquo;t Fail Because the Idea Is Bad</h2>
+            <div className={styles.prose}>
+              <p>
+                They fail because the product never reached the right market, in the right form, at the right time. Building alone takes 18 months and a technical co-founder you do not have. Hiring an agency gives you a website but no commercial strategy. Doing your own GTM research produces a document nobody acts on.
+              </p>
+              <div className={styles.pullQuote}>
+                <p>The founders who win are the ones who build and launch simultaneously with teams who have executed in their target market.</p>
+              </div>
+              <p>
+                Launch Studio is Strata&rsquo;s answer to the pre-product gap. We sit with you from idea to first customer: engineering the product, researching the market, and running the launch as a single, connected engagement with Africa-first operational intelligence built in.
+              </p>
+            </div>
+
+            {/* Stat Strip */}
+            <div className={styles.statStrip} style={{ marginTop: 40 }}>
+              <div className={styles.statStripCell}>
+                <div className={styles.statStripNum}>80%</div>
+                <div className={styles.statStripLabel}>of African startups cite poor GTM as primary failure reason</div>
+              </div>
+              <div className={styles.statStripCell}>
+                <div className={styles.statStripNum}>6–18mo</div>
+                <div className={styles.statStripLabel}>average time-to-market without a dedicated build team</div>
+              </div>
+              <div className={styles.statStripCell}>
+                <div className={styles.statStripNum}>3x</div>
+                <div className={styles.statStripLabel}>faster market entry with embedded product + GTM execution</div>
+              </div>
+              <div className={styles.statStripCell}>
+                <div className={styles.statStripNum}>Day 1</div>
+                <div className={styles.statStripLabel}>AEO &amp; SEO baked into every deliverable from the start</div>
+              </div>
+            </div>
+          </div>
+
+          {/* ── 3. SERVICE PILLARS ── */}
+          <div className={styles.sectionHead} id="pillars">
+            <h2 className={styles.sectionTitle}>What We Build With You</h2>
+            <p className={styles.sectionDesc}>
+              Four service pillars. Each addresses a distinct stage of the founder journey. Engage one or all four: they are designed to connect.
+            </p>
+            <div className={styles.pillarList}>
+              {pillars.map((pillar) => (
+                <Link
+                  key={pillar.num}
+                  href={pillar.href}
+                  className={styles.pillarItem}
+                  style={{ textDecoration: 'none', color: 'inherit' }}
+                >
+                  <div className={styles.pillarNum}>{pillar.num}</div>
+                  <div className={styles.pillarBody}>
+                    <div className={styles.pillarTitle}>
+                      {pillar.title}
+                      {pillar.tag && (
+                        <span style={{
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: 9,
+                          letterSpacing: '0.12em',
+                          color: '#0a0a0a',
+                          background: 'var(--accent)',
+                          padding: '2px 8px',
+                          borderRadius: 4,
+                          fontWeight: 700,
+                          textTransform: 'uppercase' as const,
+                          flexShrink: 0,
+                        }}>
+                          {pillar.tag}
+                        </span>
+                      )}
+                      <span style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: 10,
+                        color: 'var(--text-muted)',
+                        marginLeft: 'auto',
+                        fontWeight: 400,
+                        letterSpacing: '0.05em',
+                      }}>
+                        {pillar.timeline}
+                      </span>
+                    </div>
+                    <p className={styles.pillarHook}>{pillar.hook}</p>
+                    <div className={styles.pillarDesc}>{pillar.summary}</div>
+                    <span className={styles.pillarArrow}>Full methodology →</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* ── 4. TECH STACK ── */}
+          <div className={styles.sectionHead}>
+            <h2 className={styles.sectionTitle}>The Stack We Build On</h2>
+            <p className={styles.sectionDesc}>
+              A production engineering stack covering web apps, native mobile, fintech integrations, and onchain infrastructure.
+            </p>
+            <div className={styles.techGrid}>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>Web Applications</div>
+                <div className={styles.techItems}>
+                  {['Next.js', 'React', 'Webflow', 'TypeScript', 'Node.js'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>Mobile (iOS &amp; Android)</div>
+                <div className={styles.techItems}>
+                  {['Flutter', 'React Native', 'Swift', 'Kotlin', 'Expo'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>Backend & Data</div>
+                <div className={styles.techItems}>
+                  {['Supabase', 'Firebase', 'PostgreSQL', 'Redis', 'Prisma'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>Fintech & Payments</div>
+                <div className={styles.techItems}>
+                  {['Paystack', 'Flutterwave', 'Stripe', 'Open Banking APIs', 'NIBSS'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>Web3 & On-Chain</div>
+                <div className={styles.techItems}>
+                  {['Solidity', 'ethers.js', 'Hardhat', 'Base L2', 'IPFS'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.techCell}>
+                <div className={styles.techCellLabel}>AI & Intelligence</div>
+                <div className={styles.techItems}>
+                  {['OpenAI API', 'Gemini API', 'LangChain', 'Pinecone', 'RAG Pipelines'].map(t => (
+                    <span key={t} className={styles.techPill}>{t}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ── 5. PROCESS TIMELINE ── */}
+          <div className={styles.sectionHead} id="process">
+            <h2 className={styles.sectionTitle}>From Idea to First Customer</h2>
+            <p className={styles.sectionDesc}>
+              A structured 10–16 week engagement that runs product engineering and GTM research in parallel: launch with a product and verified customer demand simultaneously.
+            </p>
+
+            {/* ── INTERACTIVE PARALLEL-TRACK BLUEPRINT DIAGRAM (TRANCHE C) ── */}
+            <StudioArchitectureDiagram />
+
+            <div className={styles.phasedTimelineGrid}>
+              <div className={styles.phasedCard}>
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.phasedNumber}>01</span>
+                  <span className={styles.phasedBadge}>WEEK 1</span>
+                </div>
+                <h4>Discovery & Scope</h4>
+                <p>We map your idea, define the core value loop, align on the target market, and scope the exact build and research deliverables before a single line of code is written.</p>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Idea Brief</span>
+                  <span className={styles.deliverablePill}>Scope Document</span>
+                  <span className={styles.deliverablePill}>Stack Decision</span>
+                </div>
+                <div className={styles.phasedMeta}>Outcome: Full alignment before build starts</div>
+              </div>
+
+              <div className={styles.phasedCard}>
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.phasedNumber}>02</span>
+                  <span className={styles.phasedBadge}>WEEKS 2–8</span>
+                </div>
+                <h4>Build Phase</h4>
+                <p>Website and MVP developed in parallel. Weekly check-ins keep you in the loop at every stage. GTM research runs simultaneously so market insights inform product decisions in real time.</p>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Live Website</span>
+                  <span className={styles.deliverablePill}>MVP Build</span>
+                  <span className={styles.deliverablePill}>GTM Research</span>
+                </div>
+                <div className={styles.phasedMeta}>Outcome: Working product + market dossier</div>
+              </div>
+
+              <div className={styles.phasedCard}>
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.phasedNumber}>03</span>
+                  <span className={styles.phasedBadge}>WEEKS 9–16</span>
+                </div>
+                <h4>Launch Execution</h4>
+                <p>Waitlist, outbound sequences, founder brand content, and partnership entry executed systematically. We track your first 100 customers from first outreach to signed or activated user.</p>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Acquisition System</span>
+                  <span className={styles.deliverablePill}>First 100 Users</span>
+                  <span className={styles.deliverablePill}>Channel Validation</span>
+                </div>
+                <div className={styles.phasedMeta}>Outcome: Live product with validated acquisition channel</div>
+              </div>
+
+              <div className={styles.phasedCard}>
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.phasedNumber}>04</span>
+                  <span className={styles.phasedBadge}>ONGOING</span>
+                </div>
+                <h4>Handoff & Continuum</h4>
+                <p>Full IP transfer with documentation. Founders with early pipeline data transition into the GTM Engineering practice. The same team continues building your commercial revenue system.</p>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Full IP Transfer</span>
+                  <span className={styles.deliverablePill}>Documentation</span>
+                  <span className={styles.deliverablePill}>GTM Continuum</span>
+                </div>
+                <div className={styles.phasedMeta}>Outcome: Total ownership + optional scale path</div>
+              </div>
+            </div>
+          </div>
+
+          {/* ── INTERACTIVE BUILD ESTIMATOR (TRANCHE B) ── */}
+          <StudioEstimator />
+
+          {/* ── 6. ENGAGEMENT MODELS ── */}
+          <div className={styles.sectionHead} id="engagement-models">
+            <h2 className={styles.sectionTitle}>Engagement Models</h2>
+            <p className={styles.sectionDesc}>
+              Four tiers designed around your current stage. All pricing is scoped per project: submit your brief to receive a tailored proposal.
+            </p>
+
+            <div className={styles.qualificationBlock}>
+              <div className={styles.qualificationGrid}>
+                <div className={styles.qualItem}>
+                  <div className={styles.qualLabel}>Pricing Model</div>
+                  <div className={styles.qualValue}>Contact for pricing (scoped per engagement)</div>
+                </div>
+                <div className={styles.qualItem}>
+                  <div className={styles.qualLabel}>Target Stage</div>
+                  <div className={styles.qualValue}>Idea-stage to pre-launch founders</div>
+                </div>
+                <div className={styles.qualItem}>
+                  <div className={styles.qualLabel}>Geography</div>
+                  <div className={styles.qualValue}>Africa-first · Global capability</div>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.engagementGrid}>
+              {/* Tier 1 */}
+              <div className={styles.engagementCard}>
+                <div className={styles.engagementCardHeader}>
+                  <span className={styles.engagementBadge}>TIER 1</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>2–4 WEEKS</span>
+                </div>
+                <div className={styles.engagementCardTitle}>Web Presence Sprint</div>
+                <div className={styles.engagementCardDesc}>
+                  Business website only. Built for credibility and conversion while you finish building the product. AEO-structured and SEO-ready from day one.
+                </div>
+                <div className={styles.bestForBox}>
+                  <strong>Best for:</strong> Founders who need to look market-ready immediately while the product is still in development.
+                </div>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Production Website</span>
+                  <span className={styles.deliverablePill}>Conversion Copy</span>
+                  <span className={styles.deliverablePill}>SEO + AEO Foundation</span>
+                </div>
+                <button
+                  onClick={() => handleOpenModal(['web-presence'], '30_days')}
+                  className={styles.phasedLink}
+                  style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
+                >
+                  Contact us about Tier 1 →
+                </button>
+              </div>
+
+              {/* Tier 2 */}
+              <div className={styles.engagementCard}>
+                <div className={styles.engagementCardHeader}>
+                  <span className={styles.engagementBadge}>TIER 2</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>4–6 WEEKS</span>
+                </div>
+                <div className={styles.engagementCardTitle}>Launch Package</div>
+                <div className={styles.engagementCardDesc}>
+                  Website plus a complete GTM Research Dossier and 90-day Africa-first acquisition roadmap. The full intelligence layer without the build.
+                </div>
+                <div className={styles.bestForBox}>
+                  <strong>Best for:</strong> Founders with a near-ready product who want to launch intelligently with a market strategy in hand.
+                </div>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Website</span>
+                  <span className={styles.deliverablePill}>ICP Definition</span>
+                  <span className={styles.deliverablePill}>GTM Dossier</span>
+                  <span className={styles.deliverablePill}>90-Day Roadmap</span>
+                </div>
+                <button
+                  onClick={() => handleOpenModal(['web-presence', 'gtm-research'], '60_90_days')}
+                  className={styles.phasedLink}
+                  style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
+                >
+                  Contact us about Tier 2 →
+                </button>
+              </div>
+
+              {/* Tier 3: Featured */}
+              <div className={`${styles.engagementCard} ${styles.engagementCardFeatured}`}>
+                <div className={styles.engagementCardHeader}>
+                  <span className={styles.engagementBadge}>TIER 3 : COMPLETE STUDIO</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>10–16 WEEKS</span>
+                </div>
+                <div className={styles.engagementCardTitle}>Full Studio Engagement</div>
+                <div className={styles.engagementCardDesc}>
+                  The complete founding-team model. Website, MVP (web, mobile, fintech, or Web3), GTM research, and first-100-customers launch execution in one connected engagement. We build it, launch it, and hand it off.
+                </div>
+                <div className={styles.bestForBox}>
+                  <strong>Best for:</strong> Idea-stage or early-build founders who want Strata as their founding team: one engagement from concept to first paying customer.
+                </div>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Website</span>
+                  <span className={styles.deliverablePill}>Full MVP</span>
+                  <span className={styles.deliverablePill}>GTM Research</span>
+                  <span className={styles.deliverablePill}>Launch Execution</span>
+                  <span className={styles.deliverablePill}>IP Transfer</span>
+                  <span className={styles.deliverablePill}>Full Documentation</span>
+                </div>
+                <button
+                  onClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
+                  className={styles.phasedLink}
+                  style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
+                >
+                  Contact us about Full Studio →
+                </button>
+              </div>
+
+              {/* Tier 4 */}
+              <div className={styles.engagementCard}>
+                <div className={styles.engagementCardHeader}>
+                  <span className={styles.engagementBadge}>TIER 4</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>ONGOING</span>
+                </div>
+                <div className={styles.engagementCardTitle}>Studio → GTM Continuum</div>
+                <div className={styles.engagementCardDesc}>
+                  Graduates from Full Studio with early pipeline data transition into Strata&rsquo;s GTM Engineering practice at priority access: the same team continues building your commercial revenue system.
+                </div>
+                <div className={styles.bestForBox}>
+                  <strong>Best for:</strong> Founders who complete Launch Studio and want Strata to continue scaling their validated acquisition system.
+                </div>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>GTM Engineering Access</span>
+                  <span className={styles.deliverablePill}>Revenue Architecture</span>
+                  <span className={styles.deliverablePill}>RevOps Build</span>
+                </div>
+                <button
+                  onClick={() => handleOpenModal(['gtm-research', 'launch-execution'], '90_120_plus')}
+                  className={styles.phasedLink}
+                  style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
+                >
+                  Contact us about the Continuum →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* ── 7. WHO THIS IS FOR ── */}
+          <div className={styles.sectionHead}>
+            <h2 className={styles.sectionTitle}>Who Launch Studio Is Built For</h2>
+            <p className={styles.sectionDesc}>
+              We build for founders ready to execute with clinical discipline.
+            </p>
+            <div className={styles.contrastBox}>
+              <div className={`${styles.contrastCell} ${styles.good}`}>
+                <div className={styles.contrastCellLabel}>WE BUILD FOR</div>
+                <ul>
+                  <li>Non-technical founders with a validated idea who need the product built without hiring a team</li>
+                  <li>Serial entrepreneurs who need a 60-day build sprint and full handoff without long-term commitment</li>
+                  <li>Corporate founders leaving a job who want to de-risk launch before going full time</li>
+                  <li>Deep-tech or research founders who need their IP wrapped in a commercial product</li>
+                  <li>International founders entering the African market needing local GTM intelligence</li>
+                  <li>Funded startups that lost a technical co-founder and need MVP rescue + relaunch</li>
+                </ul>
+              </div>
+              <div className={`${styles.contrastCell} ${styles.bad}`}>
+                <div className={styles.contrastCellLabel}>NOT FOR</div>
+                <ul>
+                  <li>Teams in the pre-ideation stage with no concept or domain defined yet</li>
+                  <li>Companies looking only for ongoing social media management or campaign execution</li>
+                  <li>Founders unwilling to be involved in weekly check-ins and decision-making during the build</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* ── 8. ARCHITECTURAL TEARDOWNS (TRANCHE D) ── */}
+          <div className={styles.sectionHead} id="teardowns">
+            <h2 className={styles.sectionTitle}>Architectural Teardowns &amp; Reference Builds</h2>
+            <p className={styles.sectionDesc}>
+              Explore forensic technical blueprints of how we engineered and launched high-volume fintech rails, zero-hallucination enterprise AI systems, and compliant Base L2 protocols in 90-day sprints.
+            </p>
+
+            <div className={styles.teardownGrid}>
+              <Link href="/services/launch-studio/archetypes/fintech-cross-border" className={styles.teardownCard}>
+                <div>
+                  <div className={styles.teardownTag}>FINTECH · RAILS &amp; LEDGER</div>
+                  <div className={styles.teardownCardTitle}>African Settlement &amp; Double-Entry Ledger Engine</div>
+                  <div className={styles.teardownCardDesc}>
+                    NIBSS virtual accounts, Tier-3 automated KYC, double-entry ledger with zero balance variance, and $2.4M initial transaction flow.
+                  </div>
+                </div>
+                <div>
+                  <div className={styles.teardownMetrics}>
+                    <span className={styles.teardownMetricLabel}>Delivery Window</span>
+                    <span className={styles.teardownMetricVal}>90 Days</span>
+                  </div>
+                  <div className={styles.teardownLinkText}>Read Technical Blueprint →</div>
+                </div>
+              </Link>
+
+              <Link href="/services/launch-studio/archetypes/enterprise-ai-rag" className={styles.teardownCard}>
+                <div>
+                  <div className={styles.teardownTag}>AI SYSTEMS · PGVECTOR RAG</div>
+                  <div className={styles.teardownCardTitle}>Zero-Hallucination Enterprise Knowledge RAG Engine</div>
+                  <div className={styles.teardownCardDesc}>
+                    Hierarchical AST document parser, pgvector hybrid search, adversarial verification loop, and 14 signed enterprise legal pilots.
+                  </div>
+                </div>
+                <div>
+                  <div className={styles.teardownMetrics}>
+                    <span className={styles.teardownMetricLabel}>Delivery Window</span>
+                    <span className={styles.teardownMetricVal}>90 Days</span>
+                  </div>
+                  <div className={styles.teardownLinkText}>Read Technical Blueprint →</div>
+                </div>
+              </Link>
+
+              <Link href="/services/launch-studio/archetypes/rwa-tokenization" className={styles.teardownCard}>
+                <div>
+                  <div className={styles.teardownTag}>WEB3 · BASE L2 PROTOCOL</div>
+                  <div className={styles.teardownCardTitle}>Institutional RWA Tokenization Protocol on Base L2</div>
+                  <div className={styles.teardownCardDesc}>
+                    ERC-3643 permissioned smart contracts, Chainlink Proof-of-Reserve oracles, ERC-4337 investor portal, and $5.8M syndication close.
+                  </div>
+                </div>
+                <div>
+                  <div className={styles.teardownMetrics}>
+                    <span className={styles.teardownMetricLabel}>Delivery Window</span>
+                    <span className={styles.teardownMetricVal}>90 Days</span>
+                  </div>
+                  <div className={styles.teardownLinkText}>Read Technical Blueprint →</div>
+                </div>
+              </Link>
+            </div>
+          </div>
+
+          {/* ── 9. FAQ ── */}
+          <div className={styles.sectionHead} id="faqs">
+            <h2 className={styles.sectionTitle}>Frequently Asked Questions</h2>
+            <div className={styles.faqAccordion}>
+              {faqs.map((faq, index) => (
+                <details key={index} className={styles.faqItem}>
+                  <summary className={styles.faqQuestion}>
+                    {faq.q}
+                    <span className={styles.faqIcon}>+</span>
+                  </summary>
+                  <div className={styles.faqAnswer}>
+                    {faq.a}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* ── 9. FINAL CTA ── */}
+        <div className={styles.cta}>
+          <h2 className={styles.ctaTitle}>
+            Your idea is ready.<br />Your market is waiting.
+          </h2>
+          <p className={styles.ctaSubtext}>
+            Send us what you are building. We will map out exactly how to take it to market and who will buy it upon release.
+          </p>
+          <div className={styles.ctaBtns}>
+            <button
+              onClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
+              className={styles.ctaBtnPrimary}
+              id="cta-footer-studio"
+              style={{ cursor: 'pointer', border: 'none' }}
+            >
+              Book a Studio Call →
+            </button>
+            <Link href="/services/gtm-engineering" className={styles.ctaBtnGhost}>
+              Already have a product? GTM Engineering →
+            </Link>
+          </div>
+
+          {/* Terminal mockup */}
+          <div className={styles.ctaTerminal}>
+            <div className={styles.ctaTerminalBar}>
+              <span /><span /><span />
+            </div>
+            <div className={styles.ctaTerminalBody}>
+              {[
+                { c: 'var(--accent)', t: '$ strata launch --init founder-brief' },
+                { c: '#32D74B', t: '✓ Idea brief received' },
+                { c: '#32D74B', t: '✓ Tech stack selected: Next.js + Flutter' },
+                { c: '#32D74B', t: '✓ Market: Lagos → Pan-Africa' },
+                { c: '#32D74B', t: '✓ GTM research: queued' },
+                { c: 'rgba(255,255,255,0.35)', t: '> Building your founding team...' },
+                { c: '#32D74B', t: '✓ STUDIO ENGAGEMENT ACTIVE' },
+              ].map((l, i) => (
+                <div key={i} className={styles.ctaTerminalLine} style={{ color: l.c }}>{l.t}</div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}

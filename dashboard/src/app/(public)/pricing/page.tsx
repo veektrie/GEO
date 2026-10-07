@@ -5,6 +5,7 @@ import Link from "next/link";
 import Script from "next/script";
 import styles from "./pricing.module.css";
 import landingStyles from "@/app/landing.module.css";
+import StudioEstimator from "@/components/StudioEstimator";
 
 // ─── Plan Data ────────────────────────────────────────────────────────────────
 
@@ -534,7 +535,7 @@ function LaunchStudioPricingSection() {
                 Bespoke Next.js or Webflow business website. Complete commercial copywriting, AEO structured data graph, and CMS integration.
               </p>
 
-              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry — Web Presence Sprint" className={landingStyles.engagementPillBtnWhite}>
+              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry : Web Presence Sprint" className={landingStyles.engagementPillBtnWhite}>
                 Book a Sprint &rarr;
               </a>
             </div>
@@ -575,7 +576,7 @@ function LaunchStudioPricingSection() {
                 The complete founding-team model. Website, MVP (web/mobile/fintech/Web3), GTM research dossier, and first-100-customers launch execution.
               </p>
 
-              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry — Full Studio Engagement" className={landingStyles.engagementPillBtnLime} style={{ background: 'var(--accent)', color: '#0a0a0a' }}>
+              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry : Full Studio Engagement" className={landingStyles.engagementPillBtnLime} style={{ background: 'var(--accent)', color: '#0a0a0a' }}>
                 Start Studio Engagement &rarr;
               </a>
             </div>
@@ -618,7 +619,7 @@ function LaunchStudioPricingSection() {
                 Business website plus a complete market intelligence dossier and 90-day Africa-first acquisition roadmap for near-ready products.
               </p>
 
-              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry — Launch Package" className={landingStyles.engagementPillBtnWhite}>
+              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry : Launch Package" className={landingStyles.engagementPillBtnWhite}>
                 Request Proposal &rarr;
               </a>
             </div>
@@ -722,7 +723,7 @@ export default function PricingPage() {
                   <span className={styles.creditAllocText}>{plan.credits}</span>
                 </div>
 
-                {/* CTA above features — matching landing page order */}
+                {/* CTA above features (matching landing page order) */}
                 {plan.id === "echelon" ? (
                   <a href="mailto:sales@aeostrata.com" className={`${styles.cta} ${styles.ctaGhost}`}>
                     {plan.cta}
@@ -912,6 +913,23 @@ export default function PricingPage() {
               <span key={name} className={styles.logo}>{name}</span>
             ))}
           </div>
+        </section>
+
+        <div className={styles.divider} />
+
+        {/* ── Launch Studio Scope Estimator ── */}
+        <section style={{ maxWidth: 1200, margin: '0 auto', width: '100%' }}>
+          <div className={`${styles.sectionLabel} ${styles.centered}`}>
+            <span className={styles.sectionLabelLine} />
+            <span className={styles.sectionLabelText}>Early Stage &amp; Pre-Launch</span>
+          </div>
+          <h2 className={`display-lg ${styles.centeredText}`} style={{ marginBottom: 12 }}>
+            Building an MVP or Business Website First?
+          </h2>
+          <p className={`${styles.faqIntro} ${styles.centeredText} ${styles.centeredBlock}`} style={{ marginBottom: 32 }}>
+            For idea-stage founders, explore our full-stack Launch Studio practice. Use our scope calculator to configure your architecture and sprint timeline.
+          </p>
+          <StudioEstimator />
         </section>
 
         <div className={styles.divider} />
