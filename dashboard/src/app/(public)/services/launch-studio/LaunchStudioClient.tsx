@@ -656,11 +656,11 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
 
         {/* ── ACT IV : 11. FINAL CTA (FLOATING GLOBE TEMPLATE — NO PILLS) ── */}
         <FloatingGlobeCta
-          title="Your idea is ready. Your market is waiting."
-          description="Send us what you are building. We will map out exactly how to take it to market, engineer your MVP, and capture initial paying customer density."
+          title="Your Idea Is Ready. Your Market Is Waiting."
+          description="Send us your technical concept. We map the Africa-first entry path, engineer the MVP, and validate initial buyer demand in a single connected sprint."
           primaryText="Book a Studio Call →"
           onPrimaryClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
-          secondaryText="Have a product? GTM Engineering →"
+          secondaryText="Have an Active Product? GTM Engineering →"
           secondaryHref="/services/gtm-engineering"
         />
       </div>

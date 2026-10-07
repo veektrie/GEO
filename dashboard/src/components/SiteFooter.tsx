@@ -2,7 +2,9 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import styles from './SiteFooter.module.css'
+import styles from '@/app/landing.module.css'
+
+const SOCIALS = ['𝕏', 'in', '◎', '▶']
 
 interface SiteFooterProps {
   onOpenWaitlist?: () => void
@@ -10,92 +12,116 @@ interface SiteFooterProps {
 
 export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
   return (
-    <footer className={styles.footer}>
-      <div className={styles.footerInner}>
+    <footer className={styles.newFooter}>
+      <div className={`container ${styles.newFooterInner}`}>
 
-        {/* Column 1: Brand & Contact Info (matching template) */}
-        <div className={styles.brandCol}>
-          <Link href="/" className={styles.logoLink}>
+        {/* Col 1 — Brand */}
+        <div className={styles.newFooterBrand}>
+          <Link href="/" className={styles.footerLogo} style={{ textDecoration: 'none' }}>
             <Image
               src="/logo-horizontal.jpeg"
               alt="Strata"
               width={160}
-              height={50}
+              height={54}
               style={{ objectFit: 'contain', display: 'block' }}
             />
           </Link>
-
-          <div className={styles.addressBlock}>
-            <div>Strata Commercial Systems</div>
-            <div>Victoria Island, Lagos</div>
-            <div>Nigeria &amp; Global Engineering</div>
-          </div>
-
-          <div className={styles.contactRow}>
-            <div className={styles.contactItem}>
-              <span className={styles.contactLabel}>Phone number</span>
-              <a href="tel:+2348100000000" className={styles.contactValue}>
-                +234 810 000 0000
-              </a>
-            </div>
-
-            <div className={styles.contactItem}>
-              <span className={styles.contactLabel}>Email</span>
-              <a href="mailto:adugbovictory@aeostrata.com" className={styles.contactValue}>
-                adugbovictory@aeostrata.com
-              </a>
-            </div>
+          <p className={styles.newFooterTagline}>
+            Autonomous revenue architecture &amp; machine-readable content authority built for category leaders.
+          </p>
+          <div className={styles.newFooterSocials}>
+            {SOCIALS.map(s => (
+              <span key={s} className={styles.newFooterSocialIcon}>{s}</span>
+            ))}
           </div>
         </div>
 
-        {/* Column 2: Quick Links */}
-        <div className={styles.navCol}>
-          <div className={styles.navTitle}>Quick links</div>
-          <Link href="/services/gtm-engineering/diagnostic" className={styles.navLink}>Diagnostic Audit</Link>
-          <Link href="/services/launch-studio" className={styles.navLink}>
-            Launch Studio <span className={styles.newTag}>NEW</span>
-          </Link>
-          <Link href="/pipeline" className={styles.navLink}>Software Engine</Link>
-          <Link href="/pricing" className={styles.navLink}>Pricing</Link>
-          <Link href="/proof/case-studies" className={styles.navLink}>Case Studies</Link>
-          <Link href="/insights" className={styles.navLink}>Research</Link>
+        {/* Col 2 — GTM Services */}
+        <div className={styles.newFooterCol}>
+          <div className={styles.newFooterColTitle}>GTM Services</div>
+          <Link href="/services/gtm-engineering" className={styles.newFooterLink}>GTM Engineering</Link>
+          <Link href="/services/gtm-engineering/diagnostic" className={styles.newFooterLink}>Diagnostic Audit</Link>
+          <Link href="/services/gtm-engineering/revenue-systems" className={styles.newFooterLink}>RevOps Engine</Link>
+          <Link href="/services/gtm-engineering/positioning-messaging" className={styles.newFooterLink}>Positioning &amp; Narrative</Link>
+          <Link href="/services/gtm-engineering/acquisition-partnerships" className={styles.newFooterLink}>Acquisition Velocity</Link>
+          <Link href="/services/gtm-engineering/engagement-models" className={styles.newFooterLink}>Engagement Models</Link>
         </div>
 
-        {/* Column 3: Practices */}
-        <div className={styles.navCol}>
-          <div className={styles.navTitle}>Practice</div>
-          <Link href="/services/gtm-engineering" className={styles.navLink}>GTM Engineering</Link>
-          <Link href="/services/gtm-engineering/engagement-models" className={styles.navLink}>Fractional Models</Link>
-          <Link href="/services/gtm-engineering/revenue-systems" className={styles.navLink}>RevOps Stack</Link>
-          <Link href="/services/launch-studio/web-presence" className={styles.navLink}>Web Presence Build</Link>
-          <Link href="/services/launch-studio/mvp-build" className={styles.navLink}>MVP Development</Link>
+        {/* Col 3 — Launch Studio (NEW) */}
+        <div className={styles.newFooterCol}>
+          <div className={styles.newFooterColTitle}>
+            Launch Studio <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--accent)', marginLeft: 4, fontWeight: 700 }}>NEW</span>
+          </div>
+          <Link href="/services/launch-studio" className={styles.newFooterLink}>Studio Overview</Link>
+          <Link href="/services/launch-studio/web-presence" className={styles.newFooterLink}>Web Presence Build</Link>
+          <Link href="/services/launch-studio/mvp-build" className={styles.newFooterLink}>MVP Development</Link>
+          <Link href="/services/launch-studio/gtm-research" className={styles.newFooterLink}>GTM Research</Link>
+          <Link href="/services/launch-studio/launch-execution" className={styles.newFooterLink}>Launch Execution</Link>
         </div>
 
-        {/* Column 4: Social */}
-        <div className={styles.navCol}>
-          <div className={styles.navTitle}>Social</div>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className={styles.navLink}>Twitter (𝕏)</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className={styles.navLink}>LinkedIn</a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" className={styles.navLink}>GitHub</a>
-          <Link href="/docs" className={styles.navLink}>Documentation</Link>
-          <Link href="/careers" className={styles.navLink}>Careers</Link>
+        {/* Col 4 — Software & Proof */}
+        <div className={styles.newFooterCol}>
+          <div className={styles.newFooterColTitle}>Engine &amp; Proof</div>
+          <Link href="/pipeline" className={styles.newFooterLink}>Software Engine</Link>
+          <Link href="/paradigm" className={styles.newFooterLink}>Paradigm Analysis</Link>
+          <Link href="/proof" className={styles.newFooterLink}>Cryptographic Proof</Link>
+          <Link href="/proof/case-studies" className={styles.newFooterLink}>Case Studies</Link>
+          <Link href="/insights" className={styles.newFooterLink}>Insights &amp; Research</Link>
+          <Link href="/pricing" className={styles.newFooterLink}>Plans &amp; Pricing</Link>
         </div>
 
-        {/* Column 5: Legal */}
-        <div className={styles.navCol}>
-          <div className={styles.navTitle}>Legal</div>
-          <Link href="/terms" className={styles.navLink}>Terms of service</Link>
-          <Link href="/privacy" className={styles.navLink}>Privacy policy</Link>
-          <Link href="/proof" className={styles.navLink}>Cryptographic proof</Link>
-          <Link href="/login?bypass=true" className={styles.navLink}>Platform sign in</Link>
+        {/* Col 5 — Resources & Legal */}
+        <div className={styles.newFooterCol}>
+          <div className={styles.newFooterColTitle}>Resources &amp; Legal</div>
+          <Link href="/docs" className={styles.newFooterLink}>Documentation</Link>
+          <Link href="/careers" className={styles.newFooterLink}>Careers</Link>
+          <Link href="/terms" className={styles.newFooterLink}>Terms of Service</Link>
+          <Link href="/privacy" className={styles.newFooterLink}>Privacy Policy</Link>
+          <Link href="/login?bypass=true" className={styles.newFooterLink}>Platform Sign In</Link>
+        </div>
+
+        {/* Col 6 — Contact */}
+        <div className={styles.newFooterCol}>
+          <div className={styles.newFooterColTitle}>Contact</div>
+          <div className={styles.newFooterContact}>
+            <span>◎</span>
+            <span>Lagos, Nigeria &amp; Remote</span>
+          </div>
+          <div className={styles.newFooterContact}>
+            <span>✉</span>
+            <a href="mailto:help@aeostrata.com" style={{ color: 'inherit', textDecoration: 'none' }}>
+              help@aeostrata.com
+            </a>
+          </div>
+          <div className={styles.newFooterContact}>
+            <span>✉</span>
+            <a href="mailto:sales@aeostrata.com" style={{ color: 'inherit', textDecoration: 'none' }}>
+              sales@aeostrata.com
+            </a>
+          </div>
+          <div style={{ marginTop: '8px' }}>
+            <Link 
+              href="/onboarding"         
+              className={styles.newFooterLink}
+              style={{ color: 'var(--accent)', fontWeight: 700 }}
+              onClick={(e) => {
+                if (onOpenWaitlist) {
+                  e.preventDefault()
+                  onOpenWaitlist()
+                }
+              }}
+            >
+              Get Started &rarr;
+            </Link>
+          </div>
         </div>
 
       </div>
 
-      {/* Bottom Copyright */}
-      <div className={styles.bottomBar}>
-        <div className={styles.copyright}>
-          &copy; 2026 Strata. All rights reserved.
+      <div className={styles.newFooterBottom}>
+        <div className="container">
+          <span>© 2026 Strata. Autonomous content authority engine &amp; GTM practice.</span>
+          <span>aeostrata.com</span>
         </div>
       </div>
     </footer>

@@ -71,17 +71,12 @@ export default function ExecutiveEnquirySection() {
 
           {/* Left Column: Direct Desk Authority */}
           <div className={styles.authorityCol}>
-            <div className={styles.deskBadge}>
-              <span className={styles.deskDot} />
-              <span>DIRECT INTAKE · ARCHITECTURE DESK</span>
-            </div>
-
             <h2 className={styles.deskTitle}>
-              Commission an Architecture Review.
+              Commission an Architecture Review
             </h2>
 
             <p className={styles.deskSubtext}>
-              Bypass agency sales Discovery calls and speak directly with principal systems architects. We inspect your pipeline, model your revenue friction, and return clear technical recommendations.
+              Speak directly with principal revenue engineers. We audit your pipeline data, isolate deal friction, and deliver deterministic growth architecture: zero agency noise, zero sales discovery spam.
             </p>
 
             <div className={styles.telemetryList}>
@@ -89,7 +84,7 @@ export default function ExecutiveEnquirySection() {
                 <span className={styles.telemetryIcon}>✓</span>
                 <div>
                   <strong>Response SLA:</strong>
-                  <span> Guaranteed response within 24 business hours</span>
+                  <span> Guaranteed review within 24 business hours.</span>
                 </div>
               </div>
 
@@ -97,21 +92,21 @@ export default function ExecutiveEnquirySection() {
                 <span className={styles.telemetryIcon}>✓</span>
                 <div>
                   <strong>Direct Routing:</strong>
-                  <span> Victory Adugbo and Senior Systems Architects</span>
+                  <span> Victory Adugbo and Senior Systems Architects.</span>
                 </div>
               </div>
 
               <div className={styles.telemetryItem}>
                 <span className={styles.telemetryIcon}>✓</span>
                 <div>
-                  <strong>Integrity Pledge:</strong>
-                  <span> Commercial NDA and confidentiality enforced</span>
+                  <strong>Integrity Protocol:</strong>
+                  <span> Mutual commercial NDA and IP protections enforced.</span>
                 </div>
               </div>
             </div>
 
             <div className={styles.deskDispatch}>
-              <div className={styles.dispatchLabel}>DIRECT DISPATCH DESTINATION</div>
+              <div className={styles.dispatchLabel}>DISPATCH DESTINATION</div>
               <div className={styles.dispatchEmail}>adugbovictory@aeostrata.com</div>
             </div>
           </div>
@@ -123,7 +118,7 @@ export default function ExecutiveEnquirySection() {
                 <div className={styles.receiptTop}>
                   <div className={styles.receiptStatusBadge}>
                     <span className={styles.greenPulse} />
-                    <span>TELEMETRY VERIFIED · TRANSMISSION LOGGED</span>
+                    <span>TELEMETRY CONFIRMED : TRANSMISSION RECORDED</span>
                   </div>
                   <div className={styles.receiptIdText}>ID: {receiptId}</div>
                 </div>
@@ -148,7 +143,7 @@ export default function ExecutiveEnquirySection() {
                 </div>
 
                 <div className={styles.receiptNote}>
-                  Your architecture brief has been dispatched to the principal desk. A system architect will review your technical parameters and reach out directly.
+                  Your architecture brief has been logged at the principal desk. A systems architect will review your commercial baseline and respond directly.
                 </div>
 
                 <button
@@ -249,11 +244,11 @@ export default function ExecutiveEnquirySection() {
 
                 <div className={styles.fieldGroup}>
                   <label className={styles.label}>
-                    Challenge or Milestone Brief
+                    Architecture Objective or Friction Brief
                   </label>
                   <textarea
                     rows={3}
-                    placeholder="Describe your current technical bottleneck, product launch, or 90-day target..."
+                    placeholder="Specify your primary bottleneck, current stack friction, or target 90-day milestone..."
                     value={formData.brief}
                     onChange={e => setFormData({ ...formData, brief: e.target.value })}
                     className={styles.textarea}
@@ -274,7 +269,7 @@ export default function ExecutiveEnquirySection() {
                   {status === 'submitting' ? (
                     <span className={styles.submittingState}>
                       <span className={styles.spinDot} />
-                      ENCRYPTING &amp; DISPATCHING...
+                      TRANSMITTING BRIEF...
                     </span>
                   ) : (
                     <span>Submit Architecture Brief &rarr;</span>

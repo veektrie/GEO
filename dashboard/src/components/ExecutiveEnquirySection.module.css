@@ -41,30 +41,6 @@
   z-index: 1;
 }
 
-.deskBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono, monospace);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: var(--accent, #D4FF00);
-  background: rgba(212, 255, 0, 0.07);
-  border: 1px solid rgba(212, 255, 0, 0.2);
-  padding: 4px 12px;
-  border-radius: 9999px;
-  width: fit-content;
-  margin-bottom: 24px;
-}
-
-.deskDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent, #D4FF00);
-  box-shadow: 0 0 8px var(--accent, #D4FF00);
-}
-
 .deskTitle {
   font-family: var(--font-display, inherit);
   font-size: clamp(28px, 2.6vw, 40px);
