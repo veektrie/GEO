@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Competitive Intelligence & Pricing Strategy | Strata GTM Engineering',
   description:
     'Know exactly where you are stronger, where you are weaker, and what you can charge. Strata builds a full competitive positioning matrix and a pricing model calibrated to real willingness-to-pay data, not founder intuition.',
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering/competitive-pricing',
+  },
   openGraph: {
     title: 'Competitive Intelligence & Pricing Strategy | Strata GTM Engineering',
     description:

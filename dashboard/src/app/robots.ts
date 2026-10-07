@@ -8,7 +8,33 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/dashboard', '/admin', '/onboarding', '/api/', '/studio'],
+        disallow: ['/dashboard/', '/admin/', '/onboarding/', '/api/', '/studio/'],
+      },
+      // ── Answer Engine Optimization (AEO) Crawlers ──
+      // Explicitly allow LLM retrieval bots to index public services, knowledge, and case studies
+      {
+        userAgent: [
+          'GPTBot',
+          'ChatGPT-User',
+          'PerplexityBot',
+          'ClaudeBot',
+          'anthropic-ai',
+          'Google-Extended',
+          'Applebot-Extended',
+          'Bytespider',
+          'cohere-ai',
+        ],
+        allow: [
+          '/',
+          '/services/',
+          '/insights/',
+          '/proof/',
+          '/paradigm/',
+          '/pipeline/',
+          '/pricing/',
+          '/docs/',
+        ],
+        disallow: ['/dashboard/', '/admin/', '/onboarding/', '/api/', '/studio/'],
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,

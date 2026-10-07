@@ -37,6 +37,9 @@ const LD_SERVICE = {
   '@type': 'Service',
   name: 'Launch Execution',
   serviceType: 'Startup Go-to-Market Execution & Customer Acquisition',
+  url: 'https://aeostrata.com/services/launch-studio/launch-execution',
+  mainEntityOfPage: 'https://aeostrata.com/services/launch-studio/launch-execution',
+  category: 'Go-to-Market Execution & Pipeline Generation',
   description:
     'Hands-on execution of startup launch campaigns, waitlist engines, outbound B2B sequences, founder authority distribution, and early customer onboarding systems.',
   provider: {

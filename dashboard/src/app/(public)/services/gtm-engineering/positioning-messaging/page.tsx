@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Positioning & Messaging | Strata GTM Engineering',
   description:
     'Build a defensible market position, not just a cleaner tagline. Strata\'s positioning framework identifies what you can uniquely own and translates it into messaging that works across your website, sales conversations, and outbound sequences.',
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering/positioning-messaging',
+  },
   openGraph: {
     title: 'Positioning & Messaging | Strata GTM Engineering',
     description:

@@ -31,11 +31,34 @@ const LD_ARTICLE = {
   headline: 'Engineering an Enterprise Knowledge RAG Engine with pgvector and Citation Verification',
   description:
     'Technical case study detailing semantic AST document parsing, hybrid HNSW vector search, adversarial hallucination prevention loops, and enterprise B2B sales execution.',
+  url: 'https://aeostrata.com/services/launch-studio/archetypes/enterprise-ai-rag',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://aeostrata.com/services/launch-studio/archetypes/enterprise-ai-rag',
+  },
+  datePublished: '2026-10-06T00:00:00Z',
+  dateModified: '2026-10-07T00:00:00Z',
+  inLanguage: 'en-US',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Strata',
+    url: 'https://aeostrata.com',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://aeostrata.com/logo-horizontal.jpeg',
+    },
+  },
   author: {
     '@type': 'Organization',
     name: 'Strata Launch Studio',
     url: 'https://aeostrata.com',
   },
+  about: [
+    { '@type': 'Thing', name: 'Enterprise AI Architecture' },
+    { '@type': 'Thing', name: 'Retrieval-Augmented Generation (RAG)' },
+    { '@type': 'Thing', name: 'PostgreSQL pgvector HNSW Index' },
+    { '@type': 'Thing', name: 'Hallucination Mitigation' },
+  ],
 }
 
 export default function EnterpriseAiRagTeardownPage() {

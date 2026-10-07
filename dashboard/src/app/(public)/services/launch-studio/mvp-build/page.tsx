@@ -38,6 +38,9 @@ const LD_SERVICE = {
   '@type': 'Service',
   name: 'MVP Development',
   serviceType: 'Startup Software Engineering & Product Prototyping',
+  url: 'https://aeostrata.com/services/launch-studio/mvp-build',
+  mainEntityOfPage: 'https://aeostrata.com/services/launch-studio/mvp-build',
+  category: 'Software Engineering & Prototyping',
   description:
     'Full-lifecycle MVP software engineering across web applications (Next.js, React), mobile applications (Flutter, React Native), fintech payment rails (Paystack, Flutterwave, Stripe), and Web3 protocols (Solidity, Base L2).',
   provider: {

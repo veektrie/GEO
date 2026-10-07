@@ -37,6 +37,9 @@ const LD_SERVICE = {
   '@type': 'Service',
   name: 'Web Presence Build',
   serviceType: 'Startup Web Development & Conversion Architecture',
+  url: 'https://aeostrata.com/services/launch-studio/web-presence',
+  mainEntityOfPage: 'https://aeostrata.com/services/launch-studio/web-presence',
+  category: 'Commercial Web Engineering',
   description:
     'Custom-engineered business websites built on Next.js or Webflow. Includes conversion-focused copywriting, technical SEO, Answer Engine Optimization (AEO) structured data schemas, and CMS configuration.',
   provider: {

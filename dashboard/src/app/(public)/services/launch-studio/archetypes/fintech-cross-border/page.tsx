@@ -31,11 +31,34 @@ const LD_ARTICLE = {
   headline: 'Engineering an African Cross-Border Settlement & Double-Entry Ledger Engine in 90 Days',
   description:
     'Technical case study detailing database schema design, webhook idempotency, Tier-3 KYC verification, and parallel B2B corridor GTM execution.',
+  url: 'https://aeostrata.com/services/launch-studio/archetypes/fintech-cross-border',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://aeostrata.com/services/launch-studio/archetypes/fintech-cross-border',
+  },
+  datePublished: '2026-10-06T00:00:00Z',
+  dateModified: '2026-10-07T00:00:00Z',
+  inLanguage: 'en-US',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Strata',
+    url: 'https://aeostrata.com',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://aeostrata.com/logo-horizontal.jpeg',
+    },
+  },
   author: {
     '@type': 'Organization',
     name: 'Strata Launch Studio',
     url: 'https://aeostrata.com',
   },
+  about: [
+    { '@type': 'Thing', name: 'Fintech Infrastructure' },
+    { '@type': 'Thing', name: 'Double-Entry Bookkeeping Ledger' },
+    { '@type': 'Thing', name: 'PostgreSQL ACID Settlement' },
+    { '@type': 'Thing', name: 'Payment Webhook Idempotency' },
+  ],
 }
 
 export default function FintechCrossBorderTeardownPage() {

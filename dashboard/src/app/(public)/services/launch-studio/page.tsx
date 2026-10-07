@@ -42,6 +42,8 @@ const LD_SERVICE = {
   '@type': 'Service',
   name: 'Strata Launch Studio',
   serviceType: 'Startup Product & GTM Development',
+  url: 'https://aeostrata.com/services/launch-studio',
+  mainEntityOfPage: 'https://aeostrata.com/services/launch-studio',
   description:
     'Launch Studio is a founding-team practice for idea-stage and pre-product founders. Strata builds your business website, engineers your MVP (web, mobile, fintech, and Web3), and delivers an Africa-first GTM research dossier and launch execution engine.',
   areaServed: { '@type': 'Place', name: 'Africa' },
@@ -52,12 +54,15 @@ const LD_SERVICE = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Launch Studio Service Pillars',
+    name: 'Launch Studio Service Pillars & Architectural Archetypes',
     itemListElement: [
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Web Presence Build', url: 'https://aeostrata.com/services/launch-studio/web-presence' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'MVP Development', url: 'https://aeostrata.com/services/launch-studio/mvp-build' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'GTM Research & Market Intelligence', url: 'https://aeostrata.com/services/launch-studio/gtm-research' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Launch Execution', url: 'https://aeostrata.com/services/launch-studio/launch-execution' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'TechArticle', name: 'African Fintech Settlement Rails Case Study', url: 'https://aeostrata.com/services/launch-studio/archetypes/fintech-cross-border' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'TechArticle', name: 'Enterprise AI Knowledge RAG Architecture', url: 'https://aeostrata.com/services/launch-studio/archetypes/enterprise-ai-rag' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'TechArticle', name: 'Base L2 RWA Tokenization Protocol Case Study', url: 'https://aeostrata.com/services/launch-studio/archetypes/rwa-tokenization' } },
     ],
   },
 }

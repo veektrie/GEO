@@ -5,6 +5,14 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Ghost to Edge Authority | Strata Case Study',
   description: 'From 3 indexed WASM entities to 147 in 60 days. Perplexity source attribution with zero prior domain authority.',
+  alternates: {
+    canonical: 'https://aeostrata.com/proof/case-studies/ghost-to-authority',
+  },
+  openGraph: {
+    title: 'Ghost to Edge Authority | Strata Case Study',
+    description: 'From 3 indexed WASM entities to 147 in 60 days with Perplexity source citations.',
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Case Study' }],
+  },
 }
 
 const DATA: CaseStudyData = {

@@ -31,11 +31,34 @@ const LD_ARTICLE = {
   headline: 'Engineering a Compliant Real-World Asset Tokenization Protocol on Base L2 in 90 Days',
   description:
     'Technical case study detailing Solidity smart contract architecture, ERC-3643 compliance hooks, Chainlink Proof-of-Reserve oracles, and accredited investor syndicate GTM execution.',
+  url: 'https://aeostrata.com/services/launch-studio/archetypes/rwa-tokenization',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://aeostrata.com/services/launch-studio/archetypes/rwa-tokenization',
+  },
+  datePublished: '2026-10-06T00:00:00Z',
+  dateModified: '2026-10-07T00:00:00Z',
+  inLanguage: 'en-US',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Strata',
+    url: 'https://aeostrata.com',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://aeostrata.com/logo-horizontal.jpeg',
+    },
+  },
   author: {
     '@type': 'Organization',
     name: 'Strata Launch Studio',
     url: 'https://aeostrata.com',
   },
+  about: [
+    { '@type': 'Thing', name: 'Real-World Asset (RWA) Tokenization' },
+    { '@type': 'Thing', name: 'ERC-3643 Permissioned Token Standard' },
+    { '@type': 'Thing', name: 'Base L2 Solidity Architecture' },
+    { '@type': 'Thing', name: 'Chainlink Proof of Reserve Oracle' },
+  ],
 }
 
 export default function RwaTokenizationTeardownPage() {

@@ -3,6 +3,9 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Documentation | Strata Engine',
   description: 'Learn how to configure the Strata autonomous authority engine. Set up your domain, configure competitor vampire mode, and manage headless CMS deployments.',
+  alternates: {
+    canonical: 'https://aeostrata.com/docs',
+  },
   openGraph: {
     title: 'Documentation | Strata Engine',
     description: 'Learn how to configure the Strata autonomous authority engine.',

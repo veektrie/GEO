@@ -59,8 +59,8 @@ const LD_SERVICE = {
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Positioning & Messaging', url: 'https://aeostrata.com/services/gtm-engineering/positioning-messaging' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Competitive Intelligence & Pricing Strategy', url: 'https://aeostrata.com/services/gtm-engineering/competitive-pricing' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Revenue Systems: CRM, RevOps & Sales Infrastructure', url: 'https://aeostrata.com/services/gtm-engineering/revenue-systems' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Acquisition & Partnership Systems', url: 'https://aeostrata.com/services/gtm-engineering/acquisition-partnerships' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Lifecycle, Activation & Retention', url: 'https://aeostrata.com/services/gtm-engineering/lifecycle-retention' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Customer Success, Activation & Expansion Engineering', url: 'https://aeostrata.com/services/gtm-engineering/customer-success' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'GTM Engineering Engagement Models', url: 'https://aeostrata.com/services/gtm-engineering/engagement-models' } },
     ],
   },
 }

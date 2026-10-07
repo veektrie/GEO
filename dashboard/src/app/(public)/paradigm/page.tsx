@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   title: 'The Authority Paradigm | Strategic Foundation',
   description:
     'Dismantling the manual agency model. Explore the transition from traditional keyword-based SEO to machine-readable authority protocols. The infrastructure for onchain growth.',
+  alternates: {
+    canonical: 'https://aeostrata.com/paradigm',
+  },
   openGraph: {
     title: 'The Authority Paradigm | Strategic Foundation',
     description: 'The infrastructure for onchain growth.',

@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'Stablecoin Remittance GTM Case Study | Strata GTM Engineering',
   description:
     'Forensic teardown of how Strata re-architected revenue infrastructure for a stablecoin cross-border remittance platform, cutting capital waste by 25% and lifting signup velocity by 18%.',
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering/case-studies/onedosh',
+  },
   openGraph: {
     title: 'Stablecoin Remittance GTM Case Study | Strata',
     description: 'Rebuilding GTM revenue infrastructure for stablecoin cross-border rails.',
@@ -19,6 +22,19 @@ const LD_SERVICE = {
   '@type': 'TechArticle',
   headline: 'Rebuilding Revenue Infrastructure for a Stablecoin Cross-Border Remittance Platform',
   description: 'GTM engineering case study detailing CRM re-architecture, automated enrichment pipelines, and cohort attribution.',
+  url: 'https://aeostrata.com/services/gtm-engineering/case-studies/onedosh',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://aeostrata.com/services/gtm-engineering/case-studies/onedosh',
+  },
+  datePublished: '2026-09-15T00:00:00Z',
+  dateModified: '2026-10-07T00:00:00Z',
+  inLanguage: 'en-US',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Strata',
+    url: 'https://aeostrata.com',
+  },
   author: {
     '@type': 'Organization',
     name: 'Strata',

@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'GTM Diagnostic Audit | Strata GTM Engineering',
   description:
     'A forensic audit of your go-to-market system. Pipeline velocity, ICP fit, pricing accuracy, and channel attribution, reviewed before a single dollar moves. The foundation of every Strata engagement.',
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering/diagnostic',
+  },
   openGraph: {
     title: 'GTM Diagnostic Audit | Strata GTM Engineering',
     description:

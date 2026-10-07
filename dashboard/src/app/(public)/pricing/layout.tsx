@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: 'Pricing | Capital Allocation',
   description:
     'Predictable infrastructure costs for elite enterprises. Select your operational tier and initialize your authority engine. Scalable capacity for global digital assets.',
+  alternates: {
+    canonical: 'https://aeostrata.com/pricing',
+  },
   openGraph: {
     title: 'Pricing | Capital Allocation',
     description:

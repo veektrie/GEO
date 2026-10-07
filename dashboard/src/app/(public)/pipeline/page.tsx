@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'The Pipeline | How Strata Works',
   description:
     'Six automated layers. From competitive intelligence extraction to live publication and attributed revenue: no human approval required at any stage. View the Strata engine architecture.',
+  alternates: {
+    canonical: 'https://aeostrata.com/pipeline',
+  },
   openGraph: {
     title: 'The Pipeline | How Strata Works',
     description: 'Six automated layers, operating continuously. Competitive intelligence to live publication to attributed revenue.',

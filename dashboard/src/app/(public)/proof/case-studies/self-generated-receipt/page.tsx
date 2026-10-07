@@ -5,6 +5,14 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'The Self-Generated Receipt | Strata Case Study',
   description: 'Strata initialized the engine on itself. The engine built its own authority. Gemini cites aeostrata.com/paradigm on Day 5. No agency. No team.',
+  alternates: {
+    canonical: 'https://aeostrata.com/proof/case-studies/self-generated-receipt',
+  },
+  openGraph: {
+    title: 'The Self-Generated Receipt | Strata Case Study',
+    description: 'Strata initialized the engine on itself. The engine built its own authority.',
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Case Study' }],
+  },
 }
 
 const DATA: CaseStudyData = {

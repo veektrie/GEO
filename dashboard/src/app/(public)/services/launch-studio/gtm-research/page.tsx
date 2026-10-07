@@ -37,6 +37,9 @@ const LD_SERVICE = {
   '@type': 'Service',
   name: 'GTM Research & Market Intelligence',
   serviceType: 'Market Research & Go-to-Market Strategy',
+  url: 'https://aeostrata.com/services/launch-studio/gtm-research',
+  mainEntityOfPage: 'https://aeostrata.com/services/launch-studio/gtm-research',
+  category: 'Market Intelligence & GTM Strategy',
   description:
     'Comprehensive early-stage market research covering ICP profiling, competitive positioning, African regulatory landscapes, willingness-to-pay testing, and 90-day acquisition channel roadmaps.',
   provider: {

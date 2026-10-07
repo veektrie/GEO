@@ -5,6 +5,14 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'The RWA Blueprint | Strata Case Study',
   description: '$48,000 in Stripe-attributed revenue from a single Strata-deployed article within 30 days. Gemini AI Overview citation on Day 9.',
+  alternates: {
+    canonical: 'https://aeostrata.com/proof/case-studies/rwa-blueprint',
+  },
+  openGraph: {
+    title: 'The RWA Blueprint | Strata Case Study',
+    description: '$48,000 in Stripe revenue from a single article within 30 days. Gemini citation on Day 9.',
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Case Study' }],
+  },
 }
 
 const DATA: CaseStudyData = {

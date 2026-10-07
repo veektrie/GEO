@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'Enterprise AI Sales GTM Case Study | Strata GTM Engineering',
   description:
     'Forensic teardown of how Strata built a repeatable enterprise outbound engine for an AI safety & RAG infrastructure startup, shortening sales cycles by 30%.',
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering/case-studies/cohorte',
+  },
   openGraph: {
     title: 'Enterprise AI Sales GTM Case Study | Strata',
     description: 'Engineering enterprise outbound pipelines for technical AI infrastructure products.',
@@ -19,6 +22,19 @@ const LD_SERVICE = {
   '@type': 'TechArticle',
   headline: 'Engineering a Repeatable Outbound Engine for Enterprise AI Sales',
   description: 'GTM engineering case study detailing automated account scraping, multi-channel outbound orchestration, and technical copywriting.',
+  url: 'https://aeostrata.com/services/gtm-engineering/case-studies/cohorte',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://aeostrata.com/services/gtm-engineering/case-studies/cohorte',
+  },
+  datePublished: '2026-09-20T00:00:00Z',
+  dateModified: '2026-10-07T00:00:00Z',
+  inLanguage: 'en-US',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Strata',
+    url: 'https://aeostrata.com',
+  },
   author: {
     '@type': 'Organization',
     name: 'Strata',

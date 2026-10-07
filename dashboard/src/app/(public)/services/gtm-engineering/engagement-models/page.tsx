@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Engagement Models: How We Work Together | Strata GTM Engineering',
   description:
     'Strata operates through three models: project-based sprints, fractional executive leadership, and embedded GTM teams. We align our structure to the specific stage and speed of your company.',
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering/engagement-models',
+  },
   openGraph: {
     title: 'Engagement Models: How We Work Together | Strata GTM Engineering',
     description:

@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'ICP Development & Market Segmentation | Strata GTM Engineering',
   description:
     'Stop selling to the wrong buyer. Strata\'s ICP development framework segments your market by buying triggers, decision-maker structure, objection patterns, and lifetime value. Ranked by commercial priority.',
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering/icp-segmentation',
+  },
   openGraph: {
     title: 'ICP Development & Market Segmentation | Strata GTM Engineering',
     description:

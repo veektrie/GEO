@@ -5,6 +5,14 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'The API Security Conquest | Strata Case Study',
   description: 'How Strata took an enterprise B2B cloud infrastructure provider from 0% to 82% search intent ownership for SOC2 API security auditing in 21 days.',
+  alternates: {
+    canonical: 'https://aeostrata.com/proof/case-studies/api-security-conquest',
+  },
+  openGraph: {
+    title: 'The API Security Conquest | Strata Case Study',
+    description: 'Capturing 82% search intent ownership for SOC2 API security auditing in 21 days.',
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Case Study' }],
+  },
 }
 
 const DATA: CaseStudyData = {

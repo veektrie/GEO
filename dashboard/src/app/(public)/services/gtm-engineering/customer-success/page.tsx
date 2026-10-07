@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Customer Success & Expansion Engineering | Strata GTM Engineering',
   description:
     'Revenue is not won when the contract is signed; it is won when the account expands. Strata engineers the post-sale systems that drive activation, structural retention, and programmatic upsell.',
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering/customer-success',
+  },
   openGraph: {
     title: 'Customer Success & Expansion Engineering | Strata GTM Engineering',
     description:

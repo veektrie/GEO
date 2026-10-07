@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: 'The Proof | Mechanical Evidence',
   description:
     'Every claim backed by engine logs, webhook receipts, or AI citation records. Zero-click snippet captures, self-healing audit logs, and revenue attribution receipts. No testimonials.',
+  alternates: {
+    canonical: 'https://aeostrata.com/proof',
+  },
   openGraph: {
     title: 'The Proof | Mechanical Evidence',
     description: 'Zero-click receipts. AI citation records. Revenue attribution. No testimonials: only architecture.',

@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Acquisition & Partnership Systems | Strata GTM Engineering',
   description:
     'Build the channels that bring in the right buyers, not just more traffic. Strata builds outbound, demand-generation, and partnership systems designed specifically for complex B2B sales cycles.',
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering/acquisition-partnerships',
+  },
   openGraph: {
     title: 'Acquisition & Partnership Systems | Strata GTM Engineering',
     description:

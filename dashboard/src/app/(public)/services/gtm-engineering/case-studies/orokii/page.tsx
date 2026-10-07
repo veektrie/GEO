@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: '0-to-1 Cross-Border Asset Engine GTM Case Study | Strata GTM Engineering',
   description:
     'Forensic teardown of how Strata executed 0-to-1 GTM strategy for a digital cross-border asset engine, driving 20% YoY acquisition growth and unlocking venture funding in Year 1.',
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering/case-studies/orokii',
+  },
   openGraph: {
     title: '0-to-1 Cross-Border Asset Engine GTM Case Study | Strata',
     description: 'Scaling digital cross-border asset infrastructure from beta to venture funded.',
@@ -19,6 +22,19 @@ const LD_SERVICE = {
   '@type': 'TechArticle',
   headline: 'Taking an Early-Stage Cross-Border Asset Engine from Beta to Funded',
   description: 'GTM engineering case study detailing 0-to-1 outbound systems, cross-functional squad leadership, and executive pipeline dashboarding.',
+  url: 'https://aeostrata.com/services/gtm-engineering/case-studies/orokii',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://aeostrata.com/services/gtm-engineering/case-studies/orokii',
+  },
+  datePublished: '2026-09-25T00:00:00Z',
+  dateModified: '2026-10-07T00:00:00Z',
+  inLanguage: 'en-US',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Strata',
+    url: 'https://aeostrata.com',
+  },
   author: {
     '@type': 'Organization',
     name: 'Strata',

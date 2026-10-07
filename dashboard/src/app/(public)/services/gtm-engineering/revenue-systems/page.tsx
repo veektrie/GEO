@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Revenue Systems: CRM, RevOps & Sales Infrastructure | Strata',
   description:
     'A pipeline you cannot see is a pipeline you cannot fix. Strata builds the CRM architecture, sales playbooks, and reporting cadences that turn unpredictable sales activity into a managed system.',
+  alternates: {
+    canonical: 'https://aeostrata.com/services/gtm-engineering/revenue-systems',
+  },
   openGraph: {
     title: 'Revenue Systems: CRM, RevOps & Sales Infrastructure | Strata',
     description:
