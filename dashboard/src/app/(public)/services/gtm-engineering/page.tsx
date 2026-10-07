@@ -90,7 +90,7 @@ const LD_FAQ = {
       name: 'Do you work with early-stage or only growth-stage companies?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'We work with companies that have a validated product and early pipeline data. Pre-product teams should focus on initial validation. We step in when the system needs to scale.',
+        text: 'We work with companies that have a validated product and early pipeline data. If you are an idea-stage or pre-product founder who needs an MVP, business website, and initial market entry strategy, explore our Launch Studio practice at /services/launch-studio.',
       },
     },
     {
@@ -200,7 +200,14 @@ const FAQS = [
   },
   {
     q: 'Do you work with early-stage or only growth-stage companies?',
-    a: 'We work with companies that have a validated product and early pipeline data. Pre-product teams should focus on initial validation. We step in when the system needs to scale.',
+    a: (
+      <>
+        We work with companies that have a validated product and early pipeline data. If you are an idea-stage or pre-product founder who needs an MVP, business website, and initial market entry strategy, explore our{' '}
+        <Link href="/services/launch-studio" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>
+          Launch Studio practice →
+        </Link>
+      </>
+    ),
   },
   {
     q: 'What industries do you specialise in?',

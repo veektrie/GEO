@@ -1975,19 +1975,26 @@
 
 .newFooterInner {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
-  gap: 32px;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr 1fr;
+  gap: 28px;
   padding-bottom: 56px;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .newFooterInner {
-    grid-template-columns: 1fr 1fr;
-    gap: 36px;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .newFooterInner {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 480px) {
   .newFooterInner {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -2482,6 +2489,182 @@
   .navMobileLink   { font-size: 22px; padding: 18px 0; }
   .navMobileSheetLogo { font-size: 18px; margin-bottom: 32px; }
 }
+
+/* ─────────────────────────────────────────────────── */
+/* SERVICES DROPDOWN NAV                               */
+/* ─────────────────────────────────────────────────── */
+
+/* Wrapper that positions the dropdown panel */
+.navDropdownWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Trigger button — same visual as .glassNavLinkItem */
+.navDropdownTrigger {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.navDropdownTrigger:hover,
+.navDropdownTriggerOpen {
+  color: #ffffff;
+}
+
+/* Tiny chevron icon */
+.navDropdownChevron {
+  width: 12px;
+  height: 12px;
+  display: block;
+  transition: transform 0.2s ease;
+}
+.navDropdownTriggerOpen .navDropdownChevron {
+  transform: rotate(180deg);
+}
+
+/* The floating dropdown panel */
+.navDropdownPanel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 560px;
+  background: rgba(12, 14, 17, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  animation: dropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 300;
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Column label */
+.navDropdownColLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  padding: 0 12px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  margin-bottom: 4px;
+  grid-column: span 1;
+}
+
+/* Each column wrapper */
+.navDropdownCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Individual link item */
+.navDropdownItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.15s ease;
+  color: inherit;
+}
+.navDropdownItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.navDropdownItemTitle {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navDropdownItemDesc {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* NEW badge on Launch Studio items */
+.navDropdownBadge {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #000;
+  background: var(--accent);
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* Divider between columns */
+.navDropdownDivider {
+  grid-column: span 2;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+  margin: 4px 0;
+}
+
+/* Mobile — dropdown items shown inline in mobile sheet */
+.navMobileServiceGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.navMobileServiceGroupLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  padding: 20px 0 10px;
+}
+
+.navMobileServiceLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: color 0.15s ease;
+}
+.navMobileServiceLink:hover { color: var(--text-primary); }
+.navMobileServiceLink:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
 
 /* ==========================================================================
    ECHELON WAITLIST FUNNEL MODAL & INTERACTIVE INITIALIZATION SEQUENCE
@@ -4205,10 +4388,10 @@
   color: #4a5260 !important;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   .pillarsDeckGrid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
   }
   .pillarsHeaderRow {
     flex-direction: column;
@@ -4217,6 +4400,16 @@
   .pillarsHeaderRight {
     align-items: flex-start;
     text-align: left;
+  }
+  .pillarDeckCardActive {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+@media (max-width: 1100px) {
+  .pillarsDeckGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
   }
   .pillarDeckCardActive {
     transform: translateY(-8px) scale(1.02);

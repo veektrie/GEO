@@ -494,6 +494,159 @@ function GtmServicesPricingSection() {
   );
 }
 
+function LaunchStudioPricingSection() {
+  return (
+    <section className={landingStyles.engagementSectionWrap} style={{ position: 'relative', overflow: 'hidden', padding: '60px 0 80px', marginBottom: '80px', borderBottom: '1px solid var(--border)' }}>
+      {/* Background Watermark */}
+      <div className={landingStyles.engagementWatermark}>STUDIO</div>
+
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+        <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+          <div className={landingStyles.sectionLabel} style={{ justifyContent: 'center', marginBottom: '16px' }}>
+            <div className={landingStyles.sectionLabelLine} />
+            <span className={landingStyles.sectionLabelText} style={{ color: 'var(--accent)' }}>Launch Studio · Idea-Stage &amp; MVP Engagements</span>
+          </div>
+          <h2 className="display-xl" style={{ marginBottom: '16px' }}>
+            Your Founding Team for the First 90 Days.
+          </h2>
+          <p className={landingStyles.heroSub} style={{ maxWidth: '640px', margin: '0 auto' }}>
+            For pre-product and non-technical founders. We build your web presence, engineer your MVP across web, mobile, fintech &amp; Web3, and execute your Africa-first launch.
+          </p>
+        </div>
+
+        <div className={landingStyles.engagementGrid}>
+          {/* Studio Tier 1: Web Presence Sprint */}
+          <div className={landingStyles.engagementCard}>
+            <div>
+              <div className={landingStyles.engagementCardTop}>
+                <div className={landingStyles.engagementIconBadge}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </div>
+                <div className={landingStyles.engagementModelLabel}>2&ndash;4 Weeks / Scoped</div>
+              </div>
+
+              <h3 className={landingStyles.engagementCardTitle}>Web Presence Sprint</h3>
+              <p className={landingStyles.engagementCardDesc}>
+                Bespoke Next.js or Webflow business website. Complete commercial copywriting, AEO structured data graph, and CMS integration.
+              </p>
+
+              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry — Web Presence Sprint" className={landingStyles.engagementPillBtnWhite}>
+                Book a Sprint &rarr;
+              </a>
+            </div>
+
+            <div className={landingStyles.engagementFeaturesWrap}>
+              <div className={landingStyles.engagementFeaturesTitle}>Deliverables</div>
+              <ul className={landingStyles.engagementFeatureList}>
+                {[
+                  'Production Next.js or Webflow deployment',
+                  'Commercial positioning & conversion copy',
+                  'Schema.org AEO & technical SEO graph',
+                  'Headless CMS for non-technical team updates',
+                  '100% code & domain ownership handoff',
+                ].map(f => (
+                  <li key={f} className={landingStyles.engagementFeatureItem}>
+                    <span className={landingStyles.engagementCheckIcon}>✓</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Studio Tier 2: Full Studio Engagement (Featured) */}
+          <div className={`${landingStyles.engagementCard} ${landingStyles.engagementCardFeatured}`}>
+            <div>
+              <div className={landingStyles.engagementCardTop}>
+                <div className={landingStyles.engagementIconBadge} style={{ background: 'rgba(0, 245, 255, 0.12)', borderColor: 'rgba(0, 245, 255, 0.3)', color: 'var(--accent)' }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <div className={landingStyles.engagementModelLabel} style={{ color: 'var(--accent)', fontWeight: 700 }}>10&ndash;16 Weeks / Full Model</div>
+              </div>
+
+              <h3 className={landingStyles.engagementCardTitle}>Full Studio Engagement</h3>
+              <p className={landingStyles.engagementCardDesc}>
+                The complete founding-team model. Website, MVP (web/mobile/fintech/Web3), GTM research dossier, and first-100-customers launch execution.
+              </p>
+
+              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry — Full Studio Engagement" className={landingStyles.engagementPillBtnLime} style={{ background: 'var(--accent)', color: '#0a0a0a' }}>
+                Start Studio Engagement &rarr;
+              </a>
+            </div>
+
+            <div className={landingStyles.engagementFeaturesWrap}>
+              <div className={landingStyles.engagementFeaturesTitle}>Deliverables</div>
+              <ul className={landingStyles.engagementFeatureList}>
+                {[
+                  'Everything in Web Presence Sprint',
+                  'Full MVP Build (Web, Mobile, Fintech or Web3)',
+                  'Africa-first GTM Research Dossier & ICP map',
+                  'First 100 customers outbound execution',
+                  'Priority bridge to Strata GTM Engineering',
+                ].map(f => (
+                  <li key={f} className={landingStyles.engagementFeatureItem}>
+                    <span className={`${landingStyles.engagementCheckIcon}`} style={{ color: 'var(--accent)' }}>✓</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Studio Tier 3: Launch Package */}
+          <div className={landingStyles.engagementCard}>
+            <div>
+              <div className={landingStyles.engagementCardTop}>
+                <div className={landingStyles.engagementIconBadge}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                    <line x1="12" y1="22.08" x2="12" y2="12" />
+                  </svg>
+                </div>
+                <div className={landingStyles.engagementModelLabel}>4&ndash;6 Weeks / Scoped</div>
+              </div>
+
+              <h3 className={landingStyles.engagementCardTitle}>Launch &amp; GTM Package</h3>
+              <p className={landingStyles.engagementCardDesc}>
+                Business website plus a complete market intelligence dossier and 90-day Africa-first acquisition roadmap for near-ready products.
+              </p>
+
+              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry — Launch Package" className={landingStyles.engagementPillBtnWhite}>
+                Request Proposal &rarr;
+              </a>
+            </div>
+
+            <div className={landingStyles.engagementFeaturesWrap}>
+              <div className={landingStyles.engagementFeaturesTitle}>Deliverables</div>
+              <ul className={landingStyles.engagementFeatureList}>
+                {[
+                  'Production business website deployment',
+                  'Granular ICP definition & buyer persona maps',
+                  'Competitor positioning matrix & pricing model',
+                  '90-day multi-channel acquisition roadmap',
+                  'Full strategic handoff & founder briefing',
+                ].map(f => (
+                  <li key={f} className={landingStyles.engagementFeatureItem}>
+                    <span className={landingStyles.engagementCheckIcon}>✓</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function PricingPage() {
   const [annual, setAnnual] = useState(false);
 
@@ -504,10 +657,13 @@ export default function PricingPage() {
     <main className={styles.main}>
       <div className="container">
 
-        {/* ── 1. GTM SERVICES ENGAGEMENT MODELS (TOP) ── */}
+        {/* ── 1. LAUNCH STUDIO ENGAGEMENTS (FOR EARLY-STAGE / PRE-PRODUCT) ── */}
+        <LaunchStudioPricingSection />
+
+        {/* ── 2. GTM SERVICES ENGAGEMENT MODELS (FOR SCALING REVENUE) ── */}
         <GtmServicesPricingSection />
 
-        {/* ── 2. AUTONOMOUS ENGINE SOFTWARE SUBSCRIPTIONS ── */}
+        {/* ── 3. AUTONOMOUS ENGINE SOFTWARE SUBSCRIPTIONS ── */}
         <div className={styles.sectionLabel} style={{ justifyContent: 'center', marginBottom: '20px' }}>
           <span className={styles.sectionLabelLine} />
           <span className={styles.sectionLabelText}>Autonomous Software Engine Access</span>

@@ -47,7 +47,19 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           <Link href="/services/gtm-engineering/engagement-models" className={styles.newFooterLink}>Engagement Models</Link>
         </div>
 
-        {/* Col 3 — Software & Proof */}
+        {/* Col 3 — Launch Studio (NEW) */}
+        <div className={styles.newFooterCol}>
+          <div className={styles.newFooterColTitle}>
+            Launch Studio <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--accent)', marginLeft: 4, fontWeight: 700 }}>NEW</span>
+          </div>
+          <Link href="/services/launch-studio" className={styles.newFooterLink}>Studio Overview</Link>
+          <Link href="/services/launch-studio/web-presence" className={styles.newFooterLink}>Web Presence Build</Link>
+          <Link href="/services/launch-studio/mvp-build" className={styles.newFooterLink}>MVP Development</Link>
+          <Link href="/services/launch-studio/gtm-research" className={styles.newFooterLink}>GTM Research</Link>
+          <Link href="/services/launch-studio/launch-execution" className={styles.newFooterLink}>Launch Execution</Link>
+        </div>
+
+        {/* Col 4 — Software & Proof */}
         <div className={styles.newFooterCol}>
           <div className={styles.newFooterColTitle}>Engine &amp; Proof</div>
           <Link href="/pipeline" className={styles.newFooterLink}>Software Engine</Link>

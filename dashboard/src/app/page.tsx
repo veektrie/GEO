@@ -502,11 +502,19 @@ const TESTIMONIALS = [
   },
 ]
 
-// ── FAQ Data (copied from GTM Engineering page) ─────────────────────────────
+// ── FAQ Data ─────────────────────────────────────────────────────────────────
 const HOME_FAQS = [
   {
     q: "How does this relate to Strata's other offerings?",
     a: 'GTM Engineering is a distinct practice within Strata. While our core platform focuses on AEO and autonomous content authority, the GTM Engineering team builds the broader revenue systems required to convert that authority into pipeline.',
+  },
+  {
+    q: "We haven't built our product yet — can Strata still help?",
+    a: "Yes. Launch Studio is our dedicated practice for idea-stage and pre-product founders. We build your website, engineer your MVP (web, mobile, fintech, or Web3), and map your Africa-first market entry — all as one engagement. Once you have a live product and early data, you can graduate directly into the GTM Engineering practice.",
+  },
+  {
+    q: "What's the difference between GTM Engineering and Launch Studio?",
+    a: "GTM Engineering is for founders who already have a working product and pipeline data and need to scale their revenue system. Launch Studio is for founders who are still in the build or pre-launch stage — we build the product and the market entry plan together. Think of Launch Studio as the upstream step that feeds into GTM Engineering.",
   },
   {
     q: 'How is this different from hiring a marketing agency?',
@@ -514,14 +522,14 @@ const HOME_FAQS = [
   },
   {
     q: 'Do you work with early-stage or only growth-stage companies?',
-    a: 'We work with companies that have a validated product and early pipeline data. Pre-product teams should focus on initial validation. We step in when the system needs to scale.',
+    a: 'We work across the full founder lifecycle. Early-stage and pre-product founders start with Launch Studio. Companies with a validated product and early pipeline data start with GTM Engineering. Both practices are under the same roof so the transition is seamless.',
   },
   {
     q: 'What industries do you specialise in?',
     a: 'Our core expertise is in deeply technical B2B infrastructure: fintech, payments, B2B AI, and logistics-adjacent platforms, with specific fluency in African and emerging market operations.',
   },
   {
-    q: 'What do I need to have in place before starting?',
+    q: 'What do I need to have in place before starting GTM Engineering?',
     a: 'You need an active product, a baseline of historical pipeline data (even if messy), and a commitment from leadership to restructure processes based on evidence.',
   },
   {
@@ -830,12 +838,13 @@ function ProcessAndAudienceSection() {
 
           <div className={styles.audienceCardNotFor}>
             <div className={styles.audienceCardHeader} style={{ color: '#FF453A' }}>
-              <span>✕</span> Not Designed For
+              <span>✕</span> Not Designed For This Practice
             </div>
             <ul className={styles.audienceCardList}>
               <li className={styles.audienceCardItem}>
                 <span style={{ color: '#FF453A' }}>•</span>
-                Pre-product startups still validating core product-market fit or baseline technology.
+                Pre-product founders still building or validating their core idea — see{' '}
+                <Link href="/services/launch-studio" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>Launch Studio →</Link>
               </li>
               <li className={styles.audienceCardItem}>
                 <span style={{ color: '#FF453A' }}>•</span>
@@ -904,6 +913,20 @@ function ServicePillarsSection() {
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
         </svg>
       )
+    },
+    {
+      id: 'launch-studio',
+      title: 'Launch Studio',
+      desc: 'Your founding team for the first 90 days. We build your website, engineer your MVP, and map your Africa-first market entry.',
+      href: '/services/launch-studio',
+      badge: 'NEW',
+      icon: (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+      )
     }
   ]
 
@@ -932,24 +955,45 @@ function ServicePillarsSection() {
           </div>
         </motion.div>
 
-        {/* 4-Card Deck Grid */}
+        {/* 5-Card Deck Grid */}
         <motion.div
           className={styles.pillarsDeckGrid}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
           variants={fadeUp}
           custom={2}
+          style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}
         >
           {pillarsData.map((pillar, idx) => {
             const isActive = activeIdx === idx
+            const p = pillar as typeof pillar & { badge?: string }
             return (
               <Link
                 key={pillar.id}
                 href={pillar.href}
                 className={`${styles.pillarDeckCard} ${isActive ? styles.pillarDeckCardActive : ''}`}
                 onMouseEnter={() => setActiveIdx(idx)}
-                style={{ textDecoration: 'none' }}
+                style={{ textDecoration: 'none', position: 'relative' }}
               >
+                {/* NEW badge for Launch Studio */}
+                {p.badge && (
+                  <div style={{
+                    position: 'absolute',
+                    top: 16,
+                    right: 16,
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: 8,
+                    fontWeight: 700,
+                    letterSpacing: '0.1em',
+                    color: isActive ? '#000' : '#000',
+                    background: isActive ? 'var(--strata-green)' : 'var(--accent)',
+                    padding: '2px 7px',
+                    borderRadius: 4,
+                    textTransform: 'uppercase',
+                  }}>
+                    {p.badge}
+                  </div>
+                )}
                 <div className={styles.pillarDeckCardIcon}>
                   {pillar.icon}
                 </div>
@@ -973,7 +1017,7 @@ function ServicePillarsSection() {
                   }}
                 >
                   <span>Explore Pillar</span>
-                  <span style={{ color: 'var(--accent)' }}>&rarr;</span>
+                  <span style={{ color: isActive ? '#000' : 'var(--accent)' }}>&rarr;</span>
                 </div>
               </Link>
             )
@@ -1430,7 +1474,7 @@ function LandingPageContent() {
               </a>
             </div>
             <div className={styles.ctaTags}>
-              {['Fintech', 'Payments', 'B2B SaaS', 'AI Infrastructure', 'Developer Tools'].map(t => (
+              {['Launch Studio', 'MVP Build', 'Fintech', 'Payments', 'B2B SaaS', 'AI Infrastructure', 'Pan-Africa'].map(t => (
                 <div key={t} className={styles.ctaTag}>{t}</div>
               ))}
             </div>
@@ -1504,6 +1548,14 @@ const LD_HOME_FAQ = {
     },
     {
       "@type": "Question",
+      "name": "We haven't built our product yet — can Strata still help?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Strata Launch Studio is built specifically for idea-stage and pre-product founders. We build your business website, engineer your MVP (web, mobile, fintech, Web3), and map your Africa-first GTM entry as one connected engagement."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How fast can Strata deploy GTM revenue architecture?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -1522,13 +1574,23 @@ const LD_HOME_SERVICE = {
   "areaServed": "Global",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "GTM Engineering & Software Services",
+    "name": "GTM Engineering, Launch Studio & Software Services",
     "itemListElement": [
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
+          "name": "Strata Launch Studio",
+          "url": "https://aeostrata.com/services/launch-studio",
+          "description": "Founding-team-as-a-service for pre-product founders: website builds, MVP development, GTM research, and launch execution."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
           "name": "GTM Diagnostic Audit",
+          "url": "https://aeostrata.com/services/gtm-engineering/diagnostic",
           "description": "Forensic analysis of commercial friction, pipeline gaps, and revenue bottlenecks."
         }
       },
@@ -1537,6 +1599,7 @@ const LD_HOME_SERVICE = {
         "itemOffered": {
           "@type": "Service",
           "name": "Fractional GTM Practice",
+          "url": "https://aeostrata.com/services/gtm-engineering",
           "description": "Embedded GTM leadership and continuous RevOps execution."
         }
       },
@@ -1545,6 +1608,7 @@ const LD_HOME_SERVICE = {
         "itemOffered": {
           "@type": "SoftwareApplication",
           "name": "Autonomous Authority Engine",
+          "url": "https://aeostrata.com/pipeline",
           "description": "Market intelligence crawling, multi-model content generation, and blockchain verification."
         }
       }
