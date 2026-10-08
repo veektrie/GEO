@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import styles from './pipeline.module.css'
 
 export const metadata: Metadata = {
@@ -201,15 +202,152 @@ export default function PipelinePage() {
   return (
     <div className={styles.page}>
 
-      {/* ── HERO ── */}
-      <div className={styles.hero}>
-        <div className={styles.heroLabel}>THE PIPELINE</div>
-        <h1 className={styles.heroTitle}>Six Layers. Zero Humans.</h1>
-        <p className={styles.heroSubtext}>
-          Six automated layers, operating continuously. From competitive intelligence to live publication to attributed revenue: no human approval required at any stage.
+      {/* ── 1. HERO (TEMPLATE SHOWCASE BENTO - 100% VIEWPORT) ── */}
+      <section className={styles.templateHeroWrapper} id="hero" aria-label="The Engine Architecture Hero">
+        <div className={styles.templateHeroContainer}>
+          {/* Header Content */}
+          <div className={styles.templateHeader}>
+            <h1 className={styles.templateTitle}>
+              Six Autonomous Layers.<br />Zero Human Intervention.
+            </h1>
+            <p className={styles.templateSubtitle}>
+              Operating continuously from competitive intelligence extraction and multi-model fact verification to direct CMS publishing: the deterministic engine powering Answer Engine Optimization.
+            </p>
+            <div className={styles.templateCtaRow}>
+              <a
+                href="#layers"
+                className={styles.templatePillBtn}
+                id="cta-hero-engine-layers"
+              >
+                <span>Explore the 6 Layers</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3.5V12.5M8 12.5L12.5 8M8 12.5L3.5 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          {/* Bento Grid */}
+          <div className={styles.templateBentoGrid}>
+            {/* Card 1: Top-Left (Autonomous Triangulation) */}
+            <div className={styles.bentoCardTopLeft}>
+              <div className={styles.bentoIconRow}>
+                {/* Multi-Model LLM Triangulation Badge */}
+                <div className={styles.bentoIconBadge} title="Multi-Model LLM Triangulation">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect width="24" height="24" rx="6" fill="#18181B" />
+                    <path d="M12 4L13.8 9.5L19 12L13.8 14.5L12 20L10.2 14.5L5 12L10.2 9.5L12 4Z" fill="#F4F4F5" />
+                  </svg>
+                </div>
+                {/* Semantic Triplet Graph Badge */}
+                <div className={styles.bentoIconBadge} title="Semantic Triplet Graph (Subject-Predicate-Object)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect width="24" height="24" rx="6" fill="#0D9488" />
+                    <circle cx="8" cy="8" r="2.5" fill="#FFFFFF" />
+                    <circle cx="16" cy="8" r="2.5" fill="#FFFFFF" />
+                    <circle cx="12" cy="16" r="2.5" fill="#FFFFFF" />
+                    <path d="M8 8L12 16L16 8" stroke="#FFFFFF" strokeWidth="1.5" />
+                  </svg>
+                </div>
+                {/* Headless Webhook & CMS Badge */}
+                <div className={styles.bentoIconBadge} title="Headless CMS Webhook & JSON-LD">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect width="24" height="24" rx="6" fill="#0284C7" />
+                    <path d="M6 9L12 5L18 9L12 13L6 9Z" stroke="#FFFFFF" strokeWidth="1.5" strokeLinejoin="round" />
+                    <path d="M6 13L12 17L18 13" stroke="#FFFFFF" strokeWidth="1.5" strokeLinejoin="round" />
+                  </svg>
+                </div>
+              </div>
+              <h3 className={styles.bentoCardTitle}>Autonomous Triangulation</h3>
+              <p className={styles.bentoCardDesc}>
+                Multi-model cross-referencing against 3+ independent sources per factual claim.
+              </p>
+            </div>
+
+            {/* Card 2: Bottom-Left (Deterministic Execution Metric) */}
+            <div className={styles.bentoCardBottomLeft}>
+              <div className={styles.bentoBigNum}>100%</div>
+              <p className={styles.bentoCardDesc}>
+                Gap analysis and brief queues derived from live competitor ranking data.
+              </p>
+            </div>
+
+            {/* Card 3: Center Column (Tall Systems Architect Card) */}
+            <div className={styles.bentoCenterTall}>
+              <Image
+                src="/engine-architect-tall.jpg"
+                alt="Strata Autonomous Engine Systems Architect"
+                fill
+                sizes="(max-width: 768px) 100vw, 360px"
+                priority
+                className={styles.bentoImgCover}
+              />
+              <div className={styles.bentoCenterOverlay}>
+                <span className={styles.bentoPortraitTag}>The Engine</span>
+              </div>
+            </div>
+
+            {/* Card 4: Top Middle-Right (Lime Citation Stat Card) */}
+            <div className={styles.bentoCardLime}>
+              <div className={styles.bentoLimeStat}>↑63%</div>
+              <p className={styles.bentoLimeDesc}>
+                Average AI Overview &amp; Answer Engine eligibility gain on structured entity schemas.
+              </p>
+            </div>
+
+            {/* Card 5: Top Far-Right (AI Infrastructure Engineer Photo) */}
+            <div className={styles.bentoCardHeadphones}>
+              <Image
+                src="/engine-engineer-square.jpg"
+                alt="AI Telemetry & Verification Engineer"
+                fill
+                sizes="(max-width: 768px) 100vw, 280px"
+                className={styles.bentoImgCover}
+              />
+            </div>
+
+            {/* Card 6: Bottom Right (Wide Card with Radar Orbit Avatars) */}
+            <div className={styles.bentoWideCard}>
+              <div className={styles.bentoWideText}>
+                <h3 className={styles.bentoWideTitle}>
+                  The 6-Stage<br />Autonomous AEO<br />Pipeline
+                </h3>
+              </div>
+              {/* Radar Orbit Visual with 3 floating citation avatars */}
+              <div className={styles.bentoRadarWrapper} aria-hidden="true">
+                <svg className={styles.bentoRadarArcs} viewBox="0 0 240 180" fill="none">
+                  <circle cx="230" cy="170" r="60" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.3" />
+                  <circle cx="230" cy="170" r="110" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.25" />
+                  <circle cx="230" cy="170" r="160" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.2" />
+                  <circle cx="230" cy="170" r="210" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.15" />
+                </svg>
+                {/* Floating Avatar 1 (Google Citation Node) */}
+                <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos1}`} title="Google AI Overview Node">
+                  <Image src="/studio-avatar-1.jpg" alt="Google Citation Node" width={36} height={36} className={styles.bentoAvatarImg} />
+                </div>
+                {/* Floating Avatar 2 (Perplexity Citation Node) */}
+                <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos2}`} title="Perplexity Citation Node">
+                  <Image src="/studio-avatar-2.jpg" alt="Perplexity Citation Node" width={36} height={36} className={styles.bentoAvatarImg} />
+                </div>
+                {/* Floating Avatar 3 (ChatGPT Search Citation Node) */}
+                <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos3}`} title="ChatGPT Citation Node">
+                  <Image src="/studio-avatar-3.jpg" alt="ChatGPT Citation Node" width={36} height={36} className={styles.bentoAvatarImg} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 2. ARCHITECTURE MATRIX OVERVIEW ── */}
+      <section className={styles.overviewSection} id="layers" aria-label="Engine Layers Overview">
+        <div className={styles.heroLabel}>ARCHITECTURE MATRIX</div>
+        <h2 className={styles.overviewTitle}>The Six Continuous Layers</h2>
+        <p className={styles.overviewSubtitle}>
+          Every article passes through this deterministic execution chain: zero copy-paste, zero hallucination tolerance, and automated revenue tracking.
         </p>
 
-        {/* Overview bar */}
+        {/* Overview bar with clickable navigation */}
         <div className={styles.overviewBar}>
           {[
             { num: '01', name: 'Vampire Extraction' },
@@ -219,18 +357,18 @@ export default function PipelinePage() {
             { num: '05', name: 'Link Repair' },
             { num: '06', name: 'Revenue Attribution' },
           ].map(s => (
-            <div key={s.num} className={styles.overviewStep}>
+            <a key={s.num} href={`#step-${s.num}`} className={styles.overviewStep}>
               <div className={styles.overviewStepNum}>{s.num}</div>
               <div className={styles.overviewStepName}>{s.name}</div>
-            </div>
+            </a>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* ── STEPS ── */}
+      {/* ── 3. STEPS DEEP DIVE ── */}
       <div className={styles.stepsBody}>
         {STEPS.map(step => (
-          <div key={step.num} className={styles.step}>
+          <div key={step.num} id={`step-${step.num}`} className={styles.step}>
 
             {/* Bubble */}
             <div className={styles.stepNumWrap}>
