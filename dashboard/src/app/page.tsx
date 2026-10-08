@@ -134,9 +134,6 @@ function PipelineSection() {
           {/* Header Row: Title on Left, Description on Right */}
           <div className={styles.synthesisHeaderRow}>
             <div className={styles.synthesisHeaderLeft}>
-              <div className={styles.synthesisKicker}>
-                THE SYNTHESIS · CRYPTOGRAPHIC AUTHORITY
-              </div>
               <h3 className={styles.synthesisHeading}>
                 Strata makes capturing digital authority effortless.
               </h3>
@@ -154,7 +151,14 @@ function PipelineSection() {
             <div className={styles.synthesisCol}>
               <div className={`${styles.synthesisColBar} ${styles.barCyan}`} />
               <div className={styles.synthesisColContent}>
-                <div className={styles.synthesisColStat}>⚡ 24/7</div>
+                <div className={styles.synthesisStatRow}>
+                  <span className={`${styles.synthesisIconBadge} ${styles.iconCyan}`} aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                  </span>
+                  <span className={styles.synthesisColStat}>24/7</span>
+                </div>
                 <div className={styles.synthesisColTitle}>Real-time competitor scanning</div>
                 <p className={styles.synthesisColDesc}>
                   Continuous autonomous crawling of competitor topic graphs and immediate gap detection.
@@ -166,7 +170,14 @@ function PipelineSection() {
             <div className={styles.synthesisCol}>
               <div className={`${styles.synthesisColBar} ${styles.barLime}`} />
               <div className={styles.synthesisColContent}>
-                <div className={styles.synthesisColStat}>✦ 99.8%</div>
+                <div className={styles.synthesisStatRow}>
+                  <span className={`${styles.synthesisIconBadge} ${styles.iconLime}`} aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+                    </svg>
+                  </span>
+                  <span className={styles.synthesisColStat}>99.8%</span>
+                </div>
                 <div className={styles.synthesisColTitle}>Multi-model fact verification</div>
                 <p className={styles.synthesisColDesc}>
                   Every factual claim triangulated across Gemini, Claude, and Mistral to eliminate hallucinations.
@@ -178,7 +189,15 @@ function PipelineSection() {
             <div className={styles.synthesisCol}>
               <div className={`${styles.synthesisColBar} ${styles.barBlue}`} />
               <div className={styles.synthesisColContent}>
-                <div className={styles.synthesisColStat}>↗ Direct</div>
+                <div className={styles.synthesisStatRow}>
+                  <span className={`${styles.synthesisIconBadge} ${styles.iconBlue}`} aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </span>
+                  <span className={styles.synthesisColStat}>Direct</span>
+                </div>
                 <div className={styles.synthesisColTitle}>Direct CMS publishing</div>
                 <p className={styles.synthesisColDesc}>
                   Headless deployment with structured JSON-LD schemas pushed straight to production.
@@ -190,7 +209,15 @@ function PipelineSection() {
             <div className={styles.synthesisCol}>
               <div className={`${styles.synthesisColBar} ${styles.barPurple}`} />
               <div className={styles.synthesisColContent}>
-                <div className={styles.synthesisColStat}>⛓ 100%</div>
+                <div className={styles.synthesisStatRow}>
+                  <span className={`${styles.synthesisIconBadge} ${styles.iconPurple}`} aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                  </span>
+                  <span className={styles.synthesisColStat}>100%</span>
+                </div>
                 <div className={styles.synthesisColTitle}>Cryptographic authority</div>
                 <p className={styles.synthesisColDesc}>
                   Cryptographic Merkle hash anchored to the ledger as permanent proof of originality.
