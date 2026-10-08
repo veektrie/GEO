@@ -79,7 +79,6 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
               height={34}
               style={{ objectFit: 'contain', display: 'block', borderRadius: 6 }}
             />
-            <span className={styles.glassBrandName}>Strata</span>
           </Link>
 
           {/* Desktop Links */}
@@ -196,7 +195,6 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
 
           <div className={styles.navMobileSheetLogo}>
             <Image src="/logo.jpeg" alt="Strata Logo" width={34} height={34} style={{ objectFit: 'contain', display: 'block', borderRadius: 6 }} />
-            <span className={styles.glassBrandName} style={{ fontSize: 24 }}>Strata</span>
           </div>
 
           <nav className={styles.navMobileLinks}>

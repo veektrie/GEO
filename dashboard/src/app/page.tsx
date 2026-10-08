@@ -1243,8 +1243,8 @@ function LandingPageContent() {
       {/* NAV */}
       <SiteNav onOpenWaitlist={() => triggerWaitlist()} />
 
-      {/* 1. HERO (SOLAR TEMPLATE) */}
-      <SolarHero />
+      {/* 1. HERO (MONUMENTAL ARCHES HERO) */}
+      <SolarHero onOpenWaitlist={() => triggerWaitlist()} />
 
       <div className={styles.sectionDivider} />
 
