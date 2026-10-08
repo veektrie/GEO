@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import styles from './studio.module.css'
 import LaunchStudioIntakeModal from '@/components/LaunchStudioIntakeModal'
 import StudioEstimator from '@/components/StudioEstimator'
@@ -75,28 +76,141 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
       />
 
       <div className={styles.page}>
-        {/* ── ACT I : 1. HERO ── */}
-        <div className={styles.hero} id="hero">
-          <h1 className={styles.heroTitle}>
-            Your Founding Team<br />for the First 90 Days.
-          </h1>
-          <p className={styles.heroSubtext}>
-            We build your website, engineer your MVP, and map your Africa-first market entry: focus on the work only you can do. Idea-stage to market-ready in one engagement.
-          </p>
-          <div className={styles.heroBtns}>
-            <button
-              onClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
-              className={styles.ctaBtnPrimary}
-              id="cta-hero-studio"
-              style={{ cursor: 'pointer', border: 'none' }}
-            >
-              Book a Studio Call →
-            </button>
-            <Link href="#pillars" className={styles.ctaBtnGhost}>
-              Explore what we build ↓
-            </Link>
+        {/* ── ACT I : 1. HERO (TEMPLATE SHOWCASE BENTO) ── */}
+        <section className={styles.templateHeroWrapper} id="hero" aria-label="Launch Studio Hero">
+          <div className={styles.templateHeroContainer}>
+            {/* Header Content */}
+            <div className={styles.templateHeader}>
+              <h1 className={styles.templateTitle}>
+                Your Founding Team To Power<br />Your Next Venture Launch
+              </h1>
+              <p className={styles.templateSubtitle}>
+                A dedicated founding practice that engineers high-converting web presence, scalable MVPs across web, mobile, fintech, and Web3, and an Africa-first GTM entry engine: all in one 90-day engagement.
+              </p>
+              <div className={styles.templateCtaRow}>
+                <button
+                  onClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
+                  className={styles.templatePillBtn}
+                  id="cta-hero-studio"
+                  type="button"
+                >
+                  <span>Book a Studio Call</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            {/* Bento Grid */}
+            <div className={styles.templateBentoGrid}>
+              {/* Card 1: Top-Left (Stack / Integrations) */}
+              <div className={styles.bentoCardTopLeft}>
+                <div className={styles.bentoIconRow}>
+                  {/* Next.js Icon Badge */}
+                  <div className={styles.bentoIconBadge} title="Next.js">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" fill="#000000" />
+                      <path d="M7.5 16.5V7.5H9.5L15.5 15.5V7.5H17.5V16.5H15.5L9.5 8.5V16.5H7.5Z" fill="#FFFFFF" />
+                    </svg>
+                  </div>
+                  {/* Flutter Icon Badge */}
+                  <div className={styles.bentoIconBadge} title="Flutter / Mobile">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect width="24" height="24" rx="6" fill="#02569B" />
+                      <path d="M14.5 4L7 11.5L9.5 14L19.5 4H14.5Z" fill="#54C5F8" />
+                      <path d="M9.5 14L14.5 19H19.5L12 11.5L9.5 14Z" fill="#01579B" />
+                      <path d="M12 11.5L9.5 14L12 16.5L14.5 14L12 11.5Z" fill="#29B6F6" />
+                    </svg>
+                  </div>
+                  {/* Payments / Fintech Icon Badge */}
+                  <div className={styles.bentoIconBadge} title="Fintech & Payments">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect width="24" height="24" rx="6" fill="#00C3F7" />
+                      <path d="M6 8H18M6 12H18M6 16H13" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 className={styles.bentoCardTitle}>Full-Stack Build</h3>
+                <p className={styles.bentoCardDesc}>
+                  Web, mobile, fintech rails, and Web3 engineered in parallel.
+                </p>
+              </div>
+
+              {/* Card 2: Bottom-Left (90 Days Metric) */}
+              <div className={styles.bentoCardBottomLeft}>
+                <div className={styles.bentoBigNum}>90 Days</div>
+                <p className={styles.bentoCardDesc}>
+                  From technical concept to live product with verified buyer demand.
+                </p>
+              </div>
+
+              {/* Card 3: Center Column (Tall Portrait Card with "Execution" tag) */}
+              <div className={styles.bentoCenterTall}>
+                <Image
+                  src="/studio-founder-tall.jpg"
+                  alt="Strata Launch Studio Founder Execution"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 360px"
+                  priority
+                  className={styles.bentoImgCover}
+                />
+                <div className={styles.bentoCenterOverlay}>
+                  <span className={styles.bentoPortraitTag}>Execution</span>
+                </div>
+              </div>
+
+              {/* Card 4: Top Middle-Right (83% Lime Stat Card) */}
+              <div className={styles.bentoCardLime}>
+                <div className={styles.bentoLimeStat}>83%</div>
+                <p className={styles.bentoLimeDesc}>
+                  Up to 83% of startups fail before reaching market validation. We fix it Day 1.
+                </p>
+              </div>
+
+              {/* Card 5: Top Far-Right (Creative with Headphones Portrait) */}
+              <div className={styles.bentoCardHeadphones}>
+                <Image
+                  src="/studio-creator-headphones.jpg"
+                  alt="Modern Tech Builder in Launch Studio"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 280px"
+                  className={styles.bentoImgCover}
+                />
+              </div>
+
+              {/* Card 6: Bottom Right (Wide Card with Radar Orbit Avatars) */}
+              <div className={styles.bentoWideCard}>
+                <div className={styles.bentoWideText}>
+                  <h3 className={styles.bentoWideTitle}>
+                    Africa-First<br />Launch Execution<br />Engine
+                  </h3>
+                </div>
+                {/* Radar Orbit Visual with 3 floating avatars */}
+                <div className={styles.bentoRadarWrapper} aria-hidden="true">
+                  <svg className={styles.bentoRadarArcs} viewBox="0 0 240 180" fill="none">
+                    <circle cx="230" cy="170" r="60" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.3" />
+                    <circle cx="230" cy="170" r="110" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.25" />
+                    <circle cx="230" cy="170" r="160" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.2" />
+                    <circle cx="230" cy="170" r="210" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.15" />
+                  </svg>
+                  {/* Floating Avatar 1 (top-right orbit) */}
+                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos1}`}>
+                    <Image src="/studio-avatar-3.jpg" alt="Engineer" width={36} height={36} className={styles.bentoAvatarImg} />
+                  </div>
+                  {/* Floating Avatar 2 (middle orbit) */}
+                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos2}`}>
+                    <Image src="/studio-avatar-1.jpg" alt="Builder" width={36} height={36} className={styles.bentoAvatarImg} />
+                  </div>
+                  {/* Floating Avatar 3 (lower-left orbit) */}
+                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos3}`}>
+                    <Image src="/studio-avatar-2.jpg" alt="Founder" width={36} height={36} className={styles.bentoAvatarImg} />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* ── DOCUSAURUS-STYLE LAYOUT (LEFT SIDEBAR + MAIN CONTENT) ── */}
         <div className={styles.docLayout}>

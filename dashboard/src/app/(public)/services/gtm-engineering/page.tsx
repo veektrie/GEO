@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import Script from 'next/script'
 import styles from './gtm.module.css'
 import FrameworkDiagram from './FrameworkDiagram'
@@ -241,24 +242,141 @@ export default function GtmEngineeringPage() {
 
       <div className={styles.page}>
 
-        {/* ── 1. HERO ── */}
-        <div className={styles.hero}>
-          <div className={styles.heroLabel}>GTM ENGINEERING · STRATA</div>
-          <h1 className={styles.heroTitle}>
-            Your Product Works.<br />Your Revenue System Does Not. Yet.
-          </h1>
-          <p className={styles.heroSubtext}>
-            GTM Engineering for founders who are done running more marketing activity and ready to build the system that turns product demand into repeatable, compounding revenue.
-          </p>
-          <div className={styles.heroBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary} id="cta-hero-diagnostic">
-                Get a GTM Diagnostic
-              </a>
-            <Link href="#service-pillars" className={styles.ctaBtnGhost}>
-              Explore the system ↓
-            </Link>
+        {/* ── 1. HERO (TEMPLATE SHOWCASE BENTO - 100% VIEWPORT) ── */}
+        <section className={styles.templateHeroWrapper} id="hero" aria-label="GTM Engineering Hero">
+          <div className={styles.templateHeroContainer}>
+            {/* Header Content */}
+            <div className={styles.templateHeader}>
+              <h1 className={styles.templateTitle}>
+                Your Product Works. Your Revenue<br />System Does Not. Yet.
+              </h1>
+              <p className={styles.templateSubtitle}>
+                A full-scale GTM engineering practice for B2B founders ready to replace disconnected marketing activity with a repeatable, compounding revenue architecture.
+              </p>
+              <div className={styles.templateCtaRow}>
+                <a
+                  href="mailto:sales@aeostrata.com"
+                  className={styles.templatePillBtn}
+                  id="cta-hero-diagnostic"
+                >
+                  <span>Get a GTM Diagnostic</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            {/* Bento Grid */}
+            <div className={styles.templateBentoGrid}>
+              {/* Card 1: Top-Left (RevOps Stack) */}
+              <div className={styles.bentoCardTopLeft}>
+                <div className={styles.bentoIconRow}>
+                  {/* HubSpot Icon Badge */}
+                  <div className={styles.bentoIconBadge} title="HubSpot CRM">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect width="24" height="24" rx="6" fill="#FF7A59" />
+                      <circle cx="12" cy="12" r="4" fill="#FFFFFF" />
+                      <circle cx="12" cy="6" r="2" fill="#FFFFFF" />
+                      <path d="M12 8V10" stroke="#FFFFFF" strokeWidth="1.5" />
+                    </svg>
+                  </div>
+                  {/* Clay Data Icon Badge */}
+                  <div className={styles.bentoIconBadge} title="Clay Data Enrichment">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect width="24" height="24" rx="6" fill="#18181B" />
+                      <path d="M7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17H7V12Z" fill="#F4F4F5" />
+                    </svg>
+                  </div>
+                  {/* Apollo / Sales Intelligence Icon Badge */}
+                  <div className={styles.bentoIconBadge} title="Apollo & Outbound">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect width="24" height="24" rx="6" fill="#0284C7" />
+                      <path d="M12 5L15 11H9L12 5Z" fill="#FFFFFF" />
+                      <path d="M7 13H17L12 19L7 13Z" fill="#FFFFFF" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 className={styles.bentoCardTitle}>RevOps Architecture</h3>
+                <p className={styles.bentoCardDesc}>
+                  HubSpot CRM, Clay enrichment, and automated pipeline attribution.
+                </p>
+              </div>
+
+              {/* Card 2: Bottom-Left (-30% Sales Cycles Metric) */}
+              <div className={styles.bentoCardBottomLeft}>
+                <div className={styles.bentoBigNum}>-30%</div>
+                <p className={styles.bentoCardDesc}>
+                  Enterprise sales cycle compression through structured ICP qualification.
+                </p>
+              </div>
+
+              {/* Card 3: Center Column (Tall Portrait Card with "Architecture" tag) */}
+              <div className={styles.bentoCenterTall}>
+                <Image
+                  src="/gtm-executive-tall.jpg"
+                  alt="Strata GTM Revenue Architecture"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 360px"
+                  priority
+                  className={styles.bentoImgCover}
+                />
+                <div className={styles.bentoCenterOverlay}>
+                  <span className={styles.bentoPortraitTag}>Architecture</span>
+                </div>
+              </div>
+
+              {/* Card 4: Top Middle-Right (-25% Lime Stat Card) */}
+              <div className={styles.bentoCardLime}>
+                <div className={styles.bentoLimeStat}>-25%</div>
+                <p className={styles.bentoLimeDesc}>
+                  Capital waste reduction delivered via clean cohort attribution &amp; lifecycle tagging.
+                </p>
+              </div>
+
+              {/* Card 5: Top Far-Right (Operator Photo) */}
+              <div className={styles.bentoCardHeadphones}>
+                <Image
+                  src="/gtm-operator-square.jpg"
+                  alt="Enterprise Growth Leader"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 280px"
+                  className={styles.bentoImgCover}
+                />
+              </div>
+
+              {/* Card 6: Bottom Right (Wide Card with Radar Orbit Avatars) */}
+              <div className={styles.bentoWideCard}>
+                <div className={styles.bentoWideText}>
+                  <h3 className={styles.bentoWideTitle}>
+                    The 8-Node<br />Revenue Engine<br />System
+                  </h3>
+                </div>
+                {/* Radar Orbit Visual with 3 floating avatars */}
+                <div className={styles.bentoRadarWrapper} aria-hidden="true">
+                  <svg className={styles.bentoRadarArcs} viewBox="0 0 240 180" fill="none">
+                    <circle cx="230" cy="170" r="60" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.3" />
+                    <circle cx="230" cy="170" r="110" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.25" />
+                    <circle cx="230" cy="170" r="160" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.2" />
+                    <circle cx="230" cy="170" r="210" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.15" />
+                  </svg>
+                  {/* Floating Avatar 1 */}
+                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos1}`}>
+                    <Image src="/studio-avatar-1.jpg" alt="RevOps Leader" width={36} height={36} className={styles.bentoAvatarImg} />
+                  </div>
+                  {/* Floating Avatar 2 */}
+                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos2}`}>
+                    <Image src="/studio-avatar-2.jpg" alt="Enterprise Executive" width={36} height={36} className={styles.bentoAvatarImg} />
+                  </div>
+                  {/* Floating Avatar 3 */}
+                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos3}`}>
+                    <Image src="/studio-avatar-3.jpg" alt="Commercial Architect" width={36} height={36} className={styles.bentoAvatarImg} />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* ── BODY ── */}
         <div className={styles.body}>

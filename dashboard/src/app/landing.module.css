@@ -1000,7 +1000,171 @@
   color: var(--accent);
 }
 
-/* ── SYNTHESIS PANEL ─────────────────────────── */
+/* ── SYNTHESIS CONTAINER (CRYPTOGRAPHIC AUTHORITY) ─────────────────────────── */
+.synthesisContainer {
+  margin-top: 56px;
+  background-color: #ffffff;
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(238, 242, 255, 0.95) 0%, transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(240, 249, 255, 0.8) 0%, transparent 50%),
+    linear-gradient(135deg, #f8faff 0%, #ffffff 50%, #f4f7fc 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 32px;
+  padding: 56px 64px 52px;
+  box-shadow: 
+    0 24px 60px -15px rgba(0, 0, 0, 0.25),
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  position: relative;
+  overflow: hidden;
+}
+
+.synthesisHeaderRow {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 48px;
+  align-items: flex-end;
+  margin-bottom: 48px;
+}
+
+.synthesisHeaderLeft {
+  display: flex;
+  flex-direction: column;
+}
+
+.synthesisKicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #4f46e5;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.synthesisHeading {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: #111827;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.synthesisHeaderRight {
+  display: flex;
+  align-items: flex-end;
+}
+
+.synthesisIntro {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: #4b5563;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* 4 Feature Columns Grid */
+.synthesisColumnsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.synthesisCol {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.synthesisColBar {
+  width: 3px;
+  height: 38px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.barCyan {
+  background: #0ea5e9;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.4);
+}
+.barLime {
+  background: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+.barBlue {
+  background: #4f46e5;
+  box-shadow: 0 0 10px rgba(79, 70, 229, 0.4);
+}
+.barPurple {
+  background: #9333ea;
+  box-shadow: 0 0 10px rgba(147, 51, 234, 0.4);
+}
+
+.synthesisColContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.synthesisColStat {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #111827;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.synthesisColTitle {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.synthesisColDesc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .synthesisContainer {
+    padding: 44px 36px 40px;
+  }
+  .synthesisHeaderRow {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .synthesisColumnsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .synthesisContainer {
+    padding: 32px 20px 28px;
+    border-radius: 24px;
+    margin-top: 36px;
+  }
+  .synthesisColumnsGrid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+/* Legacy fallback */
 .synthesisPanel {
   margin-top: 48px;
   background: rgba(212,255,0,0.03);
@@ -1017,20 +1181,6 @@
   background: rgba(255,255,255,0.06);
   height: 100%;
   min-height: 120px;
-}
-
-/* Collapse to single column on mobile */
-@media (max-width: 768px) {
-  .synthesisPanel {
-    grid-template-columns: 1fr;
-    gap: 24px 0;
-    padding: 24px 20px;
-  }
-  .synthesisDivider { display: none; }
-}
-
-@media (max-width: 480px) {
-  .synthesisPanel { padding: 20px 16px; margin-top: 32px; border-radius: 12px; }
 }
 
 /* ── FEATURE BENTO ───────────────────────────── */

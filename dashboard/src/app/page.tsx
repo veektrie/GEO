@@ -129,111 +129,75 @@ function PipelineSection() {
           animate={inView ? 'visible' : 'hidden'}
           custom={4}
           variants={fadeUp}
-          className={styles.synthesisPanel}
+          className={styles.synthesisContainer}
         >
-          {/* Left: header + intro */}
-          <div>
-            <div style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 9,
-              letterSpacing: '0.2em',
-              color: 'var(--accent)',
-              marginBottom: 10,
-            }}>
-              THE SYNTHESIS · CRYPTOGRAPHIC AUTHORITY
-            </div>
-            <h3 style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 20,
-              fontWeight: 600,
-              letterSpacing: '-0.03em',
-              color: 'var(--text-primary)',
-              marginBottom: 12,
-              lineHeight: 1.3,
-            }}>
-              Most AI tools generate noise, not authority.
-            </h3>
-            <p style={{
-              fontSize: 13,
-              color: 'var(--text-secondary)',
-              lineHeight: 1.75,
-            }}>
-              Strata resolves the trust deficit of the modern web by combining AI generation with blockchain verification.
-            </p>
-          </div>
-
-          {/* Divider */}
-          <div className={styles.synthesisDivider} />
-
-          {/* Right: numbered steps */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {[
-              {
-                n: '1',
-                label: 'Intelligence',
-                text: 'The engine uses high-density LLMs to extract semantic triplets and engineer technical narratives at scale.',
-              },
-              {
-                n: '2',
-                label: 'Verification',
-                text: 'Every factual claim is triangulated across independent models to eliminate hallucination risk before publication.',
-              },
-              {
-                n: '3',
-                label: 'Immutability',
-                text: 'On deployment, a cryptographic hash of each article is anchored to the blockchain: an immutable timestamp and proof of originality.',
-              },
-            ].map(item => (
-              <div key={item.n} style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-                <div style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 10,
-                  color: 'var(--accent)',
-                  background: 'rgba(212,255,0,0.08)',
-                  border: '1px solid rgba(212,255,0,0.15)',
-                  borderRadius: 4,
-                  padding: '2px 7px',
-                  flexShrink: 0,
-                  marginTop: 2,
-                }}>
-                  {item.n}
-                </div>
-                <div>
-                  <div style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: 10,
-                    letterSpacing: '0.1em',
-                    color: 'var(--text-primary)',
-                    marginBottom: 3,
-                  }}>
-                    {item.label.toUpperCase()}
-                  </div>
-                  <p style={{
-                    fontSize: 12,
-                    color: 'var(--text-secondary)',
-                    lineHeight: 1.7,
-                    margin: 0,
-                  }}>
-                    {item.text}
-                  </p>
-                </div>
+          {/* Header Row: Title on Left, Description on Right */}
+          <div className={styles.synthesisHeaderRow}>
+            <div className={styles.synthesisHeaderLeft}>
+              <div className={styles.synthesisKicker}>
+                THE SYNTHESIS · CRYPTOGRAPHIC AUTHORITY
               </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Bottom trust strip */}
-        <motion.div className={styles.howStrip} initial="hidden" animate={inView ? 'visible' : 'hidden'} custom={4} variants={fadeUp}>
-          {[
-            { icon: '⚡', label: 'Real-time competitor scanning' },
-            { icon: '✦', label: 'Multi-model fact verification' },
-            { icon: '↗', label: 'Direct CMS publishing' },
-          ].map(item => (
-            <div key={item.label} className={styles.howStripItem}>
-              <span>{item.icon}</span>
-              <span>{item.label}</span>
+              <h3 className={styles.synthesisHeading}>
+                Strata makes capturing digital authority effortless.
+              </h3>
             </div>
-          ))}
+            <div className={styles.synthesisHeaderRight}>
+              <p className={styles.synthesisIntro}>
+                Continuous competitor intelligence, multi-model consensus verification, and immutable cryptographic proofs: published directly to your CMS at scale.
+              </p>
+            </div>
+          </div>
+
+          {/* 4 Feature Columns matching template design */}
+          <div className={styles.synthesisColumnsGrid}>
+            {/* Col 1: Real-time competitor scanning */}
+            <div className={styles.synthesisCol}>
+              <div className={`${styles.synthesisColBar} ${styles.barCyan}`} />
+              <div className={styles.synthesisColContent}>
+                <div className={styles.synthesisColStat}>⚡ 24/7</div>
+                <div className={styles.synthesisColTitle}>Real-time competitor scanning</div>
+                <p className={styles.synthesisColDesc}>
+                  Continuous autonomous crawling of competitor topic graphs and immediate gap detection.
+                </p>
+              </div>
+            </div>
+
+            {/* Col 2: Multi-model fact verification */}
+            <div className={styles.synthesisCol}>
+              <div className={`${styles.synthesisColBar} ${styles.barLime}`} />
+              <div className={styles.synthesisColContent}>
+                <div className={styles.synthesisColStat}>✦ 99.8%</div>
+                <div className={styles.synthesisColTitle}>Multi-model fact verification</div>
+                <p className={styles.synthesisColDesc}>
+                  Every factual claim triangulated across Gemini, Claude, and Mistral to eliminate hallucinations.
+                </p>
+              </div>
+            </div>
+
+            {/* Col 3: Direct CMS publishing */}
+            <div className={styles.synthesisCol}>
+              <div className={`${styles.synthesisColBar} ${styles.barBlue}`} />
+              <div className={styles.synthesisColContent}>
+                <div className={styles.synthesisColStat}>↗ Direct</div>
+                <div className={styles.synthesisColTitle}>Direct CMS publishing</div>
+                <p className={styles.synthesisColDesc}>
+                  Headless deployment with structured JSON-LD schemas pushed straight to production.
+                </p>
+              </div>
+            </div>
+
+            {/* Col 4: Cryptographic authority */}
+            <div className={styles.synthesisCol}>
+              <div className={`${styles.synthesisColBar} ${styles.barPurple}`} />
+              <div className={styles.synthesisColContent}>
+                <div className={styles.synthesisColStat}>⛓ 100%</div>
+                <div className={styles.synthesisColTitle}>Cryptographic authority</div>
+                <p className={styles.synthesisColDesc}>
+                  Cryptographic Merkle hash anchored to the ledger as permanent proof of originality.
+                </p>
+              </div>
+            </div>
+          </div>
         </motion.div>
 
         {/* CTA Row to Engine Architecture, Proof Case Studies & RevOps Systems */}
