@@ -493,6 +493,33 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<NavDropdownKey>(null)
   const navRef = useRef<HTMLDivElement>(null)
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+
+  const handleMouseEnter = (key: NavDropdownKey) => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = null
+    }
+    setActiveDropdown(key)
+  }
+
+  const handleMouseLeave = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
+    }
+    timeoutRef.current = setTimeout(() => {
+      setActiveDropdown(null)
+    }, 150)
+  }
+
+  // Clear timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
+    }
+  }, [])
 
   // Close menus on route change
   useEffect(() => {
@@ -546,18 +573,24 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
             />
           </Link>
 
-          {/* Desktop Links (All 4 Dropdowns) */}
+          {/* Desktop Links (All 4 Dropdowns with onHover) */}
           <div className={`${styles.glassNavLinks} ${styles.navDesktopOnly}`}>
             {NAV_DROPDOWNS.map((menu) => {
               const isOpen = activeDropdown === menu.key
               const isSectionActive = menu.isActive(pathname)
 
               return (
-                <div key={menu.key} className={styles.navDropdownWrapper}>
+                <div
+                  key={menu.key}
+                  className={styles.navDropdownWrapper}
+                  onMouseEnter={() => handleMouseEnter(menu.key)}
+                  onMouseLeave={handleMouseLeave}
+                >
                   {/* Trigger Button */}
                   <button
                     className={`${styles.navDropdownTrigger} ${isOpen ? styles.navDropdownTriggerOpen : ''} ${isSectionActive ? styles.glassNavLinkActive : ''}`}
                     onClick={() => setActiveDropdown(curr => (curr === menu.key ? null : menu.key))}
+                    onFocus={() => handleMouseEnter(menu.key)}
                     aria-expanded={isOpen}
                     aria-haspopup="true"
                     type="button"
