@@ -2776,14 +2776,14 @@
   top: calc(100% + 14px);
   left: 50%;
   transform: translateX(-50%);
-  width: 560px;
-  background: rgba(12, 14, 17, 0.97);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 18px;
+  width: 650px;
+  background: rgba(14, 16, 21, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04);
-  padding: 20px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  padding: 18px 16px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
@@ -2796,59 +2796,97 @@
   to   { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
 
-/* Column label */
-.navDropdownColLabel {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  padding: 0 12px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  margin-bottom: 4px;
-  grid-column: span 1;
-}
-
-/* Each column wrapper */
+/* Column wrapper */
 .navDropdownCol {
   display: flex;
   flex-direction: column;
-  gap: 2px;
 }
 
-/* Individual link item */
-.navDropdownItem {
+/* Column label — clean muted uppercase without border underline */
+.navDropdownColLabel {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #6b7280;
+  text-transform: uppercase;
+  padding: 4px 12px 10px 12px;
+  display: flex;
+  align-items: center;
+}
+
+/* Column items wrapper */
+.navDropdownColItems {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+/* Individual link item with horizontal icon + text layout */
+.navDropdownItem {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
   padding: 10px 12px;
   border-radius: 10px;
   text-decoration: none;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, transform 0.15s ease;
   color: inherit;
+  cursor: pointer;
+  background: transparent;
 }
 .navDropdownItem:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navDropdownItemIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 1.5px;
+  color: rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+
+.navDropdownItem:hover .navDropdownItemIcon {
+  color: #ffffff;
+}
+
+.navDropdownItemText {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+  flex: 1;
+  min-width: 0;
 }
 
 .navDropdownItemTitle {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #ffffff;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  line-height: 1.25;
 }
 
 .navDropdownItemDesc {
   font-family: var(--font-body);
-  font-size: 11.5px;
-  color: var(--text-muted);
-  line-height: 1.4;
+  font-size: 12px;
+  color: #8b949e;
+  line-height: 1.45;
+  transition: color 0.15s ease;
 }
 
-/* NEW badge on Launch Studio items */
+.navDropdownItem:hover .navDropdownItemDesc {
+  color: #b8c4d0;
+}
+
+/* Badges */
 .navDropdownBadge {
   font-family: var(--font-mono);
   font-size: 8px;
@@ -2866,15 +2904,27 @@
   color: #000000 !important;
 }
 
+.navDropdownBadgeHiring {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 1.5px 7px;
+  border-radius: 9999px;
+  letter-spacing: 0.01em;
+}
+
 /* Alignment modifiers for multiple dropdowns */
 .navDropdownPanelAlignRight {
   left: auto !important;
-  right: -50px !important;
+  right: -40px !important;
   transform: none !important;
 }
 
 .navDropdownPanelAlignLeft {
-  left: -40px !important;
+  left: -20px !important;
   right: auto !important;
   transform: none !important;
 }
