@@ -13,37 +13,37 @@ interface StepConfig {
 const STEPS: StepConfig[] = [
   {
     number: '01',
-    label: 'Entity & Baseline',
-    title: 'Entity & Commercial Baseline',
-    subtitle: 'Fill in the details below to initialize your architecture review dossier.',
+    label: 'Company',
+    title: 'Company & Contact',
+    subtitle: 'Your public website, company stage, and work email.',
   },
   {
     number: '02',
-    label: 'Technical Scope',
-    title: 'Architecture Scope & Technical Stack',
-    subtitle: 'Specify your current technical footprint and primary integration targets.',
+    label: 'Tech Stack',
+    title: 'Your Tech Stack',
+    subtitle: 'The cloud, databases, and frameworks you run in production.',
   },
   {
     number: '03',
-    label: 'Review Brief',
-    title: 'Objectives & Friction Specifications',
-    subtitle: 'Detail your key milestones and known friction points for our systems architects.',
+    label: 'Goals',
+    title: 'Goals & Bottlenecks',
+    subtitle: 'What is slowing you down, and what you need to ship next.',
   },
   {
     number: '04',
-    label: 'Dispatch Dossier',
-    title: 'Confirm & Dispatch Architecture Dossier',
-    subtitle: 'Review your technical parameters before transmitting to the principal desk.',
+    label: 'Review & Send',
+    title: 'Review Your Brief',
+    subtitle: 'Check your details before sending them directly to our desk.',
   },
 ]
 
 const FOCUS_AREA_OPTIONS = [
-  'RevOps & CRM Engine',
-  'AEO Citation Engine',
-  'LLM RAG Systems',
-  'Cross-Border Payments',
-  'SOC2 & Data Isolation',
-  'Monorepo Architecture',
+  'CRM & Sales Ops',
+  'AI Search & AEO',
+  'LLM & AI Workflows',
+  'Payments & Billing',
+  'Security & SOC2',
+  'Codebase Cleanup',
 ]
 
 export default function ExecutiveEnquirySection() {
@@ -58,16 +58,16 @@ export default function ExecutiveEnquirySection() {
     email: '',
     role: 'Founder / CEO',
     stage: 'Seed / Series A',
-    arr: '$100k - $500k ARR',
+    arr: '$100k to $1M ARR',
     region: 'North America / US',
 
     // Step 2: Architecture Scope
     track: 'Fractional CTO & Architecture',
     cloudProvider: 'Amazon Web Services (AWS)',
-    framework: 'Next.js / TypeScript / React',
+    framework: 'Next.js / React / TypeScript',
     database: 'PostgreSQL / Supabase',
-    bottleneck: 'Pipeline Attribution Friction',
-    focusAreas: ['RevOps & CRM Engine', 'AEO Citation Engine'],
+    bottleneck: 'Attribution & pipeline leaks',
+    focusAreas: ['CRM & Sales Ops', 'AI Search & AEO'],
 
     // Step 3: Objectives & Specifications
     targetMilestone: '',
@@ -98,7 +98,7 @@ export default function ExecutiveEnquirySection() {
 
     if (currentStep === 1) {
       if (!formData.companyUrl.trim()) {
-        setValidationError('Please provide your company web address or domain.')
+        setValidationError('Please enter your company website or domain.')
         return
       }
       if (!formData.fullName.trim()) {
@@ -113,7 +113,7 @@ export default function ExecutiveEnquirySection() {
 
     if (currentStep === 3) {
       if (!formData.targetMilestone.trim() && !formData.brief.trim()) {
-        setValidationError('Please specify a 90-day target milestone or brief description.')
+        setValidationError('Please share your 90-day goal or main technical bottleneck.')
         return
       }
     }
@@ -147,7 +147,7 @@ export default function ExecutiveEnquirySection() {
         body: JSON.stringify({
           access_key: 'db2f6226-2184-4663-a0a1-da0fcf4c7b3f',
           to_email: 'adugbovictory@aeostrata.com',
-          subject: `Architecture Review Dossier [${uniqueReceipt}]: ${formData.fullName} (${formData.companyUrl})`,
+          subject: `Architecture Review [${uniqueReceipt}]: ${formData.fullName} (${formData.companyUrl})`,
           from_name: formData.fullName,
           email: formData.email,
           company_url: formData.companyUrl,
@@ -190,7 +190,7 @@ export default function ExecutiveEnquirySection() {
         <div className={styles.sectionHeader}>
           <h2 className={styles.deskTitle}>Commission an Architecture Review</h2>
           <p className={styles.deskSubtext}>
-            Speak directly with principal revenue engineers. We audit your pipeline data, isolate deal friction, and design deterministic revenue architecture: zero agency noise, zero sales discovery spam.
+            Work directly with our principal engineers. We audit your codebase, find broken data flows, and fix your core systems. Fast review. Direct answers.
           </p>
 
           <div className={styles.telemetryBadgesRow}>
@@ -201,7 +201,7 @@ export default function ExecutiveEnquirySection() {
                   <polyline points="12 6 12 12 16 14" />
                 </svg>
               </span>
-              <span>24-Hour Diagnostic SLA: Guaranteed Review</span>
+              <span>24-hour SLA: written review within one business day</span>
             </div>
 
             <div className={styles.telemetryBadge}>
@@ -213,7 +213,7 @@ export default function ExecutiveEnquirySection() {
                   <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                 </svg>
               </span>
-              <span>Direct Routing: Victory Adugbo &amp; Principal Systems Architects</span>
+              <span>Direct routing: Victory Adugbo and principal practice engineers</span>
             </div>
 
             <div className={styles.telemetryBadge}>
@@ -223,7 +223,7 @@ export default function ExecutiveEnquirySection() {
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
               </span>
-              <span>Mutual Bilateral NDA: Complete Sovereign IP Protection</span>
+              <span>Mutual NDA: full IP protection before any code review</span>
             </div>
           </div>
         </div>
@@ -238,7 +238,7 @@ export default function ExecutiveEnquirySection() {
               <div className={styles.receiptTop}>
                 <div className={styles.receiptStatusBadge}>
                   <span className={styles.greenPulse} />
-                  <span>TELEMETRY CONFIRMED : TRANSMISSION RECORDED</span>
+                  <span>REQUEST LOGGED : DIRECT DESK CONFIRMATION</span>
                 </div>
                 <div className={styles.receiptIdText}>ID: {receiptId}</div>
               </div>
@@ -249,41 +249,41 @@ export default function ExecutiveEnquirySection() {
                   <span className={styles.receiptVal}>adugbovictory@aeostrata.com</span>
                 </div>
                 <div className={styles.receiptRow}>
-                  <span className={styles.receiptLabel}>Target Entity:</span>
+                  <span className={styles.receiptLabel}>Company:</span>
                   <span className={styles.receiptVal}>{formData.companyUrl}</span>
                 </div>
                 <div className={styles.receiptRow}>
-                  <span className={styles.receiptLabel}>Executive Contact:</span>
+                  <span className={styles.receiptLabel}>Contact:</span>
                   <span className={styles.receiptVal}>
                     {formData.fullName} ({formData.email})
                   </span>
                 </div>
                 <div className={styles.receiptRow}>
-                  <span className={styles.receiptLabel}>Engagement Track:</span>
+                  <span className={styles.receiptLabel}>Service Track:</span>
                   <span className={styles.receiptVal}>{formData.track}</span>
                 </div>
                 <div className={styles.receiptRow}>
-                  <span className={styles.receiptLabel}>Stack Footprint:</span>
+                  <span className={styles.receiptLabel}>Technical Stack:</span>
                   <span className={styles.receiptVal}>
                     {formData.framework} on {formData.cloudProvider}
                   </span>
                 </div>
                 <div className={styles.receiptRow}>
-                  <span className={styles.receiptLabel}>Target SLA:</span>
+                  <span className={styles.receiptLabel}>Response SLA:</span>
                   <span className={styles.receiptVal}>
-                    {formData.expeditedPriority ? '&lt; 12 Business Hours (Priority)' : '&lt; 24 Business Hours'}
+                    {formData.expeditedPriority ? 'Under 12 business hours (Urgent)' : 'Under 24 business hours'}
                   </span>
                 </div>
                 <div className={styles.receiptRow}>
                   <span className={styles.receiptLabel}>Mutual NDA:</span>
                   <span className={styles.receiptVal}>
-                    {formData.requireNda ? 'Required & Enforced' : 'Not Requested'}
+                    {formData.requireNda ? 'Enforced & Protected' : 'Not Requested'}
                   </span>
                 </div>
               </div>
 
               <div className={styles.receiptNote}>
-                Your architecture dossier has been logged at the principal desk. A senior systems architect will review your technical parameters and contact you directly with initial audit diagnostics.
+                Your brief is in our hands. A principal systems architect will inspect your stack and send written technical findings within 24 hours.
               </div>
 
               <button
@@ -297,14 +297,14 @@ export default function ExecutiveEnquirySection() {
                     email: '',
                     role: 'Founder / CEO',
                     stage: 'Seed / Series A',
-                    arr: '$100k - $500k ARR',
+                    arr: '$100k to $1M ARR',
                     region: 'North America / US',
                     track: 'Fractional CTO & Architecture',
                     cloudProvider: 'Amazon Web Services (AWS)',
-                    framework: 'Next.js / TypeScript / React',
+                    framework: 'Next.js / React / TypeScript',
                     database: 'PostgreSQL / Supabase',
-                    bottleneck: 'Pipeline Attribution Friction',
-                    focusAreas: ['RevOps & CRM Engine', 'AEO Citation Engine'],
+                    bottleneck: 'Attribution & pipeline leaks',
+                    focusAreas: ['CRM & Sales Ops', 'AI Search & AEO'],
                     targetMilestone: '',
                     brief: '',
                     requireNda: true,
@@ -313,7 +313,7 @@ export default function ExecutiveEnquirySection() {
                 }}
                 className={styles.resetBtn}
               >
-                Submit Another Architecture Review →
+                Submit Another Brief →
               </button>
             </div>
           ) : (
@@ -359,17 +359,17 @@ export default function ExecutiveEnquirySection() {
                 <p className={styles.stepSubtitle}>{activeStepConfig.subtitle}</p>
               </div>
 
-              {/* Step 1: Entity & Commercial Baseline */}
+              {/* Step 1: Company & Contact Details */}
               {currentStep === 1 && (
                 <div>
                   <div className={styles.formRowFull}>
                     <label className={styles.label}>
-                      Company Domain / Web Address <span className={styles.required}>*</span>
+                      Company Website or Domain <span className={styles.required}>*</span>
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. https://yourcompany.com or acme.io"
+                      placeholder="e.g. acme.com or https://yourcompany.com"
                       value={formData.companyUrl}
                       onChange={(e) => setFormData({ ...formData, companyUrl: e.target.value })}
                       className={styles.input}
@@ -406,53 +406,53 @@ export default function ExecutiveEnquirySection() {
                     </div>
 
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Executive Role / Title</label>
+                      <label className={styles.label}>Your Role</label>
                       <select
                         value={formData.role}
                         onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                         className={styles.select}
                       >
                         <option value="Founder / CEO">Founder / CEO</option>
-                        <option value="CTO / VP Engineering">CTO / VP Engineering</option>
-                        <option value="CRO / VP Revenue">CRO / VP Revenue</option>
-                        <option value="Head of Product">Head of Product</option>
-                        <option value="Partner / Principal">Partner / Principal</option>
+                        <option value="CTO / Tech Lead">CTO / Tech Lead</option>
+                        <option value="VP Engineering / Product">VP Engineering / Product</option>
+                        <option value="Head of Growth / Revenue">Head of Growth / Revenue</option>
+                        <option value="Other Executive">Other Executive</option>
                       </select>
                     </div>
                   </div>
 
                   <div className={styles.formRowTriple}>
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Capital Stage</label>
+                      <label className={styles.label}>Company Stage</label>
                       <select
                         value={formData.stage}
                         onChange={(e) => setFormData({ ...formData, stage: e.target.value })}
                         className={styles.select}
                       >
-                        <option value="Pre-Seed / Idea">Pre-Seed / Idea</option>
+                        <option value="Idea / Pre-Seed">Idea / Pre-Seed</option>
                         <option value="Seed / Series A">Seed / Series A</option>
-                        <option value="Growth / Series B+">Growth / Series B+</option>
-                        <option value="Enterprise / Sovereign">Enterprise / Sovereign</option>
+                        <option value="Series B or Later">Series B or Later</option>
+                        <option value="Established Enterprise">Established Enterprise</option>
                       </select>
                     </div>
 
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Annual ARR / Revenue</label>
+                      <label className={styles.label}>Annual Revenue (ARR)</label>
                       <select
                         value={formData.arr}
                         onChange={(e) => setFormData({ ...formData, arr: e.target.value })}
                         className={styles.select}
                       >
-                        <option value="Pre-Revenue (< $100k)">Pre-Revenue (&lt; $100k)</option>
-                        <option value="$100k - $500k ARR">$100k - $500k ARR</option>
-                        <option value="$500k - $2M ARR">$500k - $2M ARR</option>
-                        <option value="$2M - $10M ARR">$2M - $10M ARR</option>
-                        <option value="$10M+ ARR">$10M+ ARR</option>
+                        <option value="Pre-revenue">Pre-revenue</option>
+                        <option value="Under $100k ARR">Under $100k ARR</option>
+                        <option value="$100k to $1M ARR">$100k to $1M ARR</option>
+                        <option value="$1M to $10M ARR">$1M to $10M ARR</option>
+                        <option value="Over $10M ARR">Over $10M ARR</option>
                       </select>
                     </div>
 
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>HQ Region</label>
+                      <label className={styles.label}>Main Region</label>
                       <select
                         value={formData.region}
                         onChange={(e) => setFormData({ ...formData, region: e.target.value })}
@@ -461,21 +461,21 @@ export default function ExecutiveEnquirySection() {
                         <option value="North America / US">North America / US</option>
                         <option value="United Kingdom / Europe">United Kingdom / Europe</option>
                         <option value="West Africa (Nigeria / Ghana)">West Africa (Nigeria / Ghana)</option>
-                        <option value="East Africa (Kenya / Rwanda)">East Africa (Kenya / Rwanda)</option>
+                        <option value="East Africa (Kenya)">East Africa (Kenya)</option>
                         <option value="South Africa">South Africa</option>
-                        <option value="Global / Distributed">Global / Distributed</option>
+                        <option value="Global / Remote">Global / Remote</option>
                       </select>
                     </div>
                   </div>
                 </div>
               )}
 
-              {/* Step 2: Architecture Scope & Technical Stack */}
+              {/* Step 2: Technical Stack & Scope */}
               {currentStep === 2 && (
                 <div>
                   <div className={styles.formRowDual}>
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Primary Engagement Track</label>
+                      <label className={styles.label}>Service Track</label>
                       <select
                         value={formData.track}
                         onChange={(e) => setFormData({ ...formData, track: e.target.value })}
@@ -483,71 +483,71 @@ export default function ExecutiveEnquirySection() {
                       >
                         <option value="Fractional CTO & Architecture">Fractional CTO &amp; Architecture</option>
                         <option value="GTM Diagnostic Audit">GTM Diagnostic Audit</option>
-                        <option value="Launch Studio / MVP Build">Launch Studio / MVP Build</option>
-                        <option value="RevOps & CRM Infrastructure">RevOps &amp; CRM Infrastructure</option>
-                        <option value="AEO Citation Infrastructure">AEO Citation Infrastructure</option>
+                        <option value="Launch Studio (MVP in 90 Days)">Launch Studio (MVP in 90 Days)</option>
+                        <option value="RevOps & CRM Systems">RevOps &amp; CRM Systems</option>
+                        <option value="AI Search & AEO Infrastructure">AI Search &amp; AEO Infrastructure</option>
                       </select>
                     </div>
 
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Cloud &amp; Compute Infrastructure</label>
+                      <label className={styles.label}>Cloud Infrastructure</label>
                       <select
                         value={formData.cloudProvider}
                         onChange={(e) => setFormData({ ...formData, cloudProvider: e.target.value })}
                         className={styles.select}
                       >
                         <option value="Amazon Web Services (AWS)">Amazon Web Services (AWS)</option>
-                        <option value="Google Cloud Platform (GCP)">Google Cloud Platform (GCP)</option>
+                        <option value="Google Cloud (GCP)">Google Cloud (GCP)</option>
                         <option value="Microsoft Azure">Microsoft Azure</option>
-                        <option value="Supabase / Vercel Edge">Supabase / Vercel Edge</option>
-                        <option value="Bare Metal / Self-Hosted">Bare Metal / Self-Hosted</option>
+                        <option value="Supabase / Vercel">Supabase / Vercel</option>
+                        <option value="Other / Self-Hosted">Other / Self-Hosted</option>
                       </select>
                     </div>
                   </div>
 
                   <div className={styles.formRowTriple}>
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Application Framework</label>
+                      <label className={styles.label}>Primary Framework</label>
                       <select
                         value={formData.framework}
                         onChange={(e) => setFormData({ ...formData, framework: e.target.value })}
                         className={styles.select}
                       >
-                        <option value="Next.js / TypeScript / React">Next.js / TypeScript / React</option>
+                        <option value="Next.js / React / TypeScript">Next.js / React / TypeScript</option>
                         <option value="Python (FastAPI / Django)">Python (FastAPI / Django)</option>
-                        <option value="Go / Rust Microservices">Go / Rust Microservices</option>
-                        <option value="Node.js / Express">Node.js / Express</option>
+                        <option value="Go / Rust">Go / Rust</option>
+                        <option value="Node.js">Node.js</option>
                         <option value="Mobile (React Native / Flutter)">Mobile (React Native / Flutter)</option>
                       </select>
                     </div>
 
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Primary Database &amp; Storage</label>
+                      <label className={styles.label}>Primary Database</label>
                       <select
                         value={formData.database}
                         onChange={(e) => setFormData({ ...formData, database: e.target.value })}
                         className={styles.select}
                       >
                         <option value="PostgreSQL / Supabase">PostgreSQL / Supabase</option>
-                        <option value="MongoDB / DocumentDB">MongoDB / DocumentDB</option>
+                        <option value="MongoDB">MongoDB</option>
                         <option value="Redis / ClickHouse">Redis / ClickHouse</option>
-                        <option value="MySQL / PlanetScale">MySQL / PlanetScale</option>
+                        <option value="MySQL">MySQL</option>
                         <option value="Snowflake / BigQuery">Snowflake / BigQuery</option>
                       </select>
                     </div>
 
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Primary Infrastructure Bottleneck</label>
+                      <label className={styles.label}>Primary Bottleneck</label>
                       <select
                         value={formData.bottleneck}
                         onChange={(e) => setFormData({ ...formData, bottleneck: e.target.value })}
                         className={styles.select}
                       >
-                        <option value="Pipeline Attribution Friction">Pipeline Attribution Friction</option>
-                        <option value="Query Latency & Scale Limits">Query Latency &amp; Scale Limits</option>
-                        <option value="Monolith Codebase Debt">Monolith Codebase Debt</option>
-                        <option value="High Cloud Compute Costs">High Cloud Compute Costs</option>
-                        <option value="Answer Engine / Search Invisibility">Answer Engine / Search Invisibility</option>
+                        <option value="Broken attribution and lost revenue data">Broken attribution and lost revenue data</option>
+                        <option value="Slow database queries and scale limits">Slow database queries and scale limits</option>
+                        <option value="High technical debt and messy code">High technical debt and messy code</option>
+                        <option value="Cloud infrastructure costs running too high">Cloud infrastructure costs running too high</option>
+                        <option value="Zero visibility on AI search engines (ChatGPT, Perplexity)">Zero visibility on AI search engines (ChatGPT, Perplexity)</option>
                       </select>
                     </div>
                   </div>
@@ -555,7 +555,7 @@ export default function ExecutiveEnquirySection() {
                   {/* Facilities Available Checkboxes Row (Matching Template) */}
                   <div className={styles.checkboxSection}>
                     <div className={styles.checkboxSectionLabel}>
-                      Architecture Focus Areas (Select all that apply)
+                      Focus Areas (Select all that apply)
                     </div>
                     <div className={styles.checkboxRow}>
                       {FOCUS_AREA_OPTIONS.map((area) => {
@@ -580,17 +580,17 @@ export default function ExecutiveEnquirySection() {
                 </div>
               )}
 
-              {/* Step 3: Objectives & Specifications */}
+              {/* Step 3: Goals & Main Bottlenecks */}
               {currentStep === 3 && (
                 <div>
                   <div className={styles.formRowFull}>
                     <label className={styles.label}>
-                      Target 90-Day Engineering Milestone <span className={styles.required}>*</span>
+                      Target Milestone (Next 90 Days) <span className={styles.required}>*</span>
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Deploy sovereign MVP and onboard first 20 enterprise B2B accounts"
+                      placeholder="e.g. Launch our core product and sign our first 10 paying customers"
                       value={formData.targetMilestone}
                       onChange={(e) => setFormData({ ...formData, targetMilestone: e.target.value })}
                       className={styles.input}
@@ -600,11 +600,11 @@ export default function ExecutiveEnquirySection() {
                   {/* Additional Notes Textarea (Matching Template) */}
                   <div className={styles.formRowFull}>
                     <label className={styles.label}>
-                      Detailed Architectural Brief &amp; Known Friction Points
+                      Technical Notes (Optional)
                     </label>
                     <textarea
                       rows={4}
-                      placeholder="Specify your primary bottleneck, current stack friction, database latency, or target commercial milestone..."
+                      placeholder="Tell us what is broken, slow, or hard to scale. Add any context here."
                       value={formData.brief}
                       onChange={(e) => setFormData({ ...formData, brief: e.target.value })}
                       className={styles.textarea}
@@ -620,7 +620,7 @@ export default function ExecutiveEnquirySection() {
                         onChange={(e) => setFormData({ ...formData, requireNda: e.target.checked })}
                         className={styles.checkboxInput}
                       />
-                      <span>Require mutual bilateral NDA execution before data room and codebase review</span>
+                      <span>Send a mutual NDA before we review your codebase or data room</span>
                     </label>
 
                     <label className={styles.standaloneCheck}>
@@ -630,38 +630,38 @@ export default function ExecutiveEnquirySection() {
                         onChange={(e) => setFormData({ ...formData, expeditedPriority: e.target.checked })}
                         className={styles.checkboxInput}
                       />
-                      <span>Flag as high-priority dispatch (&lt; 12 business hour partner response SLA)</span>
+                      <span>Urgent request: direct response within 12 business hours</span>
                     </label>
                   </div>
                 </div>
               )}
 
-              {/* Step 4: Confirm & Dispatch */}
+              {/* Step 4: Review & Send */}
               {currentStep === 4 && (
                 <div>
                   <div className={styles.reviewDossier}>
                     <div className={styles.reviewGrid}>
                       <div className={styles.reviewItem}>
-                        <span className={styles.reviewLabel}>Target Domain:</span>
+                        <span className={styles.reviewLabel}>Company:</span>
                         <span className={styles.reviewValue}>{formData.companyUrl}</span>
                       </div>
 
                       <div className={styles.reviewItem}>
-                        <span className={styles.reviewLabel}>Executive Contact:</span>
+                        <span className={styles.reviewLabel}>Contact:</span>
                         <span className={styles.reviewValue}>
-                          {formData.fullName} ({formData.email}) — {formData.role}
+                          {formData.fullName} ({formData.email}), {formData.role}
                         </span>
                       </div>
 
                       <div className={styles.reviewItem}>
                         <span className={styles.reviewLabel}>Stage &amp; Revenue:</span>
                         <span className={styles.reviewValue}>
-                          {formData.stage} • {formData.arr} ({formData.region})
+                          {formData.stage}, {formData.arr} ({formData.region})
                         </span>
                       </div>
 
                       <div className={styles.reviewItem}>
-                        <span className={styles.reviewLabel}>Engagement Track:</span>
+                        <span className={styles.reviewLabel}>Service Track:</span>
                         <span className={`${styles.reviewValue} ${styles.reviewValueHighlight}`}>
                           {formData.track}
                         </span>
@@ -670,26 +670,26 @@ export default function ExecutiveEnquirySection() {
                       <div className={styles.reviewItem}>
                         <span className={styles.reviewLabel}>Technical Stack:</span>
                         <span className={styles.reviewValue}>
-                          {formData.framework} • {formData.database} on {formData.cloudProvider}
+                          {formData.framework}, {formData.database} on {formData.cloudProvider}
                         </span>
                       </div>
 
                       <div className={styles.reviewItem}>
-                        <span className={styles.reviewLabel}>System Bottleneck:</span>
+                        <span className={styles.reviewLabel}>Main Bottleneck:</span>
                         <span className={styles.reviewValue}>{formData.bottleneck}</span>
                       </div>
 
                       <div className={styles.reviewItem}>
-                        <span className={styles.reviewLabel}>Selected Focus Areas:</span>
+                        <span className={styles.reviewLabel}>Focus Areas:</span>
                         <span className={styles.reviewValue}>
-                          {formData.focusAreas.length > 0 ? formData.focusAreas.join(', ') : 'None specified'}
+                          {formData.focusAreas.length > 0 ? formData.focusAreas.join(', ') : 'None selected'}
                         </span>
                       </div>
 
                       <div className={styles.reviewItem}>
-                        <span className={styles.reviewLabel}>90-Day Target Milestone:</span>
+                        <span className={styles.reviewLabel}>90-Day Goal:</span>
                         <span className={styles.reviewValue}>
-                          {formData.targetMilestone || 'Not specified'}
+                          {formData.targetMilestone || 'None specified'}
                         </span>
                       </div>
                     </div>
@@ -697,7 +697,7 @@ export default function ExecutiveEnquirySection() {
                     <div className={styles.reviewNotice}>
                       <span>🔒</span>
                       <span>
-                        Direct desk dispatch to Victory Adugbo &amp; Senior Systems Architects. Mutual commercial NDA {formData.requireNda ? 'active' : 'optional'}.
+                        Direct review by Victory Adugbo and principal practice engineers. All data remains confidential under mutual NDA.
                       </span>
                     </div>
                   </div>
@@ -741,10 +741,10 @@ export default function ExecutiveEnquirySection() {
                     {status === 'submitting' ? (
                       <span className={styles.submittingState}>
                         <span className={styles.spinDot} />
-                        TRANSMITTING BRIEF...
+                        SENDING BRIEF...
                       </span>
                     ) : (
-                      <span>Submit Architecture Brief &rarr;</span>
+                      <span>Send Architecture Brief &rarr;</span>
                     )}
                   </button>
                 )}
