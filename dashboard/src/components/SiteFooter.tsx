@@ -101,15 +101,9 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           </div>
           <div style={{ marginTop: '8px' }}>
             <Link 
-              href="/onboarding"         
+              href="#executive-enquiry"         
               className={styles.newFooterLink}
               style={{ color: 'var(--accent)', fontWeight: 700 }}
-              onClick={(e) => {
-                if (onOpenWaitlist) {
-                  e.preventDefault()
-                  onOpenWaitlist()
-                }
-              }}
             >
               Get Started &rarr;
             </Link>

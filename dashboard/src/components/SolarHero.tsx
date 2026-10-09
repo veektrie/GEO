@@ -58,34 +58,27 @@ export default function SolarHero({ onOpenWaitlist }: SolarHeroProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
         >
-          {onOpenWaitlist ? (
-            <button
-              type="button"
-              onClick={onOpenWaitlist}
-              className={styles.ctaButton}
-              id="cta-hero-gtm-diagnostic-btn"
-            >
-              <span>Book a GTM diagnostic</span>
-              <span className={styles.ctaArrow} aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path d="M3.5 8H12.5M12.5 8L8 3.5M12.5 8L8 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </span>
-            </button>
-          ) : (
-            <Link
-              href="/services/gtm-engineering/diagnostic"
-              className={styles.ctaButton}
-              id="cta-hero-gtm-diagnostic-link"
-            >
-              <span>Book a GTM diagnostic</span>
-              <span className={styles.ctaArrow} aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                  <path d="M3.5 8H12.5M12.5 8L8 3.5M12.5 8L8 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </span>
-            </Link>
-          )}
+          <a
+            href="#executive-enquiry"
+            onClick={(e) => {
+              e.preventDefault();
+              const el = document.getElementById('executive-enquiry');
+              if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+              } else {
+                window.location.hash = '#executive-enquiry';
+              }
+            }}
+            className={styles.ctaButton}
+            id="cta-hero-gtm-diagnostic-btn"
+          >
+            <span>Book a GTM diagnostic</span>
+            <span className={styles.ctaArrow} aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8H12.5M12.5 8L8 3.5M12.5 8L8 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </span>
+          </a>
         </motion.div>
 
         {/* ── GTM & RevOps Stack Social Proof Strip ── */}
