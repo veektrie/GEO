@@ -2549,191 +2549,354 @@
   display: none;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 5px;
-  width: 36px;
-  height: 36px;
-  padding: 6px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.15s, border-color 0.15s;
+  transition: all 0.2s ease;
+}
+
+.navHamburger:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 /* Active (open) state — subtle accent glow */
 .navHamburgerActive {
-  background: rgba(212,255,0,0.08);
-  border-color: rgba(212,255,0,0.3);
+  background: rgba(212, 255, 0, 0.08);
+  border-color: rgba(212, 255, 0, 0.35);
 }
 
 .navHamburgerBar {
   display: block;
-  width: 100%;
-  height: 1.5px;
-  background: var(--text-primary);
+  width: 20px;
+  height: 2px;
+  background: #ffffff;
   border-radius: 2px;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
   transform-origin: center;
 }
 
 /* Animated → X state */
-.navHamburgerBarOpen1 { transform: translateY(6.5px) rotate(45deg); }
+.navHamburgerBarOpen1 { transform: translateY(7px) rotate(45deg); }
 .navHamburgerBarOpen2 { opacity: 0; transform: scaleX(0); }
-.navHamburgerBarOpen3 { transform: translateY(-6.5px) rotate(-45deg); }
+.navHamburgerBarOpen3 { transform: translateY(-7px) rotate(-45deg); }
 
 /* ── Full-screen mobile sheet ──
-   Rendered at React root level (outside the pill wrapper)
-   so it can cover the full viewport regardless of pill width */
+   Fixed overlay with natural touch-scrolling */
 .navMobileSheet {
   position: fixed;
-  inset: 0;                  /* top/right/bottom/left: 0 */
-  z-index: 200;              /* above everything */
-  background: #050505;
+  inset: 0;
+  z-index: 9999;
+  background: #07090c;
   display: flex;
   flex-direction: column;
-  padding: 32px 32px 40px;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   animation: sheetFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
 }
 
 @keyframes sheetFadeIn {
-  from { opacity: 0; transform: translateY(-8px); }
+  from { opacity: 0; transform: translateY(-6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Close button ── */
-.navMobileClose {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 40px;
-  height: 40px;
+/* ── Mobile Header Bar ── */
+.navMobileHeader {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 10px;
-  color: var(--text-primary);
-  font-size: 16px;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-.navMobileClose:hover {
-  background: rgba(212,255,0,0.08);
-  border-color: rgba(212,255,0,0.3);
-  color: var(--accent);
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 9, 12, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
 }
 
-/* ── Logo inside sheet ── */
 .navMobileSheetLogo {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--text-primary);
-  margin-bottom: 40px;
-  padding-top: 8px;
+  text-decoration: none;
 }
 
-/* ── Nav links ── */
-.navMobileLinks {
+.navMobileSheetBrand {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+/* ── Close button ── */
+.navMobileClose {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.navMobileClose:hover {
+  background: rgba(212, 255, 0, 0.1);
+  border-color: rgba(212, 255, 0, 0.35);
+  color: var(--accent);
+}
+
+/* ── Mobile Content Scroll Area ── */
+.navMobileScrollContent {
+  flex: 1;
+  padding: 20px 16px;
   display: flex;
   flex-direction: column;
-  flex: 1;
-  justify-content: center;
-  gap: 0;
+  gap: 12px;
 }
 
-.navMobileLink {
+/* ── Mobile Accordion Section ── */
+.navMobileSection {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.navMobileSectionOpen {
+  border-color: rgba(212, 255, 0, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.navMobileAccordionTrigger {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--border);
-  text-decoration: none;
-  color: var(--text-secondary);
+  padding: 16px 18px;
+  background: none;
+  border: none;
+  color: #ffffff;
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  transition: color 0.15s ease;
+  text-align: left;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
 }
-.navMobileLink:first-child { border-top: 1px solid var(--border); }
-.navMobileLink:hover { color: var(--text-primary); }
 
-.navMobileLinkActive { color: var(--accent); }
-.navMobileLinkLabel {}
-
-.navMobileLinkArrow {
-  font-size: 18px;
-  color: var(--text-muted);
-  transition: color 0.15s ease, transform 0.15s ease;
+.navMobileAccordionTrigger:hover {
+  color: var(--accent);
 }
-.navMobileLink:hover .navMobileLinkArrow { color: var(--accent); transform: translate(2px, -2px); }
-.navMobileLinkActive .navMobileLinkArrow { color: var(--accent); }
+
+.navMobileAccordionChevron {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  transition: transform 0.25s ease;
+}
+
+.navMobileAccordionChevronOpen {
+  transform: rotate(180deg);
+}
+
+.navMobileAccordionBody {
+  padding: 0 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 14px;
+}
+
+/* ── Mobile Service Sub-Group ── */
+.navMobileServiceGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.navMobileServiceGroupLabel {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: #7d8593;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 4px 8px 6px;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Mobile Links / Cards ── */
+.navMobileServiceLink {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.2s ease;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.navMobileServiceLink:hover,
+.navMobileServiceLink:active {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(2px);
+}
+
+.navMobileServiceLinkIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+
+.navMobileServiceLinkContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.navMobileServiceLinkTitle {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.navMobileServiceLinkDesc {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #8b949e;
+  line-height: 1.4;
+}
+
+.navMobileServiceLinkArrow {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.navMobileServiceLink:hover .navMobileServiceLinkArrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
 
 /* ── CTA footer ── */
 .navMobileFooter {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-top: 32px;
+  padding: 20px 16px max(24px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 9, 12, 0.98);
+  flex-shrink: 0;
 }
 
 .navMobileBtn {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  padding: 15px;
+  padding: 13px 20px;
   text-align: center;
   text-decoration: none;
   font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 500;
-  border-radius: var(--radius);
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.12);
-  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   transition: background 0.15s, border-color 0.15s;
+  box-sizing: border-box;
 }
-.navMobileBtn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+
+.navMobileBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
 
 .navMobileBtnPrimary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #000;
+  color: #000000;
   font-weight: 700;
 }
-.navMobileBtnPrimary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
-/* ── Intermediate tablet (≤875px): tighten nav links before hamburger kicks in ── */
-@media (max-width: 875px) {
-  .glassNavLinks { gap: 20px; }
-  .glassNavLinkItem { font-size: 14px; }
-  .glassCtaWhite { font-size: 13px; padding: 8px 14px; }
+.navMobileBtnPrimary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
-/* ── Activate hamburger on mobile ── */
-@media (max-width: 768px) {
+/* ── Tablet & Mobile Breakpoints for Navbar ── */
+@media (max-width: 1024px) {
   .navDesktopOnly { display: none !important; }
-  .navHamburger   { display: flex; }
-  .glassNavWrapper { max-width: calc(100% - 32px); top: 16px; padding: 0; }
-  .glassBarInner  { border-radius: 12px; padding: 10px 14px; }
-  .glassNavTop     { padding: 10px 16px; border-radius: 12px; }
-  .glassLogo       { font-size: 18px; }
-  .glassBrandName  { font-size: 18px; }
+  .navHamburger   { display: flex !important; }
+  .glassNavWrapper {
+    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
+    top: 16px;
+    padding: 0;
+  }
+  .glassBarInner {
+    border-radius: 14px;
+    padding: 10px 16px;
+  }
+  .glassBrandName { font-size: 18px; }
 }
 
 @media (max-width: 480px) {
-  .glassNavWrapper { max-width: calc(100% - 24px); top: 12px; padding: 0; }
-  .glassBarInner  { padding: 9px 12px; }
+  .glassNavWrapper {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    top: 12px;
+    padding: 0;
+  }
+  .glassBarInner {
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
   .glassBrandName { font-size: 16px; }
-  .navMobileSheet  { padding: 28px 24px 32px; }
-  .navMobileLink   { font-size: 22px; padding: 18px 0; }
-  .navMobileSheetLogo { font-size: 18px; margin-bottom: 32px; }
 }
 
 /* ─────────────────────────────────────────────────── */
@@ -4642,21 +4805,24 @@
   box-shadow: 0 8px 28px rgba(212, 255, 0, 0.4);
 }
 
-/* 4-Card Deck Grid */
+/* 5-Card Deck Grid */
 .pillarsDeckGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 20px;
-  align-items: center;
+  align-items: stretch;
   padding: 20px 0 40px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .pillarDeckCard {
   background: #111317;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 24px;
-  padding: 40px 32px 36px;
-  min-height: 380px;
+  padding: 36px 26px 32px;
+  min-height: 360px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -4664,6 +4830,8 @@
   position: relative;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .pillarDeckCard:hover {
@@ -4683,7 +4851,7 @@
 
 .pillarDeckCardTitle {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
   color: #ffffff;
   letter-spacing: -0.02em;
@@ -4697,7 +4865,7 @@
   font-size: 13.5px;
   color: #7d8593;
   line-height: 1.55;
-  margin-top: 40px;
+  margin-top: 32px;
   transition: color 0.3s ease;
 }
 
@@ -4723,6 +4891,97 @@
   color: #4a5260 !important;
 }
 
+/* ── Mobile Swipe Indicators & Controls ── */
+.pillarsSwipeHint {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(0, 245, 255, 0.08);
+  border: 1px solid rgba(0, 245, 255, 0.22);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+
+.pillarsSwipeHandIcon {
+  font-size: 14px;
+  animation: swipeHandBounce 1.5s infinite ease-in-out;
+}
+
+@keyframes swipeHandBounce {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+.pillarsSwipeArrow {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.pillarsMobileNavRow {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.pillarsNavArrowBtn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pillarsNavArrowBtn:hover:not(:disabled) {
+  background: rgba(212, 255, 0, 0.12);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pillarsNavArrowBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pillarsDotsTrack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pillarsDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.pillarsDotActive {
+  width: 24px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.4);
+}
+
 @media (max-width: 1280px) {
   .pillarsDeckGrid {
     grid-template-columns: repeat(3, 1fr);
@@ -4731,32 +4990,104 @@
   .pillarsHeaderRow {
     flex-direction: column;
     align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 40px;
   }
   .pillarsHeaderRight {
     align-items: flex-start;
     text-align: left;
+    max-width: 100%;
   }
   .pillarDeckCardActive {
     transform: translateY(-8px) scale(1.02);
   }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1024px) {
   .pillarsDeckGrid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    gap: 20px;
   }
   .pillarDeckCardActive {
-    transform: translateY(-8px) scale(1.02);
+    transform: translateY(-6px) scale(1.01);
   }
 }
 
 @media (max-width: 768px) {
-  .pillarsDeckGrid {
-    grid-template-columns: 1fr;
+  .pillarsSectionWrap {
+    padding: 60px 0 80px;
+    overflow: hidden;
   }
+  .pillarsSwipeHint {
+    display: inline-flex;
+  }
+  .pillarsMobileNavRow {
+    display: flex;
+  }
+  .pillarsHeaderRow {
+    margin-bottom: 24px;
+    gap: 16px;
+  }
+  .pillarsHeaderTitle {
+    font-size: clamp(28px, 7vw, 40px);
+    line-height: 1.15;
+  }
+  .pillarsHeaderDesc {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .pillarsHeaderBtn {
+    width: 100%;
+    justify-content: center;
+    padding: 13px 20px;
+    font-size: 13px;
+  }
+
+  /* ── Swipeable Carousel Track on Mobile ── */
+  .pillarsDeckGrid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    gap: 16px !important;
+    padding: 12px 16px 20px !important;
+    margin: 0 -20px !important;
+    width: calc(100% + 40px) !important;
+    max-width: calc(100% + 40px) !important;
+    box-sizing: border-box !important;
+  }
+
+  .pillarsDeckGrid::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .pillarDeckCard {
+    flex: 0 0 84vw !important;
+    max-width: 320px !important;
+    scroll-snap-align: center !important;
+    min-height: 350px !important;
+    padding: 28px 22px 24px !important;
+    border-radius: 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Remove tilt on mobile so card never pokes outside viewport */
   .pillarDeckCardActive {
-    transform: translateY(-4px);
+    transform: none !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .pillarDeckCardTitle {
+    font-size: 21px;
+  }
+
+  .pillarDeckCardDesc {
+    margin-top: 14px;
+    font-size: 13px;
   }
 }
 

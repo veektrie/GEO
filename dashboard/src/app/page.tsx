@@ -855,8 +855,9 @@ function ProcessAndAudienceSection() {
 
 function ServicePillarsSection() {
   const ref = useRef<HTMLDivElement>(null)
+  const scrollTrackRef = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.15 })
-  const [activeIdx, setActiveIdx] = useState<number>(1) // Default second card active (popped white card)
+  const [activeIdx, setActiveIdx] = useState<number>(0)
 
   const pillarsData = [
     {
@@ -923,6 +924,35 @@ function ServicePillarsSection() {
     }
   ]
 
+  const handleScroll = () => {
+    if (!scrollTrackRef.current) return
+    const { scrollLeft, clientWidth } = scrollTrackRef.current
+    if (clientWidth === 0) return
+    // Approximate card width + gap (card ~84vw or max 320px + 16px gap)
+    const cardStep = Math.min(320, clientWidth * 0.84) + 16
+    const newIdx = Math.min(pillarsData.length - 1, Math.max(0, Math.round(scrollLeft / cardStep)))
+    setActiveIdx(newIdx)
+  }
+
+  const scrollToCard = (index: number) => {
+    if (!scrollTrackRef.current) return
+    const clientWidth = scrollTrackRef.current.clientWidth || 320
+    const cardStep = Math.min(320, clientWidth * 0.84) + 16
+    scrollTrackRef.current.scrollTo({
+      left: index * cardStep,
+      behavior: 'smooth',
+    })
+    setActiveIdx(index)
+  }
+
+  const handlePrev = () => {
+    scrollToCard(Math.max(0, activeIdx - 1))
+  }
+
+  const handleNext = () => {
+    scrollToCard(Math.min(pillarsData.length - 1, activeIdx + 1))
+  }
+
   return (
     <section id="pillars" className={`${styles.section} ${styles.pillarsSectionWrap}`} ref={ref}>
       <div className="container">
@@ -948,14 +978,22 @@ function ServicePillarsSection() {
           </div>
         </motion.div>
 
-        {/* 5-Card Deck Grid */}
+        {/* Mobile Swipe Hint Badge with Animated Hand Icon */}
+        <div className={styles.pillarsSwipeHint}>
+          <span className={styles.pillarsSwipeHandIcon} aria-hidden="true">👆</span>
+          <span>Swipe to explore pillars ({activeIdx + 1} of {pillarsData.length})</span>
+          <span className={styles.pillarsSwipeArrow} aria-hidden="true">&rarr;</span>
+        </div>
+
+        {/* 5-Card Deck Grid: Desktop Grid + Mobile Swipeable Snap Track */}
         <motion.div
+          ref={scrollTrackRef}
+          onScroll={handleScroll}
           className={styles.pillarsDeckGrid}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
           variants={fadeUp}
           custom={2}
-          style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}
         >
           {pillarsData.map((pillar, idx) => {
             const isActive = activeIdx === idx
@@ -1016,6 +1054,41 @@ function ServicePillarsSection() {
             )
           })}
         </motion.div>
+
+        {/* Mobile Navigation Controls: Arrow Buttons & Dots */}
+        <div className={styles.pillarsMobileNavRow}>
+          <button
+            type="button"
+            className={styles.pillarsNavArrowBtn}
+            onClick={handlePrev}
+            disabled={activeIdx === 0}
+            aria-label="Previous pillar"
+          >
+            &larr;
+          </button>
+          <div className={styles.pillarsDotsTrack} role="tablist" aria-label="Pillar Slides">
+            {pillarsData.map((p, i) => (
+              <button
+                key={p.id}
+                type="button"
+                className={`${styles.pillarsDot} ${activeIdx === i ? styles.pillarsDotActive : ''}`}
+                onClick={() => scrollToCard(i)}
+                aria-label={`Go to ${p.title}`}
+                role="tab"
+                aria-selected={activeIdx === i}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            className={styles.pillarsNavArrowBtn}
+            onClick={handleNext}
+            disabled={activeIdx === pillarsData.length - 1}
+            aria-label="Next pillar"
+          >
+            &rarr;
+          </button>
+        </div>
       </div>
     </section>
   )

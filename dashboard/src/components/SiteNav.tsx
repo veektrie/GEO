@@ -492,8 +492,13 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<NavDropdownKey>(null)
+  const [mobileExpanded, setMobileExpanded] = useState<NavDropdownKey>('services')
   const navRef = useRef<HTMLDivElement>(null)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+
+  const toggleMobileSection = (key: NavDropdownKey) => {
+    setMobileExpanded(curr => (curr === key ? null : key))
+  }
 
   const handleMouseEnter = (key: NavDropdownKey) => {
     if (timeoutRef.current) {
@@ -731,93 +736,134 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
 
       {/* ── Mobile Sheet with Icons ── */}
       {menuOpen && (
-        <div className={styles.navMobileSheet}>
-          <button
-            className={styles.navMobileClose}
-            onClick={() => setMenuOpen(false)}
-            aria-label="Close menu"
-          >
-            ✕
-          </button>
+        <div className={styles.navMobileSheet} role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+          <div className={styles.navMobileHeader}>
+            <Link href="/" className={styles.navMobileSheetLogo} onClick={() => setMenuOpen(false)} aria-label="Strata Home">
+              <Image
+                src="/logo.jpeg"
+                alt="Strata Logo"
+                width={32}
+                height={32}
+                style={{ objectFit: 'contain', display: 'block', borderRadius: 6 }}
+              />
+              <span className={styles.navMobileSheetBrand}>STRATA</span>
+            </Link>
 
-          <div className={styles.navMobileSheetLogo}>
-            <Image src="/logo.jpeg" alt="Strata Logo" width={34} height={34} style={{ objectFit: 'contain', display: 'block', borderRadius: 6 }} />
+            <button
+              className={styles.navMobileClose}
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close menu"
+            >
+              ✕
+            </button>
           </div>
 
-          <nav className={styles.navMobileLinks}>
-            {NAV_DROPDOWNS.map((menu) => (
-              <div key={menu.key} style={{ marginBottom: 20 }}>
-                {/* Menu Title */}
+          <div className={styles.navMobileScrollContent}>
+            {NAV_DROPDOWNS.map((menu) => {
+              const isSectionOpen = mobileExpanded === menu.key
+              return (
                 <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: 10,
-                    letterSpacing: '0.2em',
-                    color: 'var(--accent)',
-                    textTransform: 'uppercase',
-                    marginBottom: 10,
-                    borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                    paddingBottom: 6,
-                  }}
+                  key={menu.key}
+                  className={`${styles.navMobileSection} ${isSectionOpen ? styles.navMobileSectionOpen : ''}`}
                 >
-                  {menu.label}
-                </div>
+                  <button
+                    type="button"
+                    className={styles.navMobileAccordionTrigger}
+                    onClick={() => toggleMobileSection(menu.key)}
+                    aria-expanded={isSectionOpen}
+                  >
+                    <span>{menu.label}</span>
+                    <svg
+                      className={`${styles.navMobileAccordionChevron} ${isSectionOpen ? styles.navMobileAccordionChevronOpen : ''}`}
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
 
-                {/* Sub columns */}
-                {menu.cols.map((col, idx) => (
-                  <div key={idx} className={styles.navMobileServiceGroup} style={{ marginBottom: 12 }}>
-                    <div className={styles.navMobileServiceGroupLabel}>
-                      {col.colLabel}
-                      {col.colBadge && (
-                        <span
-                          className={`${styles.navDropdownBadge} ${
-                            col.colBadge === 'LIVE' ? styles.navDropdownBadgeLive : ''
-                          }`}
-                          style={{ marginLeft: 8 }}
-                        >
-                          {col.colBadge}
-                        </span>
-                      )}
+                  {isSectionOpen && (
+                    <div className={styles.navMobileAccordionBody}>
+                      {menu.cols.map((col, idx) => (
+                        <div key={idx} className={styles.navMobileServiceGroup}>
+                          <div className={styles.navMobileServiceGroupLabel}>
+                            {col.colLabel}
+                            {col.colBadge && (
+                              <span
+                                className={`${styles.navDropdownBadge} ${
+                                  col.colBadge === 'LIVE' ? styles.navDropdownBadgeLive : ''
+                                }`}
+                                style={{ marginLeft: 8 }}
+                              >
+                                {col.colBadge}
+                              </span>
+                            )}
+                          </div>
+
+                          {col.items.map((item) => {
+                            const linkContent = (
+                              <>
+                                <span className={styles.navMobileServiceLinkIcon} aria-hidden="true">
+                                  {item.icon}
+                                </span>
+                                <div className={styles.navMobileServiceLinkContent}>
+                                  <div className={styles.navMobileServiceLinkTitle}>
+                                    <span>{item.label}</span>
+                                    {item.isNew && <span className={styles.navDropdownBadge}>NEW</span>}
+                                    {item.badge === 'LIVE' && (
+                                      <span className={`${styles.navDropdownBadge} ${styles.navDropdownBadgeLive}`}>
+                                        LIVE
+                                      </span>
+                                    )}
+                                    {item.badge === "We're hiring!" && (
+                                      <span className={styles.navDropdownBadgeHiring}>
+                                        We&apos;re hiring!
+                                      </span>
+                                    )}
+                                  </div>
+                                  <span className={styles.navMobileServiceLinkDesc}>{item.desc}</span>
+                                </div>
+                                <span className={styles.navMobileServiceLinkArrow} aria-hidden="true">↗</span>
+                              </>
+                            )
+
+                            if (item.isAction) {
+                              return (
+                                <button
+                                  key={item.label}
+                                  type="button"
+                                  className={styles.navMobileServiceLink}
+                                  style={{ width: '100%', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit' }}
+                                  onClick={() => {
+                                    setMenuOpen(false)
+                                    onOpenWaitlist?.()
+                                  }}
+                                >
+                                  {linkContent}
+                                </button>
+                              )
+                            }
+
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                className={styles.navMobileServiceLink}
+                                onClick={() => setMenuOpen(false)}
+                              >
+                                {linkContent}
+                              </Link>
+                            )
+                          })}
+                        </div>
+                      ))}
                     </div>
-                    {col.items.map((item) => {
-                      if (item.isAction) {
-                        return (
-                          <button
-                            key={item.label}
-                            type="button"
-                            className={styles.navMobileServiceLink}
-                            style={{ background: 'none', border: 'none', width: '100%', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 10 }}
-                            onClick={() => {
-                              setMenuOpen(false)
-                              onOpenWaitlist?.()
-                            }}
-                          >
-                            <span style={{ display: 'flex', alignItems: 'center', opacity: 0.7 }}>{item.icon}</span>
-                            <span style={{ flex: 1 }}>{item.label}</span>
-                            <span style={{ fontSize: 16, color: 'var(--accent)' }}>↗</span>
-                          </button>
-                        )
-                      }
-
-                      return (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className={styles.navMobileServiceLink}
-                          onClick={() => setMenuOpen(false)}
-                          style={{ display: 'flex', alignItems: 'center', gap: 10 }}
-                        >
-                          <span style={{ display: 'flex', alignItems: 'center', opacity: 0.7 }}>{item.icon}</span>
-                          <span style={{ flex: 1 }}>{item.label}</span>
-                          <span style={{ fontSize: 16, color: 'var(--text-muted)' }}>↗</span>
-                        </Link>
-                      )
-                    })}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </nav>
+                  )}
+                </div>
+              )
+            })}
+          </div>
 
           <div className={styles.navMobileFooter}>
             <Link
