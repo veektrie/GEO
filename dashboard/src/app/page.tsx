@@ -1,13 +1,11 @@
 'use client'
 
-import { useState, useEffect, useRef, Suspense } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
-import { useSearchParams } from 'next/navigation'
 import styles from './landing.module.css'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
-import EchelonWaitlistModal from '@/components/EchelonWaitlistModal'
 import SolarHero from '@/components/SolarHero'
 import ExecutiveEnquirySection from '@/components/ExecutiveEnquirySection'
 import FloatingGlobeCta from '@/components/FloatingGlobeCta'
@@ -1241,17 +1239,9 @@ function ProblemAndWhySection() {
 }
 
 function LandingPageContent() {
-  const searchParams = useSearchParams()
-  const [url, setUrl] = useState('')
-  const [email, setEmail] = useState('')
   const [termIdx, setTermIdx] = useState(0)
   const [shownLines, setShownLines] = useState<typeof TERMINAL_SEQUENCE>([])
   const [pricingAnnual, setPricingAnnual] = useState(false)
-  
-  // Echelon Waitlist Modal states
-  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false)
-  const [waitlistPrefillUrl, setWaitlistPrefillUrl] = useState('')
-  const [waitlistPrefillEmail, setWaitlistPrefillEmail] = useState('')
 
   const heroRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: heroRef })
@@ -1268,20 +1258,8 @@ function LandingPageContent() {
     return () => clearTimeout(t)
   }, [termIdx])
 
-  // Trigger modal open if waitlist is in URL query parameters
-  useEffect(() => {
-    if (searchParams.get('waitlist') === 'true') {
-      setIsWaitlistOpen(true)
-      const domain = searchParams.get('domain') || ''
-      const emailParam = searchParams.get('email') || ''
-      if (domain) setWaitlistPrefillUrl(domain)
-      if (emailParam) setWaitlistPrefillEmail(emailParam)
-    }
-  }, [searchParams])
-
   const paradigmRef = useRef<HTMLDivElement>(null)
   const paradigmInView = useInView(paradigmRef, { once: true, margin: '-80px' })
-
 
   const pillarsRef = useRef<HTMLDivElement>(null)
   const pillarsInView = useInView(pillarsRef, { once: true, margin: '-80px' })
@@ -1289,28 +1267,13 @@ function LandingPageContent() {
   const pricingRef = useRef<HTMLDivElement>(null)
   const pricingInView = useInView(pricingRef, { once: true, margin: '-80px' })
 
-  const triggerWaitlist = (prefillDomain: string = '', prefillEmail: string = '') => {
-    setWaitlistPrefillUrl(prefillDomain)
-    setWaitlistPrefillEmail(prefillEmail)
-    setIsWaitlistOpen(true)
-  }
-
-  const handleWaitlistSubmit = () => {
-    let sanitizedUrl = url.trim()
-    if (sanitizedUrl && !/^https?:\/\//i.test(sanitizedUrl)) {
-      sanitizedUrl = `https://${sanitizedUrl}`
-      setUrl(sanitizedUrl)
-    }
-    triggerWaitlist(sanitizedUrl, email)
-  }
-
   return (
     <main className={styles.main}>
       {/* NAV */}
-      <SiteNav onOpenWaitlist={() => triggerWaitlist()} />
+      <SiteNav />
 
       {/* 1. HERO (MONUMENTAL ARCHES HERO) */}
-      <SolarHero onOpenWaitlist={() => triggerWaitlist()} />
+      <SolarHero />
 
       <div className={styles.sectionDivider} />
 
@@ -1509,15 +1472,7 @@ function LandingPageContent() {
       />
 
       {/* FOOTER */}
-      <SiteFooter onOpenWaitlist={() => triggerWaitlist()} />
-
-      {/* Echelon Modal */}
-      <EchelonWaitlistModal 
-        isOpen={isWaitlistOpen} 
-        onClose={() => setIsWaitlistOpen(false)} 
-        prefilledDomain={waitlistPrefillUrl || url}
-        prefilledEmail={waitlistPrefillEmail || email}
-      />
+      <SiteFooter />
 
       {/* ── SEO / AEO Structured Data (JSON-LD) ── */}
       <script
@@ -1624,13 +1579,5 @@ const LD_HOME_SERVICE = {
 };
 
 export default function LandingPage() {
-  return (
-    <Suspense fallback={
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)' }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'rgba(212,255,0,0.5)', letterSpacing: '0.15em' }}>LOADING STRATA ENGINE...</div>
-      </div>
-    }>
-      <LandingPageContent />
-    </Suspense>
-  )
+  return <LandingPageContent />
 }
