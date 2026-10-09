@@ -251,7 +251,7 @@ export default function CaseStudyPage({ data }: { data: CaseStudyData }) {
               <span className={styles.caseNavNextTitle}>{data.next.title}</span>
             </Link>
           )}
-          <Link href="/onboarding" className={styles.caseNavCta}>Join Waitlist ↗</Link>
+          <Link href="/#executive-enquiry" className={styles.caseNavCta}>Commission Review ↗</Link>
         </div>
       </div>
 

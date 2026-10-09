@@ -24,8 +24,6 @@ function EyeIcon({ open }: { open: boolean }) {
 
 function LoginContent() {
   const router = useRouter()
-  const searchParams = useSearchParams()
-  const bypass = searchParams.get('bypass') === 'true' || searchParams.get('auth') === 'true'
 
   const [email, setEmail]       = useState('')
   const [password, setPassword] = useState('')
@@ -34,40 +32,28 @@ function LoginContent() {
   const [error, setError]       = useState('')
 
   useEffect(() => {
-    if (!bypass) {
-      router.replace('/?waitlist=true&source=login')
-    } else {
-      // Auto-redirect if they already have an active session
-      supabase.auth.getSession().then(({ data: { session } }) => {
-        if (session) {
-          // Set cookie manually in case it is missing on server-side requests
-          document.cookie = 'sb-auth-token=' + encodeURIComponent(JSON.stringify(session)) + '; path=/; max-age=604800; SameSite=Lax; Secure'
-          supabase
-            .from('users')
-            .select('role')
-            .eq('id', session.user.id)
-            .single()
-            .then(({ data: userData }) => {
-              if (userData?.role === 'admin') {
-                window.location.href = '/admin'
-              } else {
-                window.location.href = '/dashboard'
-              }
-            })
-        }
-      })
-    }
-  }, [bypass, router])
+    // Auto-redirect if they already have an active session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session) {
+        // Set cookie manually in case it is missing on server-side requests
+        document.cookie = 'sb-auth-token=' + encodeURIComponent(JSON.stringify(session)) + '; path=/; max-age=604800; SameSite=Lax; Secure'
+        supabase
+          .from('users')
+          .select('role')
+          .eq('id', session.user.id)
+          .single()
+          .then(({ data: userData }) => {
+            if (userData?.role === 'admin') {
+              window.location.href = '/admin'
+            } else {
+              window.location.href = '/dashboard'
+            }
+          })
+      }
+    })
+  }, [router])
 
-  if (!bypass) {
-    return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)' }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'rgba(212,255,0,0.5)', letterSpacing: '0.15em' }}>
-          REDIRECTING TO ECHELON INTERFACE...
-        </div>
-      </div>
-    )
-  }
+
 
   async function handleLogin() {
     if (!email || !password) { setError('Enter your credentials.'); return }

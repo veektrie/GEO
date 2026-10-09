@@ -65,6 +65,7 @@ export default function SolarHero({ onOpenWaitlist }: SolarHeroProps) {
               const el = document.getElementById('executive-enquiry');
               if (el) {
                 el.scrollIntoView({ behavior: 'smooth' });
+                window.history.pushState(null, '', '#executive-enquiry');
               } else {
                 window.location.hash = '#executive-enquiry';
               }
