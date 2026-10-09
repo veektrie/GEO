@@ -2313,24 +2313,34 @@
 .newFooterPaymentBadges {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
 .paymentBadge {
   background: #FFFFFF;
-  border-radius: 6px;
-  padding: 4px 10px;
-  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 4px;
+  padding: 0 9px;
+  height: 25px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  transition: transform 0.15s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.paymentBadge svg {
+  display: block;
+  shape-rendering: geometricPrecision;
+  image-rendering: -webkit-optimize-contrast;
 }
 
 .paymentBadge:hover {
   transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.3);
 }
 
 /* ── RESPONSIVE ──────────────────────────────────── */
