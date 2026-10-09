@@ -4891,39 +4891,7 @@
   color: #4a5260 !important;
 }
 
-/* ── Mobile Swipe Indicators & Controls ── */
-.pillarsSwipeHint {
-  display: none;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: rgba(0, 245, 255, 0.08);
-  border: 1px solid rgba(0, 245, 255, 0.22);
-  padding: 6px 14px;
-  border-radius: 9999px;
-  margin-bottom: 16px;
-  width: fit-content;
-}
-
-.pillarsSwipeHandIcon {
-  font-size: 14px;
-  animation: swipeHandBounce 1.5s infinite ease-in-out;
-}
-
-@keyframes swipeHandBounce {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(4px); }
-}
-
-.pillarsSwipeArrow {
-  color: var(--accent);
-  font-weight: 700;
-}
+/* ── Mobile Swipe Navigation Controls ── */
 
 .pillarsMobileNavRow {
   display: none;
@@ -5017,9 +4985,6 @@
   .pillarsSectionWrap {
     padding: 60px 0 80px;
     overflow: hidden;
-  }
-  .pillarsSwipeHint {
-    display: inline-flex;
   }
   .pillarsMobileNavRow {
     display: flex;

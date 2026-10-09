@@ -978,13 +978,6 @@ function ServicePillarsSection() {
           </div>
         </motion.div>
 
-        {/* Mobile Swipe Hint Badge with Animated Hand Icon */}
-        <div className={styles.pillarsSwipeHint}>
-          <span className={styles.pillarsSwipeHandIcon} aria-hidden="true">👆</span>
-          <span>Swipe to explore pillars ({activeIdx + 1} of {pillarsData.length})</span>
-          <span className={styles.pillarsSwipeArrow} aria-hidden="true">&rarr;</span>
-        </div>
-
         {/* 5-Card Deck Grid: Desktop Grid + Mobile Swipeable Snap Track */}
         <motion.div
           ref={scrollTrackRef}
