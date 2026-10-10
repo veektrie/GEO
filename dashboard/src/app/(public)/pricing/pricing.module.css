@@ -453,6 +453,20 @@
   border: none;
   cursor: pointer;
   text-align: left;
+  list-style: none;
+  user-select: none;
+}
+
+.faqBtn::-webkit-details-marker {
+  display: none;
+}
+
+.faqChevron {
+  transition: transform 0.2s ease;
+}
+
+.faqItem[open] .faqChevron {
+  transform: rotate(180deg);
 }
 
 .faqBtn:focus-visible {

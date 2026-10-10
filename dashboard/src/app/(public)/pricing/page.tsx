@@ -6,6 +6,7 @@ import Script from "next/script";
 import styles from "./pricing.module.css";
 import landingStyles from "@/app/landing.module.css";
 import StudioEstimator from "@/components/StudioEstimator";
+import { PRICING_PAGE_FAQS, generateFaqSchema } from "@/data/faqs";
 
 // ─── Plan Data ────────────────────────────────────────────────────────────────
 
@@ -107,59 +108,7 @@ const TABLE_ROWS: TableRow[] = [
   { category: "Support", label: "Onboarding",           echelon: "White-Glove Setup",    authority: "Guided Setup Call",    operator: "Self-Serve Docs",  highlight: false },
 ];
 
-// ─── FAQ Data ─────────────────────────────────────────────────────────────────
-
-const FAQS = [
-  {
-    q: "Why is Strata better than hiring an SEO agency?",
-    a: "Agencies charge you for manual labor: strategy meetings, manual research, and weekly alignment calls. Strata replaces this overhead with an autonomous authority engine operating 24/7. The protocol ingests competitor data, builds your structural knowledge graph, generates factual content, and anchors it directly to the blockchain. No human bottlenecks. An institutional retainer for a mid-market protocol ranges from $7,500 to $15,000 monthly. Strata delivers uncontested machine-readable authority for $3,800.",
-  },
-  {
-    q: "Why is there no free plan?",
-    a: "Every autonomous action carries a direct compute expense (deep research, vector generation, and cryptographic anchoring). A free tier would force paying clients to subsidize infrastructure for non-converting users, degrading service performance. More importantly, zero-price entry psychologically devalues the authority the engine is built to establish. Strata offers structured, credit-bound trials to serious operators. We do not subsidize passive footprint.",
-  },
-  {
-    q: "What is the difference between Growth Architect and Foundation Node pricing?",
-    a: "Growth Architect ($3,800/mo) is our flagship operational blueprint: 50 active deployments, 150,000 compute credits, real-time blockchain verification, and continuous Competitor Vampire Mode. It is built for aggressive market expansion. Foundation Node ($1,500/mo) is a controlled footprint for single-domain presence: 15 deployments, 35,000 credits, and monthly batch verification. A single deployment consumes approximately 2,120 credits. This covers multi-layer research, content generation, editor review, and onchain anchoring. Foundation Node is precisely calibrated for baseline presence. Growth Architect provides the continuous crawl budget needed to dominate search algorithms.",
-  },
-  {
-    q: "What exactly are Compute Credits and how do they work?",
-    a: "Every account receives a monthly allocation calibrated to its deployment volume. A full autonomous run (research, generation, editor critique, and L2 anchoring) consumes roughly 2,120 credits. Once your allocation is exhausted, the engine pauses. You can buy additional credit packs directly from your dashboard starting at $25 for 2,500 credits. Growth Architect accounts can enable automatic top-ups. This charges the card on file when your balance falls below 10%, ensuring your autonomous pipeline remains active.",
-  },
-  {
-    q: "What is the Competitor Vampire Mode?",
-    a: "Vampire Mode is Strata's continuous competitive intelligence pipeline. Headless browsers ingest and map your competitors' entire domain architecture. This raw text is analyzed by our model cluster to identify semantic gaps, structural weaknesses, and high-intent opportunities. When a competitor publishes new content, Strata detects it, parses the strategic context, and queues a superior counter-brief for your approval.",
-  },
-  {
-    q: "What is Blockchain Verification and why does it matter?",
-    a: "Every deployment is cryptographically hashed and anchored to Base (Ethereum Layer 2). This creates an immutable, timestamped record proving authorship and existence at a specific point in time. For institutional Web3 protocols, RWA issuers, and financial infrastructure layers, this provides definitive data provenance. You establish undisputed authority before regulators, capital allocators, and search models.",
-  },
-  {
-    q: "How does Master Architect's private cloud routing work?",
-    a: "Standard tiers route LLM queries through secure public APIs. The Master Architect tier utilizes completely isolated infrastructure via AWS Bedrock or Google Cloud Vertex AI. Your data (competitor strategies, code bases, and financial projections) never touches a public endpoint. This architecture is mandatory for SOC2 compliance, RWA tokenization, and institutional privacy.",
-  },
-  {
-    q: "What does 'Growth Architect' mean as a role?",
-    a: "The tier is named after the function: you design growth at an architectural level. You are not subscribing to a tool. You are deploying an autonomous asset. A Node is a static point in a network. An Architect designs the topology of the network itself. This tier provides dynamic, continuous execution.",
-  },
-  {
-    q: "Can I switch plans or cancel at any time?",
-    a: "Yes. Monthly access can be upgraded, downgraded, or canceled at the end of your billing cycle. Annual access supports immediate upgrades with prorated calculations. There are no multi-month commitments. The Master Architect tier operates under custom SLA contracts negotiated directly with our infrastructure team.",
-  },
-];
-
-const LD_FAQ = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": FAQS.map((faq) => ({
-    "@type": "Question",
-    "name": faq.q,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": faq.a,
-    },
-  })),
-};
+const LD_FAQ = generateFaqSchema(PRICING_PAGE_FAQS);
 
 // ─── Icon Components ───────────────────────────────────────────────────────────
 
@@ -187,21 +136,27 @@ function TableX() {
   );
 }
 
-// ─── FAQ Item ─────────────────────────────────────────────────────────────────
+// ─── FAQ Item (Semantic Native Details) ───────────────────────────────────────
 
 function FaqItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
   return (
-    <div className={styles.faqItem}>
-      <button onClick={() => setOpen(!open)} className={styles.faqBtn} aria-expanded={open}>
+    <details className={styles.faqItem}>
+      <summary className={styles.faqBtn}>
         <span className={styles.faqQ}>{q}</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"
-          style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s ease", flexShrink: 0 }}>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+          className={styles.faqChevron}
+          style={{ flexShrink: 0 }}
+        >
           <path d="M4 6L8 10L12 6" stroke="var(--text-muted)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-      </button>
-      {open && <p className={styles.faqA}>{a}</p>}
-    </div>
+      </summary>
+      <p className={styles.faqA}>{a}</p>
+    </details>
   );
 }
 
@@ -945,8 +900,8 @@ export default function PricingPage() {
             Everything you need to know before replacing your agency retainer.
           </p>
           <div className={styles.faqList}>
-            {FAQS.map((faq) => (
-              <FaqItem key={faq.q} q={faq.q} a={faq.a} />
+            {PRICING_PAGE_FAQS.map((faq) => (
+              <FaqItem key={faq.id} q={faq.question} a={faq.answer} />
             ))}
           </div>
           <div style={{ marginTop: 32, textAlign: 'center' }}>

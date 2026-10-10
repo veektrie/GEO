@@ -335,6 +335,76 @@ export const MASTER_FAQS: FAQItem[] = [
     ],
   },
   {
+    id: 'why-no-free-plan',
+    category: 'pricing-commercials',
+    featured: false,
+    question: 'Why is there no free plan for the Strata platform?',
+    answer:
+      'Every autonomous action carries a direct compute expense (deep research, vector embeddings, and cryptographic blockchain anchoring). A free tier would force paying clients to subsidize infrastructure for non-converting users, degrading service performance. More importantly, zero-price entry psychologically devalues the authority the engine is built to establish. Strata offers structured, credit-bound trials to serious operators; we do not subsidize passive footprint.',
+    keywords: [
+      'why no free plan',
+      'strata platform cost',
+      'compute expense trial',
+      'b2b infrastructure pricing',
+    ],
+  },
+  {
+    id: 'growth-architect-vs-foundation-node',
+    category: 'pricing-commercials',
+    featured: false,
+    question: 'What is the difference between Growth Architect and Foundation Node pricing?',
+    answer:
+      'Growth Architect ($3,800/mo) is our flagship operational blueprint: 50 active deployments, 150,000 compute credits, real-time blockchain verification, and continuous Competitor Vampire Mode for aggressive market expansion. Foundation Node ($1,500/mo) is a controlled footprint for single-domain presence: 15 deployments, 35,000 credits, and monthly batch verification. A single deployment consumes approximately 2,120 credits across research, generation, editor critique, and on-chain anchoring.',
+    keywords: [
+      'growth architect vs foundation node',
+      '3800 vs 1500 monthly plan',
+      'deployment credit consumption',
+      'continuous crawl budget',
+    ],
+  },
+  {
+    id: 'compute-credits-explained',
+    category: 'pricing-commercials',
+    featured: false,
+    question: 'What are Compute Credits and how are they consumed?',
+    answer:
+      'Every account receives a monthly allocation calibrated to deployment volume. A full autonomous run (research, generation, editor critique, and L2 anchoring) consumes roughly 2,120 credits. Once your allocation is exhausted, the engine pauses. You can purchase additional credit packs directly from your dashboard starting at $25 for 2,500 credits. Growth Architect accounts can enable automatic top-ups to charge the card on file when the balance falls below 10%.',
+    keywords: [
+      'compute credits allocation',
+      '2120 credits deployment cost',
+      'credit top up packs',
+      'autonomous pipeline compute',
+    ],
+  },
+  {
+    id: 'competitor-vampire-mode',
+    category: 'aeo-platform',
+    featured: false,
+    question: 'What is Competitor Vampire Mode and how does it operate?',
+    answer:
+      'Vampire Mode is Strata’s continuous competitive intelligence pipeline. Headless browsers ingest and map your competitors’ entire domain architecture. This raw text is analyzed by our model cluster to identify semantic gaps, structural weaknesses, and high-intent opportunities. When a competitor publishes new content, Strata detects it, parses the strategic context, and queues an authoritative counter-brief for your approval.',
+    keywords: [
+      'competitor vampire mode',
+      'competitive intelligence pipeline',
+      'semantic gap extraction',
+      'counter brief automation',
+    ],
+  },
+  {
+    id: 'master-architect-private-cloud',
+    category: 'pricing-commercials',
+    featured: false,
+    question: 'How does Master Architect private cloud data routing work?',
+    answer:
+      'Standard tiers route LLM queries through secure public APIs. The Master Architect tier deploys completely isolated infrastructure via AWS Bedrock or Google Cloud Vertex AI. Your data (competitor strategies, code bases, and financial projections) never touches a public endpoint. This architecture is designed for SOC2 compliance, RWA tokenization protocols, and institutional privacy requirements.',
+    keywords: [
+      'private cloud routing llm',
+      'aws bedrock vertex ai isolated',
+      'soc2 compliant aeo',
+      'institutional data sovereignty',
+    ],
+  },
+  {
     id: 'qualification-who-we-build-for-reject',
     category: 'pricing-commercials',
     featured: true,

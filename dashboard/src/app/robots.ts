@@ -33,6 +33,7 @@ export default function robots(): MetadataRoute.Robots {
           '/pipeline/',
           '/pricing/',
           '/docs/',
+          '/faq',
         ],
         disallow: ['/dashboard/', '/admin/', '/onboarding/', '/api/', '/studio/'],
       },

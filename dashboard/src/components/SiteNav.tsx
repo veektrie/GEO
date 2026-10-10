@@ -396,7 +396,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
     key: 'insights',
     label: 'Insights',
     align: 'right',
-    isActive: (p) => p.startsWith('/insights') || p === '/docs' || p === '/careers' || p === '/privacy',
+    isActive: (p) => p.startsWith('/insights') || p === '/docs' || p === '/faq' || p === '/careers' || p === '/privacy',
     cols: [
       {
         colLabel: 'Research & Publications',
@@ -452,6 +452,18 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
                 <line x1="16" y1="13" x2="8" y2="13" />
                 <line x1="16" y1="17" x2="8" y2="17" />
                 <line x1="10" y1="9" x2="8" y2="9" />
+              </svg>
+            ),
+          },
+          {
+            label: 'FAQ & Knowledge Base',
+            href: '/faq',
+            desc: 'Forensic Q&A on dual practices, tech & pricing',
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
               </svg>
             ),
           },
