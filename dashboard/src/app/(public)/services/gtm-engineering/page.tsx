@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Script from 'next/script'
 import styles from './gtm.module.css'
 import FrameworkDiagram from './FrameworkDiagram'
+import { GTM_ENGINEERING_FAQS, generateFaqSchema } from '@/data/faqs'
 
 // ── SEO Metadata ─────────────────────────────────────────────────────────────
 
@@ -66,60 +67,7 @@ const LD_SERVICE = {
   },
 }
 
-const LD_FAQ = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: "How does GTM Engineering relate to Strata's other offerings?",
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'GTM Engineering is a distinct practice within Strata. While our core platform focuses on AEO and autonomous content authority, the GTM Engineering team builds the broader revenue systems required to convert that authority into pipeline.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How is GTM Engineering different from hiring a marketing agency?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Marketing agencies optimise for campaign activity and lead volume. GTM Engineering optimises for system architecture: we build the CRM workflows, pricing structures, and positioning logic required for revenue to scale efficiently.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do you work with early-stage or only growth-stage companies?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'We work with companies that have a validated product and early pipeline data. If you are an idea-stage or pre-product founder who needs an MVP, business website, and initial market entry strategy, explore our Launch Studio practice at /services/launch-studio.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What industries does Strata specialise in?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Our core expertise is in deeply technical B2B infrastructure: fintech, payments, B2B AI, and logistics-adjacent platforms, with specific fluency in African and emerging market operations.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What needs to be in place before starting GTM Engineering?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'You need an active product, a baseline of historical pipeline data (even if messy), and a commitment from leadership to restructure processes based on evidence.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How long until we see results from GTM Engineering?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'The diagnostic phase completes in weeks 1–3. System build-out occurs in weeks 4–7. Early conversion improvements typically surface within the first 60 days of the new system going live.',
-      },
-    },
-  ],
-}
+const LD_FAQ = generateFaqSchema(GTM_ENGINEERING_FAQS)
 
 // ── Service Pillars ───────────────────────────────────────────────────────────
 // href: null = sub-page not yet live (card renders as static div, not a link)
@@ -190,39 +138,7 @@ const PILLARS = [
   },
 ]
 
-const FAQS = [
-  {
-    q: "How does this relate to Strata's other offerings?",
-    a: "GTM Engineering is a distinct practice within Strata. While our core platform focuses on AEO and autonomous content authority, the GTM Engineering team builds the broader revenue systems required to convert that authority into pipeline.",
-  },
-  {
-    q: 'How is this different from hiring a marketing agency?',
-    a: 'Marketing agencies optimise for campaign activity and lead volume. GTM Engineering optimises for system architecture: we build the CRM workflows, pricing structures, and positioning logic required for revenue to scale efficiently.',
-  },
-  {
-    q: 'Do you work with early-stage or only growth-stage companies?',
-    a: (
-      <>
-        We work with companies that have a validated product and early pipeline data. If you are an idea-stage or pre-product founder who needs an MVP, business website, and initial market entry strategy, explore our{' '}
-        <Link href="/services/launch-studio" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>
-          Launch Studio practice →
-        </Link>
-      </>
-    ),
-  },
-  {
-    q: 'What industries do you specialise in?',
-    a: 'Our core expertise is in deeply technical B2B infrastructure: fintech, payments, B2B AI, and logistics-adjacent platforms, with specific fluency in African and emerging market operations.',
-  },
-  {
-    q: 'What do I need to have in place before starting?',
-    a: 'You need an active product, a baseline of historical pipeline data (even if messy), and a commitment from leadership to restructure processes based on evidence.',
-  },
-  {
-    q: 'How long until we see results?',
-    a: 'The diagnostic phase completes in weeks 1–3. System build-out occurs in weeks 4–7. Early conversion improvements typically surface within the first 60 days of the new system going live.',
-  },
-]
+const FAQS = GTM_ENGINEERING_FAQS
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
@@ -849,17 +765,22 @@ export default function GtmEngineeringPage() {
           <div className={styles.sectionHead}>
             <h2 className={styles.sectionTitle}>Frequently Asked Questions</h2>
             <div className={styles.faqAccordion}>
-              {FAQS.map((faq, index) => (
-                <details key={index} className={styles.faqItem}>
+              {GTM_ENGINEERING_FAQS.map((faq) => (
+                <details key={faq.id} className={styles.faqItem}>
                   <summary className={styles.faqQuestion}>
-                    {faq.q}
+                    {faq.question}
                     <span className={styles.faqIcon}>+</span>
                   </summary>
                   <div className={styles.faqAnswer}>
-                    {faq.a}
+                    {faq.answer}
                   </div>
                 </details>
               ))}
+            </div>
+            <div style={{ marginTop: 24, textAlign: 'center' }}>
+              <Link href="/faq" style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--accent)', textDecoration: 'none' }}>
+                View All Platform &amp; Practice FAQs in Knowledge Base →
+              </Link>
             </div>
           </div>
 

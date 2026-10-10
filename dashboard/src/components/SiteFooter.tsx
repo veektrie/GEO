@@ -74,6 +74,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
         <div className={styles.newFooterCol}>
           <div className={styles.newFooterColTitle}>Resources &amp; Legal</div>
           <Link href="/docs" className={styles.newFooterLink}>Documentation</Link>
+          <Link href="/faq" className={styles.newFooterLink}>FAQ &amp; Knowledge Base</Link>
           <Link href="/careers" className={styles.newFooterLink}>Careers</Link>
           <Link href="/terms" className={styles.newFooterLink}>Terms of Service</Link>
           <Link href="/privacy" className={styles.newFooterLink}>Privacy Policy</Link>

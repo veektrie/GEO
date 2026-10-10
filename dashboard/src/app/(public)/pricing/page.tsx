@@ -949,6 +949,11 @@ export default function PricingPage() {
               <FaqItem key={faq.q} q={faq.q} a={faq.a} />
             ))}
           </div>
+          <div style={{ marginTop: 32, textAlign: 'center' }}>
+            <Link href="/faq" style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--accent)', textDecoration: 'none' }}>
+              View All Platform &amp; Practice FAQs in Knowledge Base →
+            </Link>
+          </div>
         </section>
 
         {/* FAQ JSON-LD Schema */}

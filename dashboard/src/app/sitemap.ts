@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/pricing', changeFrequency: 'weekly', priority: 0.85 },
     { url: '/proof', changeFrequency: 'weekly', priority: 0.85 },
     { url: '/docs', changeFrequency: 'weekly', priority: 0.8 },
+    { url: '/faq', changeFrequency: 'weekly', priority: 0.85 },
 
     // Launch Studio Service Pillars (High Intent)
     { url: '/services/launch-studio/web-presence', changeFrequency: 'weekly', priority: 0.85 },

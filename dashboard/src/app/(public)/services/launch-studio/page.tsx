@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Script from 'next/script'
 import styles from './studio.module.css'
+import { LAUNCH_STUDIO_FAQS, generateFaqSchema } from '@/data/faqs'
 
 // ── SEO Metadata ──────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
@@ -68,68 +69,7 @@ const LD_SERVICE = {
   },
 }
 
-const LD_FAQ = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Do I need a technical background to work with Launch Studio?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No. Launch Studio is specifically built for non-technical founders. We handle all engineering, architecture decisions, and deployment. You stay focused on the business.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do I own the code and website after the engagement?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes, completely. All code, repositories, domain configurations, and design assets are transferred to you at the end of the engagement with full documentation.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What is the difference between Launch Studio and GTM Engineering?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Launch Studio is for pre-product or idea-stage founders who need the product built and the market mapped simultaneously. GTM Engineering is for companies with a working product and early pipeline data who need to scale their revenue system.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does Strata build mobile apps and Web3 products?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Our stack covers web apps (Next.js, React), iOS and Android (Flutter, React Native), fintech integrations (Paystack, Flutterwave, Stripe, open banking APIs), and Web3 infrastructure (Solidity, Base L2).',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is Launch Studio Africa-only?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Our GTM research methodology is Africa-first: we have deep operational experience in Nigerian, East African, and pan-African markets. We also serve international founders launching into Africa and African founders expanding globally.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How is pricing determined?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Pricing is scoped per engagement based on the complexity of the product, the number of pillars engaged, and the timeline. Contact us directly to discuss your project and receive a scoped proposal.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What happens after Launch Studio?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Launch Studio founders with a validated product and early pipeline data receive priority access to transition into the Strata GTM Engineering practice. The same team continues building your commercial system.',
-      },
-    },
-  ],
-}
+const LD_FAQ = generateFaqSchema(LAUNCH_STUDIO_FAQS)
 
 // ── Service Pillars ───────────────────────────────────────────────────────────
 const PILLARS = [
@@ -176,40 +116,10 @@ const PILLARS = [
 ]
 
 // ── FAQ ───────────────────────────────────────────────────────────────────────
-const FAQS = [
-  {
-    q: 'Do I need a technical background to work with Launch Studio?',
-    a: 'No. Launch Studio is specifically built for non-technical founders. We handle all engineering, architecture decisions, and deployment. You stay focused on the business.',
-  },
-  {
-    q: 'Do I own the code and website after the engagement?',
-    a: 'Yes, completely. All code, repositories, domain configurations, and design assets are transferred to you at the end of the engagement with full documentation and handoff training.',
-  },
-  {
-    q: 'Can you build both a web app and a mobile app in the same engagement?',
-    a: 'Yes. We build cross-platform from the same codebase where possible (React Native or Flutter), which reduces timelines and cost while covering iOS and Android simultaneously.',
-  },
-  {
-    q: 'What tech stack do you build on?',
-    a: 'Web: Next.js, React, Webflow. Mobile: Flutter, React Native, Swift (iOS), Kotlin (Android). Backend: Supabase, PostgreSQL, Node.js. Fintech: Paystack, Flutterwave, Stripe, open banking APIs. Web3: Solidity, Base L2, Viem.',
-  },
-  {
-    q: 'Is Launch Studio Africa-only?',
-    a: 'Our GTM research is Africa-first: we have deep operational experience in Nigerian, East African, and pan-African markets. We also serve international founders launching into Africa and African founders expanding globally.',
-  },
-  {
-    q: 'How is pricing determined?',
-    a: 'Pricing is scoped per engagement based on product complexity, pillars engaged, and timeline. Contact us directly to discuss your project and receive a proposal.',
-  },
-  {
-    q: 'How is this different from hiring a freelancer or dev agency?',
-    a: 'A dev agency delivers raw code. Launch Studio delivers a market-ready product with an operational commercial strategy. We scope the build around your GTM targets, not just a backlog. We stay until your first customers transact.',
-  },
-  {
-    q: 'What happens after Launch Studio?',
-    a: 'Founders who complete Launch Studio with early pipeline data receive priority access to transition into the Strata GTM Engineering practice. The same team continues building your commercial revenue system.',
-  },
-]
+const FAQS = LAUNCH_STUDIO_FAQS.map((faq) => ({
+  q: faq.question,
+  a: faq.answer,
+}))
 
 import LaunchStudioClient from './LaunchStudioClient'
 

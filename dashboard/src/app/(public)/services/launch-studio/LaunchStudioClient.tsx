@@ -764,6 +764,11 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                 </details>
               ))}
             </div>
+            <div style={{ marginTop: 24, textAlign: 'center' }}>
+              <Link href="/faq" style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--accent)', textDecoration: 'none' }}>
+                View All Platform &amp; Practice FAQs in Knowledge Base →
+              </Link>
+            </div>
           </div>
         </main>
       </div>
