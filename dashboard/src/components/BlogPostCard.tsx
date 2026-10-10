@@ -42,43 +42,40 @@ export function AICitedBadge() {
 export function FeaturedCard({ post }: { post: any }) {
   const imageUrl = post.coverImage?.asset?.url
     ? urlFor(post.coverImage).width(1200).height(680).url()
-    : null
+    : (post.coverImage?.url || '/author.png')
 
   return (
     <Link href={`/insights/${post.slug}`} className={styles.featuredCard} id="featured-post-card">
       <div className={styles.featuredImageWrap}>
-        {imageUrl ? (
-          <div className={styles.featuredImageInner}>
-            <Image
-              src={imageUrl}
-              alt={post.coverImage?.alt || post.title}
-              fill
-              style={{ objectFit: 'cover' }}
-              priority
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-          </div>
-        ) : (
-          <div className={styles.featuredImagePlaceholder}>
-            COVER · {post.category?.title?.toUpperCase() || 'INSIGHTS'}
-          </div>
-        )}
+        <div className={styles.featuredImageInner}>
+          <Image
+            src={imageUrl}
+            alt={post.coverImage?.alt || post.title}
+            fill
+            style={{ objectFit: 'cover' }}
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        </div>
+        <div className={styles.featuredImageGradient} />
+        <div className={styles.featuredImageBadgesOverlay}>
+          {post.category && (
+            <CategoryBadge title={post.category.title} color={post.category.color} />
+          )}
+          {post.aiCited && <AICitedBadge />}
+        </div>
       </div>
 
       <div className={styles.featuredContent}>
         <div className={styles.featuredMeta}>
-          <div className={styles.featuredBadgeRow}>
-            {post.category && (
-              <CategoryBadge title={post.category.title} color={post.category.color} />
-            )}
-            {post.aiCited && <AICitedBadge />}
-          </div>
-          <span className={styles.metaSep}>·</span>
           {post.readTime && (
             <span className={styles.metaPill}>{post.readTime} min read</span>
           )}
           {post.publishedAt && (
-            <span className={styles.metaPill}>{formatDate(post.publishedAt)}</span>
+            <>
+              <span className={styles.metaSep}>·</span>
+              <span className={styles.metaPill}>{formatDate(post.publishedAt)}</span>
+            </>
           )}
         </div>
 
@@ -91,21 +88,15 @@ export function FeaturedCard({ post }: { post: any }) {
         <div className={styles.featuredFooter}>
           {post.author && (
             <div className={styles.featuredAuthor}>
-              {post.author.avatarUrl ? (
-                <div className={styles.authorAvatar}>
-                  <Image
-                    src={post.author.avatarUrl}
-                    alt={post.author.name}
-                    width={32}
-                    height={32}
-                    style={{ objectFit: 'cover' }}
-                  />
-                </div>
-              ) : (
-                <div className={styles.authorAvatarPlaceholder}>
-                  {post.author.name?.[0] || 'A'}
-                </div>
-              )}
+              <div className={styles.authorAvatar}>
+                <Image
+                  src={post.author.avatarUrl || '/author.png'}
+                  alt={post.author.name || 'Victory Adugbo'}
+                  width={32}
+                  height={32}
+                  style={{ objectFit: 'cover' }}
+                />
+              </div>
               <div>
                 <div className={styles.authorName}>{post.author.name}</div>
                 {post.author.role && (
@@ -125,35 +116,29 @@ export function FeaturedCard({ post }: { post: any }) {
 export function PostCard({ post }: { post: any }) {
   const imageUrl = post.coverImage?.asset?.url
     ? urlFor(post.coverImage).width(600).height(340).url()
-    : null
+    : (post.coverImage?.url || '/author.png')
 
   return (
     <Link href={`/insights/${post.slug}`} className={styles.postCard}>
       <div className={styles.postCardImageWrap}>
-        {imageUrl ? (
-          <Image
-            src={imageUrl}
-            alt={post.coverImage?.alt || post.title}
-            fill
-            className={styles.postCardImage}
-            style={{ objectFit: 'cover' }}
-            sizes="(max-width: 768px) 100vw, 33vw"
-          />
-        ) : (
-          <div className={styles.postCardImagePlaceholder}>
-            {post.category?.title?.toUpperCase() || 'INSIGHTS'}
-          </div>
-        )}
-      </div>
-
-      <div className={styles.postCardBody}>
-        <div className={styles.postCardBadges}>
+        <Image
+          src={imageUrl}
+          alt={post.coverImage?.alt || post.title}
+          fill
+          className={styles.postCardImage}
+          style={{ objectFit: 'cover' }}
+          sizes="(max-width: 768px) 100vw, 33vw"
+        />
+        <div className={styles.postCardImageGradient} />
+        <div className={styles.postCardImageBadges}>
           {post.category && (
             <CategoryBadge title={post.category.title} color={post.category.color} />
           )}
           {post.aiCited && <AICitedBadge />}
         </div>
+      </div>
 
+      <div className={styles.postCardBody}>
         <h3 className={styles.postCardTitle}>{post.title}</h3>
 
         {post.excerpt && (
@@ -162,22 +147,16 @@ export function PostCard({ post }: { post: any }) {
 
         <div className={styles.postCardFooter}>
           <div className={styles.postCardAuthor}>
-            {post.author?.avatarUrl ? (
-              <div className={styles.authorAvatar} style={{ width: 24, height: 24 }}>
-                <Image
-                  src={post.author.avatarUrl}
-                  alt={post.author.name}
-                  width={24}
-                  height={24}
-                  style={{ objectFit: 'cover' }}
-                />
-              </div>
-            ) : (
-              <div className={styles.authorAvatarPlaceholder} style={{ width: 24, height: 24, fontSize: 9 }}>
-                {post.author?.name?.[0] || 'A'}
-              </div>
-            )}
-            <span className={styles.postCardAuthorName}>{post.author?.name || 'Strata'}</span>
+            <div className={styles.authorAvatar} style={{ width: 24, height: 24 }}>
+              <Image
+                src={post.author?.avatarUrl || '/author.png'}
+                alt={post.author?.name || 'Victory Adugbo'}
+                width={24}
+                height={24}
+                style={{ objectFit: 'cover' }}
+              />
+            </div>
+            <span className={styles.postCardAuthorName}>{post.author?.name || 'Victory Adugbo'}</span>
           </div>
 
           <div className={styles.postCardMeta}>

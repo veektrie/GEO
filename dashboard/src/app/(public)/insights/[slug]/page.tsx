@@ -35,7 +35,7 @@ export async function generateMetadata({
   const description = post.seoDescription || post.excerpt
   const imageUrl = post.coverImage?.asset?.url
     ? urlFor(post.coverImage).width(1200).height(630).url()
-    : '/logo-horizontal.jpeg'
+    : (post.coverImage?.url ? `${SITE_URL}${post.coverImage.url}` : `${SITE_URL}/author.png`)
 
   return {
     title,
@@ -113,26 +113,55 @@ export default async function PostPage({
     ? urlFor(post.coverImage).width(1200).height(640).url()
     : null
 
-  // ── JSON-LD ──────────────────────────────────────────────
+  // ── JSON-LD (AEO & Knowledge Graph Enhanced) ──────────────
   const LD_ARTICLE = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': ['Article', 'TechArticle'],
     headline: post.title,
     description: post.excerpt,
     url: `${SITE_URL}/insights/${slug}`,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/insights/${slug}`,
+    },
     datePublished: post.publishedAt,
     dateModified: post._updatedAt,
+    inLanguage: 'en-US',
     author: {
       '@type': 'Person',
-      name: post.author?.name || 'Strata',
+      name: post.author?.name || 'Victory Adugbo',
+      jobTitle: post.author?.role || 'Founding Partner & GTM Architect',
+      image: `${SITE_URL}${post.author?.avatarUrl || '/author.png'}`,
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Strata',
+        url: SITE_URL,
+      },
     },
     publisher: {
       '@type': 'Organization',
       name: 'Strata',
       url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/logo-horizontal.jpeg`,
+      },
+    },
+    isPartOf: {
+      '@type': 'Blog',
+      name: 'Strata Insights',
+      url: `${SITE_URL}/insights`,
     },
     image: imageUrl || `${SITE_URL}/logo-horizontal.jpeg`,
     keywords: post.tags?.join(', ') || '',
+    about: post.tags?.map((tag: string) => ({
+      '@type': 'Thing',
+      name: tag,
+    })) || [],
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', 'h2', 'p'],
+    },
   }
 
   const LD_BREADCRUMB = {
@@ -154,9 +183,20 @@ export default async function PostPage({
       <ReadingProgressBar />
 
       <div className={styles.postPage}>
-        {/* ── Post Hero ── */}
+        {/* ── Post Hero with Backdrop Cover Image & Overlaid Text ── */}
         <div className={styles.postHero}>
-          <div className="container" style={{ maxWidth: 1060, paddingBottom: 0 }}>
+          <div className={styles.postHeroBackdrop}>
+            <Image
+              src={post.coverImage?.asset?.url || post.coverImage?.url || '/author.png'}
+              alt={post.title}
+              fill
+              priority
+              className={styles.postHeroImage}
+            />
+            <div className={styles.postHeroGradientOverlay} />
+          </div>
+
+          <div className="container" style={{ maxWidth: 1060, paddingBottom: 0, position: 'relative', zIndex: 2 }}>
 
             {/* Breadcrumb */}
             <nav className={styles.breadcrumb} aria-label="Breadcrumb">
@@ -173,7 +213,7 @@ export default async function PostPage({
               <span style={{ color: 'var(--text-secondary)' }}>{post.title}</span>
             </nav>
 
-            {/* Badges */}
+            {/* Badges Overlaid on the Image */}
             <div className={styles.postHeaderBadges}>
               {post.category && (
                 <CategoryBadge title={post.category.title} color={post.category.color} />
@@ -181,7 +221,7 @@ export default async function PostPage({
               {post.aiCited && <AICitedBadge />}
             </div>
 
-            {/* Title + Excerpt */}
+            {/* Title + Excerpt Overlaid on the Image */}
             <h1 className={styles.postTitle}>{post.title}</h1>
             {post.excerpt && <p className={styles.postExcerpt}>{post.excerpt}</p>}
 
@@ -189,21 +229,15 @@ export default async function PostPage({
             <div className={styles.postAuthorBar}>
               {post.author && (
                 <>
-                  {post.author.avatarUrl ? (
-                    <div className={styles.authorAvatar}>
-                      <Image
-                        src={post.author.avatarUrl}
-                        alt={post.author.name}
-                        width={32}
-                        height={32}
-                        style={{ objectFit: 'cover' }}
-                      />
-                    </div>
-                  ) : (
-                    <div className={styles.authorAvatarPlaceholder}>
-                      {post.author.name?.[0] || 'A'}
-                    </div>
-                  )}
+                  <div className={styles.authorAvatar} style={{ width: 36, height: 36 }}>
+                    <Image
+                      src={post.author.avatarUrl || '/author.png'}
+                      alt={post.author.name || 'Victory Adugbo'}
+                      width={36}
+                      height={36}
+                      style={{ objectFit: 'cover' }}
+                    />
+                  </div>
                   <div className={styles.postAuthorInfo}>
                     <div className={styles.postAuthorName}>{post.author.name}</div>
                     {post.author.role && (

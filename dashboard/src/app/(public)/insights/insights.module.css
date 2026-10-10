@@ -232,46 +232,58 @@
 
 .featuredCard {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   gap: 0;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: border-color 0.15s linear;
+  transition: border-color 0.2s ease, transform 0.2s ease;
   text-decoration: none;
   color: inherit;
+  position: relative;
 }
 .featuredCard:hover { border-color: var(--border-mid); }
 
 .featuredCard:hover .featuredImageInner {
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
 .featuredImageWrap {
   position: relative;
   overflow: hidden;
-  min-height: 340px;
+  min-height: 380px;
   background: var(--bg-elevated);
 }
 
 .featuredImageInner {
   position: absolute;
   inset: 0;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.featuredImagePlaceholder {
+.featuredImageGradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(5, 7, 10, 0.35) 0%,
+    rgba(5, 7, 10, 0.1) 40%,
+    rgba(10, 12, 16, 0.85) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.featuredImageBadgesOverlay {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 3;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  color: var(--text-muted);
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .featuredContent {
@@ -280,6 +292,26 @@
   flex-direction: column;
   justify-content: center;
   gap: 16px;
+  position: relative;
+  z-index: 2;
+  margin-left: -32px;
+  background: linear-gradient(135deg, rgba(13, 16, 23, 0.96) 0%, var(--bg-card) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 900px) {
+  .featuredCard {
+    grid-template-columns: 1fr;
+  }
+  .featuredContent {
+    margin-left: 0;
+    margin-top: -36px;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 28px 24px;
+  }
 }
 
 .featuredMeta {
@@ -473,15 +505,20 @@
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  transition: background 0.15s linear;
+  transition: border-color 0.2s ease, transform 0.2s ease;
   position: relative;
   overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
-.postCard:hover { background: var(--bg-elevated); }
-.postCard:hover .postCardImage { transform: scale(1.03); }
+.postCard:hover {
+  border-color: var(--border-mid);
+  transform: translateY(-2px);
+}
+.postCard:hover .postCardImage { transform: scale(1.05); }
 
 .postCardImageWrap {
-  height: 180px;
+  height: 200px;
   overflow: hidden;
   background: var(--bg-elevated);
   position: relative;
@@ -492,28 +529,50 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.postCardImagePlaceholder {
+.postCardImageGradient {
   position: absolute;
   inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 7, 10, 0.45) 0%,
+    rgba(5, 7, 10, 0.2) 35%,
+    rgba(10, 12, 16, 0.95) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.postCardImageBadges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.15em;
-  color: var(--text-muted);
-  text-transform: uppercase;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .postCardBody {
-  padding: 24px;
+  padding: 16px 20px 20px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   flex: 1;
+  position: relative;
+  z-index: 2;
+  margin-top: -32px;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 16, 23, 0.94) 0%,
+    var(--bg-card) 26px
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .postCardBadges {
@@ -618,8 +677,35 @@
 
 /* ── Post Hero ────────────────────────────────────────────── */
 .postHero {
+  position: relative;
   padding: 120px 0 0;
   border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.postHeroBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.postHeroImage {
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.24;
+  transform: scale(1.02);
+}
+
+.postHeroGradientOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 7, 10, 0.72) 0%,
+    rgba(5, 7, 10, 0.88) 50%,
+    var(--bg) 100%
+  );
 }
 
 .breadcrumb {
