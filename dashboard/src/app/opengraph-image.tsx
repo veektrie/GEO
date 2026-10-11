@@ -26,6 +26,7 @@ export default async function Image() {
         {/* Top glowing rule */}
         <div
           style={{
+            display: 'flex',
             position: 'absolute',
             top: 0,
             left: 0,
@@ -47,6 +48,7 @@ export default async function Image() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <div
               style={{
+                display: 'flex',
                 fontSize: '24px',
                 fontWeight: 900,
                 letterSpacing: '0.2em',
@@ -57,6 +59,7 @@ export default async function Image() {
             </div>
             <div
               style={{
+                display: 'flex',
                 width: '1px',
                 height: '20px',
                 backgroundColor: 'rgba(255, 255, 255, 0.2)',
@@ -64,6 +67,7 @@ export default async function Image() {
             />
             <div
               style={{
+                display: 'flex',
                 fontSize: '11px',
                 fontWeight: 600,
                 letterSpacing: '0.22em',
@@ -93,13 +97,14 @@ export default async function Image() {
           >
             <div
               style={{
+                display: 'flex',
                 width: '6px',
                 height: '6px',
                 borderRadius: '50%',
                 backgroundColor: '#D4FF00',
               }}
             />
-            AEO / GEO Knowledge Graph
+            <span style={{ display: 'flex' }}>AEO / GEO Knowledge Graph</span>
           </div>
         </div>
 
@@ -114,6 +119,7 @@ export default async function Image() {
         >
           <div
             style={{
+              display: 'flex',
               fontSize: '52px',
               fontWeight: 800,
               lineHeight: 1.1,
@@ -125,6 +131,7 @@ export default async function Image() {
           </div>
           <div
             style={{
+              display: 'flex',
               fontSize: '20px',
               lineHeight: 1.5,
               color: '#94A3B8',
@@ -150,6 +157,7 @@ export default async function Image() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
               <div
                 style={{
+                  display: 'flex',
                   fontSize: '10px',
                   fontWeight: 600,
                   letterSpacing: '0.15em',
@@ -159,13 +167,14 @@ export default async function Image() {
               >
                 Pillars
               </div>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#E2E8F0' }}>
+              <div style={{ display: 'flex', fontSize: '13px', fontWeight: 600, color: '#E2E8F0' }}>
                 GEO · GTM Engineering · Advisory
               </div>
             </div>
 
             <div
               style={{
+                display: 'flex',
                 width: '1px',
                 height: '24px',
                 backgroundColor: 'rgba(255, 255, 255, 0.1)',
@@ -175,6 +184,7 @@ export default async function Image() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
               <div
                 style={{
+                  display: 'flex',
                   fontSize: '10px',
                   fontWeight: 600,
                   letterSpacing: '0.15em',
@@ -184,7 +194,7 @@ export default async function Image() {
               >
                 Diagnostic Standard
               </div>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#E2E8F0' }}>
+              <div style={{ display: 'flex', fontSize: '13px', fontWeight: 600, color: '#E2E8F0' }}>
                 8 Forensic Pipeline Nodes
               </div>
             </div>
@@ -192,6 +202,7 @@ export default async function Image() {
 
           <div
             style={{
+              display: 'flex',
               fontSize: '12px',
               fontFamily: 'monospace',
               letterSpacing: '0.15em',

@@ -310,10 +310,16 @@ export default function DiagnosticAssessment() {
 
   const estimatedDrain = ARR_DRAIN_ESTIMATES[arrTier].range
 
-  const handleSubmitLead = async (e: React.FormEvent) => {
+  const handleSubmitLead = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!formData.email) return
+    const form = e.currentTarget
+    const name = formData.name || (form.elements.namedItem('name') as HTMLInputElement)?.value || ''
+    const company = formData.company || (form.elements.namedItem('company') as HTMLInputElement)?.value || ''
+    const email = formData.email || (form.elements.namedItem('email') as HTMLInputElement)?.value || ''
 
+    if (!email) return
+
+    setFormData({ name, company, email })
     setIsSubmitting(true)
     setSubmitStatus(null)
 
@@ -322,7 +328,9 @@ export default function DiagnosticAssessment() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          ...formData,
+          name,
+          company,
+          email,
           arrTier,
           healthScore,
           healthTier,
@@ -663,8 +671,10 @@ export default function DiagnosticAssessment() {
               <form onSubmit={handleSubmitLead} className={styles.leadForm}>
                 <div className={styles.formRow2}>
                   <div className={styles.formGroup}>
-                    <label className={styles.inputLabel}>Full Name</label>
+                    <label htmlFor="diag-name" className={styles.inputLabel}>Full Name</label>
                     <input
+                      id="diag-name"
+                      name="name"
                       type="text"
                       placeholder="e.g. Alex Vance"
                       className={styles.inputField}
@@ -674,8 +684,10 @@ export default function DiagnosticAssessment() {
                     />
                   </div>
                   <div className={styles.formGroup}>
-                    <label className={styles.inputLabel}>Company Name</label>
+                    <label htmlFor="diag-company" className={styles.inputLabel}>Company Name</label>
                     <input
+                      id="diag-company"
+                      name="company"
                       type="text"
                       placeholder="e.g. Apex Scale Inc."
                       className={styles.inputField}
@@ -687,8 +699,10 @@ export default function DiagnosticAssessment() {
                 </div>
 
                 <div className={styles.formGroup}>
-                  <label className={styles.inputLabel}>Corporate Work Email</label>
+                  <label htmlFor="diag-email" className={styles.inputLabel}>Corporate Work Email</label>
                   <input
+                    id="diag-email"
+                    name="email"
                     type="email"
                     placeholder="executive@company.com"
                     className={styles.inputField}

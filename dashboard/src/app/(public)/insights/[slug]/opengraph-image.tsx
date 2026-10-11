@@ -24,6 +24,7 @@ export default async function Image({
   const readTime = post?.readTime ? `${post.readTime} MIN READ` : '10 MIN READ'
   const authorName = post?.author?.name || 'Victory Adugbo'
   const authorRole = post?.author?.role || 'Founding Partner & GTM Architect'
+  const excerptText = post?.excerpt ? `${post.excerpt.slice(0, 140)}...` : ''
 
   return new ImageResponse(
     (
@@ -43,9 +44,10 @@ export default async function Image({
           position: 'relative',
         }}
       >
-        {/* Subtle grid line accents */}
+        {/* Subtle top rule */}
         <div
           style={{
+            display: 'flex',
             position: 'absolute',
             top: 0,
             left: 0,
@@ -68,6 +70,7 @@ export default async function Image({
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <div
               style={{
+                display: 'flex',
                 fontSize: '22px',
                 fontWeight: 900,
                 letterSpacing: '0.18em',
@@ -78,6 +81,7 @@ export default async function Image({
             </div>
             <div
               style={{
+                display: 'flex',
                 width: '1px',
                 height: '18px',
                 backgroundColor: 'rgba(255, 255, 255, 0.2)',
@@ -85,6 +89,7 @@ export default async function Image({
             />
             <div
               style={{
+                display: 'flex',
                 fontSize: '11px',
                 fontWeight: 600,
                 letterSpacing: '0.2em',
@@ -134,13 +139,14 @@ export default async function Image({
             >
               <div
                 style={{
+                  display: 'flex',
                   width: '6px',
                   height: '6px',
                   borderRadius: '50%',
                   backgroundColor: '#D4FF00',
                 }}
               />
-              AI Cited
+              <span style={{ display: 'flex' }}>AI Cited</span>
             </div>
           </div>
         </div>
@@ -158,6 +164,7 @@ export default async function Image({
         >
           <div
             style={{
+              display: 'flex',
               fontSize: title.length > 70 ? '38px' : '46px',
               fontWeight: 800,
               lineHeight: 1.15,
@@ -168,9 +175,10 @@ export default async function Image({
             {title}
           </div>
 
-          {post?.excerpt && (
+          {excerptText ? (
             <div
               style={{
+                display: 'flex',
                 fontSize: '18px',
                 lineHeight: 1.5,
                 color: '#94A3B8',
@@ -178,9 +186,9 @@ export default async function Image({
                 overflow: 'hidden',
               }}
             >
-              {post.excerpt.slice(0, 150)}...
+              {excerptText}
             </div>
-          )}
+          ) : null}
         </div>
 
         {/* Footer Bar */}
@@ -214,10 +222,23 @@ export default async function Image({
               VA
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: '#F8FAFC' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  color: '#F8FAFC',
+                }}
+              >
                 {authorName}
               </div>
-              <div style={{ fontSize: '11px', color: '#64748B' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  fontSize: '11px',
+                  color: '#64748B',
+                }}
+              >
                 {authorRole}
               </div>
             </div>
@@ -227,6 +248,7 @@ export default async function Image({
           <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
             <div
               style={{
+                display: 'flex',
                 fontSize: '11px',
                 fontFamily: 'monospace',
                 letterSpacing: '0.15em',
@@ -238,6 +260,7 @@ export default async function Image({
             </div>
             <div
               style={{
+                display: 'flex',
                 fontSize: '11px',
                 fontFamily: 'monospace',
                 letterSpacing: '0.15em',
