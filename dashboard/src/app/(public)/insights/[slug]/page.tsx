@@ -33,9 +33,9 @@ export async function generateMetadata({
 
   const title = post.seoTitle || post.title
   const description = post.seoDescription || post.excerpt
-  const imageUrl = post.coverImage?.asset?.url
+  const customImageUrl = post.coverImage?.asset?.url
     ? urlFor(post.coverImage).width(1200).height(630).url()
-    : (post.coverImage?.url ? `${SITE_URL}${post.coverImage.url}` : `${SITE_URL}/author.png`)
+    : undefined
 
   return {
     title,
@@ -49,13 +49,15 @@ export async function generateMetadata({
       publishedTime: post.publishedAt,
       modifiedTime: post._updatedAt,
       authors: post.author?.name ? [post.author.name] : ['Strata'],
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
+      ...(customImageUrl
+        ? { images: [{ url: customImageUrl, width: 1200, height: 630, alt: title }] }
+        : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [imageUrl],
+      ...(customImageUrl ? { images: [customImageUrl] } : {}),
     },
   }
 }

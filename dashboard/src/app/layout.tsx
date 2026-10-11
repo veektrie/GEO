@@ -50,6 +50,10 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
+  other: {
+    'llms.txt': `${SITE_URL}/llms.txt`,
+    'llms-full.txt': `${SITE_URL}/llms-full.txt`,
+  },
 }
 
 export const viewport: Viewport = {
@@ -106,6 +110,10 @@ const LD_SOFTWARE = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="alternate" type="text/markdown" title="LLMs.txt" href="/llms.txt" />
+        <link rel="alternate" type="text/markdown" title="LLMs-full.txt" href="/llms-full.txt" />
+      </head>
       <body suppressHydrationWarning>
         <StrataTracker />
         {children}

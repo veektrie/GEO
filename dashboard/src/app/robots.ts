@@ -34,6 +34,8 @@ export default function robots(): MetadataRoute.Robots {
           '/pricing/',
           '/docs/',
           '/faq',
+          '/llms.txt',
+          '/llms-full.txt',
         ],
         disallow: ['/dashboard/', '/admin/', '/onboarding/', '/api/', '/studio/'],
       },

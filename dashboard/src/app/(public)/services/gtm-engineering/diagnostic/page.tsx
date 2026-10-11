@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Script from 'next/script'
+import DiagnosticAssessment from '@/components/diagnostic/DiagnosticAssessment'
 import styles from '../gtm.module.css'
 
 // ── SEO Metadata ─────────────────────────────────────────────────────────────
@@ -141,17 +142,20 @@ export default function DiagnosticPage() {
             Every engagement Strata takes on begins with the same step: a structured audit of the commercial baseline. Not a discovery call. Not a slide deck review. A forensic read of the actual data to determine exactly where the system is losing revenue before a single dollar moves into fixing it.
           </p>
           <div className={styles.heroBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary}>
-              Book the Diagnostic
+            <a href="#diagnostic-engine" className={styles.ctaBtnPrimary}>
+              Run Self-Diagnostic ↓
             </a>
-            <Link href="#what-we-cover" className={styles.ctaBtnGhost}>
-              See what we audit ↓
-            </Link>
+            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnGhost}>
+              Book the $3,000 Audit
+            </a>
           </div>
         </div>
 
         {/* ── BODY ── */}
         <div className={styles.body}>
+
+          {/* ── INTERACTIVE ASSESSMENT ENGINE ── */}
+          <DiagnosticAssessment />
 
           {/* ── STAT STRIP ── */}
           <div className={styles.statStrip} style={{ marginTop: 56 }}>
