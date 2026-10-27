@@ -26,20 +26,20 @@ const TERMINAL_SEQUENCE = [
 const PIPELINE = [
   {
     phase: 'Step 01',
-    title: 'Scan Site and Competitors',
-    desc: 'Strata crawls your site and your top competitors to identify every topic they rank for that you do not. The output is a prioritised content gap matrix, updated weekly.',
+    title: 'Algorithmic Competitor Gap Audit',
+    desc: 'The engine continuously crawls peer ecosystems, isolating high-intent buyer queries and semantic voids where your brand is absent from answer engines.',
     code: `scan(domain, competitors)\n  .find_gaps()\n  .rank_by_priority() # 47 gaps found`,
   },
   {
     phase: 'Step 02',
-    title: 'Write Accurate, Unique Content',
-    desc: 'The engine writes each article using multiple AI models and cross-checks every claim across independent sources. Nothing publishes without verification.',
+    title: 'Multi-Model Factual Verification',
+    desc: 'Our compiler drafts authoritative technical guides, cross-verifying citations across frontier foundation models to ensure zero algorithmic hallucination.',
     code: `write(topic, check_with=["gpt","gemini","mistral"])\n  .verify_facts(accuracy=0.97)`,
   },
   {
     phase: 'Step 03',
-    title: 'Publish Directly to Your Site',
-    desc: 'Verified articles (complete with the structured data AI engines require) are pushed directly to your Next.js, Webflow, or WordPress site. No copy-pasting.',
+    title: 'Structured Graph CMS Deployment',
+    desc: 'Technical assets compile with valid JSON-LD entity schemas and deploy directly to your production CMS (Next.js, Webflow, or headless API). Frictionless indexation.',
     code: `publish(article, schema=jsonld)\n  .to(target="nextjs") # 200 OK`,
   },
 ]
@@ -73,9 +73,9 @@ function PipelineSection() {
       <div className="container">
         <motion.div className={styles.sectionHead} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp}>
 
-          <h2 className={`display-xl ${styles.displayTitle}`}>Proprietary Intelligence. Built In.</h2>
+          <h2 className={`display-xl ${styles.displayTitle}`}>Autonomous Inbound Authority: The Strata AEO Engine</h2>
           <p className={styles.sectionSubtext}>
-            While our GTM practice builds your revenue architecture, the engine runs the continuous intelligence layer: scanning market signals, verifying claims, and automating deployment.
+            While we wire your CRM and outbound architecture, our software captures inbound demand automatically. Modern enterprise buyers no longer rely solely on search engines: they query ChatGPT, Claude, and Perplexity for technical validation. Strata structures your domain into a machine-readable knowledge graph, positioning your platform as the definitive authority across algorithmic search without expanding headcount.
           </p>
         </motion.div>
 
@@ -685,9 +685,9 @@ function AboutStrataSection() {
           {/* Large Headline on Right with Dual-Color Typography */}
           <div className={styles.aboutHeadlineWrap}>
             <h2 className={styles.aboutHeadlineText}>
-              At Strata, we believe revenue growth isn&rsquo;t about activity: it&rsquo;s about architecture. We operate as a GTM Engineering practice built for founders ready to turn product demand into{' '}
+              Revenue growth is not a function of activity: it is a function of architecture. Built for Fintech, Payments, and B2B AI leaders, Strata bridges the gap between technical products and repeatable enterprise pipeline. From category positioning to automated CRM and outbound infrastructure,{' '}
               <span className={styles.aboutHeadlineDim}>
-                repeatable, compounding revenue systems. From forensic positioning audits to embedded RevOps infrastructure, we blend strategy and engineering to turn interest into predictable yield.
+                we engineer permanent systems that convert market interest into predictable enterprise ARR.
               </span>
             </h2>
           </div>
@@ -728,7 +728,7 @@ function AboutStrataSection() {
                 Our GTM Architects &amp;<br />System Engineers
               </h3>
               <p className={styles.aboutCalloutDesc}>
-                Commercial operators and revenue architects building connected growth stacks for fintech, payments, and B2B AI leaders.
+                Principal revenue architects and systems engineers deploying high-velocity commercial infrastructure for Fintech, Payments, and B2B AI platforms.
               </p>
             </div>
             <Link href="/services/gtm-engineering" className={styles.aboutPillBtn}>
@@ -835,7 +835,7 @@ function ProcessAndAudienceSection() {
             <ul className={styles.audienceCardList}>
               <li className={styles.audienceCardItem}>
                 <span style={{ color: '#FF453A' }}>•</span>
-                Pre-product founders still building or validating their core idea — see{' '}
+                Pre-product founders still building or validating their core idea: see{' '}
                 <Link href="/services/launch-studio" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>Launch Studio →</Link>
               </li>
               <li className={styles.audienceCardItem}>
@@ -1108,7 +1108,7 @@ function ProblemAndWhySection() {
           </div>
           <div className={styles.metricsHeaderRight}>
             <p className={styles.metricsHeaderDesc}>
-              Traditional retainers burn capital on unintegrated activity. Strata replaces guesswork with quantitative revenue architecture.
+              Legacy agencies deplete capital on disconnected campaigns. Strata replaces speculative spend with engineered commercial infrastructure your team owns outright.
             </p>
             <Link href="/services/gtm-engineering/diagnostic" className={styles.metricsHeaderBtn}>
               Get Started &rarr;
@@ -1131,7 +1131,7 @@ function ProblemAndWhySection() {
               <span className={styles.metricCardLabel}>Pipeline Yield</span>
             </div>
             <p className={styles.metricCardDesc}>
-              Replacing fragmented agency execution with diagnostic RevOps architecture to unlock compounding sales velocity.
+              Achieved by replacing fragmented agency retainers with automated outbound pipelines and disciplined deal-stage validation.
             </p>
           </div>
 
@@ -1139,10 +1139,10 @@ function ProblemAndWhySection() {
           <div className={`${styles.metricCard} ${styles.metricCardWhite}`}>
             <div className={styles.metricCardNumberRow}>
               <span className={styles.metricCardVal}>98%</span>
-              <span className={styles.metricCardLabel}>System Precision</span>
+              <span className={styles.metricCardLabel}>Attribution Precision</span>
             </div>
             <p className={styles.metricCardDesc}>
-              Forensic end-to-end telemetry across your entire customer acquisition funnel from initial ICP intent to closed deals.
+              End-to-end attribution from initial intent signal to closed-won revenue: know precisely which acquisition channels drive capital.
             </p>
           </div>
 
@@ -1153,7 +1153,7 @@ function ProblemAndWhySection() {
               <span className={styles.metricCardLabel}>System Ownership</span>
             </div>
             <p className={styles.metricCardDesc}>
-              Full technical playbooks and operational RevOps handoff so your internal commercial team retains total system control.
+              Complete intellectual property transfer. We hand over every playbook, workflow architecture, and CRM automation to your internal operators.
             </p>
           </div>
         </motion.div>
@@ -1171,7 +1171,7 @@ function ProblemAndWhySection() {
               Why Choose Strata: The Structural Contrast
             </h3>
             <p className={styles.sectionSubtext}>
-              Most companies don&rsquo;t have a marketing problem. They have a systems problem. Running more activity on top of a broken system produces more expensive noise.
+              Most B2B companies do not have an acquisition problem: they have an infrastructure problem. Allocating additional capital to campaigns over a leaking funnel produces expensive friction.
             </p>
           </div>
 
@@ -1192,10 +1192,10 @@ function ProblemAndWhySection() {
               {[
                 {
                   rows: [
-                    { label: 'Approach', val: 'Campaign execution' },
-                    { label: 'System Coverage', val: 'Activity, not architecture' },
+                    { label: 'Approach', val: 'Rented campaigns & vanity metrics' },
+                    { label: 'System Coverage', val: 'Surface activity, zero infrastructure' },
                     { label: 'Time to Results', val: '3–6 months' },
-                    { label: 'Commercial Model', val: 'High OpEx retainer' },
+                    { label: 'Commercial Model', val: 'High monthly retainer, zero ownership' },
                   ],
                 },
                 {
@@ -1304,9 +1304,9 @@ function LandingPageContent() {
         <div className="container">
           <motion.div className={styles.sectionHead} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp}>
 
-            <h2 className={`display-xl ${styles.displayTitle}`}>Engagement Architecture Tailored to Any Team.</h2>
+            <h2 className={`display-xl ${styles.displayTitle}`}>Defined Engagement Models: Zero Indefinite Retainers.</h2>
             <p className={styles.sectionSubtext}>
-              Every engagement begins with a GTM Diagnostic. We then embed, advise, or execute based on your team&rsquo;s internal bandwidth and speed-to-market targets.
+              Every engagement begins with a forensic diagnostic audit. From there, select the execution framework aligned to your internal operating capacity:
             </p>
           </motion.div>
 
@@ -1323,12 +1323,12 @@ function LandingPageContent() {
                       <path d="M9 21V9" />
                     </svg>
                   </div>
-                  <div className={styles.engagementModelLabel}>Fixed Scope / 8&ndash;13 Wks</div>
+                  <div className={styles.engagementModelLabel}>Fixed Scope &bull; 8&ndash;13 Weeks</div>
                 </div>
 
-                <h3 className={styles.engagementCardTitle}>Project-Based GTM</h3>
+                <h3 className={styles.engagementCardTitle}>Build &amp; Transfer</h3>
                 <p className={styles.engagementCardDesc}>
-                  Diagnostic audit + architecture build for 3 core pillars. Delivered with complete technical artifacts, CRM playbooks, and team handoff.
+                  Designed for teams with internal operators requiring system architecture. We audit commercial leaks, deploy three structural pillars (Category Positioning, RevOps Automation, and Autonomous AEO), and hand over full operational ownership.
                 </p>
 
                 <Link href="/services/gtm-engineering/diagnostic" className={styles.engagementPillBtnWhite}>
@@ -1366,16 +1366,16 @@ function LandingPageContent() {
                       <path d="M2 12l10 5 10-5" />
                     </svg>
                   </div>
-                  <div className={styles.engagementModelLabel} style={{ color: 'var(--accent)', fontWeight: 700 }}>Ongoing / Retainer</div>
+                  <div className={styles.engagementModelLabel} style={{ color: 'var(--accent)', fontWeight: 700 }}>Ongoing Sprint Retainer</div>
                 </div>
 
-                <h3 className={styles.engagementCardTitle}>Fractional GTM Practice</h3>
+                <h3 className={styles.engagementCardTitle}>Retained Systems Engineering</h3>
                 <p className={styles.engagementCardDesc}>
-                  Embedded GTM leadership and continuous RevOps execution. We run weekly sprints, optimize pipeline velocity, and maintain your growth stack.
+                  Designed for scaling protocols and platforms that require continuous technical stewardship. We deploy the complete architecture, lead weekly sprint cycles, optimize deal conversion, and manage your autonomous inbound stack.
                 </p>
 
                 <Link href="/services/gtm-engineering/engagement-models" className={styles.engagementPillBtnLime}>
-                  Get Started &rarr;
+                  Start With a Diagnostic &rarr;
                 </Link>
               </div>
 
@@ -1409,16 +1409,16 @@ function LandingPageContent() {
                       <polyline points="17 11 19 13 23 9" />
                     </svg>
                   </div>
-                  <div className={styles.engagementModelLabel}>Embedded / Custom</div>
+                  <div className={styles.engagementModelLabel}>Custom Embedded Leadership</div>
                 </div>
 
-                <h3 className={styles.engagementCardTitle}>Embedded Lead &amp; Transfer</h3>
+                <h3 className={styles.engagementCardTitle}>Full Build-Operate-Transfer</h3>
                 <p className={styles.engagementCardDesc}>
-                  Full team embedding to rebuild revenue infrastructure, hire key GTM personnel, and transfer complete operational capability to your team.
+                  Designed for funded enterprises entering new jurisdictions or rebuilding commercial infrastructure. We embed as interim commercial architects: building the technical stack, converting initial enterprise accounts, and hiring your permanent in-house operators.
                 </p>
 
                 <Link href="/services/gtm-engineering/engagement-models" className={styles.engagementPillBtnWhite}>
-                  Request Scope &rarr;
+                  Request Custom Scope &rarr;
                 </Link>
               </div>
 
@@ -1465,13 +1465,13 @@ function LandingPageContent() {
       {/* 9. FINAL CTA (FLOATING GLOBE TEMPLATE) */}
       <FloatingGlobeCta
         eyebrow="STRATA GTM ENGINEERING"
-        title="Your Product Deserves a Revenue System That Works as Hard as It Does."
-        description="Start with a forensic GTM Diagnostic. We rank every pipeline gap, map every commercial opportunity, and outline your 90-day roadmap before a single dollar moves."
-        primaryText="Book a GTM Diagnostic →"
-        primaryHref="/services/gtm-engineering/diagnostic"
-        secondaryText="Explore the Engine ↓"
-        secondaryHref="#pipeline"
-        dataBadge="150+ telemetry nodes active across global markets."
+        title="Engineered Commercial Infrastructure for High-Velocity Protocols."
+        description="Eliminate deal slippage caused by fragmented tooling and uncalibrated positioning. Commission a Forensic GTM Diagnostic: we isolate every pipeline friction point, model your highest-yield revenue vectors, and deliver a comprehensive 90-day systems specification."
+        primaryText="Book Your 24-Hour GTM Diagnostic →"
+        primaryHref="#diagnostic-form"
+        secondaryText="Inspect Sample Diagnostic Deliverables →"
+        secondaryHref="/services/gtm-engineering/diagnostic"
+        dataBadge="Trusted by B2B AI, Fintech, and Payments leaders across North America, Europe, and Africa."
       />
 
       {/* FOOTER */}

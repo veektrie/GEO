@@ -28,7 +28,7 @@ const HERO_VARIANTS: Record<HeroVariant, HeroContent> = {
   clarity: {
     eyebrow: 'GTM ENGINEERING & AUTONOMOUS REVENUE ARCHITECTURE • FOR FINTECH, PAYMENTS & B2B AI',
     h1: 'Turn Your Fragmented Sales Stack Into a Predictable Revenue Engine.',
-    h2: 'Most B2B tech companies don’t have a lead problem—they have a systems problem. We audit your pipeline leaks, sharpen your category positioning, and hardwire your CRM, outbound, and AI search engine into one automated system that scales ARR without adding headcount.',
+    h2: 'Most enterprise tech companies do not have a lead problem: they have a systems problem. We audit structural pipeline leaks, isolate your category positioning, and wire your CRM, outbound, and AI search authority into a single automated engine. Scale pipeline without adding headcount.',
     primaryCtaLabel: 'Book Your 24-Hour GTM Diagnostic →',
     primaryCtaAction: '#diagnostic-form',
     secondaryCtaLabel: 'See How the Engine Works ↓',
@@ -42,7 +42,7 @@ const HERO_VARIANTS: Record<HeroVariant, HeroContent> = {
   pain: {
     eyebrow: 'STOP RENTING CAMPAIGNS. BUILD YOUR REVENUE SYSTEM.',
     h1: 'More Marketing Activity Won’t Fix a Broken Revenue System.',
-    h2: 'Pouring budget into agencies, outbound reps, and disconnected tools only creates expensive noise when your underlying funnel is leaking. Strata steps in to re-engineer your positioning, automate your RevOps workflows, and deploy autonomous inbound capture—so you own the growth machine forever.',
+    h2: 'Pouring capital into agencies and point solutions creates expensive noise when the underlying funnel leaks. Strata re-engineers your positioning, automates RevOps workflows, and deploys autonomous inbound capture. You own the growth machine forever.',
     primaryCtaLabel: 'Audit My Revenue Architecture →',
     primaryCtaAction: '#diagnostic-form',
     secondaryCtaLabel: 'Compare Us vs. Traditional Agencies ↓',
@@ -54,8 +54,8 @@ const HERO_VARIANTS: Record<HeroVariant, HeroContent> = {
   },
   roi: {
     eyebrow: 'FOR FINTECH, PAYMENTS & B2B INFRASTRUCTURE LEADERS',
-    h1: 'Unlock 3.4x Pipeline Velocity in 60 Days—Without Hiring a Single New Rep.',
-    h2: 'We replace bloated agency retainers with high-precision GTM engineering. From CRM deal-stage logic and automated outbound to autonomous AI search authority, we build and hand over the exact commercial infrastructure your team needs to scale ARR predictably.',
+    h1: 'Accelerate Pipeline Velocity 3.4x in 60 Days: Zero Headcount Added.',
+    h2: 'We replace open-ended agency retainers with clinical GTM engineering. From CRM deal-stage logic to autonomous AI search authority, we build and transfer the commercial infrastructure required to scale ARR predictably.',
     primaryCtaLabel: 'Claim Your Forensic GTM Audit →',
     primaryCtaAction: '#diagnostic-form',
     secondaryCtaLabel: 'Explore Client Proof & Metrics ↓',
@@ -68,7 +68,7 @@ const HERO_VARIANTS: Record<HeroVariant, HeroContent> = {
   contrarian: {
     eyebrow: 'AUTONOMOUS INBOUND MEETS ENGINEERED OUTBOUND',
     h1: 'The First GTM Practice Powered by an Autonomous AI Authority Engine.',
-    h2: 'Why hire separate teams for positioning, SEO/AEO, and RevOps? Our principal architects build your CRM and outbound infrastructure while our proprietary software engine runs 24/7—scanning competitors and publishing fact-verified content that makes your brand the #1 answer on Google and AI search.',
+    h2: 'Building in-house positioning, AEO, and RevOps silos introduces needless friction. Our principal architects engineer your commercial infrastructure while our autonomous software runs continuously, scanning competitors and indexing verified data to make your brand the definitive answer across AI search.',
     primaryCtaLabel: 'Commission a System Review →',
     primaryCtaAction: '#diagnostic-form',
     secondaryCtaLabel: 'Inspect the AEO Software Engine →',

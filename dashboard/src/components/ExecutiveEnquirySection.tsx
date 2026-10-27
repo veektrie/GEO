@@ -19,15 +19,15 @@ const STEPS: StepConfig[] = [
   },
   {
     number: '02',
-    label: 'Tech Stack',
-    title: 'Your Tech Stack',
-    subtitle: 'The cloud, databases, and frameworks you run in production.',
+    label: 'GTM & CRM Stack',
+    title: 'Your GTM & CRM Stack',
+    subtitle: 'The CRM, outbound tools, and growth infrastructure you run today.',
   },
   {
     number: '03',
-    label: 'Goals',
-    title: 'Goals & Bottlenecks',
-    subtitle: 'What is slowing you down, and what you need to ship next.',
+    label: 'Revenue Goals',
+    title: 'Revenue Goals & Pipeline Gaps',
+    subtitle: 'Where deals are leaking and what you need to achieve in the next 90 days.',
   },
   {
     number: '04',
@@ -188,9 +188,9 @@ export default function ExecutiveEnquirySection() {
       <div className={styles.container}>
         {/* Section Top Header */}
         <div className={styles.sectionHeader}>
-          <h2 className={styles.deskTitle}>Commission an Architecture Review</h2>
+          <h2 className={styles.deskTitle}>Commission a 24-Hour GTM Diagnostic</h2>
           <p className={styles.deskSubtext}>
-            Work directly with our principal engineers. We audit your codebase, find broken data flows, and fix your core systems. Fast review. Direct answers.
+            Engage directly with our principal architects. We isolate structural pipeline leaks, audit your data layers, and identify high-yield conversion vectors. Clinical review. Immediate clarity.
           </p>
 
           <div className={styles.telemetryBadgesRow}>
@@ -201,7 +201,7 @@ export default function ExecutiveEnquirySection() {
                   <polyline points="12 6 12 12 16 14" />
                 </svg>
               </span>
-              <span>24-hour SLA: written review within one business day</span>
+              <span>24-hour SLA: written GTM teardown within one business day</span>
             </div>
 
             <div className={styles.telemetryBadge}>
@@ -213,7 +213,7 @@ export default function ExecutiveEnquirySection() {
                   <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                 </svg>
               </span>
-              <span>Direct routing: Victory Adugbo and principal practice engineers</span>
+              <span>Direct routing: Victory Adugbo and principal GTM architects</span>
             </div>
 
             <div className={styles.telemetryBadge}>
@@ -223,7 +223,7 @@ export default function ExecutiveEnquirySection() {
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
               </span>
-              <span>Mutual NDA: full IP protection before any code review</span>
+              <span>Mutual NDA: complete data and commercial confidentiality guaranteed</span>
             </div>
           </div>
         </div>
