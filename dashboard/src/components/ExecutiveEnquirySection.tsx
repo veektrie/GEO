@@ -182,9 +182,9 @@ export default function ExecutiveEnquirySection() {
   }
 
   const activeStepConfig = STEPS[currentStep - 1]
-
   return (
-    <section id="executive-enquiry" className={styles.enquirySection}>
+    <section id="diagnostic-form" className={styles.enquirySection}>
+      <div id="executive-enquiry" style={{ position: 'relative', top: '-80px', visibility: 'hidden' }} />
       <div className={styles.container}>
         {/* Section Top Header */}
         <div className={styles.sectionHeader}>

@@ -68,7 +68,8 @@ function PipelineSection() {
   ]
 
   return (
-    <section id="pipeline" className={styles.section} ref={ref}>
+    <section id="aeo-engine" className={styles.section} ref={ref}>
+      <div id="pipeline" style={{ position: 'relative', top: '-80px', visibility: 'hidden' }} />
       <div className="container">
         <motion.div className={styles.sectionHead} initial="hidden" animate={inView ? 'visible' : 'hidden'} variants={fadeUp}>
 
@@ -1280,9 +1281,6 @@ function LandingPageContent() {
       {/* ABOUT STRATA (IMAGE TEMPLATE 1:1) */}
       <AboutStrataSection />
 
-      {/* EXECUTIVE ENQUIRY FORM (DIRECT LINE TO CTO / PRINCIPAL ARCHITECTS) */}
-      <ExecutiveEnquirySection />
-
       <div className={styles.sectionDivider} />
 
       {/* 2. THE PROBLEM & WHY CHOOSE US (Combined 3-Metric Cards Template Design) */}
@@ -1456,6 +1454,11 @@ function LandingPageContent() {
 
       {/* 8. FAQ */}
       <FaqSection />
+
+      <div className={styles.sectionDivider} />
+
+      {/* 24-HOUR GTM DIAGNOSTIC INTAKE FLOW (#diagnostic-form) */}
+      <ExecutiveEnquirySection />
 
       <div className={styles.sectionDivider} />
 

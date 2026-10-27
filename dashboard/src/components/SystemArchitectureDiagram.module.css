@@ -1,0 +1,420 @@
+/* ── SYSTEM ARCHITECTURE SCHEMATIC COMPONENT ─────────────────────────── */
+
+.diagramCard {
+  width: 100%;
+  background: rgba(14, 19, 24, 0.92);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow:
+    0 24px 50px -12px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 30px rgba(0, 245, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  transition: border-color 0.3s ease;
+}
+
+.diagramCard:hover {
+  border-color: rgba(0, 245, 255, 0.3);
+}
+
+/* ── Schematic Terminal Header ────────────────────────────────────────────── */
+.diagramHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: rgba(11, 15, 18, 0.95);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.terminalDots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dotRed,
+.dotAmber,
+.dotGreen {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dotRed { background: #FF5F56; }
+.dotAmber { background: #FFBD2E; }
+.dotGreen { background: #27C93F; }
+
+.terminalTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+.pulseIndicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.terminalStatus {
+  background: rgba(0, 245, 255, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(0, 245, 255, 0.25);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* ── Nodes Container ───────────────────────────────────────────────────────── */
+.nodesContainer {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── Generic Node Card ─────────────────────────────────────────────────────── */
+.nodeCard {
+  background: rgba(22, 28, 34, 0.7);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nodeCard:hover {
+  background: rgba(26, 33, 40, 0.9);
+  border-color: var(--border-mid);
+}
+
+.nodeActive {
+  border-color: rgba(0, 245, 255, 0.4);
+  box-shadow: 0 4px 20px -4px rgba(0, 245, 255, 0.15);
+}
+
+.nodeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.nodeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.nodeBadgeNumber {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 10px;
+}
+
+.nodeBadgeText {
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.nodeMeta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ── Node 1: Signal Items ─────────────────────────────────────────────────── */
+.nodeItemList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.signalPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(11, 15, 18, 0.85);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.signalPill:hover {
+  border-color: var(--border-mid);
+  color: var(--text-primary);
+  background: rgba(30, 37, 43, 0.9);
+}
+
+.signalIcon {
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+}
+
+/* ── Flow Connectors ──────────────────────────────────────────────────────── */
+.flowConnector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 24px;
+  margin: -2px 0;
+}
+
+.connectorLine {
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--border-mid) 0%, rgba(0, 245, 255, 0.6) 50%, var(--border-mid) 100%);
+  position: relative;
+}
+
+.connectorArrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border-radius: 50%;
+  padding: 1px;
+}
+
+.connectorPulse {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  animation: flowDown 2s infinite linear;
+}
+
+@keyframes flowDown {
+  0% { top: 0; opacity: 0; }
+  30% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ── Node 2: Core Processor (Highlighted) ─────────────────────────────────── */
+.coreProcessorNode {
+  background: linear-gradient(145deg, rgba(20, 27, 33, 0.95) 0%, rgba(13, 20, 26, 0.98) 100%);
+  border: 1px solid rgba(0, 245, 255, 0.35);
+  box-shadow:
+    0 10px 30px -6px rgba(0, 245, 255, 0.12),
+    inset 0 1px 0 rgba(0, 245, 255, 0.2);
+  padding: 16px 18px;
+}
+
+.coreProcessorActive {
+  border-color: var(--accent);
+  box-shadow:
+    0 12px 35px -4px rgba(0, 245, 255, 0.22),
+    inset 0 1px 1px rgba(0, 245, 255, 0.3);
+}
+
+.coreProcessorBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.coreBadgePulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--strata-green);
+  box-shadow: 0 0 8px var(--strata-green);
+  display: inline-block;
+}
+
+.coreHighlightTag {
+  background: rgba(212, 255, 0, 0.15);
+  color: var(--strata-green);
+  border: 1px solid rgba(212, 255, 0, 0.35);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.coreItemList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.coreItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(11, 15, 18, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
+}
+
+.coreItem:hover {
+  background: rgba(14, 21, 27, 0.9);
+  border-color: rgba(0, 245, 255, 0.25);
+}
+
+.coreItemDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.coreItemText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.coreItemText strong {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.coreItemSub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Node 3: Compounding Output Metrics ───────────────────────────────────── */
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.metricCard {
+  background: rgba(11, 15, 18, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 8px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.metricCard:hover {
+  border-color: rgba(0, 245, 255, 0.3);
+  background: rgba(18, 24, 30, 0.95);
+}
+
+.metricValue {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--strata-green);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.metricLabel {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.25;
+}
+
+/* ── Bottom Telemetry Strip ───────────────────────────────────────────────── */
+.diagramFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: rgba(11, 15, 18, 0.95);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.diagramFooterTag {
+  color: var(--strata-green);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.diagramFooterInfo {
+  letter-spacing: 0.02em;
+}
+
+/* ── Responsive adjustments ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .nodesContainer {
+    padding: 14px;
+  }
+  .nodeCard {
+    padding: 12px;
+  }
+  .metricValue {
+    font-size: 16px;
+  }
+  .metricLabel {
+    font-size: 9.5px;
+  }
+  .coreItemText strong {
+    font-size: 11.5px;
+  }
+  .coreItemSub {
+    font-size: 10px;
+  }
+  .diagramFooterInfo {
+    display: none;
+  }
+}
