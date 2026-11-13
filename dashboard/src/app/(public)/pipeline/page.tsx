@@ -211,7 +211,7 @@ export default function PipelinePage() {
               Six Continuous Layers: From Competitor Extraction to Publishing and Attribution
             </h1>
             <p className={styles.templateSubtitle}>
-              Operators can audit the pipeline and require approval before a brief is published, then let the engine run continuously. The engine is built to make technical pages easier for answer engines to retrieve: competitor gap analysis, multi-model fact checking, JSON-LD schema, and direct CMS publishing.
+              Operators can audit the pipeline and require approval before a brief is published, then let the engine run continuously.
             </p>
             <div className={styles.templateCtaRow}>
               <a
@@ -344,7 +344,7 @@ export default function PipelinePage() {
         <div className={styles.heroLabel}>ARCHITECTURE MATRIX</div>
         <h2 className={styles.overviewTitle}>The Six Continuous Layers</h2>
         <p className={styles.overviewSubtitle}>
-          Every article passes through this deterministic execution chain: zero copy-paste, zero hallucination tolerance, and automated revenue tracking.
+          The engine is built to make technical pages easier for answer engines to retrieve: competitor gap analysis, multi-model fact checking, JSON-LD schema, and direct CMS publishing.
         </p>
 
         {/* Overview bar with clickable navigation */}

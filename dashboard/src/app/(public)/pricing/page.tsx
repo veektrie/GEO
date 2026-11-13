@@ -485,7 +485,7 @@ function LaunchStudioPricingSection() {
                 Bespoke Next.js or Webflow business website. Complete commercial copywriting, AEO structured data graph, and CMS integration.
               </p>
 
-              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry : Web Presence Sprint" className={landingStyles.engagementPillBtnWhite}>
+              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Inquiry : Web Presence Sprint" className={landingStyles.engagementPillBtnWhite}>
                 Book a Sprint &rarr;
               </a>
             </div>
@@ -526,7 +526,7 @@ function LaunchStudioPricingSection() {
                 The complete founding-team model. Website, MVP (web/mobile/fintech/Web3), GTM research dossier, and first-100-customers launch execution.
               </p>
 
-              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry : Full Studio Engagement" className={landingStyles.engagementPillBtnLime} style={{ background: 'var(--accent)', color: '#0a0a0a' }}>
+              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Inquiry : Full Studio Engagement" className={landingStyles.engagementPillBtnLime} style={{ background: 'var(--accent)', color: '#0a0a0a' }}>
                 Start Studio Engagement &rarr;
               </a>
             </div>
@@ -569,7 +569,7 @@ function LaunchStudioPricingSection() {
                 Business website plus a complete market intelligence dossier and 90-day Africa-first acquisition roadmap for near-ready products.
               </p>
 
-              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Enquiry : Launch Package" className={landingStyles.engagementPillBtnWhite}>
+              <a href="mailto:adugbovictory@aeostrata.com?subject=Pricing Inquiry : Launch Package" className={landingStyles.engagementPillBtnWhite}>
                 Request Proposal &rarr;
               </a>
             </div>

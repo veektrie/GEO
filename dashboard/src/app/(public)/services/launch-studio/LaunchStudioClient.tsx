@@ -84,9 +84,15 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               <h1 className={styles.templateTitle}>
                 Your Founding Team To Power<br />Your Next Venture Launch
               </h1>
-              <p className={styles.templateSubtitle}>
-                A dedicated founding practice that engineers high-converting web presence, scalable MVPs across web, mobile, fintech, and Web3, and an Africa-first GTM entry engine: all in one 90-day engagement.
-              </p>
+              <div className={styles.templateSubtitle}>
+                <p>
+                  A dedicated founding practice that engineers a high-converting web presence, a scoped MVP across web, mobile, fintech, or Web3, and an Africa-first GTM entry engine, as one connected engagement.
+                </p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '14px 0 0 0', display: 'flex', flexDirection: 'column', gap: '6px', textAlign: 'center' }}>
+                  <li>&bull; 10&ndash;16 weeks typical for a Full Studio Engagement, with shorter and longer scopes available.</li>
+                  <li>&bull; From concept to a live product and a defined launch system, with timelines set by the tier you choose.</li>
+                </ul>
+              </div>
               <div className={styles.templateCtaRow}>
                 <button
                   onClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
@@ -518,7 +524,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
           <div className={styles.sectionHead} id="teardowns">
             <h2 className={styles.sectionTitle}>Architectural Teardowns &amp; Reference Builds</h2>
             <p className={styles.sectionDesc}>
-              Explore forensic technical blueprints of how we engineered and launched high-volume fintech rails, zero-hallucination enterprise AI systems, and compliant Base L2 protocols in 90-day sprints.
+              Explore technical reference blueprints for fintech rails, enterprise AI systems, and Base L2 protocols. Timelines for these archetypes are scoped per brief and are often longer than a standard web MVP.
             </p>
 
             <div className={styles.teardownGrid}>
@@ -606,6 +612,9 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
 
           {/* ── ACT III : 8. INTERACTIVE BUILD & SPRINT ESTIMATOR (DIRECTLY ABOVE TIERS) ── */}
           <div id="estimator">
+            <p className={styles.sectionDesc} style={{ maxWidth: 840, margin: '0 auto 24px', textAlign: 'center' }}>
+              The calculator below estimates calendar time from the architecture you select. A Full Studio Engagement is typically 10 to 16 weeks. Multi-rail fintech, enterprise AI, and hybrid builds can extend to 18 to 21 weeks or more. The estimate is not a guaranteed delivery date.
+            </p>
             <StudioEstimator />
           </div>
 

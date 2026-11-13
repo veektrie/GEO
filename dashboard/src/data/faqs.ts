@@ -36,7 +36,7 @@ export const MASTER_FAQS: FAQItem[] = [
     keywords: [
       'launch studio vs gtm engineering',
       'startup mvp development',
-      'venture studio 90 days',
+      'venture studio build sprint',
       'gtm engineering practice',
       'early stage startup vs growth stage',
     ],
@@ -210,7 +210,7 @@ export const MASTER_FAQS: FAQItem[] = [
       'Engagement timelines depend on the selected commercial tier: Tier 1 (Web Presence Sprint) takes 2 to 4 weeks; Tier 2 (Launch Package with GTM Research) takes 4 to 6 weeks; Tier 3 (Full Studio Engagement covering Web, MVP, GTM Research, and First 100 Customers) takes 10 to 16 weeks. We execute engineering and market research in parallel sprints, achieving market readiness three times faster than fragmented teams.',
     keywords: [
       'mvp development timeline',
-      'startup launch in 90 days',
+      'startup launch build sprint',
       'parallel sprint software development',
       'web presence sprint timeline',
     ],

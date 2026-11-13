@@ -1043,7 +1043,7 @@ function RevenueAttribution() {
             Covering Strata or exploring a partnership?
           </div>
           <p style={{ fontSize: 13, color: '#64748B', lineHeight: 1.55, margin: 0 }}>
-            For media enquiries, co-marketing opportunities, or data licensing, reach our marketing team directly.
+            For media inquiries, co-marketing opportunities, or data licensing, reach our marketing team directly.
           </p>
         </div>
         <a
