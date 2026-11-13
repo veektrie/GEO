@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import Script from 'next/script'
 import styles from './pipeline.module.css'
 
 export const metadata: Metadata = {
@@ -18,6 +19,21 @@ export const metadata: Metadata = {
   twitter: {
     title: 'The Pipeline | How Strata Works',
     description: 'Six continuous layers. Operator-audited publishing pipeline with continuous execution.',
+  },
+}
+
+const LD_TECH_SERVICE = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Six Continuous Layers: Autonomous AEO Engine Architecture',
+  description:
+    'Architecture blueprint of Strata’s 6-layer Answer Engine Optimization pipeline: competitor gap analysis, multi-model verification, JSON-LD schema compilation, and direct CMS deployment.',
+  url: 'https://aeostrata.com/pipeline',
+  inLanguage: 'en-US',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Strata',
+    url: 'https://aeostrata.com',
   },
 }
 
@@ -201,6 +217,11 @@ const STEPS = [
 export default function PipelinePage() {
   return (
     <div className={styles.page}>
+      <Script
+        id="ld-pipeline"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_TECH_SERVICE) }}
+      />
 
       {/* ── 1. HERO (TEMPLATE SHOWCASE BENTO - 100% VIEWPORT) ── */}
       <section className={styles.templateHeroWrapper} id="hero" aria-label="The Engine Architecture Hero">

@@ -44,6 +44,11 @@ export const metadata: Metadata = {
 export default function ParadigmPage() {
   return (
     <div className={styles.page}>
+      <Script
+        id="ld-paradigm"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_ARTICLE) }}
+      />
 
       {/* ── HERO ── */}
       <div className={styles.hero}>
