@@ -9,10 +9,8 @@ import NotaryLog from '@/components/NotaryLog'
 
 // ── CONQUEST COUNTER DATA ─────────────────────────────
 const COUNTERS = [
-  { end: 47,  suffix: '',  label: 'Featured Snippets Captured',    prefix: '' },
   { end: 12,  suffix: '',  label: 'AI Overview Citations',         prefix: '' },
   { end: 3,   suffix: '',  label: 'Perplexity Source Attributions', prefix: '' },
-  { end: 4.1, suffix: 'M', label: 'USD in Stripe-Attributed Revenue', prefix: '$' },
 ]
 
 // ── AEO SNIPPET DATA ──────────────────────────────────
@@ -88,7 +86,7 @@ const SNIPPETS = [
     engine: 'gemini',
     engineLabel: 'Google Gemini',
     query: 'AEO content strategy global enterprise B2B',
-    aiAnswer: 'Answer Engine Optimisation for global B2B sectors requires structured entity-level data, FAQPage schema validation, and content matching Subject-Predicate-Object semantic triplets...',
+    aiAnswer: 'Answer Engine Optimization for global B2B sectors requires structured entity-level data, FAQPage schema validation, and content matching Subject-Predicate-Object semantic triplets...',
     sourceDomain: 'aeostrata.com',
     sourcePath: '/paradigm',
     deployed: 'Day 0',
@@ -115,7 +113,7 @@ const LOG_ENTRIES = [
   { ts: '2026-05-11  16:45', tag: 'deploy', msg: 'Revenue attributed. Article #1042 total: <span class="hi">$18,000</span>. Dashboard updated.' },
   { ts: '2026-05-10  08:21', tag: 'fix',    msg: 'Schema validation error on Article #38. <strong>FAQPage markup</strong> regenerated and re-injected.' },
   { ts: '2026-05-10  08:22', tag: 'deploy', msg: 'Corrected JSON-LD deployed. <strong>Google Rich Result</strong> eligibility restored within 6 hours.' },
-  { ts: '2026-05-09  13:07', tag: 'scan',   msg: 'Weekly competitor scan complete. <strong>Competitors analysed: 4. New gaps identified: 23.</strong>' },
+  { ts: '2026-05-09  13:07', tag: 'scan',   msg: 'Weekly competitor scan complete. <strong>Competitors analyzed: 4. New gaps identified: 23.</strong>' },
   { ts: '2026-05-09  13:09', tag: 'deploy', msg: '23 new briefs queued. Engine will begin publishing on <strong>Monday 09:00 UTC</strong>.' },
   { ts: '2026-05-08  19:30', tag: 'recover', msg: 'Average Position for "RWA tokenization custody requirements" moved from <strong>14.2 → 4.8</strong> post-pillar deployment.' },
   { ts: '2026-05-07  10:55', tag: 'detect', msg: 'Semantic drift detected on 3 articles. <strong>Top-of-funnel intent no longer matches content</strong>. Refresh queued.' },
@@ -202,7 +200,7 @@ export default function ProofPage() {
         <div className={styles.heroLabel}>THE PROOF</div>
         <h1 className={styles.heroTitle}>Evidence.<br />Not Claims.</h1>
         <p className={styles.heroSub}>
-          Every item on this page is traceable: to an engine log, a webhook receipt, or a verified AI citation record. No testimonials. No estimated projections. Architecture and its outputs.
+          This page is reserved for traceable outputs of the AEO engine: citation records, deployment logs, and attributed checkout events. Figures appear only when the underlying log is available. It is not a substitute for GTM Engineering case studies, which live under <Link href="/services/gtm-engineering" style={{ color: 'var(--strata-green)', textDecoration: 'underline' }}>/services/gtm-engineering</Link>. Named client quotes are published on service pages, not here.
         </p>
         <div className={styles.heroMeta}>
           <span className={styles.heroMetaItem}>10 Sections</span>
@@ -211,7 +209,7 @@ export default function ProofPage() {
           <span className={styles.heroMetaSep}>·</span>
           <span className={styles.heroMetaItem}>Live Engine Audit Log</span>
           <span className={styles.heroMetaSep}>·</span>
-          <span className={styles.heroMetaItem}>Anonymised Client Data</span>
+          <span className={styles.heroMetaItem}>Anonymized Client Data</span>
         </div>
       </div>
 
@@ -316,7 +314,7 @@ export default function ProofPage() {
               <div className={`${styles.tDot} ${styles.red}`} />
               <div className={`${styles.tDot} ${styles.yellow}`} />
               <div className={`${styles.tDot} ${styles.green}`} />
-              <span className={styles.auditTerminalTitle}>strata://engine : activity.log · Multi-tenant engine events (anonymised)</span>
+              <span className={styles.auditTerminalTitle}>strata://engine : activity.log · Multi-tenant engine events (anonymized)</span>
               <div className={styles.auditLiveDot} />
               <span className={styles.auditLiveLabel}>LIVE</span>
             </div>

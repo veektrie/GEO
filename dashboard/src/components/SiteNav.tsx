@@ -115,7 +115,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'Launch Studio',
             href: '/services/launch-studio',
-            desc: 'Your founding team, first 90 days of execution',
+            desc: 'Your founding team, build-and-launch stage (10–16 weeks)',
             isNew: true,
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -309,7 +309,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'Platform Subscriptions',
             href: '/pricing',
-            desc: 'Growth Architect ($1,500/mo) & Sovereign tiers',
+            desc: 'Foundation Node ($1,500/mo), Growth Architect ($3,800/mo) & Master Architect',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="5" width="20" height="14" rx="2" />

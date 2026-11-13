@@ -9,7 +9,7 @@ import { LAUNCH_STUDIO_FAQS, generateFaqSchema } from '@/data/faqs'
 export const metadata: Metadata = {
   title: 'Launch Studio | Build Your Product & Enter the African Market | Strata',
   description:
-    'Strata Launch Studio is your founding team for the first 90 days. We build your website, engineer your MVP across web, mobile, fintech, and Web3, and map your Africa-first GTM entry: all as one connected engagement.',
+    'Strata Launch Studio is your founding team for the build-and-launch stage (10–16 weeks). We build your website, engineer your MVP across web, mobile, fintech, and Web3, and map your Africa-first GTM entry: all as one connected engagement.',
   keywords: [
     'Startup MVP Development Africa',
     'Business Website Build Nigeria',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Launch Studio | Build Your Product & Enter the African Market | Strata',
-    description: 'Your founding team for the first 90 days. Website, MVP, GTM research, and Africa-first launch execution: all in one engagement.',
+    description: 'Your founding team for the build-and-launch stage (10–16 weeks). Website, MVP, GTM research, and Africa-first launch execution: all in one engagement.',
     url: 'https://aeostrata.com/services/launch-studio',
     siteName: 'Strata',
     type: 'website',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: 'Launch Studio | Strata',
-    description: 'Your founding team for the first 90 days. We build the product. We map the market. You own the infrastructure.',
+    description: 'Your founding team for the build-and-launch stage (10–16 weeks). We build the product. We map the market. You own the infrastructure.',
     card: 'summary_large_image',
   },
 }
@@ -98,7 +98,7 @@ const PILLARS = [
     title: 'GTM Research & Market Intelligence',
     hook: 'Know who buys, where they are, and what they will pay before you spend capital.',
     summary:
-      'Africa-first ICP definition, competitive landscape mapping, pricing model research, and channel prioritisation. The output is a GTM Research Dossier and a 90-day acquisition roadmap tied to empirical demand signals in your market.',
+      'Africa-first ICP definition, competitive landscape mapping, pricing model research, and channel prioritization. The output is a GTM Research Dossier and a 90-day acquisition roadmap tied to empirical demand signals in your market.',
     href: '/services/launch-studio/gtm-research',
     tag: null,
     timeline: '4–6 weeks',

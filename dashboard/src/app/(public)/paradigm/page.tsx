@@ -129,27 +129,14 @@ export default function ParadigmPage() {
               The response was swift. Retrieval systems and semantic spam classification models immediately identified the systemic signatures of bulk-generated text. The underlying issue was not factual inaccuracy: it was semantic shallowness.
             </p>
 
-            <div className={styles.statRow}>
-              <div className={styles.statCell}>
-                <div className={styles.statNum}>94%</div>
-                <div className={styles.statLabel}>of commoditized AI content fails to secure first-page rankings within six months of deployment</div>
-              </div>
-              <div className={styles.statCell}>
-                <div className={styles.statNum}>3×</div>
-                <div className={styles.statLabel}>increase in index demotion risk during major algorithmic updates when published without structured schema</div>
-              </div>
-              <div className={styles.statCell}>
-                <div className={styles.statNum}>0</div>
-                <div className={styles.statLabel}>AI Overview citations generated from documentation lacking verified cryptographic and entity relationships</div>
-              </div>
-            </div>
-
-            <p>
-              Algorithmic retrieval systems do not penalize synthetic text based on its origin. They penalize it due to lack of demonstrated authority. Generic generative text fails to establish verified relationships at the entity level. It lacks a semantic anchor: the cryptographic and factual relationships that search indexers require to validate authority.
-            </p>
-
             <div className={styles.pullQuote}>
-              <p>"Volume without authority is noise. Strata does not generate volume: it deploys verified, schema-anchored, semantically triangulated data structured specifically for algorithmic citation."</p>
+              <p style={{ fontWeight: 600, fontSize: '18px', color: 'var(--text-primary)', marginBottom: '12px' }}>Volume Without Authority is Noise</p>
+              <p>
+                Retrieval systems do not only ask whether text was written by a model. They ask whether the claims are specific, structured, and anchored to verifiable entities. Generic generative text usually fails that test. It has no schema, no corroborated relationships, and no durable way to prove when a claim was made.
+              </p>
+              <p style={{ marginTop: '12px' }}>
+                Strata is built for the opposite case: verified, schema-anchored, semantically triangulated assets, written so answer engines can retrieve and cite them. Every claim on this page should be read as a statement of that design, not as an unsourced industry statistic.
+              </p>
             </div>
 
             <p>

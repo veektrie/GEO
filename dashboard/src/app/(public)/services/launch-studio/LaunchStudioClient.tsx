@@ -586,7 +586,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                 <div className={styles.contrastCellLabel}>WE BUILD FOR</div>
                 <ul>
                   <li>Non-technical founders with a validated idea who need the product built without hiring a team</li>
-                  <li>Serial entrepreneurs who need a 60-day build sprint and full handoff without long-term commitment</li>
+                  <li>Serial entrepreneurs who need a defined build sprint and a full handoff, without a long-term retainer</li>
                   <li>Corporate founders leaving a job who want to de-risk launch before going full time</li>
                   <li>Deep-tech or research founders who need their IP wrapped in a commercial product</li>
                   <li>International founders entering the African market needing local GTM intelligence</li>

@@ -8,19 +8,19 @@ import styles from '../gtm.module.css'
 export const metadata: Metadata = {
   title: 'Engagement Models: How We Work Together | Strata GTM Engineering',
   description:
-    'Strata operates through three models: project-based sprints, fractional executive leadership, and embedded GTM teams. We align our structure to the specific stage and speed of your company.',
+    'Strata operates through three models: project-based builds, fractional GTM engineers, and embedded revenue leads. We align our structure to the specific stage and speed of your company.',
   alternates: {
     canonical: 'https://aeostrata.com/services/gtm-engineering/engagement-models',
   },
   openGraph: {
     title: 'Engagement Models: How We Work Together | Strata GTM Engineering',
     description:
-      'We do not offer one-size-fits-all consulting retainers. We build the commercial infrastructure, lead the team, or embed a squad to execute the motion.',
+      'We do not offer one-size-fits-all consulting retainers. We build the commercial infrastructure, lead the team, or embed a revenue lead to execute the motion.',
     images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Engagement Models' }],
   },
   twitter: {
     title: 'Engagement Models | Strata',
-    description: 'Project-based sprints, fractional leadership, or embedded teams. We align to your stage.',
+    description: 'Project-based builds, fractional GTM engineers, or embedded revenue leads. We align to your stage.',
   },
 }
 
@@ -32,7 +32,7 @@ const LD_SERVICE = {
   name: 'Engagement Models: How We Work Together',
   serviceType: 'B2B Consulting Engagement Models',
   description:
-    'The three operational models for engaging Strata: specific project sprints, fractional executive leadership (VP/CRO), and fully embedded execution teams.',
+    'The three operational models for engaging Strata: project-based builds, fractional GTM engineers, and embedded revenue leads.',
   provider: {
     '@type': 'Organization',
     name: 'Strata',
@@ -51,26 +51,26 @@ const LD_SERVICE = {
 const MODELS = [
   {
     num: '01',
-    title: 'Project-Based Sprints',
+    title: 'Project-Based Build',
     desc: 'Defined, bounded engagements focused on a specific systemic failure: a positioning rebuild, a pricing overhaul, or a CRM architecture sprint. We deliver the infrastructure, train your team, and exit.',
   },
   {
     num: '02',
-    title: 'Fractional Leadership',
-    desc: 'A Strata partner steps in as your fractional VP of Sales or Revenue. We take accountability for the pipeline, run the board reporting, hire the full-time leader, and transition out once the engine is stable.',
+    title: 'Fractional GTM Engineer',
+    desc: 'A Strata partner steps in as your fractional GTM engineer. We take accountability for the pipeline, run the weekly operating rhythm, and lead systems architecture with direct execution, not advice alone.',
   },
   {
     num: '03',
-    title: 'The Embedded Squad',
-    desc: 'For founders who need to move faster than they can hire. We deploy a full GTM squad (leadership, operations, and execution) to run your acquisition and revenue systems entirely while your internal team scales.',
+    title: 'Embedded Revenue Lead',
+    desc: 'For founders who need full-time commercial infrastructure placement. We embed inside your team to build the commercial infrastructure, run the motion, help hire permanent operators, and transfer the system.',
   },
 ]
 
 const MODEL_COMPARISON = [
-  { dimension: 'Duration', sprint: '3–6 weeks', fractional: '3–9 months', embedded: '6–12 months' },
-  { dimension: 'Focus', sprint: 'Specific system rebuild (e.g. Pricing)', fractional: 'Leadership, hiring, and pipeline management', embedded: 'Full-stack execution and revenue generation' },
-  { dimension: 'Best for', sprint: 'Companies with strong execution but bad strategy', fractional: 'Companies missing executive sales leadership', embedded: 'Companies that need to scale revenue immediately' },
-  { dimension: 'Outcome', sprint: 'A built system handed over to your team', fractional: 'A running sales floor and a hired VP', embedded: 'Accelerated revenue while avoiding bad early hires' },
+  { dimension: 'Duration', sprint: '8–13 weeks', fractional: 'Monthly retainer', embedded: '6–12 months' },
+  { dimension: 'Focus', sprint: 'Specific system rebuild (positioning, pricing, CRM)', fractional: 'Systems leadership, weekly cadence, and pipeline management', embedded: 'Full commercial infrastructure, execution, and hiring transfer' },
+  { dimension: 'Best for', sprint: 'Companies with internal operators wanting architecture built & transferred', fractional: 'Companies needing hands-on systems leadership without a full-time hire', embedded: 'Funded teams entering new markets or rebuilding the function' },
+  { dimension: 'Outcome', sprint: 'A built system handed over with operational training', fractional: 'Predictable pipeline velocity and sustained systems ownership', embedded: 'Accelerated revenue, permanent operator hiring, and complete transfer' },
 ]
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -157,9 +157,9 @@ export default function EngagementModelsPage() {
             >
               <div className={styles.dataTableHeader} style={{ gridTemplateColumns: '1fr 1fr 1fr 1fr' }}>
                 <div className={styles.dataTableHeaderCell}>Dimension</div>
-                <div className={styles.dataTableHeaderCell}>Project Sprint</div>
-                <div className={styles.dataTableHeaderCell}>Fractional Leadership</div>
-                <div className={styles.dataTableHeaderCell}>Embedded Squad</div>
+                <div className={styles.dataTableHeaderCell}>Project-Based Build</div>
+                <div className={styles.dataTableHeaderCell}>Fractional GTM Engineer</div>
+                <div className={styles.dataTableHeaderCell}>Embedded Revenue Lead</div>
               </div>
               {MODEL_COMPARISON.map((row) => (
                 <div key={row.dimension} className={styles.dataTableRow} style={{ gridTemplateColumns: '1fr 1fr 1fr 1fr' }}>

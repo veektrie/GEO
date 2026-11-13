@@ -159,18 +159,18 @@ export default function SystemArchitectureDiagram({ className = '' }: SystemArch
 
           <div className={styles.metricsGrid}>
             <div className={styles.metricCard}>
-              <div className={styles.metricValue}>3.4x</div>
-              <div className={styles.metricLabel}>Pipeline Yield</div>
-            </div>
-
-            <div className={styles.metricCard}>
-              <div className={styles.metricValue}>98%</div>
-              <div className={styles.metricLabel}>Attribution Precision</div>
+              <div className={styles.metricValue} style={{ fontSize: '13px' }}>E2E</div>
+              <div className={styles.metricLabel}>End-to-end attribution</div>
             </div>
 
             <div className={styles.metricCard}>
               <div className={styles.metricValue}>100%</div>
-              <div className={styles.metricLabel}>Team Ownership</div>
+              <div className={styles.metricLabel}>100% system ownership</div>
+            </div>
+
+            <div className={styles.metricCard}>
+              <div className={styles.metricValue}>Full</div>
+              <div className={styles.metricLabel}>Operational Handoff</div>
             </div>
           </div>
         </motion.div>

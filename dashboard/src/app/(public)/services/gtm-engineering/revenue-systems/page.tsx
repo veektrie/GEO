@@ -67,7 +67,7 @@ const SYSTEM_LAYERS = [
   {
     num: '04',
     title: 'The Sales Playbook',
-    desc: 'The operational manual for the sales team: how to open, how to qualify, how to handle the six most common objections, and how to close. Standardises the sales motion so that performance is a system metric, not just an individual talent metric.',
+    desc: 'The operational manual for the sales team: how to open, how to qualify, how to handle the six most common objections, and how to close. Standardizes the sales motion so that performance is a system metric, not just an individual talent metric.',
   },
 ]
 

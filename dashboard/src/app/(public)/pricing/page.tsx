@@ -215,7 +215,7 @@ function RoiCalculator() {
             <span className={styles.roiStatValHighlight}>
               {yearlySavings > 0 ? `$${yearlySavings.toLocaleString()}` : "$0"}
             </span>
-            <span className={styles.roiStatSub}>saved every year with The Authority tier</span>
+            <span className={styles.roiStatSub}>saved every year with Growth Architect</span>
           </div>
         </div>
       </div>
@@ -279,14 +279,9 @@ function DataSovereigntySection() {
           <p className={styles.sovDesc}>All requests routed through our private foundation model endpoints. Zero data is retained or used for model training.</p>
         </div>
         <div className={styles.sovCard}>
-          <div className={styles.sovIcon}>🔒</div>
-          <h4 className={styles.sovTitle}>SOC2 Type II Compliance</h4>
-          <p className={styles.sovDesc}>Enterprise-grade access controls, end-to-end encryption in transit (TLS 1.3) and at rest (AES-256).</p>
-        </div>
-        <div className={styles.sovCard}>
           <div className={styles.sovIcon}>🏛️</div>
           <h4 className={styles.sovTitle}>Dedicated Tenant Architecture</h4>
-          <p className={styles.sovDesc}>The Echelon tier provides complete database and vector store isolation, ensuring zero cross-contamination.</p>
+          <p className={styles.sovDesc}>Master Architect provides complete database and vector store isolation, ensuring zero cross-contamination.</p>
         </div>
       </div>
     </section>
@@ -330,7 +325,7 @@ function GtmServicesPricingSection() {
                 <div className={landingStyles.engagementModelLabel}>Fixed Scope / 8&ndash;13 Wks</div>
               </div>
 
-              <h3 className={landingStyles.engagementCardTitle}>Project-Based GTM</h3>
+              <h3 className={landingStyles.engagementCardTitle}>Project-Based Build (8–13 Weeks)</h3>
               <p className={landingStyles.engagementCardDesc}>
                 Diagnostic audit + architecture build for 3 core pillars. Delivered with complete technical artifacts, CRM playbooks, and team handoff.
               </p>
@@ -373,7 +368,7 @@ function GtmServicesPricingSection() {
                 <div className={landingStyles.engagementModelLabel} style={{ color: 'var(--accent)', fontWeight: 700 }}>Ongoing / Retainer</div>
               </div>
 
-              <h3 className={landingStyles.engagementCardTitle}>Fractional GTM Practice</h3>
+              <h3 className={landingStyles.engagementCardTitle}>Fractional GTM Engineer (Monthly Retainer)</h3>
               <p className={landingStyles.engagementCardDesc}>
                 Embedded GTM leadership and continuous RevOps execution. We run weekly sprints, optimize pipeline velocity, and maintain your growth stack.
               </p>
@@ -416,7 +411,7 @@ function GtmServicesPricingSection() {
                 <div className={landingStyles.engagementModelLabel}>Hybrid / Custom SLA</div>
               </div>
 
-              <h3 className={landingStyles.engagementCardTitle}>Embedded Lead &amp; Transfer</h3>
+              <h3 className={landingStyles.engagementCardTitle}>Embedded Revenue Lead (6–12 Months)</h3>
               <p className={landingStyles.engagementCardDesc}>
                 We build, operate, and recruit your permanent internal RevOps &amp; GTM team. Complete capability transfer upon target revenue milestones.
               </p>
@@ -463,7 +458,7 @@ function LaunchStudioPricingSection() {
             <span className={landingStyles.sectionLabelText} style={{ color: 'var(--accent)' }}>Launch Studio · Idea-Stage &amp; MVP Engagements</span>
           </div>
           <h2 className="display-xl" style={{ marginBottom: '16px' }}>
-            Your Founding Team for the First 90 Days.
+            Your founding team for the build-and-launch stage (10–16 weeks).
           </h2>
           <p className={landingStyles.heroSub} style={{ maxWidth: '640px', margin: '0 auto' }}>
             For pre-product and non-technical founders. We build your web presence, engineer your MVP across web, mobile, fintech &amp; Web3, and execute your Africa-first launch.
@@ -860,17 +855,7 @@ export default function PricingPage() {
 
         <div className={styles.divider} />
 
-        {/* ── Trust Signals ── */}
-        <section className={styles.trust}>
-          <p className={`label-upper ${styles.trustLabel}`}>Trusted by fast-moving teams</p>
-          <div className={styles.logoStrip}>
-            {["Acme Corp", "GlobalNet", "Pinnacle", "Synergy", "Apex Flow"].map((name) => (
-              <span key={name} className={styles.logo}>{name}</span>
-            ))}
-          </div>
-        </section>
 
-        <div className={styles.divider} />
 
         {/* ── Launch Studio Scope Estimator ── */}
         <section style={{ maxWidth: 1200, margin: '0 auto', width: '100%' }}>

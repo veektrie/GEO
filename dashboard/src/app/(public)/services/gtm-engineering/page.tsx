@@ -77,7 +77,7 @@ const PILLARS = [
     num: '01',
     title: 'The Diagnostic Audit',
     hook: 'Stop guessing why deals stall. Look at the ledger.',
-    summary: 'A forensic audit of pipeline velocity, conversion rates, sales cycle length, and loss reasons. The output is a prioritised breakdown of the exact friction points blocking scale.',
+    summary: 'A forensic audit of pipeline velocity, conversion rates, sales cycle length, and loss reasons. The output is a prioritized breakdown of the exact friction points blocking scale.',
     kpi: 'Time-to-clarity on where to invest next.',
     href: '/services/gtm-engineering/diagnostic',
     tag: 'START HERE',
@@ -456,7 +456,7 @@ export default function GtmEngineeringPage() {
                   <span className={styles.engagementBadge}>PROJECT BASED</span>
                   <span className={styles.phasedBadge}>8 TO 13 WEEKS</span>
                 </div>
-                <div className={styles.engagementCardTitle}>1. GTM Engineering Build</div>
+                <div className={styles.engagementCardTitle}>1. Project-Based Build</div>
                 <div className={styles.engagementCardDesc}>
                   A defined, phased engagement to diagnose your commercial system and build high-priority pillars: audit, positioning, pricing, and infrastructure with handoff training.
                 </div>

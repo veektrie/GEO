@@ -57,7 +57,7 @@ const COVER_AREAS = [
   {
     num: '02',
     title: 'Win/Loss Pattern Analysis',
-    desc: 'A structured read of your most recent 20 to 40 closed and lost deals. Loss reasons are categorised, not anecdoted.',
+    desc: 'A structured read of your most recent 20 to 40 closed and lost deals. Loss reasons are categorized, not anecdoted.',
   },
   {
     num: '03',
@@ -90,12 +90,12 @@ const DELIVERABLES = [
   {
     icon: '◈',
     title: 'Friction Point Matrix',
-    desc: 'A prioritised table of the exact friction points in your system, ordered by revenue impact. Each item includes a root cause diagnosis, not just a symptom description.',
+    desc: 'A prioritized table of the exact friction points in your system, ordered by revenue impact. Each item includes a root cause diagnosis, not just a symptom description.',
   },
   {
     icon: '▣',
     title: 'ICP Score Map',
-    desc: 'Your live CRM accounts ranked by fit score against a defined ICP. Includes a segment recommendation: where to focus, where to deprioritise, and why.',
+    desc: 'Your live CRM accounts ranked by fit score against a defined ICP. Includes a segment recommendation: where to focus, where to deprioritize, and why.',
   },
   {
     icon: '◆',
@@ -169,7 +169,7 @@ export default function DiagnosticPage() {
             </div>
             <div className={styles.statStripCell}>
               <div className={styles.statStripNum}>1</div>
-              <div className={styles.statStripLabel}>Output: a prioritised action plan, not a generic deck</div>
+              <div className={styles.statStripLabel}>Output: a prioritized action plan, not a generic deck</div>
             </div>
           </div>
 

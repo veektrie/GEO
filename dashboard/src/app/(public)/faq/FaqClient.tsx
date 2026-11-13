@@ -200,7 +200,7 @@ export default function FaqClient({ faqs }: FaqClientProps) {
               className={styles.ctaPrimaryBtn}
               id="cta-faq-diagnostic"
             >
-              Book GTM Diagnostic ($3,000 USD) →
+              Commission a Diagnostic Audit ($3,000 USD) →
             </Link>
             <Link
               href="/services/launch-studio"

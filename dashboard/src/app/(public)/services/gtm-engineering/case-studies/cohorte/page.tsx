@@ -123,7 +123,7 @@ export default function CohorteCaseStudyPage() {
                 <div className={styles.deliverableIcon}>02</div>
                 <div className={styles.deliverableBody}>
                   <div className={styles.deliverableTitle}>Multi-Channel Workflow Automation</div>
-                  <div className={styles.deliverableDesc}>Synchronised HubSpot CRM, LinkedIn Sales Navigator, and Make to orchestrate continuous, automated demand generation.</div>
+                  <div className={styles.deliverableDesc}>Synchronized HubSpot CRM, LinkedIn Sales Navigator, and Make to orchestrate continuous, automated demand generation.</div>
                 </div>
               </div>
               <div className={styles.deliverableItem}>

@@ -6,18 +6,18 @@ import styles from './pipeline.module.css'
 export const metadata: Metadata = {
   title: 'The Pipeline | How Strata Works',
   description:
-    'Six automated layers. From competitive intelligence extraction to live publication and attributed revenue: no human approval required at any stage. View the Strata engine architecture.',
+    'Six continuous layers. From competitive intelligence extraction to live publication and attributed revenue: operator-audited publishing pipeline. View the Strata engine architecture.',
   alternates: {
     canonical: 'https://aeostrata.com/pipeline',
   },
   openGraph: {
     title: 'The Pipeline | How Strata Works',
-    description: 'Six automated layers, operating continuously. Competitive intelligence to live publication to attributed revenue.',
+    description: 'Six continuous layers, operating continuously. Competitive intelligence to live publication to attributed revenue.',
     images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Engine Architecture' }],
   },
   twitter: {
     title: 'The Pipeline | How Strata Works',
-    description: 'Six automated layers. No human approval required at any stage.',
+    description: 'Six continuous layers. Operator-audited publishing pipeline with continuous execution.',
   },
 }
 
@@ -118,7 +118,7 @@ const STEPS = [
     num: '04',
     phase: 'DEPLOYMENT LAYER',
     title: 'Headless CMS Deployment',
-    desc: 'The verified, schema-wrapped article publishes directly to your CMS via webhook or REST API. The engine handles image selection, internal link injection, and URL slug generation. No CMS login required. No copy-paste. No human in the loop.',
+    desc: 'The verified, schema-wrapped article publishes directly to your CMS via webhook or REST API. The engine handles image selection, internal link injection, and URL slug generation. No CMS login required. No copy-paste. Operator-audited publishing pipeline.',
     inputs:  [{ label: 'INPUT', text: 'schema-wrapped article' }, { label: 'INPUT', text: 'CMS credentials (encrypted)' }],
     outputs: [{ label: 'OUTPUT', text: 'live URL' }, { label: 'OUTPUT', text: 'sitemap update' }, { label: 'OUTPUT', text: 'GSC index request' }],
     terminal: {
@@ -208,10 +208,10 @@ export default function PipelinePage() {
           {/* Header Content */}
           <div className={styles.templateHeader}>
             <h1 className={styles.templateTitle}>
-              Six Autonomous Layers.<br />Zero Human Intervention.
+              Six Continuous Layers: From Competitor Extraction to Publishing and Attribution
             </h1>
             <p className={styles.templateSubtitle}>
-              Operating continuously from competitive intelligence extraction and multi-model fact verification to direct CMS publishing: the deterministic engine powering Answer Engine Optimization.
+              Operators can audit the pipeline and require approval before a brief is published, then let the engine run continuously. The engine is built to make technical pages easier for answer engines to retrieve: competitor gap analysis, multi-model fact checking, JSON-LD schema, and direct CMS publishing.
             </p>
             <div className={styles.templateCtaRow}>
               <a

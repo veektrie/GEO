@@ -188,7 +188,7 @@ export default function ExecutiveEnquirySection() {
       <div className={styles.container}>
         {/* Section Top Header */}
         <div className={styles.sectionHeader}>
-          <h2 className={styles.deskTitle}>Commission a 24-Hour GTM Diagnostic</h2>
+          <h2 className={styles.deskTitle}>Commission a 24-Hour GTM Teardown</h2>
           <p className={styles.deskSubtext}>
             Engage directly with our principal architects. We isolate structural pipeline leaks, audit your data layers, and identify high-yield conversion vectors. Clinical review. Immediate clarity.
           </p>

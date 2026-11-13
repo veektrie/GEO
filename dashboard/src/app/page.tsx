@@ -510,14 +510,14 @@ const HOME_FAQS = [
   },
   {
     q: 'How is this different from hiring a marketing agency?',
-    a: 'Marketing agencies optimise for campaign activity and lead volume. GTM Engineering optimises for system architecture: we build the CRM workflows, pricing structures, and positioning logic required for revenue to scale efficiently.',
+    a: 'Marketing agencies optimize for campaign activity and lead volume. GTM Engineering optimizes for system architecture: we build the CRM workflows, pricing structures, and positioning logic required for revenue to scale efficiently.',
   },
   {
     q: 'Do you work with early-stage or only growth-stage companies?',
     a: 'We work across the full founder lifecycle. Early-stage and pre-product founders start with Launch Studio. Companies with a validated product and early pipeline data start with GTM Engineering. Both practices are under the same roof so the transition is seamless.',
   },
   {
-    q: 'What industries do you specialise in?',
+    q: 'What industries do you specialize in?',
     a: 'Our core expertise is in deeply technical B2B infrastructure: fintech, payments, B2B AI, and logistics-adjacent platforms, with specific fluency in African and emerging market operations.',
   },
   {
@@ -910,7 +910,7 @@ function ServicePillarsSection() {
     {
       id: 'launch-studio',
       title: 'Launch Studio',
-      desc: 'Your founding team for the first 90 days. We build your website, engineer your MVP, and map your Africa-first market entry.',
+      desc: 'Your founding team for the build-and-launch stage (10–16 weeks). We build your website, engineer your MVP, and map your Africa-first market entry.',
       href: '/services/launch-studio',
       badge: 'NEW',
       icon: (
@@ -1127,8 +1127,8 @@ function ProblemAndWhySection() {
           {/* Card 1: Lime Green Card */}
           <div className={`${styles.metricCard} ${styles.metricCardLime}`}>
             <div className={styles.metricCardNumberRow}>
-              <span className={styles.metricCardVal}>3.4x</span>
-              <span className={styles.metricCardLabel}>Pipeline Yield</span>
+              <span className={styles.metricCardVal}>E2E</span>
+              <span className={styles.metricCardLabel}>End-to-end attribution</span>
             </div>
             <p className={styles.metricCardDesc}>
               Achieved by replacing fragmented agency retainers with automated outbound pipelines and disciplined deal-stage validation.
@@ -1138,8 +1138,8 @@ function ProblemAndWhySection() {
           {/* Card 2: Pure White Card */}
           <div className={`${styles.metricCard} ${styles.metricCardWhite}`}>
             <div className={styles.metricCardNumberRow}>
-              <span className={styles.metricCardVal}>98%</span>
-              <span className={styles.metricCardLabel}>Attribution Precision</span>
+              <span className={styles.metricCardVal}>100%</span>
+              <span className={styles.metricCardLabel}>100% system ownership</span>
             </div>
             <p className={styles.metricCardDesc}>
               End-to-end attribution from initial intent signal to closed-won revenue: know precisely which acquisition channels drive capital.
@@ -1149,8 +1149,8 @@ function ProblemAndWhySection() {
           {/* Card 3: Sleek Dark Card */}
           <div className={`${styles.metricCard} ${styles.metricCardDark}`}>
             <div className={styles.metricCardNumberRow}>
-              <span className={styles.metricCardVal}>100%</span>
-              <span className={styles.metricCardLabel}>System Ownership</span>
+              <span className={styles.metricCardVal}>Full</span>
+              <span className={styles.metricCardLabel}>Operational Handoff</span>
             </div>
             <p className={styles.metricCardDesc}>
               Complete intellectual property transfer. We hand over every playbook, workflow architecture, and CRM automation to your internal operators.
@@ -1211,7 +1211,7 @@ function ProblemAndWhySection() {
                   rows: [
                     { label: 'Approach', val: 'System architecture', accent: true },
                     { label: 'System Coverage', val: 'Market → Revenue, end-to-end', accent: true },
-                    { label: 'Time to Results', val: 'Clarity in weeks 1–3', accent: true },
+                    { label: 'Time to Results', val: 'Paid diagnostic completed in two to three weeks.', accent: true },
                     { label: 'Commercial Model', val: 'Diagnostic-first engagement', accent: true },
                   ],
                 },
@@ -1326,7 +1326,7 @@ function LandingPageContent() {
                   <div className={styles.engagementModelLabel}>Fixed Scope &bull; 8&ndash;13 Weeks</div>
                 </div>
 
-                <h3 className={styles.engagementCardTitle}>Build &amp; Transfer</h3>
+                <h3 className={styles.engagementCardTitle}>Project-Based Build (8–13 Weeks)</h3>
                 <p className={styles.engagementCardDesc}>
                   Designed for teams with internal operators requiring system architecture. We audit commercial leaks, deploy three structural pillars (Category Positioning, RevOps Automation, and Autonomous AEO), and hand over full operational ownership.
                 </p>
@@ -1369,7 +1369,7 @@ function LandingPageContent() {
                   <div className={styles.engagementModelLabel} style={{ color: 'var(--accent)', fontWeight: 700 }}>Ongoing Sprint Retainer</div>
                 </div>
 
-                <h3 className={styles.engagementCardTitle}>Retained Systems Engineering</h3>
+                <h3 className={styles.engagementCardTitle}>Fractional GTM Engineer (Monthly Retainer)</h3>
                 <p className={styles.engagementCardDesc}>
                   Designed for scaling protocols and platforms that require continuous technical stewardship. We deploy the complete architecture, lead weekly sprint cycles, optimize deal conversion, and manage your autonomous inbound stack.
                 </p>
@@ -1412,7 +1412,7 @@ function LandingPageContent() {
                   <div className={styles.engagementModelLabel}>Custom Embedded Leadership</div>
                 </div>
 
-                <h3 className={styles.engagementCardTitle}>Full Build-Operate-Transfer</h3>
+                <h3 className={styles.engagementCardTitle}>Embedded Revenue Lead (6–12 Months)</h3>
                 <p className={styles.engagementCardDesc}>
                   Designed for funded enterprises entering new jurisdictions or rebuilding commercial infrastructure. We embed as interim commercial architects: building the technical stack, converting initial enterprise accounts, and hiring your permanent in-house operators.
                 </p>
@@ -1457,7 +1457,7 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 24-HOUR GTM DIAGNOSTIC INTAKE FLOW (#diagnostic-form) */}
+      {/* 24-HOUR GTM TEARDOWN INTAKE FLOW (#diagnostic-form) */}
       <ExecutiveEnquirySection />
 
       <div className={styles.sectionDivider} />
@@ -1466,8 +1466,8 @@ function LandingPageContent() {
       <FloatingGlobeCta
         eyebrow="STRATA GTM ENGINEERING"
         title="Engineered Commercial Infrastructure for High-Velocity Protocols."
-        description="Eliminate deal slippage caused by fragmented tooling and uncalibrated positioning. Commission a Forensic GTM Diagnostic: we isolate every pipeline friction point, model your highest-yield revenue vectors, and deliver a comprehensive 90-day systems specification."
-        primaryText="Book Your 24-Hour GTM Diagnostic →"
+        description="Eliminate deal slippage caused by fragmented tooling and uncalibrated positioning. Commission a Diagnostic Audit ($3,000 USD): we isolate every pipeline friction point, model your highest-yield revenue vectors, and deliver a comprehensive 90-day systems specification."
+        primaryText="Book Your 24-Hour GTM Teardown →"
         primaryHref="#diagnostic-form"
         secondaryText="Inspect Sample Diagnostic Deliverables →"
         secondaryHref="/services/gtm-engineering/diagnostic"

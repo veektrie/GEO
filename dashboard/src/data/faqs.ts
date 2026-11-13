@@ -340,7 +340,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: false,
     question: 'Why is there no free plan for the Strata platform?',
     answer:
-      'Every autonomous action carries a direct compute expense (deep research, vector embeddings, and cryptographic blockchain anchoring). A free tier would force paying clients to subsidize infrastructure for non-converting users, degrading service performance. More importantly, zero-price entry psychologically devalues the authority the engine is built to establish. Strata offers structured, credit-bound trials to serious operators; we do not subsidize passive footprint.',
+      'There is no free tier of the AEO software, because each autonomous run consumes paid compute. That is separate from our services. The 24-hour written GTM teardown is a complimentary first-pass review of your public site and brief. The Diagnostic Audit is a paid, fixed-scope engagement at $3,000 USD.',
     keywords: [
       'why no free plan',
       'strata platform cost',
@@ -410,7 +410,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: true,
     question: 'Who does Strata build for, and who do you reject?',
     answer:
-      'We work with founders, technical operators, and executive teams across B2B SaaS, fintech, cross-border payments, decentralized infrastructure (Web3/RWA), and enterprise AI who value clinical engineering over marketing hype. We reject pre-product teams seeking one-off paid ad runs with no underlying systems, founders with undefined concepts, and teams requesting speculative, unpaid agency work.',
+      'We work with founders, technical operators, and executive teams in technical B2B categories who want systems, not marketing hype. Idea-stage and pre-product founders start with Launch Studio. Companies with a live product and early pipeline data start with GTM Engineering. We reject requests for one-off paid ad runs with no system underneath, undefined concepts with no domain, and speculative unpaid work.',
     keywords: [
       'strata client qualification',
       'who strata builds for',
