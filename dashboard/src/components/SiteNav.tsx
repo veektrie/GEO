@@ -356,7 +356,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'Engagement Models',
             href: '/services/gtm-engineering/engagement-models',
-            desc: 'Fractional squads, diagnostic sprints & builds',
+            desc: 'Project-based builds, retainers & embedded leads',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -470,7 +470,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'Careers at Strata',
             href: '/careers',
-            desc: 'Join our engineering & GTM practice squads',
+            desc: 'Join our engineering & GTM teams',
             badge: "We're hiring!",
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

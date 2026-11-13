@@ -7,15 +7,16 @@ Architecture:
   - Paystack: webhook handler for subscription grant & auto top-up charges.
 
 Plan Credit Allocations:
-  operator  (Foundation Node)   → 150,000 credits / billing cycle
-  authority (Growth Architect)  → 500,000 credits / billing cycle
+  operator  (Foundation Node)   →  35,000 credits / billing cycle
+  authority (Growth Architect)  → 150,000 credits / billing cycle
   echelon   (Master Architect)  → Custom / unlimited (no wallet enforcement)
 
 Credit Cost Table:
-  article_generation   →  50 credits
-  deep_research        → 200 credits
-  competitor_crawl     → 500 credits
-  blockchain_anchor    →   5 credits
+  article_generation   →   400 credits
+  deep_research        → 1,500 credits
+  competitor_crawl     → 3,000 credits
+  editor_revision      →   200 credits
+  blockchain_anchor    →    20 credits
 """
 
 import os

@@ -27,9 +27,9 @@ interface HeroContent {
 const HERO_VARIANTS: Record<HeroVariant, HeroContent> = {
   clarity: {
     eyebrow: 'GTM ENGINEERING & AUTONOMOUS REVENUE ARCHITECTURE • FOR FINTECH, PAYMENTS & B2B AI',
-    h1: 'Turn Your Fragmented Sales Stack Into a Predictable Revenue Engine.',
-    h2: 'Built for technical B2B teams in SaaS, fintech and payments, and AI, with further work in related infrastructure. We operate from Lagos and remotely, with particular fluency in African and emerging-market operations, and we work with companies across Africa, Europe, the UK, and North America.',
-    primaryCtaLabel: 'Book Your 24-Hour GTM Teardown',
+    h1: 'Go-To-Market Engineered from First Principles.',
+    h2: 'Strata builds signal-driven revenue architectures. We wire your positioning, CRM data waterfalls, automated outbound, and Answer Engine Optimization (AEO) into a single, high-leverage machine your team runs.',
+    primaryCtaLabel: 'Get your 24-hour teardown.',
     primaryCtaAction: '#diagnostic-form',
     secondaryCtaLabel: 'See How the Engine Works',
     secondaryCtaAnchor: '#aeo-engine',

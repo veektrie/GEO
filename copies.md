@@ -70,9 +70,9 @@ Build a clean UI schematic card with three connected vertical or horizontal stag
 - **Node 3 (Verified Commercial Output):**
   - Label: `COMPOUNDING OUTPUT`
   - Metric Cards:
-    - `3.4x` — `Pipeline Yield`
-    - `98%` — `Attribution Precision`
-    - `100%` — `Team Ownership`
+    - `E2E` — `End-to-end attribution`
+    - `100%` — `100% system ownership`
+    - `Full` — `Operational Handoff`
 
 ### 1.5 Optional A/B Test Variants (Configure via Feature Flag or Props)
 
@@ -285,7 +285,7 @@ section_subheadline: "Every partnership begins with a 2-week Forensic GTM Diagno
 
 tiers:
   - badge: "Fixed Scope • 8–13 Weeks"
-    title: "Build & Hand Off"
+    title: "Project-Based Build"
     best_for: "Best for teams with internal operators who need the system architected and wired."
     description: "We run the diagnostic, build 3 core GTM pillars (Positioning, CRM RevOps, and Outbound/AEO), and hand over all technical playbooks to your team."
     cta_label: "Book a Diagnostic →"
@@ -296,21 +296,21 @@ tiers:
       - "RevOps infrastructure & sales playbooks"
       - "Complete technical artifact & team handoff"
 
-  - badge: "Ongoing Sprint Retainer"
-    title: "Fractional GTM Engineering"
+  - badge: "Monthly Retainer"
+    title: "Fractional GTM Engineer"
     highlighted: true
     best_for: "Best for lean scaling teams that want us to run the machine week-to-week."
     description: "Everything in the fixed-scope build, plus our engineers stay embedded to run weekly growth sprints, optimize pipeline conversion, and manage your outbound and AEO stack."
     cta_label: "Start With a Diagnostic →"
     features:
-      - "Everything in Build & Hand Off"
+      - "Everything in Project-Based Build"
       - "Direct execution & weekly sprint ownership"
       - "CRM deal velocity & pipeline optimization"
       - "Outbound & partnership channel systems"
       - "Executive revenue ledger & forecast accuracy"
 
-  - badge: "Custom Embedded Leadership"
-    title: "Full Build-Operate-Transfer"
+  - badge: "6–12 Months Embedded"
+    title: "Embedded Revenue Lead"
     best_for: "Best for funded companies expanding into new markets or rebuilding from the ground up."
     description: "We embed full-time as your interim revenue leadership—building the stack, closing early enterprise pipeline, hiring and training your permanent in-house GTM team, and handing you the keys."
     cta_label: "Request Custom Scope →"
@@ -320,6 +320,12 @@ tiers:
       - "Hiring & onboarding of internal GTM team"
       - "Multi-segment market & expansion mapping"
       - "Complete operational capability transfer"
+
+### 5.2.1 Canonical Software Plans
+Official AEO Engine software subscription plans:
+- **Foundation Node**: $1,500/mo (35,000 monthly credits)
+- **Growth Architect**: $3,800/mo (150,000 monthly credits)
+- **Master Architect**: Custom (Unlimited enterprise SLA)
 ```
 
 ### 5.3 Copy Payload: Section 5B — Social Proof Quote & FAQ

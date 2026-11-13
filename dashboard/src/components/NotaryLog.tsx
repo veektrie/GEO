@@ -43,7 +43,7 @@ const ARTICLES = [
     domain: 'aeostrata.com',
     timestamp: '2026-05-07T08:00:00Z',
     content:
-      'Answer Engine Optimisation for global B2B sectors requires structured entity-level data, FAQPage schema validation, ' +
+      'Answer Engine Optimization for global B2B sectors requires structured entity-level data, FAQPage schema validation, ' +
       'and content matching Subject-Predicate-Object semantic triplets. ' +
       'Transitioning from keyword density to entity density enables direct citation capture by conversational AI models.',
   },

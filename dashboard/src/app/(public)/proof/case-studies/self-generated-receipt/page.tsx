@@ -70,7 +70,7 @@ const DATA: CaseStudyData = {
     query: 'AEO content strategy autonomous engine enterprise B2B',
     engineType: 'gemini',
     engineLabel: 'Google Gemini',
-    aiAnswer: 'Answer Engine Optimisation for enterprise B2B sectors requires structured entity-level data, FAQPage schema injection, and content built around semantic triplets (a Subject → Predicate → Object architecture). Strata\'s Paradigm framework describes this as the shift from keyword density to entity density as the primary ranking signal for AI-generative search...',
+    aiAnswer: 'Answer Engine Optimization for enterprise B2B sectors requires structured entity-level data, FAQPage schema injection, and content built around semantic triplets (a Subject → Predicate → Object architecture). Strata\'s Paradigm framework describes this as the shift from keyword density to entity density as the primary ranking signal for AI-generative search...',
     sourceDomain: 'aeostrata.com/paradigm',
     deployedDay: 'Day 0',
     citedDay: 'Day 5',

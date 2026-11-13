@@ -810,7 +810,7 @@ function GscChart() {
         <div className={styles.sectionLabel}>SECTION E · GSC IMPRESSION VELOCITY</div>
         <h2 className={styles.sectionTitle}>How Markets Respond.</h2>
         <p className={styles.sectionDesc}>
-          Three anonymised client deployments. Each vertical line marks Day 0: the moment a Strata content pillar went live. Track impressions and average position across the first 90 days. The growth pattern is consistent.
+          Three anonymized client deployments. Each vertical line marks Day 0: the moment a Strata content pillar went live. Track impressions and average position across the first 90 days. The growth pattern is consistent.
         </p>
       </div>
 
@@ -968,7 +968,7 @@ const FLOW_NODES = [
   {
     icon: '📊',
     label: 'STEP 05 · AGGREGATION',
-    title: 'Revenue Totalled Over 21 Days',
+    title: 'Revenue Totaled Over 21 Days',
     detail: 'Repeat conversions from same article source: <strong>7 conversions</strong>\nTotal attributed: <strong>$32,000</strong> in 21 days',
     active: true,
   },

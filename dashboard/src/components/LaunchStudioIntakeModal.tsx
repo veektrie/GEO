@@ -94,7 +94,7 @@ export default function LaunchStudioIntakeModal({
     const logs = [
       `[01/03] PARSING FOUNDER SPECIFICATIONS & TECH STACK...`,
       `[02/03] TRANSMITTING FOUNDER BRIEF TO STUDIO ENGINE...`,
-      `[03/03] QUEUING 24-HOUR TECHNICAL SCOPE REVIEW SQUAD...`,
+      `[03/03] QUEUING 24-HOUR TECHNICAL SCOPE REVIEW TEAM...`,
       `✓ FOUNDER BRIEF ENGAGED. CONFIRMATION DELIVERED.`,
     ]
 
@@ -421,7 +421,7 @@ export default function LaunchStudioIntakeModal({
                 <div className={styles.successIcon}>✓</div>
                 <h4 className={styles.successTitle}>Founder Brief Active</h4>
                 <p className={styles.successText}>
-                  Your brief has been delivered directly to our senior engineering and GTM practice squad. We review incoming briefs twice daily and will respond with a scoped proposal within 24 hours.
+                  Your brief has been delivered directly to our senior engineering and GTM practice team. We review incoming briefs twice daily and will respond with a scoped proposal within 24 hours.
                 </p>
                 <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
                   <button className={styles.submitBtn} onClick={onClose}>

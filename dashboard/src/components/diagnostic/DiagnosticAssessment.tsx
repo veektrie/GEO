@@ -752,7 +752,7 @@ export default function DiagnosticAssessment() {
                   Formal Forensic Diagnostic Audit ($3,000)
                 </div>
                 <div className={styles.bookingNote}>
-                  3 weeks. Full CRM export read, win/loss interviews, and prioritised remediation roadmap.
+                  3 weeks. Full CRM export read, win/loss interviews, and prioritized remediation roadmap.
                 </div>
               </div>
               <a href={bookingMailto} className={styles.bookingBtn}>
