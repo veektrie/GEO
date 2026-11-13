@@ -154,6 +154,22 @@ export default function DiagnosticPage() {
         {/* ── BODY ── */}
         <div className={styles.body}>
 
+          {/* ── HEADER COMMERCIAL BLOCK ── */}
+          <div
+            style={{
+              background: 'rgba(0, 245, 255, 0.04)',
+              border: '1px solid rgba(0, 245, 255, 0.2)',
+              borderLeft: '4px solid var(--accent)',
+              borderRadius: '8px',
+              padding: '24px 28px',
+              marginBottom: '48px',
+            }}
+          >
+            <p style={{ margin: 0, fontSize: '15.5px', lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+              The Diagnostic Audit is a fixed-scope engagement priced at $3,000 USD and completed in two to three weeks. It is not the same as our 24-hour written teardown, which is a first-pass review of your public site and brief. The audit requires access to real commercial data and produces a complete baseline read, a prioritized friction ledger, and a recommended intervention plan. It does not obligate you to a longer engagement.
+            </p>
+          </div>
+
           {/* ── INTERACTIVE ASSESSMENT ENGINE ── */}
           <DiagnosticAssessment />
 
@@ -296,7 +312,7 @@ export default function DiagnosticPage() {
             Every Engagement Starts Here.
           </h2>
           <p className={styles.ctaSubtext}>
-            Book the diagnostic. Three weeks to a complete commercial baseline read and a prioritised action plan. No obligation to continue.
+            Book the diagnostic. Three weeks to a complete commercial baseline read and a prioritized action plan. No obligation to continue.
           </p>
           <div className={styles.ctaBtns}>
             <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary} id="cta-book-diagnostic">

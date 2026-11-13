@@ -113,7 +113,7 @@ const DELIVERABLES = [
   {
     icon: '▣',
     title: 'Proof Gap Analysis',
-    desc: 'The evidence currently missing that would strengthen the positioning claim, with a prioritised list of proof assets to build: case studies, data points, and reference formats.',
+    desc: 'The evidence currently missing that would strengthen the positioning claim, with a prioritized list of proof assets to build: case studies, data points, and reference formats.',
   },
 ]
 

@@ -27,7 +27,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
             />
           </Link>
           <p className={styles.newFooterTagline}>
-            Autonomous revenue architecture &amp; machine-readable content authority built for category leaders.
+            Eliminate deal slippage caused by fragmented tooling and uncalibrated positioning. Start with a 24-hour written teardown, then commission the Diagnostic Audit if a full read of your data is warranted. The audit isolates pipeline friction and recommends the right next engagement. A detailed systems specification is produced in the project-based build that follows.
           </p>
           <div className={styles.newFooterSocials}>
             {SOCIALS.map(s => (

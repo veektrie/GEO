@@ -306,7 +306,7 @@ export default function RevenueSystemsPage() {
             <h2 className={styles.chapterTitle}>How This Connects to the Full System</h2>
             <div className={styles.prose}>
               <p>
-                Revenue systems are the connective tissue of the GTM engine. They operationalise the ICP (via qualification scoring) and the positioning (via the sales playbook). They capture the data needed for continuous pricing calibration. And they provide the feedback loop required to evaluate the success of acquisition campaigns. Without this infrastructure, the rest of the GTM strategy is just theory.
+                Revenue systems are the connective tissue of the GTM engine. They operationalize the ICP (via qualification scoring) and the positioning (via the sales playbook). They capture the data needed for continuous pricing calibration. And they provide the feedback loop required to evaluate the success of acquisition campaigns. Without this infrastructure, the rest of the GTM strategy is just theory.
               </p>
             </div>
           </div>

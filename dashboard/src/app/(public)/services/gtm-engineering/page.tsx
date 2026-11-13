@@ -122,7 +122,7 @@ const PILLARS = [
     num: '06',
     title: 'Acquisition & Partnership Systems',
     hook: 'Build the channels that bring in the right buyers, not just more traffic.',
-    summary: "Outbound systems built around named target accounts, demand-generation tied to the ICP's real search behaviour, and partnership/referral programs with distributors who already have buyer trust.",
+    summary: "Outbound systems built around named target accounts, demand-generation tied to the ICP's real search behavior, and partnership/referral programs with distributors who already have buyer trust.",
     kpi: 'Cost per qualified lead and partner-sourced pipeline percentage.',
     href: '/services/gtm-engineering/acquisition-partnerships',
     tag: null,
@@ -311,26 +311,6 @@ export default function GtmEngineeringPage() {
                 We align market, positioning, ICP, acquisition, conversion, activation, retention, and revenue into a single connected engine. Every dollar and hour spent afterward compounds instead of leaking out.
               </p>
             </div>
-
-            {/* Empirical Proof Metric Bar */}
-            <div className={styles.statStrip} style={{ marginTop: 40 }}>
-              <div className={styles.statStripCell}>
-                <div className={styles.statStripNum}>-25%</div>
-                <div className={styles.statStripLabel}>Capital waste reduction via cohort attribution</div>
-              </div>
-              <div className={styles.statStripCell}>
-                <div className={styles.statStripNum}>-30%</div>
-                <div className={styles.statStripLabel}>Enterprise sales cycle reduction</div>
-              </div>
-              <div className={styles.statStripCell}>
-                <div className={styles.statStripNum}>3.5%</div>
-                <div className={styles.statStripLabel}>C-Suite positive cold reply benchmark</div>
-              </div>
-              <div className={styles.statStripCell}>
-                <div className={styles.statStripNum}>+20%</div>
-                <div className={styles.statStripLabel}>YoY user acquisition in 0-to-1 launch phase</div>
-              </div>
-            </div>
           </div>
 
           {/* ── 3. THE STRATA ADVANTAGE (AEO INTEGRATION) ── */}
@@ -428,7 +408,7 @@ export default function GtmEngineeringPage() {
           <div className={styles.sectionHead} id="engagement-models">
             <h2 className={styles.sectionTitle}>Three Ways to Work Together</h2>
             <p className={styles.sectionDesc}>
-              Flexible commercial models designed for your stage: all anchored by the same diagnostic audit process to guarantee strategic alignment before building.
+              Every GTM Engineering engagement enters through the Diagnostic Audit ($3,000 USD, completed in two to three weeks). Based on the friction ledger, there are three ways to continue:
             </p>
             
             {/* QUALIFICATION FILTER */}
@@ -456,12 +436,12 @@ export default function GtmEngineeringPage() {
                   <span className={styles.engagementBadge}>PROJECT BASED</span>
                   <span className={styles.phasedBadge}>8 TO 13 WEEKS</span>
                 </div>
-                <div className={styles.engagementCardTitle}>1. Project-Based Build</div>
+                <div className={styles.engagementCardTitle}>Project-Based Build — 8 to 13 weeks</div>
                 <div className={styles.engagementCardDesc}>
-                  A defined, phased engagement to diagnose your commercial system and build high-priority pillars: audit, positioning, pricing, and infrastructure with handoff training.
+                  A defined, phased engagement to rebuild high-priority pillars such as positioning, pricing, CRM, and outbound, then hand the system to your team with training and full operational ownership. Best for teams that have internal operators and want the architecture built and transferred.
                 </div>
                 <div className={styles.bestForBox}>
-                  <strong>Best for:</strong> Founders who want the system built and handed off with complete team enablement.
+                  <strong>Best for:</strong> Teams that have internal operators and want the architecture built and transferred.
                 </div>
                 <div className={styles.deliverablesList}>
                   <span className={styles.deliverablePill}>Diagnostic Audit</span>
@@ -477,14 +457,14 @@ export default function GtmEngineeringPage() {
               <div className={styles.engagementCard}>
                 <div className={styles.phasedCardHeader}>
                   <span className={styles.engagementBadge}>FRACTIONAL</span>
-                  <span className={styles.phasedBadge}>ONGOING</span>
+                  <span className={styles.phasedBadge}>MONTHLY RETAINER</span>
                 </div>
-                <div className={styles.engagementCardTitle}>2. Fractional GTM Engineer</div>
+                <div className={styles.engagementCardTitle}>Fractional GTM Engineer — monthly retainer</div>
                 <div className={styles.engagementCardDesc}>
-                  Ongoing part-time ownership of the full GTM system (ICP, positioning, pricing, CRM, acquisition, and lifecycle loops) with direct execution, not just advice.
+                  Ongoing, part-time ownership of the GTM system, with direct execution and a weekly operating rhythm, not advice alone. Best for teams that need hands-on systems leadership without a full-time hire.
                 </div>
                 <div className={styles.bestForBox}>
-                  <strong>Best for:</strong> Founders who need hands-on system continuity and execution without a full-time hire.
+                  <strong>Best for:</strong> Teams that need hands-on systems leadership without a full-time hire.
                 </div>
                 <div className={styles.deliverablesList}>
                   <span className={styles.deliverablePill}>Full GTM Ownership</span>
@@ -500,14 +480,14 @@ export default function GtmEngineeringPage() {
               <div className={styles.engagementCard}>
                 <div className={styles.phasedCardHeader}>
                   <span className={styles.engagementBadge}>FULL TIME</span>
-                  <span className={styles.phasedBadge}>EMBEDDED</span>
+                  <span className={styles.phasedBadge}>6 TO 12 MONTHS</span>
                 </div>
-                <div className={styles.engagementCardTitle}>3. Embedded Revenue Lead</div>
+                <div className={styles.engagementCardTitle}>Embedded Revenue Lead — 6 to 12 months</div>
                 <div className={styles.engagementCardDesc}>
-                  A defined mandate with revenue and pipeline accountability, embedded inside your team to build and scale your permanent GTM capabilities.
+                  A full-time placement inside your team, with a defined mandate to build the commercial infrastructure, run the motion, help hire permanent operators, and transfer the system. Best for funded teams entering a new market or rebuilding the function.
                 </div>
                 <div className={styles.bestForBox}>
-                  <strong>Best for:</strong> Companies with validated pipeline needing a dedicated, accountable system owner.
+                  <strong>Best for:</strong> Funded teams entering a new market or rebuilding the function.
                 </div>
                 <div className={styles.deliverablesList}>
                   <span className={styles.deliverablePill}>Revenue Accountability</span>
@@ -521,11 +501,11 @@ export default function GtmEngineeringPage() {
             </div>
           </div>
 
-          {/* ── CASE STUDIES: PROOF OF SYSTEMIC EXECUTION ── */}
+          {/* ── CASE STUDIES: SYSTEMIC EXECUTION ── */}
           <div className={styles.sectionHead} id="case-studies">
-            <h2 className={styles.sectionTitle}>Case Studies: Proof of Systemic Execution</h2>
+            <h2 className={styles.sectionTitle}>Case Studies: Systemic Execution</h2>
             <p className={styles.sectionDesc}>
-              Empirical case studies demonstrating how Strata transforms early-stage and technical platforms into scalable, predictable revenue engines. Select any case study to read the full technical teardown.
+              Empirical case studies demonstrating how Strata transforms technical platforms into scalable, predictable revenue engines. Select any case study to read the full technical teardown.
             </p>
 
             <div className={styles.caseStudyGrid}>
@@ -537,37 +517,20 @@ export default function GtmEngineeringPage() {
               >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>Stablecoin Remittance Platform</div>
-                    <div className={styles.caseStudySubhead}>Rebuilding Revenue Infrastructure for Cross-Border Stablecoin Rails</div>
+                    <div className={styles.caseStudyClient}>OneDosh — Stablecoin Remittance</div>
+                    <div className={styles.caseStudySubhead}>HubSpot lifecycle modeling and sequence attribution architecture</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
-                    <span className={styles.caseStudySectorBadge}>Cross-Border Payments</span>
+                    <span className={styles.caseStudySectorBadge}>Stablecoin Remittance</span>
                     <span className={styles.caseStudyEngagement}>Strata GTM Practice</span>
                   </div>
                 </div>
-                <div className={styles.caseStudyBodyGrid}>
-                  <div className={styles.caseStudyColumn}>
-                    <div className={styles.caseStudyColTitle}>The Challenge</div>
-                    <div className={styles.caseStudyColText}>
-                      Operating in a category where trust dictates survival, the platform lacked a coherent lifecycle model, defined market segments, and attribution to separate activated wallets from vanity signups.
-                    </div>
-                  </div>
-                  <div className={styles.caseStudyColumn}>
-                    <div className={styles.caseStudyColTitle}>The Systemic Solution</div>
-                    <div className={styles.caseStudyColText}>
-                      Strata re-architected HubSpot CRM lifecycle stages and sequence attribution. Deployed automated data enrichment pipelines (Clay and Apollo) to map TAM across three core segments and implemented custom event taxonomies.
-                    </div>
-                  </div>
-                </div>
-                <div className={styles.caseStudyResultBox}>
-                  <div className={styles.caseStudyResultTitle}>Validated System Impact</div>
-                  <div className={styles.caseStudyColText}>
-                    Cut capital waste by 25% through cohort attribution clarity. Lifted user sign-up velocity by 18% within 90 days of system deployment.
-                  </div>
+                <div className={styles.caseStudyColText} style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                  Rebuilt the HubSpot lifecycle model and attribution layer to isolate active transaction wallets from sign-up noise across corporate and consumer segments. Read the full case study at `/services/gtm-engineering/case-studies/onedosh`.
                 </div>
                 <div className={styles.caseStudyFooter}>
-                  <span className={styles.caseStudyStackLabel}>Architecture: HubSpot CRM · Clay · Apollo · Instantly · Custom UTM Taxonomy</span>
-                  <span className={styles.phasedLink}>Read Full Teardown →</span>
+                  <span className={styles.caseStudyStackLabel}>Architecture: HubSpot CRM · Clay · Apollo · Custom Event Taxonomy</span>
+                  <span className={styles.phasedLink}>Read Full Case Study →</span>
                 </div>
               </Link>
 
@@ -579,37 +542,20 @@ export default function GtmEngineeringPage() {
               >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>Enterprise AI Infrastructure Startup</div>
-                    <div className={styles.caseStudySubhead}>Engineering a Repeatable Outbound Engine for Enterprise AI Sales</div>
+                    <div className={styles.caseStudyClient}>Cohorte — Enterprise AI Sales</div>
+                    <div className={styles.caseStudySubhead}>Outbound architecture for European enterprise technical leaders</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
-                    <span className={styles.caseStudySectorBadge}>Enterprise B2B AI</span>
+                    <span className={styles.caseStudySectorBadge}>Enterprise AI Sales</span>
                     <span className={styles.caseStudyEngagement}>Strata GTM Practice</span>
                   </div>
                 </div>
-                <div className={styles.caseStudyBodyGrid}>
-                  <div className={styles.caseStudyColumn}>
-                    <div className={styles.caseStudyColTitle}>The Challenge</div>
-                    <div className={styles.caseStudyColText}>
-                      Selling RAG and LLM safety tools into European enterprise accounts required converting dense technical architecture into outbound messaging that converted without losing engineering authority.
-                    </div>
-                  </div>
-                  <div className={styles.caseStudyColumn}>
-                    <div className={styles.caseStudyColTitle}>The Systemic Solution</div>
-                    <div className={styles.caseStudyColText}>
-                      Constructed automated account tables (Clay and Apify) to tier 500 target European enterprises. Integrated HubSpot CRM, LinkedIn Sales Navigator, and Make for multi-channel demand workflows.
-                    </div>
-                  </div>
-                </div>
-                <div className={styles.caseStudyResultBox}>
-                  <div className={styles.caseStudyResultTitle}>Validated System Impact</div>
-                  <div className={styles.caseStudyColText}>
-                    Shortened enterprise sales cycles by 30%. Achieved a 3.5% average positive reply rate from technical executive decision-makers on cold outbound.
-                  </div>
+                <div className={styles.caseStudyColText} style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                  Engineered outbound architecture targeting European enterprise technical leaders (CTOs, CISOs) using Clay and custom CRM routing. Read the full case study at `/services/gtm-engineering/case-studies/cohorte`.
                 </div>
                 <div className={styles.caseStudyFooter}>
                   <span className={styles.caseStudyStackLabel}>Architecture: Clay · Apify · HubSpot CRM · LinkedIn Sales Navigator · Make</span>
-                  <span className={styles.phasedLink}>Read Full Teardown →</span>
+                  <span className={styles.phasedLink}>Read Full Case Study →</span>
                 </div>
               </Link>
 
@@ -621,37 +567,20 @@ export default function GtmEngineeringPage() {
               >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>Digital Cross-Border Asset Engine</div>
-                    <div className={styles.caseStudySubhead}>Taking an Early-Stage Asset Engine from Beta to Venture Funded</div>
+                    <div className={styles.caseStudyClient}>Orokii — Cross-Border Asset Engine</div>
+                    <div className={styles.caseStudySubhead}>0-to-1 acquisition infrastructure and early market entry optimization</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
-                    <span className={styles.caseStudySectorBadge}>Digital Asset Rails</span>
+                    <span className={styles.caseStudySectorBadge}>Cross-Border Asset Engine</span>
                     <span className={styles.caseStudyEngagement}>Strata GTM Practice</span>
                   </div>
                 </div>
-                <div className={styles.caseStudyBodyGrid}>
-                  <div className={styles.caseStudyColumn}>
-                    <div className={styles.caseStudyColTitle}>The Challenge</div>
-                    <div className={styles.caseStudyColText}>
-                      Early-stage launch requiring 0-to-1 lead generation infrastructure, cross-functional operating rhythms across engineering, design, and marketing, and pipeline visibility for founders.
-                    </div>
-                  </div>
-                  <div className={styles.caseStudyColumn}>
-                    <div className={styles.caseStudyColTitle}>The Systemic Solution</div>
-                    <div className={styles.caseStudyColText}>
-                      Designed multi-channel outbound and referral infrastructure, led a 6-person squad to align beta-to-market execution, and built executive reporting models for capital deployment decisions.
-                    </div>
-                  </div>
-                </div>
-                <div className={styles.caseStudyResultBox}>
-                  <div className={styles.caseStudyResultTitle}>Validated System Impact</div>
-                  <div className={styles.caseStudyColText}>
-                    Delivered 20% YoY user acquisition growth. Lifted landing page activation metrics by 15% and unlocked venture funding within 12 months.
-                  </div>
+                <div className={styles.caseStudyColText} style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                  Executed 0-to-1 acquisition infrastructure and funnel optimization during pre-launch and early market entry. Read the full case study at `/services/gtm-engineering/case-studies/orokii`.
                 </div>
                 <div className={styles.caseStudyFooter}>
-                  <span className={styles.caseStudyStackLabel}>Architecture: Programmatic Outbound · Referral Architecture · Executive Dashboards · SEO</span>
-                  <span className={styles.phasedLink}>Read Full Teardown →</span>
+                  <span className={styles.caseStudyStackLabel}>Architecture: Programmatic Outbound · Referral Architecture · Executive Dashboards</span>
+                  <span className={styles.phasedLink}>Read Full Case Study →</span>
                 </div>
               </Link>
             </div>
@@ -753,9 +682,9 @@ export default function GtmEngineeringPage() {
               <div className={`${styles.contrastCell} ${styles.bad}`}>
                 <div className={styles.contrastCellLabel}>NOT FOR</div>
                 <ul>
-                  <li>Pre-product companies still validating initial product build</li>
-                  <li>Teams looking for one-off campaign execution only</li>
-                  <li>Founders resistant to systemic, data-driven operational changes</li>
+                  <li>Pre-product companies still validating the initial product build — that work belongs in Launch Studio first.</li>
+                  <li>Teams that only want one-off campaign execution.</li>
+                  <li>Founders who are not willing to change processes on the basis of evidence.</li>
                 </ul>
               </div>
             </div>

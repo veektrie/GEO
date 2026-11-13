@@ -79,6 +79,36 @@
   margin: 0 0 20px;
 }
 
+.bulletsList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 540px;
+}
+
+.bulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+}
+
+.bulletCheck {
+  color: var(--strata-green, #D4FF00);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bulletLabel {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
 .dataBadge {
   display: inline-flex;
   align-items: center;

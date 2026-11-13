@@ -85,7 +85,7 @@ const DELIVERABLES = [
   {
     icon: '◈',
     title: 'Executive Business Review (EBR) Deck',
-    desc: 'A standardised presentation format for quarterly reviews. Focuses on ROI delivered, not features released. Built to secure renewal and frame expansion.',
+    desc: 'A standardized presentation format for quarterly reviews. Focuses on ROI delivered, not features released. Built to secure renewal and frame expansion.',
   },
   {
     icon: '▣',
@@ -151,7 +151,7 @@ export default function CustomerSuccessPage() {
             </div>
             <div className={styles.statStripCell}>
               <div className={styles.statStripNum}>4</div>
-              <div className={styles.statStripLabel}>Expansion triggers mapped and operationalised</div>
+              <div className={styles.statStripLabel}>Expansion triggers mapped and operationalized</div>
             </div>
             <div className={styles.statStripCell}>
               <div className={styles.statStripNum}>100%</div>

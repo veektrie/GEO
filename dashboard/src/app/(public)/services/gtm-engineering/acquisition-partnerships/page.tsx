@@ -52,7 +52,7 @@ const ACQUISITION_CHANNELS = [
   {
     num: '01',
     title: 'Signal-Based Outbound',
-    desc: 'Cold outbound is dead; signal-based outbound is not. We build systems that monitor target accounts for specific buying triggers (funding, hires, compliance deadlines) and automatically dispatch highly contextualised messaging when the signal fires.',
+    desc: 'Cold outbound is dead; signal-based outbound is not. We build systems that monitor target accounts for specific buying triggers (funding, hires, compliance deadlines) and automatically dispatch highly contextualized messaging when the signal fires.',
   },
   {
     num: '02',
@@ -182,13 +182,13 @@ export default function AcquisitionPartnershipsPage() {
             <h2 className={styles.chapterTitle}>Why Lead Generation Fails</h2>
             <div className={styles.prose}>
               <p>
-                The standard playbook for B2B growth is to buy attention: hire an SDR team to send thousands of emails, run LinkedIn ads to an eBook, and optimise for Marketing Qualified Leads (MQLs). The result is a CRM full of contacts who have no intention of buying, and a sales team frustrated by poor lead quality.
+                The standard playbook for B2B growth is to buy attention: hire an SDR team to send thousands of emails, run LinkedIn ads to an eBook, and optimize for Marketing Qualified Leads (MQLs). The result is a CRM full of contacts who have no intention of buying, and a sales team frustrated by poor lead quality.
               </p>
               <div className={styles.pullQuote}>
                 <p>Traffic is easy to buy. Trust is not.</p>
               </div>
               <p>
-                A mature GTM engine does not optimise for lead volume. It optimises for pipeline velocity. We build acquisition systems that focus exclusively on the priority ICP defined earlier in the process. If a channel does not produce qualified pipeline, we turn it off, regardless of how many emails it collects.
+                A mature GTM engine does not optimize for lead volume. It optimizes for pipeline velocity. We build acquisition systems that focus exclusively on the priority ICP defined earlier in the process. If a channel does not produce qualified pipeline, we turn it off, regardless of how many emails it collects.
               </p>
             </div>
           </div>

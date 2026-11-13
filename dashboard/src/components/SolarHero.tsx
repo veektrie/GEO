@@ -28,7 +28,7 @@ const HERO_VARIANTS: Record<HeroVariant, HeroContent> = {
   clarity: {
     eyebrow: 'GTM ENGINEERING & AUTONOMOUS REVENUE ARCHITECTURE • FOR FINTECH, PAYMENTS & B2B AI',
     h1: 'Turn Your Fragmented Sales Stack Into a Predictable Revenue Engine.',
-    h2: 'Most enterprise tech companies do not have a lead problem: they have a systems problem. We audit structural pipeline leaks, isolate your category positioning, and wire your CRM, outbound, and AI search authority into a single automated engine. Scale pipeline without adding headcount.',
+    h2: 'Built for technical B2B teams in SaaS, fintech and payments, and AI, with further work in related infrastructure. We operate from Lagos and remotely, with particular fluency in African and emerging-market operations, and we work with companies across Africa, Europe, the UK, and North America.',
     primaryCtaLabel: 'Book Your 24-Hour GTM Teardown',
     primaryCtaAction: '#diagnostic-form',
     secondaryCtaLabel: 'See How the Engine Works',
@@ -56,7 +56,7 @@ const HERO_VARIANTS: Record<HeroVariant, HeroContent> = {
     eyebrow: 'FOR FINTECH, PAYMENTS & B2B INFRASTRUCTURE LEADERS',
     h1: 'Accelerate Pipeline Velocity with Zero Headcount Added.',
     h2: 'We replace open-ended agency retainers with clinical GTM engineering. From CRM deal-stage logic to autonomous AI search authority, we build and transfer the commercial infrastructure required to scale ARR predictably.',
-    primaryCtaLabel: 'Claim Your Forensic GTM Audit',
+    primaryCtaLabel: 'Commission a Diagnostic Audit ($3,000 USD)',
     primaryCtaAction: '#diagnostic-form',
     secondaryCtaLabel: 'Explore Client Proof & Metrics',
     secondaryCtaAnchor: '#proof-metrics',

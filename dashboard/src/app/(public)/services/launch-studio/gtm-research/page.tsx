@@ -88,7 +88,7 @@ const DELIVERABLES = [
   {
     icon: '◎',
     title: 'GTM Research Dossier',
-    desc: 'A structured, forensic document synthesising ICP profiles, buying personas, objection maps, and African market dynamics into one actionable reference.',
+    desc: 'A structured, forensic document synthesizing ICP profiles, buying personas, objection maps, and African market dynamics into one actionable reference.',
   },
   {
     icon: '◈',

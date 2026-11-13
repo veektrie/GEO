@@ -7,7 +7,8 @@ import styles from './FloatingGlobeCta.module.css'
 interface FloatingGlobeCtaProps {
   eyebrow?: string
   title: string | React.ReactNode
-  description: string
+  description: string | React.ReactNode
+  bullets?: Array<{ label: string; text: string }>
   primaryText: string
   primaryHref?: string
   onPrimaryClick?: () => void
@@ -22,6 +23,7 @@ export default function FloatingGlobeCta({
   eyebrow,
   title,
   description,
+  bullets,
   primaryText,
   primaryHref,
   onPrimaryClick,
@@ -62,7 +64,22 @@ export default function FloatingGlobeCta({
             
             <h2 className={styles.headline}>{title}</h2>
 
-            <p className={styles.subtext}>{description}</p>
+            <div className={styles.subtext}>
+              {typeof description === 'string' ? <p style={{ margin: 0 }}>{description}</p> : description}
+            </div>
+
+            {bullets && bullets.length > 0 && (
+              <ul className={styles.bulletsList}>
+                {bullets.map((b, idx) => (
+                  <li key={idx} className={styles.bulletItem}>
+                    <span className={styles.bulletCheck} aria-hidden="true">✓</span>
+                    <span>
+                      <strong className={styles.bulletLabel}>{b.label}:</strong> {b.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             {dataBadge && (
               <div className={styles.dataBadge}>

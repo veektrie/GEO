@@ -1465,8 +1465,23 @@ function LandingPageContent() {
       {/* 9. FINAL CTA (FLOATING GLOBE TEMPLATE) */}
       <FloatingGlobeCta
         eyebrow="STRATA GTM ENGINEERING"
-        title="Engineered Commercial Infrastructure for High-Velocity Protocols."
-        description="Eliminate deal slippage caused by fragmented tooling and uncalibrated positioning. Commission a Diagnostic Audit ($3,000 USD): we isolate every pipeline friction point, model your highest-yield revenue vectors, and deliver a comprehensive 90-day systems specification."
+        title="Commission a 24-Hour GTM Teardown"
+        description={
+          <>
+            <p style={{ margin: '0 0 12px' }}>
+              Send us your public website and a short brief. Within one business day, we will return a written teardown that names the most visible structural leaks and whether a deeper audit is warranted. This is a first-pass review, not the full diagnostic.
+            </p>
+            <p style={{ margin: 0 }}>
+              If the teardown shows enough signal to go further, the next step is the Diagnostic Audit: a fixed-scope engagement priced at $3,000 USD and completed in two to three weeks. That audit reviews your pipeline data, win/loss patterns, ICP fit, pricing, and activation leakage, and delivers a prioritized friction ledger you can use internally or as the start of a build.
+            </p>
+          </>
+        }
+        bullets={[
+          { label: 'One-business-day SLA', text: 'Written teardown from your public site and brief' },
+          { label: 'Diagnostic Audit', text: '$3,000 USD, completed in two to three weeks' },
+          { label: 'Direct routing', text: 'Victory Adugbo and principal GTM architects' },
+          { label: 'Mutual NDA', text: 'For any commercial data shared' },
+        ]}
         primaryText="Book Your 24-Hour GTM Teardown →"
         primaryHref="#diagnostic-form"
         secondaryText="Inspect Sample Diagnostic Deliverables →"

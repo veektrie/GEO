@@ -75,7 +75,7 @@ const PRICING_MODELS = [
   {
     num: '01',
     title: 'Per-Seat / Per-User',
-    desc: 'Revenue scales with headcount. Predictable for both sides. Creates retention pressure as seat counts grow. Works well when value is tied to individual usage rather than organisational outcomes.',
+    desc: 'Revenue scales with headcount. Predictable for both sides. Creates retention pressure as seat counts grow. Works well when value is tied to individual usage rather than organizational outcomes.',
   },
   {
     num: '02',
@@ -119,7 +119,7 @@ const DELIVERABLES = [
 
 const WTP_TABLE_ROWS = [
   { signal: 'Historical deal data', what: 'What buyers in your pipeline have already accepted or rejected at various price points' },
-  { signal: 'Loss reason analysis', what: 'How many lost deals cited price as the primary reason vs. a post-rationalisation of a different underlying objection' },
+  { signal: 'Loss reason analysis', what: 'How many lost deals cited price as the primary reason vs. a post-rationalization of a different underlying objection' },
   { signal: 'Competitive pricing benchmarks', what: 'What the market currently accepts from comparable products at comparable stages' },
   { signal: 'Expansion revenue patterns', what: 'Where existing customers have voluntarily increased spend and the trigger that prompted each upgrade' },
 ]
@@ -240,7 +240,7 @@ export default function CompetitivePricingPage() {
             <h2 className={styles.chapterTitle}>How Willingness-to-Pay Is Measured</h2>
             <div className={styles.prose}>
               <p>
-                Willingness-to-pay is not a survey question. Asking buyers what they would pay produces answers shaped by anchoring bias and social pressure, not actual commercial behaviour. Strata reads willingness-to-pay from four behavioural signals that reflect what buyers have actually done, not what they say they would do.
+                Willingness-to-pay is not a survey question. Asking buyers what they would pay produces answers shaped by anchoring bias and social pressure, not actual commercial behavior. Strata reads willingness-to-pay from four behavioral signals that reflect what buyers have actually done, not what they say they would do.
               </p>
             </div>
             <div className={styles.dataTable} style={{ marginTop: 24 }}>

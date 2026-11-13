@@ -89,7 +89,7 @@ const SEGMENT_OUTPUTS = [
   },
   {
     icon: '◎',
-    title: 'Deprioritisation Rationale',
+    title: 'Deprioritization Rationale',
     desc: 'Segments that should be exited or paused, with a clear commercial argument for each. Knowing where not to sell is often more valuable than knowing where to sell.',
   },
   {
@@ -178,7 +178,7 @@ export default function IcpSegmentationPage() {
                 The consequence is a pipeline full of deals that are slow to close, hard to expand, and resistant to the standard objection-handling scripts. Not because the product is wrong. Because the segment targeting was never updated after the company figured out what it was actually building.
               </p>
               <p>
-                Strata&apos;s ICP development process runs a current-state analysis of every active segment in your CRM, ranks them by commercial evidence, and produces a clear recommendation: where to focus, where to deprioritise, and why. The output informs every downstream system: positioning, outbound, pricing, and the sales playbook.
+                Strata&apos;s ICP development process runs a current-state analysis of every active segment in your CRM, ranks them by commercial evidence, and produces a clear recommendation: where to focus, where to deprioritize, and why. The output informs every downstream system: positioning, outbound, pricing, and the sales playbook.
               </p>
             </div>
           </div>
