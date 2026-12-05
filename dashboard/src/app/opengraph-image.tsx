@@ -75,7 +75,7 @@ export default async function Image() {
                 textTransform: 'uppercase',
               }}
             >
-              Enterprise Advisory & Systems
+              GTM Engineering &amp; AEO
             </div>
           </div>
 
@@ -138,7 +138,7 @@ export default async function Image() {
               maxWidth: '920px',
             }}
           >
-            Engineering definitive category authority across Perplexity, ChatGPT, and enterprise buyers. I replace fragile tactics with systematic pipeline precision.
+            Engineering category authority across Perplexity, ChatGPT, and B2B buyers for Seed to Series B SaaS, fintech and payments, and AI companies with a validated MVP. I replace fragile tactics with systematic pipeline precision.
           </div>
         </div>
 

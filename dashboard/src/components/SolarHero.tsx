@@ -26,9 +26,9 @@ interface HeroContent {
 
 const HERO_VARIANTS: Record<HeroVariant, HeroContent> = {
   clarity: {
-    eyebrow: 'GTM ENGINEERING & AUTONOMOUS REVENUE ARCHITECTURE • FOR FINTECH, PAYMENTS & B2B AI',
+    eyebrow: 'GTM ENGINEERING & AUTONOMOUS AEO · SEED TO SERIES B B2B SAAS, FINTECH & AI',
     h1: 'Go-To-Market Engineered from First Principles.',
-    h2: 'Built for technical B2B teams in SaaS, fintech and payments, and AI, with further work in related infrastructure. I operate from Lagos and remotely, with particular fluency in African and emerging-market operations, and I work with companies across Africa, Europe, the UK, and North America.',
+    h2: 'I work with the technical founder, or the first GTM hire, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP. The product works, and the pipeline leaks. Geography is not a filter: Strata works across Africa, Europe, the UK, and North America.',
     primaryCtaLabel: 'Book Your 24-Hour GTM Teardown',
     primaryCtaAction: '#diagnostic-form',
     secondaryCtaLabel: 'See How the Engine Works',
@@ -49,11 +49,11 @@ const HERO_VARIANTS: Record<HeroVariant, HeroContent> = {
     secondaryCtaAnchor: '#structural-contrast',
     deRiskingMicrocopy: [
       '✓ 100% system ownership handoff',
-      '✓ Built for Fintech, Payments & B2B AI',
+      '✓ Seed to Series B B2B SaaS, Fintech & AI',
     ],
   },
   roi: {
-    eyebrow: 'FOR FINTECH, PAYMENTS & B2B INFRASTRUCTURE LEADERS',
+    eyebrow: 'SEED TO SERIES B B2B SAAS, FINTECH & PAYMENTS, AND AI',
     h1: 'Accelerate Pipeline Velocity with Zero Headcount Added.',
     h2: 'I replace open-ended agency retainers with clinical GTM engineering. From CRM deal-stage logic to autonomous AI search authority, I build and transfer the commercial infrastructure required to scale ARR predictably.',
     primaryCtaLabel: 'Book Your 24-Hour GTM Teardown',

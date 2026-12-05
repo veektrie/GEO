@@ -75,7 +75,7 @@ function PipelineSection() {
 
           <h2 className={`display-xl ${styles.displayTitle}`}>Autonomous Inbound Authority: The Strata AEO Engine</h2>
           <p className={styles.sectionSubtext}>
-            While I wire your CRM and outbound architecture, the AEO pipeline captures inbound demand automatically. Modern enterprise buyers no longer rely solely on search engines: they query ChatGPT, Claude, and Perplexity for technical validation. Strata structures your domain into a machine-readable knowledge graph, positioning your platform across algorithmic search without expanding headcount.
+            While I wire your CRM and outbound architecture, the AEO pipeline captures inbound demand automatically. Modern B2B buyers no longer rely solely on search engines: they query ChatGPT, Claude, and Perplexity for technical validation. Strata structures your domain into a machine-readable knowledge graph, positioning your platform across algorithmic search without expanding headcount.
           </p>
         </motion.div>
 
@@ -481,15 +481,15 @@ const HOME_FAQS = [
   },
   {
     q: 'Do you work with early-stage or only growth-stage companies?',
-    a: 'I work across two defined paths. Pre-product founders route into the Launch Package. Companies with a validated MVP at Seed to Series B route through the 24-Hour GTM Teardown into the Diagnostic Audit and GTM Build.',
+    a: 'I work with the technical founder, or the first GTM hire, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP. The product works, and the pipeline leaks. The Launch Package is a feeder branch for pre-product founders, not a second primary customer. Every inquiry enters through the 24-Hour GTM Teardown.',
   },
   {
-    q: 'What industries do you specialize in?',
-    a: 'My core expertise is in B2B SaaS, fintech and payments, and AI infrastructure, with specific fluency in African and emerging market operations alongside Europe, the UK, and North America.',
+    q: 'What industries and regions do you work with?',
+    a: 'I work with Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP. Geography is not a filter: Strata works across Africa, Europe, the UK, and North America. Annual revenue is not a cutoff: the intake form collects it for context, not as a cutoff.',
   },
   {
     q: 'What do I need to have in place before starting GTM Engineering?',
-    a: 'You need an active product, a baseline of historical pipeline data (even if messy), and a commitment from leadership to restructure processes based on evidence.',
+    a: 'You need a validated MVP at Seed to Series B in B2B SaaS, fintech and payments, or AI, a baseline of historical pipeline data (even if messy), and willingness to change processes on the basis of evidence.',
   },
   {
     q: 'How long until results appear?',
@@ -599,9 +599,9 @@ function AboutStrataSection() {
           {/* Large Headline on Right with Dual-Color Typography */}
           <div className={styles.aboutHeadlineWrap}>
             <h2 className={styles.aboutHeadlineText}>
-              Revenue growth is not a function of activity: it is a function of architecture. Built for Fintech, Payments, and B2B AI leaders, Strata bridges the gap between technical products and repeatable enterprise pipeline. From category positioning to automated CRM and outbound infrastructure,{' '}
+              Revenue growth is not a function of activity: it is a function of architecture. For Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP, I bridge the gap between a working product and repeatable pipeline. From category positioning to automated CRM and outbound infrastructure,{' '}
               <span className={styles.aboutHeadlineDim}>
-                I engineer permanent systems that convert market interest into predictable enterprise ARR.
+                I engineer permanent systems that convert market interest into predictable ARR.
               </span>
             </h2>
           </div>
@@ -716,7 +716,19 @@ function ProcessAndAudienceSection() {
           ))}
         </div>
 
-        {/* Audience Fit Comparison */}
+        {/* Who this is for & Who this is not for */}
+        <div id="who-this-is-for" style={{ marginTop: 48, marginBottom: 20, textAlign: 'center' }}>
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 12px' }}>
+            Who this is for
+          </h3>
+          <p style={{ maxWidth: 820, margin: '0 auto 10px', fontSize: 15, lineHeight: 1.65, color: 'var(--text-secondary)' }}>
+            I work with the technical founder, or the first GTM hire, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP. The product works, and the pipeline leaks. The Launch Package is a feeder branch for pre-product founders, not a second primary customer.
+          </p>
+          <p style={{ maxWidth: 820, margin: '0 auto', fontSize: 14, lineHeight: 1.6, color: 'var(--text-muted)' }}>
+            Geography is not a filter: Strata works across Africa, Europe, the UK, and North America. Annual revenue is not a cutoff: the intake form collects it for context, not as a cutoff.
+          </p>
+        </div>
+
         <motion.div
           className={styles.audienceCompareGrid}
           initial="hidden"
@@ -726,37 +738,61 @@ function ProcessAndAudienceSection() {
         >
           <div className={styles.audienceCardFor}>
             <div className={styles.audienceCardHeader} style={{ color: '#32D74B' }}>
-              <span>✓</span> Designed For
+              <span>✓</span> Who this is for
             </div>
             <ul className={styles.audienceCardList}>
               <li className={styles.audienceCardItem}>
                 <span style={{ color: '#32D74B' }}>•</span>
-                Founders with a working product seeking a repeatable, compounding revenue engine.
+                I work with the technical founder, or the first GTM hire, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP.
               </li>
               <li className={styles.audienceCardItem}>
                 <span style={{ color: '#32D74B' }}>•</span>
-                Companies with active pipeline data needing to eliminate deal-stage leakage and mid-funnel friction.
+                The product works, and the pipeline leaks.
               </li>
               <li className={styles.audienceCardItem}>
                 <span style={{ color: '#32D74B' }}>•</span>
-                Leadership teams ready to focus on high-LTV target segments rather than marketing to everyone.
+                The Launch Package is a feeder branch for pre-product founders, not a second primary customer:{' '}
+                <Link href="/services/launch-studio" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>Launch Package →</Link>
+              </li>
+              <li className={styles.audienceCardItem}>
+                <span style={{ color: '#32D74B' }}>•</span>
+                Geography is not a filter: Strata works across Africa, Europe, the UK, and North America. Annual revenue is not a cutoff: the intake form collects it for context, not as a cutoff.
               </li>
             </ul>
           </div>
 
-          <div className={styles.audienceCardNotFor}>
+          <div className={styles.audienceCardNotFor} id="who-this-is-not-for">
             <div className={styles.audienceCardHeader} style={{ color: '#FF453A' }}>
-              <span>✕</span> Not Designed For This Practice
+              <span>✕</span> Who this is not for
             </div>
             <ul className={styles.audienceCardList}>
               <li className={styles.audienceCardItem}>
-                <span style={{ color: '#FF453A' }}>•</span>
-                Pre-product founders still building or validating their core idea: see{' '}
-                <Link href="/services/launch-studio" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>Launch Studio →</Link>
+                <span style={{ color: '#FF453A' }}>1.</span>
+                Teams that only want one-off campaign execution.
               </li>
               <li className={styles.audienceCardItem}>
-                <span style={{ color: '#FF453A' }}>•</span>
-                Teams looking strictly for short-term campaign execution (one-off ads, social posts) without underlying system architecture.
+                <span style={{ color: '#FF453A' }}>2.</span>
+                Founders not willing to change processes on the basis of evidence.
+              </li>
+              <li className={styles.audienceCardItem}>
+                <span style={{ color: '#FF453A' }}>3.</span>
+                Pre-product companies from GTM Engineering. Pre-product founders belong in the Launch Package, not in GTM Engineering.
+              </li>
+              <li className={styles.audienceCardItem}>
+                <span style={{ color: '#FF453A' }}>4.</span>
+                Funded enterprises entering new jurisdictions.
+              </li>
+              <li className={styles.audienceCardItem}>
+                <span style={{ color: '#FF453A' }}>5.</span>
+                Buyers who want standalone AEO software.
+              </li>
+              <li className={styles.audienceCardItem}>
+                <span style={{ color: '#FF453A' }}>6.</span>
+                Companies outside Seed to Series B with a validated MVP (pre-seed with an MVP, Series C or later, or enterprise).
+              </li>
+              <li className={styles.audienceCardItem}>
+                <span style={{ color: '#FF453A' }}>7.</span>
+                B2B companies outside SaaS, fintech and payments, and AI.
               </li>
             </ul>
           </div>
@@ -1470,7 +1506,7 @@ function LandingPageContent() {
         primaryHref="/#diagnostic-form"
         secondaryText="View Decision Table & Pricing →"
         secondaryHref="/pricing"
-        dataBadge="Trusted by B2B AI, Fintech, and Payments leaders across North America, Europe, and Africa."
+        dataBadge="Built for Seed to Series B B2B SaaS, fintech and payments, and AI companies across Africa, Europe, the UK, and North America."
       />
 
       {/* FOOTER */}

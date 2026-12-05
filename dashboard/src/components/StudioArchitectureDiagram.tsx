@@ -134,7 +134,7 @@ const BLUEPRINT_NODES: BlueprintNode[] = [
       'Quantitative channel attribution playbook identifying your single highest-ROI acquisition channel',
     ],
     primaryArtifact: 'First 100 Paying/Active Customer Cohort + Validated Playbook',
-    securityStandard: 'Customer PII isolation & secure enterprise SLA contract templates',
+    securityStandard: 'Customer PII isolation & commercial SLA contract templates',
     techStack: ['HubSpot CRM', 'Cal.com', 'Mixpanel', 'Notion Knowledge Base'],
   },
 

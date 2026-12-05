@@ -32,7 +32,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: true,
     question: 'What is the exact difference between Launch Studio and GTM Engineering?',
     answer:
-      'Launch Studio serves pre-product founders through the Launch Package: a bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, a market intelligence dossier, and a ninety-day Africa-first acquisition roadmap delivered in four to six weeks for a fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity. GTM Engineering is for companies with a validated product and pipeline data: starting with the 24-Hour GTM Teardown (one business day, no price stated), moving into the Diagnostic Audit ($3,000, two to three weeks), then the GTM Build (starting at $15,000, Recommended price, to be costed before publication, eight to thirteen weeks), and optionally the Fractional GTM Engineer retainer ($5,000 per month, Recommended price, to be costed before publication, fixed three-month term).',
+      'I work with the technical founder, or the first GTM hire, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP. The product works, and the pipeline leaks. That path starts with the 24-Hour GTM Teardown (one business day, no price stated), moving into the Diagnostic Audit ($3,000, two to three weeks), then the GTM Build (starting at $15,000, Recommended price, to be costed before publication, eight to thirteen weeks), and optionally the Fractional GTM Engineer retainer ($5,000 per month, Recommended price, to be costed before publication, fixed three-month term). The Launch Package is a feeder branch for pre-product founders, not a second primary customer: a bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, a market intelligence dossier, and a ninety-day Africa-first acquisition roadmap delivered in four to six weeks for a fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity.',
     keywords: [
       'launch studio vs gtm engineering',
       'startup mvp development',
@@ -235,7 +235,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: false,
     question: 'Is Launch Studio limited to African startups or do you work globally?',
     answer:
-      'Strata operates globally. I possess deep operational experience in African markets (Nigeria, Kenya, South Africa, and regional settlement corridors), making Strata a fit for foreign ventures launching into Africa, as well as founders building products across the UK, Europe, and North America.',
+      'Geography is not a filter: Strata works across Africa, Europe, the UK, and North America. Annual revenue is not a cutoff: the intake form collects it for context, not as a cutoff. I possess deep operational experience in African markets (Nigeria, Kenya, South Africa, and regional settlement corridors) alongside founders in B2B SaaS, fintech and payments, and AI across the UK, Europe, and North America.',
     keywords: [
       'african startup venture studio',
       'nigeria fintech mvp development',
@@ -410,9 +410,9 @@ export const MASTER_FAQS: FAQItem[] = [
     id: 'qualification-who-we-build-for-reject',
     category: 'pricing-commercials',
     featured: true,
-    question: 'Who does Strata build for, and who do you reject?',
+    question: 'Who is Strata for, and who is this not for?',
     answer:
-      'I work with founders, technical operators, and executive teams in technical B2B categories who want systems, not marketing hype. Idea-stage and pre-product founders start with the Launch Package. Companies with a validated product and early pipeline data start with GTM Engineering. I reject requests for one-off paid ad runs with no system underneath, undefined concepts with no domain, and speculative unpaid work.',
+      'I work with the technical founder, or the first GTM hire, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP. The product works, and the pipeline leaks. The Launch Package is a feeder branch for pre-product founders, not a second primary customer. Geography is not a filter: Strata works across Africa, Europe, the UK, and North America. Annual revenue is not a cutoff: the intake form collects it for context, not as a cutoff. Who this is not for: (1) Teams that only want one-off campaign execution. (2) Founders not willing to change processes on the basis of evidence. (3) Pre-product companies from GTM Engineering. Pre-product founders belong in the Launch Package, not in GTM Engineering. (4) Funded enterprises entering new jurisdictions. (5) Buyers who want standalone AEO software. (6) Companies outside Seed to Series B with a validated MVP (pre-seed with an MVP, Series C or later, or enterprise). (7) B2B companies outside SaaS, fintech and payments, and AI.',
     keywords: [
       'strata client qualification',
       'who strata builds for',

@@ -9,7 +9,7 @@ const OG_IMAGE = {
   url: '/logo-horizontal.jpeg',
   width: 1080,
   height: 360,
-  alt: 'Strata | Autonomous Authority Engine',
+  alt: 'Strata | GTM Engineering & Autonomous AEO',
 }
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: '%s | Strata',
   },
   description:
-    'Strata combines strategic GTM Engineering practices with autonomous software intelligence to turn product demand into compounding revenue for fintech, payments, and enterprise software leaders.',
+    'GTM Engineering and Autonomous AEO for Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP, plus Launch Package for pre-product founders.',
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: SITE_URL,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: 'Strata',
     title: 'Strata | GTM Engineering & Autonomous Revenue Architecture',
     description:
-      'GTM Engineering practice & autonomous content authority engine. Commercial baseline audits, RevOps infrastructure, positioning, and onchain verified software crawling.',
+      'GTM Engineering, RevOps automation, category positioning, and Autonomous AEO for Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP, plus Launch Package for pre-product founders.',
     url: SITE_URL,
     images: [OG_IMAGE],
     locale: 'en_US',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Strata | GTM Engineering & Autonomous Revenue Architecture',
     description:
-      'GTM Engineering practice & autonomous content authority engine. Commercial baseline audits, RevOps infrastructure, positioning, and onchain verified software crawling.',
+      'GTM Engineering, RevOps automation, category positioning, and Autonomous AEO for Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP, plus Launch Package for pre-product founders.',
     images: ['/logo-horizontal.jpeg'],
   },
   icons: {
@@ -72,7 +72,8 @@ const LD_ORGANIZATION = {
   legalName: 'Strata Engineering and Ventures',
   url: SITE_URL,
   logo: `${SITE_URL}/logo-dark.jpeg`,
-  description: 'GTM Engineering practice & autonomous content authority engine for enterprise brands. Commercial baseline audits, positioning playbooks, RevOps infrastructure, and onchain verified software crawling.',
+  description:
+    'GTM Engineering, RevOps automation, category positioning, and Autonomous AEO for Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP, plus Launch Package as a feeder branch for pre-product founders.',
   contactPoint: [
     { '@type': 'ContactPoint', email: 'sales@aeostrata.com', contactType: 'sales' },
     { '@type': 'ContactPoint', email: 'help@aeostrata.com', contactType: 'customer support' },
@@ -85,7 +86,7 @@ const LD_WEBSITE = {
   '@type': 'WebSite',
   url: SITE_URL,
   name: 'Strata',
-  description: 'Autonomous content authority engine.',
+  description: 'GTM Engineering and Autonomous AEO for Seed to Series B B2B SaaS, fintech and payments, and AI companies.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

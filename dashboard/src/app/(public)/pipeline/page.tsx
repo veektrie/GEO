@@ -463,7 +463,7 @@ export default function PipelinePage() {
       <div className={styles.cta}>
         <div className={styles.ctaTitle}>Six layers. Bundled inside GTM Build.</div>
         <p className={styles.ctaSub}>
-          Every engagement starts with the 24-Hour GTM Teardown.
+          Every engagement starts with the 24-Hour GTM Teardown. The AEO pipeline is bundled inside GTM Build for Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP, and is not sold as standalone AEO software.
         </p>
         <div className={styles.ctaBtns}>
           <Link href="/#diagnostic-form" className={styles.ctaPrimary}>Book Your 24-Hour GTM Teardown ↗</Link>

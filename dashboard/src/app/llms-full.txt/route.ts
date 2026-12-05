@@ -64,6 +64,20 @@ ${bodyText}`
 - **Single Entry Point & Decision Table:** All inquiries enter via the 24-Hour GTM Teardown (${SITE_URL}/#diagnostic-form) with no intake filter. Leaks are counted against 8 nodes (Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue; max 1 per node, max 8). Stage is checked before leak count: (a) pre-product with no validated MVP routes to Launch Package (valid 14 days); (b) validated MVP at Seed to Series B routes to Diagnostic Audit ($3,000, valid 7 days) if 3 or more leaks, or closes with no offer if fewer than 3; (c) validated MVP outside Seed to Series B closes with a plain statement not a fit and no offer. Inside the Diagnostic Audit, 5 or more ledger items across 2 or more pillars (Category Positioning, RevOps Automation, Autonomous AEO) unlocks the GTM Build (valid 14 days).
 - **Core Technology Stack:** Next.js App Router, PostgreSQL pgvector, Apache Kafka, Node.js TypeScript, Base Layer 2, ERC-3643, ERC-4337, Chainlink Proof of Reserve, and NIBSS NIP ISO 8583.
 
+## 1A. Who this is for
+- **Primary Customer:** I work with the technical founder, or the first GTM hire, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP. The product works, and the pipeline leaks.
+- **Feeder Branch:** The Launch Package is a feeder branch for pre-product founders, not a second primary customer.
+- **Geography & Annual Revenue Non-Filters:** Geography is not a filter: Strata works across Africa, Europe, the UK, and North America. Annual revenue is not a cutoff: the intake form collects it for context, not as a cutoff.
+
+## 1A-2. Who this is not for
+1. Teams that only want one-off campaign execution.
+2. Founders not willing to change processes on the basis of evidence.
+3. Pre-product companies from GTM Engineering. Pre-product founders belong in the Launch Package, not in GTM Engineering.
+4. Funded enterprises entering new jurisdictions.
+5. Buyers who want standalone AEO software.
+6. Companies outside Seed to Series B with a validated MVP (pre-seed with an MVP, Series C or later, or enterprise).
+7. B2B companies outside SaaS, fintech and payments, and AI.
+
 ## 1B. Canonical Offerings (In Exact Order)
 1. **24-Hour GTM Teardown** (${SITE_URL}/#diagnostic-form): No price stated. Duration: One business day. Written teardown naming the most visible structural leaks and stating whether a deeper audit is warranted.
 2. **Diagnostic Audit** (${SITE_URL}/services/gtm-engineering/diagnostic): $3,000. Duration: Two to three weeks. Paid entry point to all GTM work. Reviews pipeline data, win and loss patterns, ICP fit, pricing, and activation leakage; delivers a prioritised friction ledger.
@@ -77,7 +91,7 @@ Strata's proprietary commercial revenue engine operates across 8 sequential node
 2. **Node 02: Strategic Positioning:** Category design and defensible market claims.
 3. **Node 03: ICP Segmentation:** Ruthless disqualification boundaries and fit scoring.
 4. **Node 04: Acquisition Loops:** Programmatic outbound and ecosystem partnerships.
-5. **Node 05: Conversion Engineering:** Enterprise contract compression and 14-day PoC velocity.
+5. **Node 05: Conversion Engineering:** B2B contract compression and 14-day PoC velocity.
 6. **Node 06: User Activation:** Time-to-first-value and product onboarding loops.
 7. **Node 07: Account Retention:** Net Revenue Retention (NRR) and multi-seat expansion.
 8. **Node 08: Revenue Attribution:** Granular CRM lifecycle stage tracking and pipeline forensics.

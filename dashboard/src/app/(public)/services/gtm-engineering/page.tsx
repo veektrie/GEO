@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   keywords: [
     'GTM Engineering',
     'Go-to-Market Infrastructure',
-    'Enterprise Revenue Systems',
+    'Seed to Series B Revenue Systems',
     'B2B Revenue Architecture',
     'Answer Engine Optimization GTM',
     'Fintech RevOps',
@@ -46,7 +46,7 @@ const LD_SERVICE = {
   name: 'GTM Engineering',
   serviceType: 'Go-to-Market Engineering',
   description:
-    'A full-stack GTM engineering practice covering diagnostic audit, ICP development, positioning, competitive intelligence, revenue systems, acquisition, and lifecycle retention for B2B companies in fintech, payments, and AI.',
+    'GTM Engineering covering diagnostic audit, ICP development, positioning, competitive intelligence, revenue systems, acquisition, and lifecycle retention for Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP.',
   provider: {
     '@type': 'Organization',
     name: 'Strata',
@@ -167,7 +167,7 @@ export default function GtmEngineeringPage() {
                 Your Product Works. Your Revenue<br />System Does Not. Yet.
               </h1>
               <p className={styles.templateSubtitle}>
-                A full-scale GTM engineering practice for B2B founders ready to replace disconnected marketing activity with a repeatable, compounding revenue architecture.
+                GTM Engineering for Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP ready to replace disconnected marketing activity with repeatable revenue architecture.
               </p>
               <div className={styles.templateCtaRow}>
                 <Link
@@ -223,7 +223,7 @@ export default function GtmEngineeringPage() {
               <div className={styles.bentoCardBottomLeft}>
                 <div className={styles.bentoBigNum}>-30%</div>
                 <p className={styles.bentoCardDesc}>
-                  Enterprise sales cycle compression through structured ICP qualification.
+                  B2B sales cycle compression through structured ICP qualification.
                 </p>
               </div>
 
@@ -254,7 +254,7 @@ export default function GtmEngineeringPage() {
               <div className={styles.bentoCardHeadphones}>
                 <Image
                   src="/gtm-operator-square.jpg"
-                  alt="Enterprise Growth Leader"
+                  alt="B2B GTM Operator"
                   fill
                   sizes="(max-width: 768px) 100vw, 280px"
                   className={styles.bentoImgCover}
@@ -738,27 +738,35 @@ export default function GtmEngineeringPage() {
           </div>
 
           {/* ── 8. WHO THIS IS FOR ── */}
-          <div className={styles.sectionHead}>
-            <h2 className={styles.sectionTitle}>Strategic Alignment</h2>
+          <div className={styles.sectionHead} id="who-this-is-for">
+            <h2 className={styles.sectionTitle}>Who this is for</h2>
             <p className={styles.sectionDesc}>
-              We work exclusively with teams where GTM Engineering delivers compounding enterprise value: we do not accept engagements outside our core focus.
+              I work with the technical founder, or the first GTM hire, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP. The product works, and the pipeline leaks. The Launch Package is a feeder branch for pre-product founders, not a second primary customer.
+            </p>
+            <p className={styles.sectionDesc}>
+              Geography is not a filter: Strata works across Africa, Europe, the UK, and North America. Annual revenue is not a cutoff: the intake form collects it for context, not as a cutoff.
             </p>
             <div className={styles.contrastBox}>
               <div className={`${styles.contrastCell} ${styles.good}`}>
-                <div className={styles.contrastCellLabel}>WHO WE BUILD FOR</div>
+                <div className={styles.contrastCellLabel}>WHO THIS IS FOR</div>
                 <ul>
-                  <li>Founders with a working product and unproven GTM systems</li>
-                  <li>Companies with real pipeline data but no visibility into it</li>
-                  <li>Teams ready to narrow focus to their best market segment</li>
+                  <li>Technical founders, or first GTM hires, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP</li>
+                  <li>The product works, and the pipeline leaks</li>
+                  <li>Feeder branch: pre-product founders route into the Launch Package, not GTM Engineering</li>
+                  <li>No geography or revenue cutoff: Strata works across Africa, Europe, the UK, and North America, and intake collects annual revenue for context only</li>
                 </ul>
               </div>
-              <div className={`${styles.contrastCell} ${styles.bad}`}>
-                <div className={styles.contrastCellLabel}>NOT FOR</div>
-                <ul>
-                  <li>Pre-product companies still validating the initial product build: that work belongs in Launch Package first.</li>
+              <div className={`${styles.contrastCell} ${styles.bad}`} id="who-this-is-not-for">
+                <h3 className={styles.contrastCellLabel} style={{ margin: '0 0 12px' }}>Who this is not for</h3>
+                <ol style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 10 }}>
                   <li>Teams that only want one-off campaign execution.</li>
-                  <li>Founders who are not willing to change processes on the basis of evidence.</li>
-                </ul>
+                  <li>Founders not willing to change processes on the basis of evidence.</li>
+                  <li>Pre-product companies from GTM Engineering. Pre-product founders belong in the Launch Package, not in GTM Engineering.</li>
+                  <li>Funded enterprises entering new jurisdictions.</li>
+                  <li>Buyers who want standalone AEO software.</li>
+                  <li>Companies outside Seed to Series B with a validated MVP (pre-seed with an MVP, Series C or later, or enterprise).</li>
+                  <li>B2B companies outside SaaS, fintech and payments, and AI.</li>
+                </ol>
               </div>
             </div>
           </div>

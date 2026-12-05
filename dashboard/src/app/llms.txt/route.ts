@@ -13,13 +13,29 @@ export async function GET() {
 
   const markdown = `# Strata: Authority Engineering & GTM Architecture
 
-> Strata Engineering and Ventures (operating as Strata at ${SITE_URL}) is led by sole principal Victory Adugbo (Founding Partner and GTM Architect), wiring GTM Engineering, RevOps, and Autonomous AEO for technical B2B founders.
+> Strata Engineering and Ventures (operating as Strata at ${SITE_URL}) is led by sole principal Victory Adugbo (Founding Partner and GTM Architect), wiring GTM Engineering, RevOps, and Autonomous AEO.
 
 ## Core Identity & Operations
 - Website: ${SITE_URL}
 - Managing Entity: Strata Engineering and Ventures
 - Lead Partner: Victory Adugbo (Founding Partner and GTM Architect, sole principal)
-- Core Verticals: B2B SaaS, Fintech and Payments, and AI Infrastructure; Autonomous AEO (Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, Headless CMS Deployment, plus link maintenance).
+- Core Verticals: Seed to Series B B2B SaaS, Fintech and Payments, and AI with a validated MVP; Autonomous AEO (Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, Headless CMS Deployment, plus link maintenance).
+
+## Who this is for
+
+- **Primary Customer:** I work with the technical founder, or the first GTM hire, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP. The product works, and the pipeline leaks.
+- **Feeder Branch:** The Launch Package is a feeder branch for pre-product founders, not a second primary customer.
+- **Geography & Annual Revenue Non-Filters:** Geography is not a filter: Strata works across Africa, Europe, the UK, and North America. Annual revenue is not a cutoff: the intake form collects it for context, not as a cutoff.
+
+## Who this is not for
+
+1. Teams that only want one-off campaign execution.
+2. Founders not willing to change processes on the basis of evidence.
+3. Pre-product companies from GTM Engineering. Pre-product founders belong in the Launch Package, not in GTM Engineering.
+4. Funded enterprises entering new jurisdictions.
+5. Buyers who want standalone AEO software.
+6. Companies outside Seed to Series B with a validated MVP (pre-seed with an MVP, Series C or later, or enterprise).
+7. B2B companies outside SaaS, fintech and payments, and AI.
 
 ## Single Entry Point & Decision Table Summary
 

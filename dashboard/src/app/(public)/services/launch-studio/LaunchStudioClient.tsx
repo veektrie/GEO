@@ -551,30 +551,30 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
             </div>
           </div>
 
-          {/* ── ACT III : 7. WHO THIS IS FOR (QUALIFICATION BEFORE SCOPING) ── */}
+          {/* ── ACT III : 7. WHO THIS IS FOR (FEEDER BRANCH QUALIFICATION) ── */}
           <div className={styles.sectionHead} id="audience">
-            <h2 className={styles.sectionTitle}>Who Launch Studio Is Built For</h2>
+            <h2 className={styles.sectionTitle}>Who the Launch Package Is Built For</h2>
             <p className={styles.sectionDesc}>
-              Built for pre-product founders ready to execute with clinical discipline.
+              The Launch Package is a feeder branch for pre-product founders, not a second primary customer. Strata&rsquo;s primary focus is Seed to Series B B2B SaaS, fintech and payments, or AI companies with a validated MVP; pre-product founders start here before entering GTM Engineering once their MVP is validated. Geography is not a filter: Strata works across Africa, Europe, the UK, and North America.
             </p>
             <div className={styles.contrastBox}>
               <div className={`${styles.contrastCell} ${styles.good}`}>
-                <div className={styles.contrastCellLabel}>WHO IT IS FOR</div>
+                <div className={styles.contrastCellLabel}>WHO IT IS FOR (PRE-PRODUCT FEEDER)</div>
                 <ul>
-                  <li>Non-technical founders with a validated idea who need the product built without hiring a team</li>
-                  <li>Serial entrepreneurs who need a defined build sprint and a full handoff, without a long-term retainer</li>
-                  <li>Corporate founders leaving a job who want to de-risk launch before going full time</li>
-                  <li>Deep-tech or research founders who need their IP wrapped in a commercial product</li>
-                  <li>International founders entering the African market needing local GTM intelligence</li>
-                  <li>Funded startups that lost a technical co-founder and need MVP rescue + relaunch</li>
+                  <li>Non-technical pre-product founders with a validated concept in B2B SaaS, fintech and payments, or AI</li>
+                  <li>Pre-product founders preparing for launch with a defined four-to-six-week build sprint and 100 percent code and domain handoff at zero percent equity</li>
+                  <li>Technical or corporate founders leaving a role to launch a new B2B product before going full time</li>
+                  <li>Deep-tech or research founders wrapping validated IP in a bespoke website, AEO structured data graph, and ninety-day acquisition roadmap</li>
+                  <li>Pre-product founders across Africa, Europe, the UK, and North America preparing an Africa-first or cross-border launch</li>
                 </ul>
               </div>
               <div className={`${styles.contrastCell} ${styles.bad}`}>
                 <div className={styles.contrastCellLabel}>NOT FOR</div>
                 <ul>
-                  <li>Teams in the pre-ideation stage with no concept or domain defined yet</li>
-                  <li>Companies looking only for ongoing social media management or campaign execution</li>
-                  <li>Founders unwilling to be involved in weekly check-ins and decision-making during the build</li>
+                  <li>Companies with a validated MVP at Seed to Series B (route through the 24-Hour GTM Teardown into GTM Engineering instead)</li>
+                  <li>Funded enterprises entering new jurisdictions, Series C+ companies, or companies outside B2B SaaS, fintech and payments, and AI</li>
+                  <li>Teams looking only for one-off campaign execution or standalone AEO software</li>
+                  <li>Founders unwilling to make weekly product and commercial decisions during the sprint</li>
                 </ul>
               </div>
             </div>
@@ -607,7 +607,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                 </div>
                 <div className={styles.qualItem}>
                   <div className={styles.qualLabel}>Geography</div>
-                  <div className={styles.qualValue}>Africa-first · Global capability</div>
+                  <div className={styles.qualValue}>Africa, Europe, the UK &amp; North America</div>
                 </div>
               </div>
             </div>
