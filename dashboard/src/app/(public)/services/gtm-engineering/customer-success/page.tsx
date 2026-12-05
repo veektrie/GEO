@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Customer Success & Expansion Engineering | Strata GTM Engineering',
     description:
-      'Churn is a symptom of an activation failure. We build the post-sale systems that lock in usage and trigger programmatic expansion.',
+      'Churn is a symptom of an activation failure. I build the post-sale systems that lock in usage and trigger programmatic expansion.',
     images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Customer Success & Expansion Engineering' }],
   },
   twitter: {
@@ -52,17 +52,17 @@ const SUCCESS_DIMENSIONS = [
   {
     num: '01',
     title: 'The Activation Gap',
-    desc: 'The distance between a signed contract and a fully integrated, habitual user. We map this gap and design the specific onboarding sequence required to bridge it. Accounts that do not activate in the first 45 days rarely renew.',
+    desc: 'The distance between a signed contract and a fully integrated, habitual user. I map this gap and design the specific onboarding sequence required to bridge it. Accounts that do not activate in the first 45 days rarely renew.',
   },
   {
     num: '02',
     title: 'Structural Retention',
-    desc: 'Retention driven by product integration and operational reliance, not relationship management. We identify the "sticky" features and build the CS playbooks required to ensure every account adopts them.',
+    desc: 'Retention driven by product integration and operational reliance, not relationship management. I identify the "sticky" features and build the CS playbooks required to ensure every account adopts them.',
   },
   {
     num: '03',
     title: 'Programmatic Expansion',
-    desc: 'Upsell should not be a surprise. It should be triggered by specific usage thresholds or business milestones. We define the triggers and write the expansion playbooks that make revenue growth mathematical.',
+    desc: 'Upsell should not be a surprise. It should be triggered by specific usage thresholds or business milestones. I define the triggers and write the expansion playbooks that make revenue growth mathematical.',
   },
   {
     num: '04',
@@ -131,9 +131,9 @@ export default function CustomerSuccessPage() {
             Companies treat churn as a failure of the product. It is usually a failure of the onboarding process. Strata engineers the post-sale systems that drive rapid activation, structural retention, and programmatic upsell, turning a leaky bucket into a compounding revenue engine.
           </p>
           <div className={styles.heroBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary}>
-              Start with a Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary}>
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="#the-framework" className={styles.ctaBtnGhost}>
               See the framework ↓
             </Link>
@@ -170,7 +170,7 @@ export default function CustomerSuccessPage() {
                 <p>Retention is an engineering problem, not a relationship problem.</p>
               </div>
               <p>
-                Strata rebuilds Customer Success as a commercial function. We replace subjective relationship management with objective telemetry. We define the specific actions a user must take to realize value, and we build the playbooks that ensure those actions happen.
+                Strata rebuilds Customer Success as a commercial function. I replace subjective relationship management with objective telemetry. I define the specific actions a user must take to realize value, and I build the playbooks that ensure those actions happen.
               </p>
             </div>
           </div>
@@ -179,7 +179,7 @@ export default function CustomerSuccessPage() {
           <div className={styles.chapter} id="the-framework">
             <h2 className={styles.chapterTitle}>The Expansion Engineering Framework</h2>
             <p style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 32 }}>
-              Post-sale revenue requires a system just as rigorous as pre-sale acquisition. We build across four dimensions.
+              Post-sale revenue requires a system just as rigorous as pre-sale acquisition. I build across four dimensions.
             </p>
             <div className={styles.coverGrid}>
               {SUCCESS_DIMENSIONS.map((dim) => (
@@ -219,7 +219,7 @@ export default function CustomerSuccessPage() {
             <h2 className={styles.chapterTitle}>What the Engagement Delivers</h2>
             <div className={styles.prose}>
               <p>
-                We do not just advise. We build the assets the CS team uses every day to drive adoption and revenue.
+                I do not just advise. I build the assets your CS team uses every day to drive adoption and revenue.
               </p>
             </div>
             <div className={styles.deliverableList}>
@@ -240,7 +240,7 @@ export default function CustomerSuccessPage() {
             <h2 className={styles.chapterTitle}>How This Connects to the Full System</h2>
             <div className={styles.prose}>
               <p>
-                Expansion engineering is the final multiplier on the GTM system. The ICP tells us who will retain. The positioning tells us what value they expect. The pricing model dictates the upsell path. The revenue system tracks the metrics. If the front end of the system is built correctly, CS becomes a highly profitable revenue center, rather than a cost center trying to save bad-fit accounts.
+                Expansion engineering is the final multiplier on the GTM system. The ICP tells you who will retain. The positioning tells you what value they expect. The pricing model dictates the upsell path. The revenue system tracks the metrics. If the front end of the system is built correctly, CS becomes a highly profitable revenue center, rather than a cost center trying to save bad-fit accounts.
               </p>
             </div>
           </div>
@@ -258,12 +258,12 @@ export default function CustomerSuccessPage() {
             Turn Retention Into a Mathematical Certainty.
           </h2>
           <p className={styles.ctaSubtext}>
-            The post-sale architecture is designed after the diagnostic maps the current retention baseline. Book the diagnostic to start.
+            Every engagement begins with the 24-Hour GTM Teardown, scoring your site and brief across eight structural nodes.
           </p>
           <div className={styles.ctaBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary} id="cta-cs-diagnostic">
-              Book a GTM Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary} id="cta-cs-diagnostic">
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="/services/gtm-engineering/diagnostic" className={styles.ctaBtnGhost}>
               What the diagnostic covers →
             </Link>

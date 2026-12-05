@@ -32,7 +32,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: true,
     question: 'What is the exact difference between Launch Studio and GTM Engineering?',
     answer:
-      'Launch Studio is our founding-team practice for idea-stage and pre-product founders. We build the production website, engineer the complete MVP across web, mobile, fintech, or Web3, conduct Africa-first GTM research, and execute initial customer acquisition within a 10 to 16-week window. GTM Engineering is for companies with an active product and historical pipeline data. We diagnose systemic revenue bottlenecks, rebuild CRM and RevOps infrastructure, calibrate pricing, and deploy predictable outbound and partnership loops.',
+      'Launch Studio serves pre-product founders through the Launch Package: a bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, a market intelligence dossier, and a ninety-day Africa-first acquisition roadmap delivered in four to six weeks for a fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity. GTM Engineering is for companies with a validated product and pipeline data: starting with the 24-Hour GTM Teardown (one business day, no price stated), moving into the Diagnostic Audit ($3,000, two to three weeks), then the GTM Build (starting at $15,000, Recommended price, to be costed before publication, eight to thirteen weeks), and optionally the Fractional GTM Engineer retainer ($5,000 per month, Recommended price, to be costed before publication, fixed three-month term).',
     keywords: [
       'launch studio vs gtm engineering',
       'startup mvp development',
@@ -45,9 +45,9 @@ export const MASTER_FAQS: FAQItem[] = [
     id: 'connection-to-aeo-engine',
     category: 'aeo-platform',
     featured: true,
-    question: 'How do Launch Studio and GTM Engineering relate to Strata’s core platform?',
+    question: 'How do Launch Package and GTM Engineering relate to Strata’s AEO pipeline?',
     answer:
-      'Strata’s core platform is an autonomous Answer Engine Optimization (AEO) and knowledge graph engine (/pipeline). Launch Studio builds products and launches them into the market; GTM Engineering structures the commercial revenue architecture to scale them. Both practices feed directly into Strata’s AEO data layer, ensuring client platforms surface as definitive, zero-click answers across AI discovery engines (Perplexity, ChatGPT, Claude, and Gemini).',
+      'The autonomous AEO pipeline runs in sequence: Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, and Headless CMS Deployment, plus automated internal link maintenance. I deploy the pipeline and measure citation lift on your site inside GTM Build, which includes ninety days of managed AEO operation before full client ownership at Day 91 (with no separate software fee). The Launch Package includes the AEO structured data graph on the website, not the managed engine; a Launch client who wants the managed engine takes the GTM path after a validated MVP.',
     keywords: [
       'answer engine optimization platform',
       'aeo knowledge graphs',
@@ -60,9 +60,9 @@ export const MASTER_FAQS: FAQItem[] = [
     id: 'studio-to-gtm-continuum',
     category: 'gtm-engineering',
     featured: false,
-    question: 'How does the transition work between Launch Studio and GTM Engineering?',
+    question: 'How does the transition work between Launch Package and GTM Engineering?',
     answer:
-      'Founders who complete a Launch Studio engagement transition into GTM Engineering with zero context loss. Because our engineers built your codebase, database schemas, and early ICP positioning, our revenue team does not need weeks of discovery to begin scaling. We transition your product directly from initial 100 transacting customers into compounding enterprise revenue systems.',
+      'Every engagement enters through the 24-Hour GTM Teardown, which routes either to the Diagnostic Audit or, for pre-product founders, to the Launch Package. A Launch Package graduate who later wants ongoing help takes the 24-Hour GTM Teardown again once they have a validated MVP, then the Diagnostic Audit ($3,000, two to three weeks), then the GTM Build (recommended starting price $15,000, Recommended price, to be costed before publication, eight to thirteen weeks), and at Build handover may continue into the Fractional GTM Engineer retainer ($5,000 per month, Recommended price, to be costed before publication, fixed three-month term renewed only by a new written agreement).',
     keywords: [
       'venture studio continuum',
       'mvp to enterprise scale',
@@ -78,7 +78,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: true,
     question: 'How does GTM Engineering differ from hiring a marketing agency or dev shop?',
     answer:
-      'Marketing agencies optimize for campaign activity, ad impressions, and vanity leads. Dev shops write code against tickets without commercial strategy. GTM Engineering treats revenue as an interconnected system. We align positioning, ICP qualification, pricing tiers, CRM pipelines, outbound cadences, and customer expansion into a single repeatable engine. We build infrastructure that your team owns permanently.',
+      'Marketing agencies optimize for campaign activity, ad impressions, and vanity leads. Dev shops write code against tickets without commercial strategy. GTM Engineering treats revenue as an interconnected system. I align positioning, ICP qualification, pricing tiers, CRM pipelines, outbound cadences, and customer expansion into a single repeatable engine. I build infrastructure that your team owns permanently.',
     keywords: [
       'gtm engineering vs marketing agency',
       'b2b revenue systems architecture',
@@ -92,7 +92,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: true,
     question: 'What is included in the GTM Diagnostic Audit, and what does it cost?',
     answer:
-      'The Diagnostic Audit is a fixed-scope engagement priced at $3,000 USD completed in two to three weeks. We conduct a forensic audit across pipeline velocity, win/loss patterns, ICP fit scoring, pricing calibration, and activation leakage. Benchmarked against named competitors, the deliverable is a prioritized friction ledger identifying the exact system bottlenecks blocking revenue growth.',
+      'The Diagnostic Audit is a fixed-scope engagement priced at $3,000 USD completed in two to three weeks. I conduct a forensic audit across pipeline velocity, win/loss patterns, ICP fit scoring, pricing calibration, and activation leakage. Benchmarked against named competitors, the deliverable is a prioritized friction ledger identifying the exact system bottlenecks blocking revenue growth.',
     keywords: [
       'gtm diagnostic audit cost',
       '3000 usd revenue audit',
@@ -107,7 +107,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: false,
     question: 'What is the 8-Node System Framework deployed during GTM Engineering?',
     answer:
-      'Every GTM Engineering engagement maps against Strata’s proprietary sequence: Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, and Revenue. We systematically resolve bottlenecks upstream (such as positioning mismatch or mispriced tiers) before scaling outbound acquisition, preventing capital leakage.',
+      'Every GTM Engineering engagement maps against Strata’s proprietary sequence: Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, and Revenue. I systematically resolve bottlenecks upstream (such as positioning mismatch or mispriced tiers) before scaling outbound acquisition, preventing capital leakage.',
     keywords: [
       '8 node system framework',
       'gtm architecture sequence',
@@ -121,12 +121,12 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: false,
     question: 'What commercial engagement models does GTM Engineering support?',
     answer:
-      'All engagements enter through the Diagnostic Audit ($3,000 USD). Based on the friction ledger, clients choose from three structures: 1. Project-Based Build (8 to 13 weeks for a phased rebuild of positioning, pricing, CRM, and outbound); 2. Fractional GTM Engineer (monthly retainer for ongoing hands-on systems leadership); or 3. Embedded Revenue Lead (6 to 12-month full-time placement with pipeline accountability).',
+      'GTM Engineering follows a defined path: 1. 24-Hour GTM Teardown (one business day, written review naming the most visible structural leaks, no price stated); 2. Diagnostic Audit ($3,000, two to three weeks, delivering a prioritised friction ledger); 3. GTM Build (recommended starting price $15,000, Recommended price, to be costed before publication; exact fixed fee quoted in the audit; eight to thirteen weeks across Category Positioning, RevOps Automation, and Autonomous AEO with ninety days of managed operation and full operational ownership handover); and 4. Fractional GTM Engineer ($5,000 per month, Recommended price, to be costed before publication; fixed three-month term, renewable only by a new written agreement, available only after a Build).',
     keywords: [
       'fractional gtm engineer retainer',
-      'project based gtm build',
-      'embedded revenue lead',
-      'b2b revops pricing',
+      'gtm build',
+      'diagnostic audit',
+      '24-hour gtm teardown',
     ],
   },
   {
@@ -149,7 +149,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: false,
     question: 'What CRM and data enrichment infrastructure does Strata architect?',
     answer:
-      'We re-architect HubSpot and Salesforce CRM schemas, lifecycle stage progression rules, and lead qualification scoring. We integrate automated enrichment pipelines using Clay, Apollo, and Apify, orchestrated with Make and webhook endpoints, ensuring real-time attribution from first touch to closed revenue.',
+      'I re-architect HubSpot and Salesforce CRM schemas, lifecycle stage progression rules, and lead qualification scoring. I integrate automated enrichment pipelines using Clay, Apollo, and Apify, orchestrated with Make and webhook endpoints, ensuring real-time attribution from first touch to closed revenue.',
     keywords: [
       'hubspot crm schema architecture',
       'clay apollo enrichment pipeline',
@@ -165,7 +165,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: true,
     question: 'Do I need a technical background or a technical co-founder to work with Launch Studio?',
     answer:
-      'No. Launch Studio is specifically built to serve as your complete technical and commercial founding team. We handle architecture, software engineering, database design, API integrations, and cloud deployments. You focus on market relationships and executive governance.',
+      'No. Launch Studio is built for non-technical and pre-product founders. I handle website architecture, commercial copywriting, AEO structured data, CMS integration, market intelligence, and the ninety-day acquisition roadmap, while you focus on customer relationships and executive governance.',
     keywords: [
       'non technical founder studio',
       'hire technical founding team',
@@ -193,7 +193,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: true,
     question: 'What technology stack and frameworks does Launch Studio build on?',
     answer:
-      'We engineer production-grade applications across modern architectures: Web applications in Next.js, React, TypeScript, and Node.js; mobile apps in Flutter and React Native (iOS and Android); backends in Supabase, PostgreSQL, Redis, and Firebase; fintech integrations with Paystack, Flutterwave, Stripe, and NIBSS virtual accounts; and on-chain systems in Solidity on Base L2.',
+      'I engineer production-grade applications across modern architectures: Web applications in Next.js, React, TypeScript, and Node.js; mobile apps in Flutter and React Native (iOS and Android); backends in Supabase, PostgreSQL, Redis, and Firebase; fintech integrations with Paystack, Flutterwave, Stripe, and NIBSS virtual accounts; and on-chain systems in Solidity on Base L2.',
     keywords: [
       'nextjs flutter react native agency',
       'supabase postgresql mvp build',
@@ -205,23 +205,23 @@ export const MASTER_FAQS: FAQItem[] = [
     id: 'launch-studio-timeline',
     category: 'launch-studio',
     featured: false,
-    question: 'What is the delivery timeline for Launch Studio engagements?',
+    question: 'What is the delivery timeline for the Launch Package?',
     answer:
-      'Engagement timelines depend on the selected commercial tier: Tier 1 (Web Presence Sprint) takes 2 to 4 weeks; Tier 2 (Launch Package with GTM Research) takes 4 to 6 weeks; Tier 3 (Full Studio Engagement covering Web, MVP, GTM Research, and First 100 Customers) takes 10 to 16 weeks. We execute engineering and market research in parallel sprints, achieving market readiness three times faster than fragmented teams.',
+      'The Launch Package is delivered in four to six weeks for a recommended fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity, compared against accelerators taking seven to fifteen percent at pre-seed. It includes a bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, a market intelligence dossier, and a ninety-day Africa-first acquisition roadmap.',
     keywords: [
-      'mvp development timeline',
-      'startup launch build sprint',
-      'parallel sprint software development',
-      'web presence sprint timeline',
+      'launch package timeline',
+      'pre-product launch sprint',
+      'zero equity launch studio',
+      'website and gtm dossier',
     ],
   },
   {
     id: 'launch-studio-first-100-customers',
     category: 'launch-studio',
     featured: false,
-    question: 'How does Launch Studio help acquire our first 100 customers?',
+    question: 'How does Launch Studio help acquire initial customers?',
     answer:
-      'In Pillar D (Launch Execution), we build the customer acquisition system alongside the product. This includes high-converting waitlist loops, automated outbound campaigns targeted at high-intent buyers, founder authority positioning, and ecosystem distribution partnerships. We track users through onboarding until the first 100 transacting or activated accounts are verified.',
+      'In Pillar D (Launch Execution), I build the customer acquisition system alongside the product. This includes high-converting waitlist loops, automated outbound campaigns targeted at high-intent buyers, founder authority positioning, and ecosystem distribution partnerships, tracked through onboarding.',
     keywords: [
       'how to get first 100 customers',
       'b2b startup waitlist system',
@@ -235,7 +235,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: false,
     question: 'Is Launch Studio limited to African startups or do you work globally?',
     answer:
-      'Strata operates globally. We possess deep operational experience in African markets (Nigeria, Kenya, South Africa, and regional settlement corridors), making us an ideal partner for foreign ventures launching into Africa, as well as African founders building global products across the UK, Europe, and North America.',
+      'Strata operates globally. I possess deep operational experience in African markets (Nigeria, Kenya, South Africa, and regional settlement corridors), making Strata a fit for foreign ventures launching into Africa, as well as founders building products across the UK, Europe, and North America.',
     keywords: [
       'african startup venture studio',
       'nigeria fintech mvp development',
@@ -251,7 +251,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: false,
     question: 'Can Strata build automated multi-currency ledgers and African payment rails?',
     answer:
-      'Yes. As documented in our African Settlement Reference Build (/services/launch-studio/archetypes/fintech-cross-border), we engineer immutable double-entry PostgreSQL ledgers with zero balance variance, integrate NIBSS instant payment virtual accounts, automate Tier-3 KYC verification, and connect payment rails across Paystack, Flutterwave, and cross-border stablecoin corridors.',
+      'Yes. As documented in the African Settlement Reference Build (/services/launch-studio/archetypes/fintech-cross-border), I engineer immutable double-entry PostgreSQL ledgers with zero balance variance, integrate NIBSS instant payment virtual accounts, automate Tier-3 KYC verification, and connect payment rails across Paystack, Flutterwave, and cross-border stablecoin corridors.',
     keywords: [
       'double entry ledger postgresql',
       'nibss virtual account integration',
@@ -265,7 +265,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: false,
     question: 'How does Strata engineer enterprise AI applications without hallucination risks?',
     answer:
-      'As detailed in our Enterprise AI Reference Blueprint (/services/launch-studio/archetypes/enterprise-ai-rag), we deploy hierarchical Abstract Syntax Tree (AST) document chunking with PostgreSQL pgvector hybrid search. An adversarial verification loop checks every synthesized response against original document embeddings before rendering, eliminating generative hallucination in legal and financial contexts.',
+      'As detailed in the Enterprise AI Reference Blueprint (/services/launch-studio/archetypes/enterprise-ai-rag), I deploy hierarchical Abstract Syntax Tree (AST) document chunking with PostgreSQL pgvector hybrid search. An adversarial verification loop checks every synthesized response against original document embeddings before rendering, eliminating generative hallucination in legal and financial contexts.',
     keywords: [
       'enterprise rag pgvector hybrid search',
       'zero hallucination ai architecture',
@@ -279,7 +279,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: false,
     question: 'What capabilities does Strata have in Web3 and Real-World Asset (RWA) tokenization?',
     answer:
-      'Our on-chain engineering focuses on Base L2 and Ethereum ecosystems. We architect permissioned ERC-3643 and ERC-1400 security token contracts, Chainlink Proof-of-Reserve oracle attestations, and ERC-4337 account abstraction portals, allowing institutional investors to interact with yield-bearing assets using standard bank rails and smart contracts.',
+      'My on-chain engineering focuses on Base L2 and Ethereum ecosystems. I architect permissioned ERC-3643 and ERC-1400 security token contracts, Chainlink Proof-of-Reserve oracle attestations, and ERC-4337 account abstraction portals, allowing institutional investors to interact with yield-bearing assets using standard bank rails and smart contracts.',
     keywords: [
       'base l2 rwa tokenization',
       'erc 3643 institutional smart contracts',
@@ -320,31 +320,33 @@ export const MASTER_FAQS: FAQItem[] = [
   },
 
   // ── Commercials, Pricing & Qualification ──────────────────────────────────
+  // [PENDING VICTORY APPROVAL]
   {
     id: 'pricing-structure-overview',
     category: 'pricing-commercials',
     featured: true,
-    question: 'How is pricing structured across Strata’s software platform and service practices?',
+    question: 'How is pricing structured across Strata’s engagements?',
     answer:
-      'Pricing is structured cleanly by engagement type: 1. GTM Engineering starts with the standardized $3,000 USD Diagnostic Audit, followed by transparent project-based or monthly retainer tiers; 2. Launch Studio engagements are scoped per project across Tiers 1 through 4 depending on platform requirements (web, mobile, or smart contracts); 3. The autonomous AEO software platform is available via tiered monthly compute plans (Foundation Node at $1,500/mo and Growth Architect at $3,800/mo).',
+      'Pricing covers five engagements in order: 1. 24-Hour GTM Teardown (one business day, no price stated); 2. Diagnostic Audit ($3,000, two to three weeks, paid entry point to all GTM work); 3. GTM Build (starting at $15,000, Recommended price, to be costed before publication; exact fixed fee quoted in the audit; eight to thirteen weeks, including ninety days of managed AEO operation with full client ownership at Day 91 and no separate software fee); 4. Fractional GTM Engineer ($5,000 per month, Recommended price, to be costed before publication; fixed three-month term, renewable only by a new written agreement, available only after a Build); and 5. Launch Package (fixed fee from $7,500, Recommended price, to be costed before publication; four to six weeks, zero percent equity for pre-product founders).',
     keywords: [
-      'strata pricing tiers',
+      'strata pricing',
       'gtm diagnostic cost',
-      'growth architect pricing',
-      'launch studio engagement cost',
+      'gtm build pricing',
+      'launch package cost',
     ],
   },
+  // [PENDING VICTORY APPROVAL]
   {
     id: 'why-no-free-plan',
     category: 'pricing-commercials',
     featured: false,
     question: 'Why is there no free plan for the Strata platform?',
     answer:
-      'There is no free tier of the AEO software, because each autonomous run consumes paid compute. That is separate from our services. The 24-hour written GTM teardown is a complimentary first-pass review of your public site and brief. The Diagnostic Audit is a paid, fixed-scope engagement at $3,000 USD.',
+      'The AEO Engine is no longer sold as standalone software, so there is no standalone software tier to trial. The entry point is the 24-Hour GTM Teardown, which has no price stated.',
     keywords: [
       'why no free plan',
       'strata platform cost',
-      'compute expense trial',
+      '24-hour gtm teardown',
       'b2b infrastructure pricing',
     ],
   },
@@ -352,28 +354,28 @@ export const MASTER_FAQS: FAQItem[] = [
     id: 'growth-architect-vs-foundation-node',
     category: 'pricing-commercials',
     featured: false,
-    question: 'What is the difference between Growth Architect and Foundation Node pricing?',
+    question: 'Is the autonomous AEO engine sold as separate software tiers?',
     answer:
-      'Growth Architect ($3,800/mo) is our flagship operational blueprint: 50 active deployments, 150,000 compute credits, real-time blockchain verification, and continuous Competitor Vampire Mode for aggressive market expansion. Foundation Node ($1,500/mo) is a controlled footprint for single-domain presence: 15 deployments, 35,000 credits, and monthly batch verification. A single deployment consumes approximately 2,120 credits across research, generation, editor critique, and on-chain anchoring.',
+      'No. Standalone software tiers are no longer offered, and no separate software fee exists. Autonomous AEO deployment is bundled inside the GTM Build (recommended starting price $15,000, Recommended price, to be costed before publication; exact fixed fee quoted in the audit; eight to thirteen weeks), including ninety days of managed operation. After ninety days, you own the deployed assets (schema, content, CMS integrations, and engine configuration) and operate them paying your own API costs, or continue on the Fractional GTM Engineer retainer ($5,000 per month, Recommended price, to be costed before publication; fixed three-month term, renewable only by a new written agreement).',
     keywords: [
-      'growth architect vs foundation node',
-      '3800 vs 1500 monthly plan',
-      'deployment credit consumption',
-      'continuous crawl budget',
+      'aeo engine bundled in gtm build',
+      'day 91 asset ownership',
+      'no separate software fee',
+      'autonomous aeo pipeline',
     ],
   },
   {
     id: 'compute-credits-explained',
     category: 'pricing-commercials',
     featured: false,
-    question: 'What are Compute Credits and how are they consumed?',
+    question: 'How are ongoing AEO pipeline API and compute costs handled?',
     answer:
-      'Every account receives a monthly allocation calibrated to deployment volume. A full autonomous run (research, generation, editor critique, and L2 anchoring) consumes roughly 2,120 credits. Once your allocation is exhausted, the engine pauses. You can purchase additional credit packs directly from your dashboard starting at $25 for 2,500 credits. Growth Architect accounts can enable automatic top-ups to charge the card on file when the balance falls below 10%.',
+      'During the first ninety days of managed operation included in a GTM Build (starting at $15,000, Recommended price, to be costed before publication), Strata operates the AEO pipeline deployment. From Day 91 onward, you own the deployed assets (schema, content, CMS integrations, and engine configuration) and operate them paying your own API costs, or continue managed operation on the Fractional GTM Engineer retainer ($5,000 per month, Recommended price, to be costed before publication; fixed three-month term, renewable only by a new written agreement). No separate software fee exists.',
     keywords: [
-      'compute credits allocation',
-      '2120 credits deployment cost',
-      'credit top up packs',
-      'autonomous pipeline compute',
+      'aeo api costs day 91',
+      'gtm build managed operation',
+      'deployed asset ownership',
+      'autonomous pipeline operation',
     ],
   },
   {
@@ -382,7 +384,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: false,
     question: 'What is Competitor Vampire Mode and how does it operate?',
     answer:
-      'Vampire Mode is Strata’s continuous competitive intelligence pipeline. Headless browsers ingest and map your competitors’ entire domain architecture. This raw text is analyzed by our model cluster to identify semantic gaps, structural weaknesses, and high-intent opportunities. When a competitor publishes new content, Strata detects it, parses the strategic context, and queues an authoritative counter-brief for your approval.',
+      'Vampire Mode is Strata’s continuous competitive intelligence pipeline. Headless browsers ingest and map your competitors’ entire domain architecture. This raw text is analyzed by the model cluster to identify semantic gaps, structural weaknesses, and high-intent opportunities. When a competitor publishes new content, Strata detects it, parses the strategic context, and queues an authoritative counter-brief for your approval.',
     keywords: [
       'competitor vampire mode',
       'competitive intelligence pipeline',
@@ -394,13 +396,13 @@ export const MASTER_FAQS: FAQItem[] = [
     id: 'master-architect-private-cloud',
     category: 'pricing-commercials',
     featured: false,
-    question: 'How does Master Architect private cloud data routing work?',
+    question: 'How is client data routed and isolated during AEO and GTM deployments?',
     answer:
-      'Standard tiers route LLM queries through secure public APIs. The Master Architect tier deploys completely isolated infrastructure via AWS Bedrock or Google Cloud Vertex AI. Your data (competitor strategies, code bases, and financial projections) never touches a public endpoint. This architecture is designed for SOC2 compliance, RWA tokenization protocols, and institutional privacy requirements.',
+      'All deployed schema, content, CMS integrations, and engine configurations are owned by the client and isolated to the client environment. Once handed over after the ninety-day managed operation window in a GTM Build, the client operates the pipeline directly on its own infrastructure and API accounts with zero separate software fees or multi-tenant lock-in.',
     keywords: [
-      'private cloud routing llm',
-      'aws bedrock vertex ai isolated',
-      'soc2 compliant aeo',
+      'client data isolation',
+      'deployed aeo ownership',
+      'cms integration isolation',
       'institutional data sovereignty',
     ],
   },
@@ -410,7 +412,7 @@ export const MASTER_FAQS: FAQItem[] = [
     featured: true,
     question: 'Who does Strata build for, and who do you reject?',
     answer:
-      'We work with founders, technical operators, and executive teams in technical B2B categories who want systems, not marketing hype. Idea-stage and pre-product founders start with Launch Studio. Companies with a live product and early pipeline data start with GTM Engineering. We reject requests for one-off paid ad runs with no system underneath, undefined concepts with no domain, and speculative unpaid work.',
+      'I work with founders, technical operators, and executive teams in technical B2B categories who want systems, not marketing hype. Idea-stage and pre-product founders start with the Launch Package. Companies with a validated product and early pipeline data start with GTM Engineering. I reject requests for one-off paid ad runs with no system underneath, undefined concepts with no domain, and speculative unpaid work.',
     keywords: [
       'strata client qualification',
       'who strata builds for',

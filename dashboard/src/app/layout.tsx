@@ -69,6 +69,7 @@ const LD_ORGANIZATION = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Strata',
+  legalName: 'Strata Engineering and Ventures',
   url: SITE_URL,
   logo: `${SITE_URL}/logo-dark.jpeg`,
   description: 'GTM Engineering practice & autonomous content authority engine for enterprise brands. Commercial baseline audits, positioning playbooks, RevOps infrastructure, and onchain verified software crawling.',
@@ -85,26 +86,6 @@ const LD_WEBSITE = {
   url: SITE_URL,
   name: 'Strata',
   description: 'Autonomous content authority engine.',
-}
-
-const LD_SOFTWARE = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Strata',
-  operatingSystem: 'Web',
-  applicationCategory: 'BusinessApplication',
-  url: SITE_URL,
-  offers: {
-    '@type': 'Offer',
-    price: '1500',
-    priceCurrency: 'USD',
-    priceSpecification: {
-      '@type': 'UnitPriceSpecification',
-      price: '1500',
-      priceCurrency: 'USD',
-      unitText: 'MONTH',
-    },
-  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -126,10 +107,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_WEBSITE) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_SOFTWARE) }}
         />
 
         {/* ── Google Analytics 4 ── */}

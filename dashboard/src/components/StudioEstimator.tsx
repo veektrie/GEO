@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import Link from 'next/link'
 import styles from './studio-estimator.module.css'
-import LaunchStudioIntakeModal from './LaunchStudioIntakeModal'
 
 interface Archetype {
   id: string
@@ -160,7 +160,6 @@ export default function StudioEstimator() {
   const [selectedArchetypeId, setSelectedArchetypeId] = useState<string>('fintech_rails')
   const [selectedAddons, setSelectedAddons] = useState<string[]>(['gtm_dossier', 'launch_first100'])
   const [selectedStageId, setSelectedStageId] = useState<string>('idea')
-  const [isModalOpen, setIsModalOpen] = useState(false)
 
   const selectedArchetype = useMemo(
     () => ARCHETYPES.find((a) => a.id === selectedArchetypeId) || ARCHETYPES[0],
@@ -201,40 +200,8 @@ export default function StudioEstimator() {
     }
   }, [selectedArchetype, selectedStage, selectedAddons])
 
-  // Determine modal prefill values
-  const modalPresetPillars = useMemo(() => {
-    const list = new Set<string>()
-    list.add(selectedArchetype.pillarId)
-    selectedAddons.forEach((addonId) => {
-      const found = ADDONS.find((a) => a.id === addonId)
-      if (found?.pillarId) list.add(found.pillarId)
-    })
-    return Array.from(list)
-  }, [selectedArchetype, selectedAddons])
-
-  const modalPresetPlatforms = useMemo(() => {
-    const list = new Set<string>()
-    list.add(selectedArchetype.platformId)
-    selectedAddons.forEach((addonId) => {
-      const found = ADDONS.find((a) => a.id === addonId)
-      if (found?.platformId) list.add(found.platformId)
-    })
-    return Array.from(list)
-  }, [selectedArchetype, selectedAddons])
-
-  const modalPresetTimeline = useMemo(() => {
-    if (totalDaysMax > 90) return '90_120_plus'
-    if (totalDaysMax > 40) return '60_90_days'
-    return '30_days'
-  }, [totalDaysMax])
-
-  // Recommended Tier
-  const recommendedTier = useMemo(() => {
-    if (totalWeeksMax <= 4) return 'Tier 1: Web Presence Sprint'
-    if (totalWeeksMax <= 8 && modalPresetPillars.length <= 2) return 'Tier 2: Launch Package'
-    if (isExtendedBuild || selectedArchetype.id.includes('hybrid')) return 'Tier 3+: Enterprise Studio Build'
-    return 'Tier 3: Full Studio Engagement'
-  }, [totalWeeksMax, modalPresetPillars, isExtendedBuild, selectedArchetype])
+  // Canonical Launch Package offer
+  const recommendedTier = 'Launch Package (from $7,500: Recommended price, to be costed before publication)'
 
   return (
     <>
@@ -334,7 +301,7 @@ export default function StudioEstimator() {
             <div className={styles.resultHeader}>
               <div className={styles.resultTag}>ESTIMATED STUDIO TIMELINE</div>
               <div className={styles.resultTimeline}>
-                {totalWeeksMin}–{totalWeeksMax} Weeks
+                {totalWeeksMin} to {totalWeeksMax} Weeks
               </div>
               <div className={styles.resultDaysNotice}>
                 ~{totalDaysMin} to {totalDaysMax} Calendar Days
@@ -342,14 +309,14 @@ export default function StudioEstimator() {
 
               {isExtendedBuild && (
                 <div className={styles.extendedNotice}>
-                  ⚡ <strong>Extended Architecture Notice:</strong> Builds with multi-rail fintech settlements (NIBSS, Paystack, KYC) or AI Knowledge RAG typically require <strong>90–120+ days</strong> to ensure production-grade security gating, ledger reconciliation, and edge-case testing.
+                  ⚡ <strong>Extended Architecture Notice:</strong> Builds with multi-rail fintech settlements (NIBSS, Paystack, KYC) or AI Knowledge RAG typically require <strong>90 to 120+ days</strong> to ensure production-grade security gating, ledger reconciliation, and edge-case testing.
                 </div>
               )}
             </div>
 
             <div className={styles.metricsRow}>
               <div className={styles.metricBox}>
-                <div className={styles.metricKey}>Recommended Tier</div>
+                <div className={styles.metricKey}>Canonical Offer</div>
                 <div className={styles.metricVal}>{recommendedTier}</div>
               </div>
               <div className={styles.metricBox}>
@@ -380,27 +347,19 @@ export default function StudioEstimator() {
               </ul>
             </div>
 
-            <button
-              type="button"
+            <Link
+              href="/#diagnostic-form"
               className={styles.actionBtn}
-              onClick={() => setIsModalOpen(true)}
+              style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}
             >
-              Apply Scope to Founder Brief →
-            </button>
+              Book Your 24-Hour GTM Teardown →
+            </Link>
             <div className={styles.disclaimer}>
-              Exact pricing &amp; sprint milestones are confirmed in your custom technical brief.
+              Pre-product founders route into the Launch Package via the 24-Hour GTM Teardown under Decision Table rule (a).
             </div>
           </div>
         </div>
       </div>
-
-      <LaunchStudioIntakeModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        preselectedPillars={modalPresetPillars}
-        preselectedPlatforms={modalPresetPlatforms}
-        preselectedTimeline={modalPresetTimeline}
-      />
     </>
   )
 }

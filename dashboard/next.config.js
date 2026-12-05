@@ -16,6 +16,15 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/services/launch-studio/web-presence',
+        destination: '/pricing',
+        statusCode: 301,
+      },
+    ]
+  },
 }
 
 module.exports = nextConfig

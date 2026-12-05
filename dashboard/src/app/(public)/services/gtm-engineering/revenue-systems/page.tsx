@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: 'Revenue Systems & RevOps | Strata',
-    description: 'Deals get lost to follow-up gaps. Forecasting is guesswork. We fix the infrastructure.',
+    description: 'Deals get lost to follow-up gaps. Forecasting is guesswork. I fix the infrastructure.',
   },
 }
 
@@ -52,7 +52,7 @@ const SYSTEM_LAYERS = [
   {
     num: '01',
     title: 'CRM Architecture',
-    desc: 'The technical foundation. A CRM should reflect the actual buying journey, not just store contact information. We structure objects, properties, and associations so that reporting works natively without manual spreadsheet exports.',
+    desc: 'The technical foundation. A CRM should reflect the actual buying journey, not just store contact information. I structure objects, properties, and associations so that reporting works natively without manual spreadsheet exports.',
   },
   {
     num: '02',
@@ -149,9 +149,9 @@ export default function RevenueSystemsPage() {
             Deals get lost to follow-up gaps. Forecasting is guesswork. No one can definitively say which channel or message actually produces revenue. Strata builds the CRM architecture, sales playbooks, and reporting cadences that turn unpredictable sales activity into a managed system.
           </p>
           <div className={styles.heroBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary}>
-              Start with a Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary}>
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="#the-infrastructure" className={styles.ctaBtnGhost}>
               Explore the layers ↓
             </Link>
@@ -197,7 +197,7 @@ export default function RevenueSystemsPage() {
           <div className={styles.chapter} id="the-infrastructure">
             <h2 className={styles.chapterTitle}>The Four Layers of Revenue Infrastructure</h2>
             <p style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 32 }}>
-              A functional revenue system requires architecture, process, and enablement. We build all three, configured specifically for your ICP and sales motion.
+              A functional revenue system requires architecture, process, and enablement. I build all three, configured specifically for your ICP and sales motion.
             </p>
             <div className={styles.coverGrid}>
               {SYSTEM_LAYERS.map((layer) => (
@@ -242,7 +242,7 @@ export default function RevenueSystemsPage() {
             <h2 className={styles.chapterTitle}>The Reporting Cadence</h2>
             <div className={styles.prose}>
               <p>
-                Data without a rhythm of review is useless. We establish the reporting cadence that gives founders and managers a real-time read on the business, from the tactical weekly pipeline review to the strategic quarterly board pack.
+                Data without a rhythm of review is useless. I establish the reporting cadence that gives founders and managers a real-time read on the business, from the tactical weekly pipeline review to the strategic quarterly board pack.
               </p>
             </div>
             <div className={styles.deliverableList}>
@@ -285,7 +285,7 @@ export default function RevenueSystemsPage() {
             <h2 className={styles.chapterTitle}>What the Engagement Delivers</h2>
             <div className={styles.prose}>
               <p>
-                We do not deliver a list of recommendations for you to implement. We build the system in your CRM, write the playbook, build the dashboards, and train the team.
+                I do not deliver a list of recommendations for you to implement. I build the system in your CRM, write the playbook, build the dashboards, and train your team.
               </p>
             </div>
             <div className={styles.deliverableList}>
@@ -324,12 +324,12 @@ export default function RevenueSystemsPage() {
             Turn Unpredictable Sales Activity Into a Managed System.
           </h2>
           <p className={styles.ctaSubtext}>
-            The infrastructure build begins after the diagnostic phase. Book the diagnostic to identify exactly where your current system is failing.
+            Every engagement starts with the 24-Hour GTM Teardown, which evaluates your public site and brief across eight structural nodes.
           </p>
           <div className={styles.ctaBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary} id="cta-revenue-diagnostic">
-              Book a GTM Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary} id="cta-revenue-diagnostic">
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="/services/gtm-engineering/diagnostic" className={styles.ctaBtnGhost}>
               What the diagnostic covers →
             </Link>

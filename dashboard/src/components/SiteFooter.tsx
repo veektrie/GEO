@@ -15,7 +15,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
     <footer className={styles.newFooter}>
       <div className={`container ${styles.newFooterInner}`}>
 
-        {/* Col 1 — Brand */}
+        {/* Col 1: Brand */}
         <div className={styles.newFooterBrand}>
           <Link href="/" className={styles.footerLogo} style={{ textDecoration: 'none' }}>
             <Image
@@ -36,7 +36,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           </div>
         </div>
 
-        {/* Col 2 — GTM Services */}
+        {/* Col 2: GTM Services */}
         <div className={styles.newFooterCol}>
           <div className={styles.newFooterColTitle}>GTM Services</div>
           <Link href="/services/gtm-engineering" className={styles.newFooterLink}>GTM Engineering</Link>
@@ -47,19 +47,19 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           <Link href="/services/gtm-engineering/engagement-models" className={styles.newFooterLink}>Engagement Models</Link>
         </div>
 
-        {/* Col 3 — Launch Studio (NEW) */}
+        {/* Col 3: Launch Studio (NEW) */}
         <div className={styles.newFooterCol}>
           <div className={styles.newFooterColTitle}>
             Launch Studio <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--accent)', marginLeft: 4, fontWeight: 700 }}>NEW</span>
           </div>
           <Link href="/services/launch-studio" className={styles.newFooterLink}>Studio Overview</Link>
-          <Link href="/services/launch-studio/web-presence" className={styles.newFooterLink}>Web Presence Build</Link>
+          <Link href="/pricing" className={styles.newFooterLink}>Launch Package</Link>
           <Link href="/services/launch-studio/mvp-build" className={styles.newFooterLink}>MVP Development</Link>
           <Link href="/services/launch-studio/gtm-research" className={styles.newFooterLink}>GTM Research</Link>
           <Link href="/services/launch-studio/launch-execution" className={styles.newFooterLink}>Launch Execution</Link>
         </div>
 
-        {/* Col 4 — Software & Proof */}
+        {/* Col 4: Software & Proof */}
         <div className={styles.newFooterCol}>
           <div className={styles.newFooterColTitle}>Engine &amp; Proof</div>
           <Link href="/pipeline" className={styles.newFooterLink}>Software Engine</Link>
@@ -70,7 +70,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           <Link href="/pricing" className={styles.newFooterLink}>Plans &amp; Pricing</Link>
         </div>
 
-        {/* Col 5 — Resources & Legal */}
+        {/* Col 5: Resources & Legal */}
         <div className={styles.newFooterCol}>
           <div className={styles.newFooterColTitle}>Resources &amp; Legal</div>
           <Link href="/docs" className={styles.newFooterLink}>Documentation</Link>
@@ -81,7 +81,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           <Link href="/login?bypass=true" className={styles.newFooterLink}>Platform Sign In</Link>
         </div>
 
-        {/* Col 6 — Contact */}
+        {/* Col 6: Contact */}
         <div className={styles.newFooterCol}>
           <div className={styles.newFooterColTitle}>Contact</div>
           <div className={styles.newFooterContact}>
@@ -94,19 +94,13 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
               help@aeostrata.com
             </a>
           </div>
-          <div className={styles.newFooterContact}>
-            <span>✉</span>
-            <a href="mailto:sales@aeostrata.com" style={{ color: 'inherit', textDecoration: 'none' }}>
-              sales@aeostrata.com
-            </a>
-          </div>
           <div style={{ marginTop: '8px' }}>
             <Link 
-              href="#executive-enquiry"         
+              href="/#diagnostic-form"
               className={styles.newFooterLink}
               style={{ color: 'var(--accent)', fontWeight: 700 }}
             >
-              Get Started &rarr;
+              24-Hour GTM Teardown &rarr;
             </Link>
           </div>
         </div>
@@ -115,9 +109,9 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
 
       <div className={styles.newFooterBottom}>
         <div className={`container ${styles.newFooterBottomContent}`}>
-          <div className={styles.newFooterBottomLeft}>
+          <div className={styles.newFooterBottomLeft} style={{ flexWrap: 'wrap' }}>
             <span>© 2026 Strata. Autonomous content authority engine &amp; GTM practice.</span>
-            <span className={styles.newFooterDomain}>aeostrata.com</span>
+            <span className={styles.newFooterDomain}>aeostrata.com is the web address of Strata Engineering and Ventures.</span>
           </div>
           <div className={styles.newFooterPaymentBadges}>
             {/* Visa */}

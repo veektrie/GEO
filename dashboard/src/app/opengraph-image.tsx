@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Strata — Executive GTM Engineering & Generative Engine Optimization'
+export const alt = 'Strata: Executive GTM Engineering & Generative Engine Optimization'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -138,7 +138,7 @@ export default async function Image() {
               maxWidth: '920px',
             }}
           >
-            Engineering definitive category authority across Perplexity, ChatGPT, and enterprise buyers. We replace fragile tactics with systematic pipeline precision.
+            Engineering definitive category authority across Perplexity, ChatGPT, and enterprise buyers. I replace fragile tactics with systematic pipeline precision.
           </div>
         </div>
 

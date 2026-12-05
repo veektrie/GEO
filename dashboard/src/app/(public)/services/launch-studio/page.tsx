@@ -7,25 +7,23 @@ import { LAUNCH_STUDIO_FAQS, generateFaqSchema } from '@/data/faqs'
 
 // ── SEO Metadata ──────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  title: 'Launch Studio | Build Your Product & Enter the African Market | Strata',
+  title: 'Launch Studio | Launch Package for Pre-Product Founders | Strata',
   description:
-    'Strata Launch Studio is your founding team for the build-and-launch stage (10–16 weeks). We build your website, engineer your MVP across web, mobile, fintech, and Web3, and map your Africa-first GTM entry: all as one connected engagement.',
+    'Strata Launch Package for pre-product founders (Four to six weeks, from $7,500: Recommended price, to be costed before publication). Bespoke website, market intelligence dossier, and ninety-day Africa-first acquisition roadmap at zero percent equity.',
   keywords: [
-    'Startup MVP Development Africa',
+    'Launch Package Africa',
     'Business Website Build Nigeria',
     'Founder GTM Research Africa',
-    'MVP Development Agency Lagos',
     'Go-to-Market Africa Startups',
-    'Web3 App Development Africa',
-    'Fintech MVP Build Nigeria',
+    'Pre-Product Startup Launch Strata',
     'Launch Studio Strata',
   ],
   alternates: {
     canonical: 'https://aeostrata.com/services/launch-studio',
   },
   openGraph: {
-    title: 'Launch Studio | Build Your Product & Enter the African Market | Strata',
-    description: 'Your founding team for the build-and-launch stage (10–16 weeks). Website, MVP, GTM research, and Africa-first launch execution: all in one engagement.',
+    title: 'Launch Studio | Launch Package for Pre-Product Founders | Strata',
+    description: 'Four to six weeks, from $7,500 (Recommended price, to be costed before publication). Website, market intelligence dossier, and ninety-day Africa-first acquisition roadmap at zero percent equity.',
     url: 'https://aeostrata.com/services/launch-studio',
     siteName: 'Strata',
     type: 'website',
@@ -33,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: 'Launch Studio | Strata',
-    description: 'Your founding team for the build-and-launch stage (10–16 weeks). We build the product. We map the market. You own the infrastructure.',
+    description: 'Launch Package (Four to six weeks, from $7,500: Recommended price, to be costed before publication). Website, market dossier, and 90-day acquisition roadmap at 0% equity.',
     card: 'summary_large_image',
   },
 }
@@ -42,12 +40,12 @@ export const metadata: Metadata = {
 const LD_SERVICE = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Strata Launch Studio',
-  serviceType: 'Startup Product & GTM Development',
+  name: 'Strata Launch Package',
+  serviceType: 'Pre-Product Website and GTM Launch Package',
   url: 'https://aeostrata.com/services/launch-studio',
   mainEntityOfPage: 'https://aeostrata.com/services/launch-studio',
   description:
-    'Launch Studio is a founding-team practice for idea-stage and pre-product founders. Strata builds your business website, engineers your MVP (web, mobile, fintech, and Web3), and delivers an Africa-first GTM research dossier and launch execution engine.',
+    'Launch Package for pre-product founders (Four to six weeks, from $7,500: Recommended price, to be costed before publication). Includes bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, market intelligence dossier, and ninety-day Africa-first acquisition roadmap at zero percent equity.',
   areaServed: { '@type': 'Place', name: 'Africa' },
   provider: {
     '@type': 'Organization',
@@ -56,9 +54,8 @@ const LD_SERVICE = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Launch Studio Service Pillars & Architectural Archetypes',
+    name: 'Launch Studio Components & Architectural Archetypes',
     itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Web Presence Build', url: 'https://aeostrata.com/services/launch-studio/web-presence' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'MVP Development', url: 'https://aeostrata.com/services/launch-studio/mvp-build' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'GTM Research & Market Intelligence', url: 'https://aeostrata.com/services/launch-studio/gtm-research' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Launch Execution', url: 'https://aeostrata.com/services/launch-studio/launch-execution' } },
@@ -75,43 +72,43 @@ const LD_FAQ = generateFaqSchema(LAUNCH_STUDIO_FAQS)
 const PILLARS = [
   {
     num: 'A',
-    title: 'Web Presence Build',
+    title: 'Bespoke Website & AEO Graph (Included in Launch Package)',
     hook: 'Not a template. A commercial asset that works from day one.',
     summary:
-      'A custom Next.js or Webflow business website engineered for conversion. Copy, SEO structure, AEO structured data, and CMS setup are included from the start. You are discoverable before your first customer arrives.',
-    href: '/services/launch-studio/web-presence',
-    tag: 'START HERE',
-    timeline: '2–4 weeks',
+      'Merged directly into the Launch Package: bespoke website build, commercial copywriting, AEO structured data graph on the website, CMS integration, and 100 percent code and domain ownership handoff.',
+    href: '/pricing',
+    tag: 'INCLUDED',
+    timeline: '4 to 6 weeks',
   },
   {
     num: 'B',
     title: 'MVP Development',
     hook: 'Scoped to the core value loop. Nothing more.',
     summary:
-      'We build the minimum viable product that proves your core value proposition: web app, mobile (iOS and Android), fintech-integrated, or Web3. Full codebase ownership and documentation handed off at close.',
+      'Technical reference scope for web app, mobile (iOS and Android), fintech-integrated, or Web3 architectures, with full codebase ownership and documentation.',
     href: '/services/launch-studio/mvp-build',
     tag: null,
-    timeline: '6–10 weeks',
+    timeline: '6 to 10 weeks',
   },
   {
     num: 'C',
     title: 'GTM Research & Market Intelligence',
     hook: 'Know who buys, where they are, and what they will pay before you spend capital.',
     summary:
-      'Africa-first ICP definition, competitive landscape mapping, pricing model research, and channel prioritization. The output is a GTM Research Dossier and a 90-day acquisition roadmap tied to empirical demand signals in your market.',
+      'Africa-first ICP definition, competitive landscape mapping, pricing model research, and channel prioritization. The output is a market intelligence dossier and a 90-day Africa-first acquisition roadmap.',
     href: '/services/launch-studio/gtm-research',
     tag: null,
-    timeline: '4–6 weeks',
+    timeline: '4 to 6 weeks',
   },
   {
     num: 'D',
     title: 'Launch Execution',
-    hook: 'Your first 100 customers do not come from a launch post. They come from a system.',
+    hook: 'Structured demand generation rather than an uncoordinated launch post.',
     summary:
-      'Waitlist and pre-launch campaign infrastructure, first-100-customers outbound sequence, founder brand content strategy, and community and partnership entry. Executed with you or for you.',
+      'Waitlist and pre-launch campaign infrastructure, outbound sequencing, founder brand content strategy, and community and partnership entry.',
     href: '/services/launch-studio/launch-execution',
     tag: null,
-    timeline: 'Ongoing',
+    timeline: '4 to 6 weeks',
   },
 ]
 

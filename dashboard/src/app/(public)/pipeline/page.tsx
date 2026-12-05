@@ -27,7 +27,7 @@ const LD_TECH_SERVICE = {
   '@type': 'TechArticle',
   headline: 'Six Continuous Layers: Autonomous AEO Engine Architecture',
   description:
-    'Architecture blueprint of Strata’s 6-layer Answer Engine Optimization pipeline: competitor gap analysis, multi-model verification, JSON-LD schema compilation, and direct CMS deployment.',
+    'Architecture blueprint of Strata’s AEO pipeline bundled inside GTM Build: Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, Headless CMS Deployment, and automated internal link maintenance.',
   url: 'https://aeostrata.com/pipeline',
   inLanguage: 'en-US',
   publisher: {
@@ -46,7 +46,7 @@ const STEPS = [
     inputs:  [{ label: 'INPUT', text: 'competitor URLs' }, { label: 'INPUT', text: 'your domain' }, { label: 'INPUT', text: 'target industry' }],
     outputs: [{ label: 'OUTPUT', text: 'content gap matrix' }, { label: 'OUTPUT', text: 'priority brief queue' }],
     terminal: {
-      title: 'strata://extraction : vampire.ts',
+      title: 'strata://extraction : extract.ts',
       lines: [
         { type: 'cmd',    text: '$ strata extract --competitors rivals.json' },
         { type: 'prompt', text: '> Crawling competitor #1: tradetalk.co.uk...' },
@@ -127,7 +127,7 @@ const STEPS = [
     stats: [
       { num: '4+', label: 'schema types generated per article (Article, FAQ, BreadcrumbList, Entity)' },
       { num: '0', label: 'manual schema additions required: all markup generated from article structure' },
-      { num: '↑63%', label: 'average AI Overview eligibility gain on structured vs. unstructured content' },
+      { num: '100%', label: 'structured JSON-LD generated directly from verified semantic triplets' },
     ],
   },
   {
@@ -155,7 +155,7 @@ const STEPS = [
     stats: [
       { num: '3', label: 'CMS platforms supported: Next.js, Webflow, WordPress' },
       { num: '<2s', label: 'average time from publication approval to live URL' },
-      { num: '5', label: 'concurrent sites supported on the Growth Architect plan' },
+      { num: '90d', label: 'managed AEO operation included in GTM Build before full client handover' },
     ],
   },
   {
@@ -202,8 +202,8 @@ const STEPS = [
         { type: 'ok',     text: '✓ +$185 attributed to /blog/hs-code-8471-nigeria' },
         { type: 'prompt', text: '> Updating dashboard metrics...' },
         { type: 'ok',     text: '✓ Article total revenue: $740' },
-        { type: 'ok',     text: '✓ Conversion rate: 3.2% (142 visits, 5 purchases)' },
-        { type: 'accent', text: '> ROI per article: 14.8× monthly subscription cost' },
+        { type: 'ok',     text: '✓ Order event matched via ref_article parameter' },
+        { type: 'accent', text: '> Attribution record synced to client pipeline ledger' },
       ],
     },
     stats: [
@@ -308,11 +308,11 @@ export default function PipelinePage() {
               </div>
             </div>
 
-            {/* Card 4: Top Middle-Right (Lime Citation Stat Card) */}
+            {/* Card 4: Top Middle-Right (Lime Pipeline Card) */}
             <div className={styles.bentoCardLime}>
-              <div className={styles.bentoLimeStat}>↑63%</div>
+              <div className={styles.bentoLimeStat}>6 Layers</div>
               <p className={styles.bentoLimeDesc}>
-                Average AI Overview &amp; Answer Engine eligibility gain on structured entity schemas.
+                Sequential AEO pipeline from Competitor Extraction to Headless CMS Deployment and link maintenance.
               </p>
             </div>
 
@@ -342,17 +342,17 @@ export default function PipelinePage() {
                   <circle cx="230" cy="170" r="160" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.2" />
                   <circle cx="230" cy="170" r="210" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.15" />
                 </svg>
-                {/* Floating Avatar 1 (Google Citation Node) */}
-                <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos1}`} title="Google AI Overview Node">
-                  <Image src="/studio-avatar-1.jpg" alt="Google Citation Node" width={36} height={36} className={styles.bentoAvatarImg} />
+                {/* Floating Node 1 (Google Citation Node) */}
+                <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos1}`} title="Google AI Overview Node" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: 'var(--accent)', background: '#0b0d12' }}>
+                  G
                 </div>
-                {/* Floating Avatar 2 (Perplexity Citation Node) */}
-                <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos2}`} title="Perplexity Citation Node">
-                  <Image src="/studio-avatar-2.jpg" alt="Perplexity Citation Node" width={36} height={36} className={styles.bentoAvatarImg} />
+                {/* Floating Node 2 (Perplexity Citation Node) */}
+                <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos2}`} title="Perplexity Citation Node" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: '#00f5ff', background: '#0b0d12' }}>
+                  P
                 </div>
-                {/* Floating Avatar 3 (ChatGPT Search Citation Node) */}
-                <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos3}`} title="ChatGPT Citation Node">
-                  <Image src="/studio-avatar-3.jpg" alt="ChatGPT Citation Node" width={36} height={36} className={styles.bentoAvatarImg} />
+                {/* Floating Node 3 (ChatGPT Search Citation Node) */}
+                <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos3}`} title="ChatGPT Citation Node" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: '#ffffff', background: '#0b0d12' }}>
+                  C
                 </div>
               </div>
             </div>
@@ -365,13 +365,13 @@ export default function PipelinePage() {
         <div className={styles.heroLabel}>ARCHITECTURE MATRIX</div>
         <h2 className={styles.overviewTitle}>The Six Continuous Layers</h2>
         <p className={styles.overviewSubtitle}>
-          The engine is built to make technical pages easier for answer engines to retrieve: competitor gap analysis, multi-model fact checking, JSON-LD schema, and direct CMS publishing.
+          The AEO pipeline runs in sequence: Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, and Headless CMS Deployment, plus automated internal link maintenance. Deployed inside GTM Build with ninety days of managed operation before full client ownership at Day 91.
         </p>
 
         {/* Overview bar with clickable navigation */}
         <div className={styles.overviewBar}>
           {[
-            { num: '01', name: 'Vampire Extraction' },
+            { num: '01', name: 'Competitor Extraction' },
             { num: '02', name: 'Semantic Triangulation' },
             { num: '03', name: 'JSON-LD Injection' },
             { num: '04', name: 'CMS Deployment' },
@@ -461,12 +461,12 @@ export default function PipelinePage() {
 
       {/* ── CTA ── */}
       <div className={styles.cta}>
-        <div className={styles.ctaTitle}>Six layers. Zero bottlenecks.</div>
+        <div className={styles.ctaTitle}>Six layers. Bundled inside GTM Build.</div>
         <p className={styles.ctaSub}>
-          Start the extraction. The engine runs itself.
+          Every engagement starts with the 24-Hour GTM Teardown.
         </p>
         <div className={styles.ctaBtns}>
-          <Link href="/onboarding" className={styles.ctaPrimary}>Start Extraction ↗</Link>
+          <Link href="/#diagnostic-form" className={styles.ctaPrimary}>Book Your 24-Hour GTM Teardown ↗</Link>
           <Link href="/pricing" className={styles.ctaGhost}>View Pricing</Link>
         </div>
       </div>

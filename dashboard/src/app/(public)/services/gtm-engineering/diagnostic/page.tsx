@@ -33,7 +33,7 @@ const LD_SERVICE = {
   name: 'GTM Diagnostic Audit',
   serviceType: 'Go-to-Market Audit',
   description:
-    'A structured, forensic audit of a company\'s go-to-market system: pipeline velocity, win/loss patterns, ICP fit scoring, pricing calibration, channel attribution, and activation gap analysis. Delivered by Strata\'s GTM Engineering team.',
+    'A structured, forensic audit of a company\'s go-to-market system: pipeline velocity, win/loss patterns, ICP fit scoring, pricing calibration, channel attribution, and activation gap analysis, conducted by Victory Adugbo, Founding Partner and GTM Architect.',
   provider: {
     '@type': 'Organization',
     name: 'Strata',
@@ -72,12 +72,12 @@ const COVER_AREAS = [
   {
     num: '05',
     title: 'Channel Attribution',
-    desc: 'Which acquisition channels are producing pipeline and which are producing noise. This is not a last-touch view: we trace each deal back through its full origination path.',
+    desc: 'Which acquisition channels are producing pipeline and which are producing noise. This is not a last-touch view: I trace each deal back through its full origination path.',
   },
   {
     num: '06',
     title: 'Activation Gap Map',
-    desc: 'The distance between a signed contract and a fully activated, expanding account. Most GTM plans have no system for this. We measure the gap and design the bridge.',
+    desc: 'The distance between a signed contract and a fully activated, expanding account. Most GTM plans have no system for this. I measure the gap and design the bridge.',
   },
 ]
 
@@ -145,9 +145,9 @@ export default function DiagnosticPage() {
             <a href="#diagnostic-engine" className={styles.ctaBtnPrimary}>
               Run Self-Diagnostic ↓
             </a>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnGhost}>
-              Book the $3,000 Audit
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnGhost}>
+              Book Your 24-Hour GTM Teardown
+            </Link>
           </div>
         </div>
 
@@ -166,7 +166,7 @@ export default function DiagnosticPage() {
             }}
           >
             <p style={{ margin: 0, fontSize: '15.5px', lineHeight: 1.75, color: 'var(--text-secondary)' }}>
-              The Diagnostic Audit is a fixed-scope engagement priced at $3,000 USD and completed in two to three weeks. It is not the same as our 24-hour written teardown, which is a first-pass review of your public site and brief. The audit requires access to real commercial data and produces a complete baseline read, a prioritized friction ledger, and a recommended intervention plan. It does not obligate you to a longer engagement.
+              The Diagnostic Audit is a fixed-scope engagement priced at $3,000 USD and completed in two to three weeks. It is not the same as the 24-Hour GTM Teardown, which is a first-pass written review of your public site and brief. The audit requires access to real commercial data and produces a complete baseline read, a prioritized friction ledger, and a recommended intervention plan. It does not obligate you to a longer engagement.
             </p>
           </div>
 
@@ -200,7 +200,7 @@ export default function DiagnosticPage() {
                 <p>The right intervention on the wrong problem is still the wrong intervention.</p>
               </div>
               <p>
-                The Strata GTM Diagnostic is built specifically to prevent this. Before we build anything, we read the system. The pipeline data, the CRM records, the channel breakdown, the segment performance, and the pricing structure all tell a story. That story determines what gets built next and in what order.
+                The Strata GTM Diagnostic is built specifically to prevent this. Before I build anything, I read the system. The pipeline data, the CRM records, the channel breakdown, the segment performance, and the pricing structure all tell a story. That story determines what gets built next and in what order.
               </p>
               <p>
                 This is not a gatekeeping exercise. It is the step that makes every subsequent investment compound instead of evaporate.
@@ -208,9 +208,9 @@ export default function DiagnosticPage() {
             </div>
           </div>
 
-          {/* ── WHAT WE COVER ── */}
+          {/* ── WHAT I AUDIT ── */}
           <div className={styles.chapter} id="what-we-cover">
-            <h2 className={styles.chapterTitle}>The Six Dimensions We Audit</h2>
+            <h2 className={styles.chapterTitle}>The Six Dimensions Audited</h2>
             <p className={styles.prose} style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 0 }}>
               Each dimension of the diagnostic is designed to surface a specific category of revenue leak. Together they produce a complete structural read of where the system holds and where it fails.
             </p>
@@ -251,7 +251,34 @@ export default function DiagnosticPage() {
             <h2 className={styles.chapterTitle}>Diagnostic vs. Full Engagement</h2>
             <div className={styles.prose}>
               <p>
-                The diagnostic is a standalone deliverable. It does not obligate you to a longer engagement. Some founders take the output and execute internally. Others use it to decide which of Strata&apos;s three engagement models fits their stage. Either outcome is valid.
+                The diagnostic is a standalone deliverable. It does not obligate you to a longer engagement. Some founders take the output and execute internally. Others qualify for the GTM Build under the Five-Item Rule below.
+              </p>
+            </div>
+            <div
+              style={{
+                background: 'rgba(212, 255, 0, 0.04)',
+                border: '1px solid rgba(212, 255, 0, 0.22)',
+                borderRadius: '12px',
+                padding: '24px 28px',
+                marginBottom: '28px',
+              }}
+            >
+              <h3 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)' }}>
+                Audit-to-Build Five-Item Rule &amp; Build-to-Fractional Handover
+              </h3>
+              <p style={{ margin: '0 0 12px', fontSize: '15px', lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                Every item in the prioritised friction ledger is tagged to one pillar when the ledger is written: <strong>Category Positioning</strong> (ICP fit and pricing), <strong>RevOps Automation</strong> (pipeline data, win and loss patterns, and activation leakage), or <strong>Autonomous AEO</strong> (discoverability, schema, or answer-engine visibility).
+              </p>
+              <p style={{ margin: '0 0 12px', fontSize: '15px', lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                <strong>Five-Item Rule:</strong> 5 or more items across 2 or more pillars triggers an offer for the <strong>GTM Build</strong> at the fixed fee quoted in the audit (recommended starting price $15,000, Recommended price, to be costed before publication; eight to thirteen weeks), valid for <strong>14 days</strong> via [Booking link to be supplied by Victory].
+              </p>
+              <ul style={{ margin: '0 0 12px', paddingLeft: '20px', fontSize: '14.5px', lineHeight: 1.7, color: 'var(--text-secondary)' }}>
+                <li>5 or more items in only 1 pillar does NOT trigger the Build.</li>
+                <li>4 items spread across all 3 pillars does NOT trigger the Build.</li>
+                <li>If the rule is not met, the founder keeps the ledger and a fix list to run themselves, and the engagement closes.</li>
+              </ul>
+              <p style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.7, color: 'var(--text-secondary)' }}>
+                <strong>Build-to-Fractional:</strong> At GTM Build handover, qualifying clients are offered the <strong>Fractional GTM Engineer</strong> retainer at $5,000 per month (Recommended price, to be costed before publication) on a fixed three-month term, renewable only by a new written agreement.
               </p>
             </div>
             <div
@@ -285,10 +312,10 @@ export default function DiagnosticPage() {
             <h2 className={styles.chapterTitle}>What You Need to Bring</h2>
             <div className={styles.prose}>
               <p>
-                The diagnostic requires access to real data. Not a pitch deck. Not a summary of what you think is happening. We need CRM export or live read access, a list of recent closed and lost deals, current pricing documentation, and your existing channel and attribution breakdown (even if it is incomplete).
+                The diagnostic requires access to real data. Not a pitch deck. Not a summary of what you think is happening. I need CRM export or live read access, a list of recent closed and lost deals, current pricing documentation, and your existing channel and attribution breakdown (even if it is incomplete).
               </p>
               <p>
-                If some of this data does not exist yet, that is itself a finding. Missing data infrastructure is one of the most common root causes of stalled pipeline growth. We will note it, explain why it matters, and include it in the intervention plan.
+                If some of this data does not exist yet, that is itself a finding. Missing data infrastructure is one of the most common root causes of stalled pipeline growth. I will note it, explain why it matters, and include it in the intervention plan.
               </p>
               <div className={styles.pullQuote}>
                 <p>The diagnostic works with what exists. It also maps what should exist but does not.</p>
@@ -309,15 +336,15 @@ export default function DiagnosticPage() {
         {/* ── FINAL CTA ── */}
         <div className={styles.cta}>
           <h2 className={styles.ctaTitle}>
-            Every Engagement Starts Here.
+            Every Engagement Starts With the 24-Hour GTM Teardown.
           </h2>
           <p className={styles.ctaSubtext}>
-            Book the diagnostic. Three weeks to a complete commercial baseline read and a prioritized action plan. No obligation to continue.
+            Submit your public site and brief via the teardown intake form. Under Decision Table rule (b), Seed to Series B teams with 3 or more structural leaks unlock the $3,000 Diagnostic Audit.
           </p>
           <div className={styles.ctaBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary} id="cta-book-diagnostic">
-              Book the GTM Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary} id="cta-book-diagnostic">
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="/services/gtm-engineering" className={styles.ctaBtnGhost}>
               Explore all GTM services
             </Link>

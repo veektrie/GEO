@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import styles from './studio.module.css'
-import LaunchStudioIntakeModal from '@/components/LaunchStudioIntakeModal'
 import StudioEstimator from '@/components/StudioEstimator'
 import StudioArchitectureDiagram from '@/components/StudioArchitectureDiagram'
 import FloatingGlobeCta from '@/components/FloatingGlobeCta'
@@ -26,9 +25,6 @@ interface LaunchStudioClientProps {
 }
 
 export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClientProps) {
-  const [modalOpen, setModalOpen] = useState(false)
-  const [modalPillars, setModalPillars] = useState<string[]>([])
-  const [modalTimeline, setModalTimeline] = useState<string>('')
   const [activeSection, setActiveSection] = useState('problem')
 
   useEffect(() => {
@@ -60,21 +56,8 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const handleOpenModal = (presetPillars: string[] = [], presetTimeline = '') => {
-    setModalPillars(presetPillars)
-    setModalTimeline(presetTimeline)
-    setModalOpen(true)
-  }
-
   return (
     <>
-      <LaunchStudioIntakeModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        preselectedPillars={modalPillars}
-        preselectedTimeline={modalTimeline}
-      />
-
       <div className={styles.page}>
         {/* ── ACT I : 1. HERO (TEMPLATE SHOWCASE BENTO) ── */}
         <section className={styles.templateHeroWrapper} id="hero" aria-label="Launch Studio Hero">
@@ -82,29 +65,28 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
             {/* Header Content */}
             <div className={styles.templateHeader}>
               <h1 className={styles.templateTitle}>
-                Your Founding Team To Power<br />Your Next Venture Launch
+                Launch Package for<br />Pre-Product Founders
               </h1>
               <div className={styles.templateSubtitle}>
                 <p>
-                  A dedicated founding practice that engineers a high-converting web presence, a scoped MVP across web, mobile, fintech, or Web3, and an Africa-first GTM entry engine, as one connected engagement.
+                  Bespoke website, market intelligence dossier, and a ninety-day Africa-first acquisition roadmap in four to six weeks, for a fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity.
                 </p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: '14px 0 0 0', display: 'flex', flexDirection: 'column', gap: '6px', textAlign: 'center' }}>
-                  <li>&bull; 10&ndash;16 weeks typical for a Full Studio Engagement, with shorter and longer scopes available.</li>
-                  <li>&bull; From concept to a live product and a defined launch system, with timelines set by the tier you choose.</li>
+                  <li>&bull; Four to six weeks delivery: bespoke website, commercial copywriting, AEO structured data graph, CMS integration, and 100 percent code and domain ownership handoff.</li>
+                  <li>&bull; Zero percent equity, against accelerators taking seven to fifteen percent at pre-seed.</li>
                 </ul>
               </div>
               <div className={styles.templateCtaRow}>
-                <button
-                  onClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
+                <Link
+                  href="/#diagnostic-form"
                   className={styles.templatePillBtn}
                   id="cta-hero-studio"
-                  type="button"
                 >
-                  <span>Book a Studio Call</span>
+                  <span>Book Your 24-Hour GTM Teardown</span>
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                </button>
+                </Link>
               </div>
             </div>
 
@@ -170,7 +152,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               <div className={styles.bentoCardLime}>
                 <div className={styles.bentoLimeStat}>83%</div>
                 <p className={styles.bentoLimeDesc}>
-                  Up to 83% of startups fail before reaching market validation. We fix it Day 1.
+                  Up to 83% of startups fail before reaching market validation. Start with structure on Day 1.
                 </p>
               </div>
 
@@ -192,7 +174,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                     Africa-First<br />Launch Execution<br />Engine
                   </h3>
                 </div>
-                {/* Radar Orbit Visual with 3 floating avatars */}
+                {/* Radar Orbit Visual (No multi-person avatars) */}
                 <div className={styles.bentoRadarWrapper} aria-hidden="true">
                   <svg className={styles.bentoRadarArcs} viewBox="0 0 240 180" fill="none">
                     <circle cx="230" cy="170" r="60" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.3" />
@@ -200,18 +182,6 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                     <circle cx="230" cy="170" r="160" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.2" />
                     <circle cx="230" cy="170" r="210" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.15" />
                   </svg>
-                  {/* Floating Avatar 1 (top-right orbit) */}
-                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos1}`}>
-                    <Image src="/studio-avatar-3.jpg" alt="Engineer" width={36} height={36} className={styles.bentoAvatarImg} />
-                  </div>
-                  {/* Floating Avatar 2 (middle orbit) */}
-                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos2}`}>
-                    <Image src="/studio-avatar-1.jpg" alt="Builder" width={36} height={36} className={styles.bentoAvatarImg} />
-                  </div>
-                  {/* Floating Avatar 3 (lower-left orbit) */}
-                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos3}`}>
-                    <Image src="/studio-avatar-2.jpg" alt="Founder" width={36} height={36} className={styles.bentoAvatarImg} />
-                  </div>
                 </div>
               </div>
             </div>
@@ -236,7 +206,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                     href="#pillars"
                     className={`${styles.sidebarLink} ${activeSection === 'pillars' ? styles.sidebarLinkActive : ''}`}
                   >
-                    What We Build
+                    What Is Delivered
                   </a>
                 </nav>
               </div>
@@ -284,13 +254,13 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               </div>
 
               <div className={styles.sidebarCategory}>
-                <span className={styles.sidebarCategoryTitle}>ACT IV · COMMERCIALS</span>
+                <span className={styles.sidebarCategoryTitle}>ACT IV · LAUNCH PACKAGE</span>
                 <nav className={styles.sidebarNav}>
                   <a
                     href="#engagement-models"
                     className={`${styles.sidebarLink} ${activeSection === 'engagement-models' ? styles.sidebarLinkActive : ''}`}
                   >
-                    Engagement Tiers
+                    Launch Package
                   </a>
                   <a
                     href="#faqs"
@@ -302,13 +272,13 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               </div>
 
               <div className={styles.sidebarActionBox}>
-                <button
-                  type="button"
-                  onClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
+                <Link
+                  href="/#diagnostic-form"
                   className={styles.sidebarActionBtn}
+                  style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}
                 >
-                  Book Studio Call →
-                </button>
+                  24-Hour GTM Teardown →
+                </Link>
               </div>
             </div>
           </aside>
@@ -326,7 +296,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                 <p>The founders who win are the ones who build and launch simultaneously with teams who have executed in their target market.</p>
               </div>
               <p>
-                Launch Studio is Strata&rsquo;s answer to the pre-product gap. We sit with you from idea to first customer: engineering the product, researching the market, and running the launch as a single, connected engagement with Africa-first operational intelligence built in.
+                Launch Studio is Strata&rsquo;s answer to the pre-product gap. I work with you directly: delivering your bespoke website, AEO structured data graph, market intelligence dossier, and ninety-day Africa-first acquisition roadmap in four to six weeks at zero percent equity.
               </p>
             </div>
 
@@ -337,7 +307,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                 <div className={styles.statStripLabel}>of African startups cite poor GTM as primary failure reason</div>
               </div>
               <div className={styles.statStripCell}>
-                <div className={styles.statStripNum}>6–18mo</div>
+                <div className={styles.statStripNum}>6 to 18mo</div>
                 <div className={styles.statStripLabel}>average time-to-market without a dedicated build team</div>
               </div>
               <div className={styles.statStripCell}>
@@ -353,7 +323,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
 
           {/* ── ACT I : 3. SERVICE PILLARS ── */}
           <div className={styles.sectionHead} id="pillars">
-            <h2 className={styles.sectionTitle}>What We Build With You</h2>
+            <h2 className={styles.sectionTitle}>What Is Delivered</h2>
             <p className={styles.sectionDesc}>
               Four service pillars. Each addresses a distinct stage of the founder journey. Engage one or all four: they are designed to connect.
             </p>
@@ -393,7 +363,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
           <div className={styles.sectionHead} id="process">
             <h2 className={styles.sectionTitle}>From Idea to First Customer</h2>
             <p className={styles.sectionDesc}>
-              A structured 10–16 week engagement that runs product engineering and GTM research in parallel: launch with a product and verified customer demand simultaneously.
+              The Launch Package runs over four to six weeks, pairing your bespoke website build and AEO structured data graph with a market intelligence dossier and ninety-day Africa-first acquisition roadmap.
             </p>
 
             {/* Bespoke Parallel-Track Blueprint Diagram */}
@@ -406,7 +376,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                   <span className={styles.phasedBadge}>WEEK 1</span>
                 </div>
                 <h4>Discovery & Scope</h4>
-                <p>We map your idea, define the core value loop, align on the target market, and scope the exact build and research deliverables before a single line of code is written.</p>
+                <p>I map your idea, define the core value loop, align on the target market, and scope the exact website and research deliverables before work begins.</p>
                 <div className={styles.deliverablesList}>
                   <span className={styles.deliverablePill}>Idea Brief</span>
                   <span className={styles.deliverablePill}>Scope Document</span>
@@ -418,7 +388,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               <div className={styles.phasedCard}>
                 <div className={styles.phasedCardHeader}>
                   <span className={styles.phasedNumber}>02</span>
-                  <span className={styles.phasedBadge}>WEEKS 2–8</span>
+                  <span className={styles.phasedBadge}>WEEKS 2 to 4</span>
                 </div>
                 <h4>Build Phase</h4>
                 <p>Website and MVP developed in parallel. Weekly check-ins keep you in the loop at every stage. GTM research runs simultaneously so market insights inform product decisions in real time.</p>
@@ -433,10 +403,10 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               <div className={styles.phasedCard}>
                 <div className={styles.phasedCardHeader}>
                   <span className={styles.phasedNumber}>03</span>
-                  <span className={styles.phasedBadge}>WEEKS 9–16</span>
+                  <span className={styles.phasedBadge}>WEEKS 4 to 6</span>
                 </div>
                 <h4>Launch Execution</h4>
-                <p>Waitlist, outbound sequences, founder brand content, and partnership entry executed systematically. We track your first 100 customers from first outreach to signed or activated user.</p>
+                <p>Waitlist, outbound sequences, founder brand content, and partnership entry mapped systematically in your ninety-day Africa-first acquisition roadmap.</p>
                 <div className={styles.deliverablesList}>
                   <span className={styles.deliverablePill}>Acquisition System</span>
                   <span className={styles.deliverablePill}>First 100 Users</span>
@@ -451,7 +421,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                   <span className={styles.phasedBadge}>ONGOING</span>
                 </div>
                 <h4>Handoff & Continuum</h4>
-                <p>Full IP transfer with documentation. Founders with early pipeline data transition into the GTM Engineering practice. The same team continues building your commercial revenue system.</p>
+                <p>100 percent code and domain ownership handoff with documentation. Once you have a validated MVP, you can take the 24-Hour GTM Teardown again and continue into the Diagnostic Audit and GTM Build.</p>
                 <div className={styles.deliverablesList}>
                   <span className={styles.deliverablePill}>Full IP Transfer</span>
                   <span className={styles.deliverablePill}>Documentation</span>
@@ -464,7 +434,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
 
           {/* ── ACT II : 5. TECH STACK ── */}
           <div className={styles.sectionHead} id="stack">
-            <h2 className={styles.sectionTitle}>The Stack We Build On</h2>
+            <h2 className={styles.sectionTitle}>The Stack Supported</h2>
             <p className={styles.sectionDesc}>
               A production engineering stack covering web apps, native mobile, fintech integrations, and onchain infrastructure.
             </p>
@@ -585,11 +555,11 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
           <div className={styles.sectionHead} id="audience">
             <h2 className={styles.sectionTitle}>Who Launch Studio Is Built For</h2>
             <p className={styles.sectionDesc}>
-              We build for founders ready to execute with clinical discipline.
+              Built for pre-product founders ready to execute with clinical discipline.
             </p>
             <div className={styles.contrastBox}>
               <div className={`${styles.contrastCell} ${styles.good}`}>
-                <div className={styles.contrastCellLabel}>WE BUILD FOR</div>
+                <div className={styles.contrastCellLabel}>WHO IT IS FOR</div>
                 <ul>
                   <li>Non-technical founders with a validated idea who need the product built without hiring a team</li>
                   <li>Serial entrepreneurs who need a defined build sprint and a full handoff, without a long-term retainer</li>
@@ -610,30 +580,30 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
             </div>
           </div>
 
-          {/* ── ACT III : 8. INTERACTIVE BUILD & SPRINT ESTIMATOR (DIRECTLY ABOVE TIERS) ── */}
+          {/* ── ACT III : 8. INTERACTIVE BUILD & SPRINT ESTIMATOR (DIRECTLY ABOVE LAUNCH PACKAGE) ── */}
           <div id="estimator">
             <p className={styles.sectionDesc} style={{ maxWidth: 840, margin: '0 auto 24px', textAlign: 'center' }}>
-              The calculator below estimates calendar time from the architecture you select. A Full Studio Engagement is typically 10 to 16 weeks. Multi-rail fintech, enterprise AI, and hybrid builds can extend to 18 to 21 weeks or more. The estimate is not a guaranteed delivery date.
+              The calculator below estimates calendar time from the architecture components you select. The canonical Launch Package is delivered in four to six weeks (from $7,500, Recommended price, to be costed before publication). Extended custom architectures may take longer; the estimate is not a guaranteed delivery date.
             </p>
             <StudioEstimator />
           </div>
 
-          {/* ── ACT IV : 9. ENGAGEMENT MODELS & TIERS ── */}
+          {/* ── ACT IV : 9. LAUNCH PACKAGE ── */}
           <div className={styles.sectionHead} id="engagement-models">
-            <h2 className={styles.sectionTitle}>Engagement Models</h2>
+            <h2 className={styles.sectionTitle}>Launch Package</h2>
             <p className={styles.sectionDesc}>
-              Four tiers designed around your current stage. All pricing is scoped per project: submit your brief to receive a tailored proposal.
+              One unified offer for pre-product founders. All website deliverables are merged directly into the Launch Package at zero percent equity.
             </p>
 
             <div className={styles.qualificationBlock}>
               <div className={styles.qualificationGrid}>
                 <div className={styles.qualItem}>
-                  <div className={styles.qualLabel}>Pricing Model</div>
-                  <div className={styles.qualValue}>Contact for pricing (scoped per engagement)</div>
+                  <div className={styles.qualLabel}>Recommended Fixed Fee</div>
+                  <div className={styles.qualValue}>from $7,500 (Recommended price, to be costed before publication)</div>
                 </div>
                 <div className={styles.qualItem}>
-                  <div className={styles.qualLabel}>Target Stage</div>
-                  <div className={styles.qualValue}>Idea-stage to pre-launch founders</div>
+                  <div className={styles.qualLabel}>Duration &amp; Equity</div>
+                  <div className={styles.qualValue}>Four to six weeks · 0% equity (vs 7 to 15% accelerators)</div>
                 </div>
                 <div className={styles.qualItem}>
                   <div className={styles.qualLabel}>Geography</div>
@@ -642,117 +612,37 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               </div>
             </div>
 
-            <div className={styles.engagementGrid}>
-              {/* Tier 1 */}
-              <div className={styles.engagementCard}>
-                <div className={styles.engagementCardHeader}>
-                  <span className={styles.engagementBadge}>TIER 1</span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>2–4 WEEKS</span>
-                </div>
-                <div className={styles.engagementCardTitle}>Web Presence Sprint</div>
-                <div className={styles.engagementCardDesc}>
-                  Business website only. Built for credibility and conversion while you finish building the product. AEO-structured and SEO-ready from day one.
-                </div>
-                <div className={styles.bestForBox}>
-                  <strong>Best for:</strong> Founders who need to look market-ready immediately while the product is still in development.
-                </div>
-                <div className={styles.deliverablesList}>
-                  <span className={styles.deliverablePill}>Production Website</span>
-                  <span className={styles.deliverablePill}>Conversion Copy</span>
-                  <span className={styles.deliverablePill}>SEO + AEO Foundation</span>
-                </div>
-                <button
-                  onClick={() => handleOpenModal(['web-presence'], '30_days')}
-                  className={styles.phasedLink}
-                  style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
-                >
-                  Contact us about Tier 1 →
-                </button>
-              </div>
-
-              {/* Tier 2 */}
-              <div className={styles.engagementCard}>
-                <div className={styles.engagementCardHeader}>
-                  <span className={styles.engagementBadge}>TIER 2</span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>4–6 WEEKS</span>
-                </div>
-                <div className={styles.engagementCardTitle}>Launch Package</div>
-                <div className={styles.engagementCardDesc}>
-                  Website plus a complete GTM Research Dossier and 90-day Africa-first acquisition roadmap. The full intelligence layer without the build.
-                </div>
-                <div className={styles.bestForBox}>
-                  <strong>Best for:</strong> Founders with a near-ready product who want to launch intelligently with a market strategy in hand.
-                </div>
-                <div className={styles.deliverablesList}>
-                  <span className={styles.deliverablePill}>Website</span>
-                  <span className={styles.deliverablePill}>ICP Definition</span>
-                  <span className={styles.deliverablePill}>GTM Dossier</span>
-                  <span className={styles.deliverablePill}>90-Day Roadmap</span>
-                </div>
-                <button
-                  onClick={() => handleOpenModal(['web-presence', 'gtm-research'], '60_90_days')}
-                  className={styles.phasedLink}
-                  style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
-                >
-                  Contact us about Tier 2 →
-                </button>
-              </div>
-
-              {/* Tier 3: Featured */}
+            <div className={styles.engagementGrid} style={{ gridTemplateColumns: '1fr' }}>
               <div className={`${styles.engagementCard} ${styles.engagementCardFeatured}`}>
                 <div className={styles.engagementCardHeader}>
-                  <span className={styles.engagementBadge}>TIER 3 : COMPLETE STUDIO</span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>10–16 WEEKS</span>
+                  <span className={styles.engagementBadge}>LAUNCH PACKAGE · PRE-PRODUCT FOUNDERS</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>FOUR TO SIX WEEKS</span>
                 </div>
-                <div className={styles.engagementCardTitle}>Full Studio Engagement</div>
+                <div className={styles.engagementCardTitle}>
+                  Launch Package: from $7,500 (Recommended price, to be costed before publication)
+                </div>
                 <div className={styles.engagementCardDesc}>
-                  The complete founding-team model. Website, MVP (web, mobile, fintech, or Web3), GTM research, and first-100-customers launch execution in one connected engagement. We build it, launch it, and hand it off.
+                  For pre-product founders. Bespoke website plus market intelligence dossier plus a ninety-day Africa-first acquisition roadmap. Zero percent equity, against accelerators taking seven to fifteen percent at pre-seed. Includes bespoke website, commercial copywriting, AEO structured data graph, CMS integration, and 100 percent code and domain ownership handoff.
                 </div>
+                {/* [PENDING VICTORY APPROVAL] */}
                 <div className={styles.bestForBox}>
-                  <strong>Best for:</strong> Idea-stage or early-build founders who want Strata as their founding team: one engagement from concept to first paying customer.
+                  <strong>AEO &amp; GTM Path Note:</strong> The Launch Package includes the AEO structured data graph on the website, not the managed engine. A Launch client who wants the managed engine or ongoing help takes the 24-Hour GTM Teardown again once they have a validated MVP, then the Diagnostic Audit ($3,000), then the GTM Build.
                 </div>
                 <div className={styles.deliverablesList}>
-                  <span className={styles.deliverablePill}>Website</span>
-                  <span className={styles.deliverablePill}>Full MVP</span>
-                  <span className={styles.deliverablePill}>GTM Research</span>
-                  <span className={styles.deliverablePill}>Launch Execution</span>
-                  <span className={styles.deliverablePill}>IP Transfer</span>
-                  <span className={styles.deliverablePill}>Full Documentation</span>
+                  <span className={styles.deliverablePill}>Bespoke Website</span>
+                  <span className={styles.deliverablePill}>Commercial Copywriting</span>
+                  <span className={styles.deliverablePill}>AEO Structured Data Graph</span>
+                  <span className={styles.deliverablePill}>CMS Integration</span>
+                  <span className={styles.deliverablePill}>100% Code &amp; Domain Ownership</span>
+                  <span className={styles.deliverablePill}>Market Intelligence Dossier</span>
+                  <span className={styles.deliverablePill}>90-Day Acquisition Roadmap</span>
                 </div>
-                <button
-                  onClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
+                <Link
+                  href="/#diagnostic-form"
                   className={styles.phasedLink}
-                  style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
                 >
-                  Contact us about Full Studio →
-                </button>
-              </div>
-
-              {/* Tier 4 */}
-              <div className={styles.engagementCard}>
-                <div className={styles.engagementCardHeader}>
-                  <span className={styles.engagementBadge}>TIER 4</span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>ONGOING</span>
-                </div>
-                <div className={styles.engagementCardTitle}>Studio → GTM Continuum</div>
-                <div className={styles.engagementCardDesc}>
-                  Graduates from Full Studio with early pipeline data transition into Strata&rsquo;s GTM Engineering practice at priority access: the same team continues building your commercial revenue system.
-                </div>
-                <div className={styles.bestForBox}>
-                  <strong>Best for:</strong> Founders who complete Launch Studio and want Strata to continue scaling their validated acquisition system.
-                </div>
-                <div className={styles.deliverablesList}>
-                  <span className={styles.deliverablePill}>GTM Engineering Access</span>
-                  <span className={styles.deliverablePill}>Revenue Architecture</span>
-                  <span className={styles.deliverablePill}>RevOps Build</span>
-                </div>
-                <button
-                  onClick={() => handleOpenModal(['gtm-research', 'launch-execution'], '90_120_plus')}
-                  className={styles.phasedLink}
-                  style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
-                >
-                  Contact us about the Continuum →
-                </button>
+                  Start with the 24-Hour GTM Teardown →
+                </Link>
               </div>
             </div>
           </div>
@@ -782,13 +672,13 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
         </main>
       </div>
 
-        {/* ── ACT IV : 11. FINAL CTA (FLOATING GLOBE TEMPLATE — NO PILLS) ── */}
+        {/* ── ACT IV : 11. FINAL CTA (FLOATING GLOBE TEMPLATE: NO PILLS) ── */}
         <FloatingGlobeCta
-          title="Your Idea Is Ready. Your Market Is Waiting."
-          description="Send us your technical concept. We map the Africa-first entry path, engineer the MVP, and validate initial buyer demand in a single connected sprint."
-          primaryText="Book a Studio Call →"
-          onPrimaryClick={() => handleOpenModal(['web-presence', 'mvp-build', 'gtm-research', 'launch-execution'], '60_90_days')}
-          secondaryText="Have an Active Product? GTM Engineering →"
+          title="Every Engagement Starts With the 24-Hour GTM Teardown."
+          description="Submit your public site and brief. Under Decision Table rule (a), pre-product founders with no validated MVP route directly into the Launch Package (from $7,500: Recommended price, to be costed before publication; four to six weeks; zero percent equity)."
+          primaryText="Book Your 24-Hour GTM Teardown →"
+          primaryHref="/#diagnostic-form"
+          secondaryText="Have a Validated MVP? GTM Engineering →"
           secondaryHref="/services/gtm-engineering"
         />
       </div>

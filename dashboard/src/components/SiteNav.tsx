@@ -113,9 +113,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
         colBadge: 'NEW',
         items: [
           {
-            label: 'Launch Studio',
+            label: 'Launch Package',
             href: '/services/launch-studio',
-            desc: 'Your founding team, build-and-launch stage (10–16 weeks)',
+            desc: 'Pre-product website, market dossier & 90-day roadmap (4 to 6 weeks)',
             isNew: true,
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -123,20 +123,6 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
                 <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
                 <path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5" />
                 <path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5" />
-              </svg>
-            ),
-          },
-          {
-            label: 'Web Presence Build',
-            href: '/services/launch-studio/web-presence',
-            desc: 'Production-ready high-converting web platform',
-            isNew: true,
-            icon: (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="3" width="20" height="18" rx="3" />
-                <line x1="2" y1="9" x2="22" y2="9" />
-                <line x1="6" y1="6" x2="6.01" y2="6" />
-                <line x1="10" y1="6" x2="10.01" y2="6" />
               </svg>
             ),
           },
@@ -304,12 +290,12 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
     isActive: (p) => p === '/pricing' || p === '/services/gtm-engineering/engagement-models',
     cols: [
       {
-        colLabel: 'Software Platform Plans',
+        colLabel: 'Core Offerings',
         items: [
           {
-            label: 'Platform Subscriptions',
+            label: 'All Offerings & Pricing',
             href: '/pricing',
-            desc: 'Foundation Node ($1,500/mo), Growth Architect ($3,800/mo) & Master Architect',
+            desc: 'Five canonical engagements from Teardown to Launch Package',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="5" width="20" height="14" rx="2" />
@@ -318,9 +304,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'Commission Architecture Review',
-            href: '#executive-enquiry',
-            desc: 'Direct audit with principal systems architects',
+            label: '24-Hour GTM Teardown',
+            href: '/#diagnostic-form',
+            desc: 'One business day written teardown of structural leaks',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="2" width="20" height="8" rx="2" />
@@ -333,7 +319,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'Interactive Scope Estimator',
             href: '/services/launch-studio#estimator',
-            desc: 'Estimate deliverables, sprints & retainers',
+            desc: 'Estimate Launch Package architecture and timeline',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="4" y1="21" x2="4" y2="14" />
@@ -356,7 +342,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'Engagement Models',
             href: '/services/gtm-engineering/engagement-models',
-            desc: 'Project-based builds, retainers & embedded leads',
+            desc: 'Diagnostic Audit, GTM Build & Fractional GTM Engineer',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -369,7 +355,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'GTM Diagnostic Audit',
             href: '/services/gtm-engineering/diagnostic',
-            desc: '3-week forensic pipeline baseline',
+            desc: '$3,000 fixed-scope audit (two to three weeks)',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 11l3 3L22 4" />
@@ -378,9 +364,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'Enterprise Sovereign SLA',
-            href: 'mailto:sales@aeostrata.com',
-            desc: 'Custom data rooms & dedicated architects',
+            label: 'Launch Package',
+            href: '/services/launch-studio',
+            desc: 'Pre-product website, GTM dossier & 90-day roadmap',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -458,7 +444,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'FAQ & Knowledge Base',
             href: '/faq',
-            desc: 'Forensic Q&A on dual practices, tech & pricing',
+            desc: 'Answers on Strata’s five canonical engagements, architecture & pricing',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
@@ -470,8 +456,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'Careers at Strata',
             href: '/careers',
-            desc: 'Join our engineering & GTM teams',
-            badge: "We're hiring!",
+            desc: 'Role index and talent inquiries',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -672,11 +657,6 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
                                           LIVE
                                         </span>
                                       )}
-                                      {item.badge === "We're hiring!" && (
-                                        <span className={styles.navDropdownBadgeHiring}>
-                                          We&apos;re hiring!
-                                        </span>
-                                      )}
                                     </span>
                                     <span className={styles.navDropdownItemDesc}>{item.desc}</span>
                                   </div>
@@ -725,9 +705,9 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
 
           {/* Desktop CTA */}
           <div className={`${styles.glassRightGroup} ${styles.navDesktopOnly}`}>
-            <a href="mailto:sales@aeostrata.com" className={styles.glassCtaWhite}>
-              Contact Now
-            </a>
+            <Link href="/#diagnostic-form" className={styles.glassCtaWhite}>
+              24-Hour GTM Teardown
+            </Link>
           </div>
 
           {/* Mobile Hamburger */}
@@ -827,11 +807,6 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
                                         LIVE
                                       </span>
                                     )}
-                                    {item.badge === "We're hiring!" && (
-                                      <span className={styles.navDropdownBadgeHiring}>
-                                        We&apos;re hiring!
-                                      </span>
-                                    )}
                                   </div>
                                   <span className={styles.navMobileServiceLinkDesc}>{item.desc}</span>
                                 </div>
@@ -884,12 +859,13 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
             >
               Sign In
             </Link>
-            <a
-              href="mailto:sales@aeostrata.com"
+            <Link
+              href="/#diagnostic-form"
               className={`${styles.navMobileBtn} ${styles.navMobileBtnPrimary}`}
+              onClick={() => setMenuOpen(false)}
             >
-              Contact Now ↗
-            </a>
+              24-Hour GTM Teardown ↗
+            </Link>
           </div>
         </div>
       )}

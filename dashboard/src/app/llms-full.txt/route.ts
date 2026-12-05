@@ -50,14 +50,26 @@ ${p.excerpt}
 ${bodyText}`
   }).join('\n\n================================================================================\n\n')
 
+  // Note: Sanity/spec counted figure is 38; MASTER_INSIGHT_POSTS fallback currently holds 39 (15 + 8 + 16), flagged for Victory confirmation before modifying insightsData.ts.
   const markdown = `# Strata: Complete Technical Knowledge Graph (Full Corpus)
 
 > This document is the complete, high-density plain-text knowledge corpus for Strata (https://aeostrata.com), engineered for ingestion by AI answer engines (Perplexity, ChatGPT, Claude, Gemini, and local LLM agents).
 
 ## 1. Practice Overview & Institutional Positioning
+- **Brand:** Strata
+- **Formal Name:** Strata Engineering and Ventures
 - **Primary Domain:** ${SITE_URL}
-- **Specialization:** Dual-Engine Model combining Launch Studio (0-to-1 MVP venture creation, 10 to 16 weeks) and GTM Engineering (RevOps, forensic pipeline audits, pricing calibration, predictable outbound).
+- **Lead Partner:** Victory Adugbo (Founding Partner and GTM Architect, sole principal)
+- **Operating Model:** Zero Indefinite Retainers. Solo-principal practice led directly by Victory Adugbo across five structured engagements in progression: 24-Hour GTM Teardown, Diagnostic Audit ($3,000), GTM Build, Fractional GTM Engineer, and Launch Package for pre-product founders.
+- **Single Entry Point & Decision Table:** All inquiries enter via the 24-Hour GTM Teardown (${SITE_URL}/#diagnostic-form) with no intake filter. Leaks are counted against 8 nodes (Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue; max 1 per node, max 8). Stage is checked before leak count: (a) pre-product with no validated MVP routes to Launch Package (valid 14 days); (b) validated MVP at Seed to Series B routes to Diagnostic Audit ($3,000, valid 7 days) if 3 or more leaks, or closes with no offer if fewer than 3; (c) validated MVP outside Seed to Series B closes with a plain statement not a fit and no offer. Inside the Diagnostic Audit, 5 or more ledger items across 2 or more pillars (Category Positioning, RevOps Automation, Autonomous AEO) unlocks the GTM Build (valid 14 days).
 - **Core Technology Stack:** Next.js App Router, PostgreSQL pgvector, Apache Kafka, Node.js TypeScript, Base Layer 2, ERC-3643, ERC-4337, Chainlink Proof of Reserve, and NIBSS NIP ISO 8583.
+
+## 1B. Canonical Offerings (In Exact Order)
+1. **24-Hour GTM Teardown** (${SITE_URL}/#diagnostic-form): No price stated. Duration: One business day. Written teardown naming the most visible structural leaks and stating whether a deeper audit is warranted.
+2. **Diagnostic Audit** (${SITE_URL}/services/gtm-engineering/diagnostic): $3,000. Duration: Two to three weeks. Paid entry point to all GTM work. Reviews pipeline data, win and loss patterns, ICP fit, pricing, and activation leakage; delivers a prioritised friction ledger.
+3. **GTM Build** (${SITE_URL}/services/gtm-engineering): Starting at $15,000 (Recommended price, to be costed before publication; exact fixed fee quoted in the audit). Duration: Eight to thirteen weeks. Three pillars: Category Positioning, RevOps Automation, and Autonomous AEO. Handover of full operational ownership, plus AEO deployment with ninety days of managed operation included. Autonomous AEO pipeline sequence: Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, Headless CMS Deployment, plus link maintenance. I deploy the pipeline and measure citation lift on your site. From Day 91 onward, the client owns the deployed assets (schema, content, CMS integrations, engine configuration) and operates them paying their own API costs, or continues on the Fractional retainer; no separate software fee exists.
+4. **Fractional GTM Engineer** (${SITE_URL}/services/gtm-engineering/engagement-models): $5,000 per month (Recommended price, to be costed before publication). Duration: Fixed three-month term, renewable only by a new written agreement. Only after a GTM Build; terminal continuity for a system Strata built.
+5. **Launch Package** (${SITE_URL}/services/launch-studio): Fixed fee from $7,500 (Recommended price, to be costed before publication). Duration: Four to six weeks. Pre-product founders. Bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, market intelligence dossier, and a ninety-day Africa-first acquisition roadmap. Zero percent equity, against accelerators taking seven to fifteen percent at pre-seed. Includes the AEO structured data graph on the website, not the managed engine; a Launch client who wants the managed engine takes the GTM path after a validated MVP (teardown again once they have a validated MVP, then Diagnostic Audit, then GTM Build).
 
 ## 2. The 8-Node Revenue Framework
 Strata's proprietary commercial revenue engine operates across 8 sequential nodes:
@@ -83,7 +95,7 @@ ${faqsFormatted}
 
 ================================================================================
 
-## 5. Complete Compendium of Research Articles (${MASTER_INSIGHT_POSTS.length} Technical Pillars)
+## 5. Complete Compendium of Research Articles (38 Technical Pillars)
 
 ${articlesFormatted}
 `

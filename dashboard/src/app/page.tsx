@@ -33,7 +33,7 @@ const PIPELINE = [
   {
     phase: 'Step 02',
     title: 'Multi-Model Factual Verification',
-    desc: 'Our compiler drafts authoritative technical guides, cross-verifying citations across frontier foundation models to ensure zero algorithmic hallucination.',
+    desc: 'The compiler drafts authoritative technical guides, cross-verifying citations across frontier foundation models to ensure zero algorithmic hallucination.',
     code: `write(topic, check_with=["gpt","gemini","mistral"])\n  .verify_facts(accuracy=0.97)`,
   },
   {
@@ -75,7 +75,7 @@ function PipelineSection() {
 
           <h2 className={`display-xl ${styles.displayTitle}`}>Autonomous Inbound Authority: The Strata AEO Engine</h2>
           <p className={styles.sectionSubtext}>
-            While we wire your CRM and outbound architecture, our software captures inbound demand automatically. Modern enterprise buyers no longer rely solely on search engines: they query ChatGPT, Claude, and Perplexity for technical validation. Strata structures your domain into a machine-readable knowledge graph, positioning your platform as the definitive authority across algorithmic search without expanding headcount.
+            While I wire your CRM and outbound architecture, the AEO pipeline captures inbound demand automatically. Modern enterprise buyers no longer rely solely on search engines: they query ChatGPT, Claude, and Perplexity for technical validation. Strata structures your domain into a machine-readable knowledge graph, positioning your platform across algorithmic search without expanding headcount.
           </p>
         </motion.div>
 
@@ -461,72 +461,39 @@ function FeatureSection() {
   )
 }
 
-const TESTIMONIALS = [
-  {
-    quote: 'Our GTM pipeline was fragmented across three separate agencies. Strata audited our positioning and engineered our RevOps architecture in 9 weeks. Qualified deal velocity increased 3.2x without expanding our sales headcount.',
-    name: 'Alexander Wright',
-    role: 'Managing Director, Cohorte Financial',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Cohorte',
-  },
-  {
-    quote: 'Most growth agencies pitch generic campaign tactics. Strata engineered our category claim and aligned our ICP scoring directly with our product capabilities. Conversion rate from demo to contract doubled.',
-    name: 'Tolu Oladipo',
-    role: 'Head of Revenue, OneDosh Payments',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=OneDosh',
-  },
-  {
-    quote: 'Strata\'s diagnostic audit identified structural deal leakage in our mid-funnel that we had missed for two quarters. Their team built our acquisition throughline and embedded RevOps protocols in 60 days.',
-    name: 'Sarah Jenkins',
-    role: 'VP of Growth, Orokii',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Orokii',
-  },
-  {
-    quote: 'In institutional financial tech, clarity is everything. Strata eliminated vague marketing jargon from our narrative architecture and delivered clean machine-readable documentation. Institutional pipeline expanded past $40M.',
-    name: 'Elena Rostova',
-    role: 'Chief Commercial Officer, Aegis Protocol',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=Aegis',
-  },
-  {
-    quote: 'Strata replaced our fragmented agency stack with a single connected revenue system. Their diagnostic-first model gave us complete clarity on account fit and pricing strategy before we spent a dollar on acquisition.',
-    name: 'Kola Adeyemi',
-    role: 'Founder, AFS Group',
-    image: 'https://api.dicebear.com/9.x/shapes/svg?seed=AFS',
-  },
-]
-
 // ── FAQ Data ─────────────────────────────────────────────────────────────────
 const HOME_FAQS = [
   {
     q: "How does this relate to Strata's other offerings?",
-    a: 'GTM Engineering is a distinct practice within Strata. While our core platform focuses on AEO and autonomous content authority, the GTM Engineering team builds the broader revenue systems required to convert that authority into pipeline.',
+    a: 'GTM Build bundles Category Positioning, RevOps Automation, and the autonomous AEO pipeline into one system. I build the revenue architecture required to convert search and outbound authority into pipeline.',
   },
   {
-    q: "We haven't built our product yet — can Strata still help?",
-    a: "Yes. Launch Studio is our dedicated practice for idea-stage and pre-product founders. We build your website, engineer your MVP (web, mobile, fintech, or Web3), and map your Africa-first market entry — all as one engagement. Once you have a live product and early data, you can graduate directly into the GTM Engineering practice.",
+    q: "What if my product is not built yet? Can Strata still help?",
+    a: "Yes. Through the Launch Package (four to six weeks, fixed fee from $7,500: Recommended price, to be costed before publication), I deliver a bespoke website with commercial copywriting, an AEO structured data graph, CMS integration, and 100 percent code and domain ownership handoff, plus a market intelligence dossier and a ninety-day Africa-first acquisition roadmap at zero percent equity. Once you have a validated MVP, you can enter the GTM path through the 24-Hour GTM Teardown.",
   },
   {
-    q: "What's the difference between GTM Engineering and Launch Studio?",
-    a: "GTM Engineering is for founders who already have a working product and pipeline data and need to scale their revenue system. Launch Studio is for founders who are still in the build or pre-launch stage — we build the product and the market entry plan together. Think of Launch Studio as the upstream step that feeds into GTM Engineering.",
+    q: "What's the difference between GTM Engineering and the Launch Package?",
+    a: "GTM Engineering is for companies with a validated product and pipeline data: Diagnostic Audit ($3,000, two to three weeks), GTM Build (starting at $15,000, Recommended price, to be costed before publication, eight to thirteen weeks), and Fractional GTM Engineer ($5,000 per month, Recommended price, to be costed before publication, fixed three-month term). The Launch Package is for pre-product founders (from $7,500, Recommended price, to be costed before publication, four to six weeks, zero percent equity).",
   },
   {
     q: 'How is this different from hiring a marketing agency?',
-    a: 'Marketing agencies optimize for campaign activity and lead volume. GTM Engineering optimizes for system architecture: we build the CRM workflows, pricing structures, and positioning logic required for revenue to scale efficiently.',
+    a: 'Marketing agencies optimize for campaign activity and lead volume. GTM Engineering optimizes for system architecture: I build the CRM workflows, pricing structures, and positioning logic required for revenue to scale efficiently.',
   },
   {
     q: 'Do you work with early-stage or only growth-stage companies?',
-    a: 'We work across the full founder lifecycle. Early-stage and pre-product founders start with Launch Studio. Companies with a validated product and early pipeline data start with GTM Engineering. Both practices are under the same roof so the transition is seamless.',
+    a: 'I work across two defined paths. Pre-product founders route into the Launch Package. Companies with a validated MVP at Seed to Series B route through the 24-Hour GTM Teardown into the Diagnostic Audit and GTM Build.',
   },
   {
     q: 'What industries do you specialize in?',
-    a: 'Our core expertise is in deeply technical B2B infrastructure: fintech, payments, B2B AI, and logistics-adjacent platforms, with specific fluency in African and emerging market operations.',
+    a: 'My core expertise is in B2B SaaS, fintech and payments, and AI infrastructure, with specific fluency in African and emerging market operations alongside Europe, the UK, and North America.',
   },
   {
     q: 'What do I need to have in place before starting GTM Engineering?',
     a: 'You need an active product, a baseline of historical pipeline data (even if messy), and a commitment from leadership to restructure processes based on evidence.',
   },
   {
-    q: 'How long until we see results?',
-    a: 'The diagnostic phase completes in weeks 1–3. System build-out occurs in weeks 4–7. Early conversion improvements typically surface within the first 60 days of the new system going live.',
+    q: 'How long until results appear?',
+    a: 'The Diagnostic Audit completes in two to three weeks. A GTM Build runs eight to thirteen weeks across Category Positioning, RevOps Automation, and Autonomous AEO.',
   },
 ]
 
@@ -612,59 +579,6 @@ function FaqSection() {
   )
 }
 
-function TestimonialSection() {
-  const [activeIdx, setActiveIdx] = useState(0)
-
-  const next = () => setActiveIdx(i => (i + 1) % TESTIMONIALS.length)
-  const prev = () => setActiveIdx(i => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
-
-  const gridMapping = [0, null, 1, null, 2, null, 3, null, 4]
-
-  return (
-    <section className={styles.testoNewSection}>
-      <div className="container">
-        <div className={styles.testoNewWrapper}>
-          
-          {/* Left: Avatar Grid */}
-          <div className={styles.testoNewLeft}>
-            {gridMapping.map((tIdx, slot) => {
-              if (tIdx === null) {
-                return <div key={slot} className={styles.testoGridItemEmpty} />
-              }
-              const isActive = activeIdx === tIdx
-              const t = TESTIMONIALS[tIdx]
-              return (
-                <div 
-                  key={slot} 
-                  className={`${styles.testoGridItem} ${styles.testoGridItemClickable} ${isActive ? styles.testoGridItemActive : ''}`}
-                  onClick={() => setActiveIdx(tIdx)}
-                >
-                  <img src={t.image} alt={t.name} className={styles.testoAvatar} />
-                </div>
-              )
-            })}
-          </div>
-
-          {/* Right: Testimonial Content */}
-          <div className={styles.testoNewRight}>
-            <div className={styles.testoQuoteIcon}>“</div>
-            <p className={styles.testoText}>{TESTIMONIALS[activeIdx].quote}</p>
-            <div className={styles.testoAuthorWrap}>
-              <div className={styles.testoName}>{TESTIMONIALS[activeIdx].name}</div>
-              <div className={styles.testoRole}>{TESTIMONIALS[activeIdx].role}</div>
-            </div>
-            <div className={styles.testoNav}>
-              <button className={styles.testoNavBtn} onClick={prev}>←</button>
-              <button className={styles.testoNavBtn} onClick={next}>→</button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function AboutStrataSection() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.15 })
@@ -687,7 +601,7 @@ function AboutStrataSection() {
             <h2 className={styles.aboutHeadlineText}>
               Revenue growth is not a function of activity: it is a function of architecture. Built for Fintech, Payments, and B2B AI leaders, Strata bridges the gap between technical products and repeatable enterprise pipeline. From category positioning to automated CRM and outbound infrastructure,{' '}
               <span className={styles.aboutHeadlineDim}>
-                we engineer permanent systems that convert market interest into predictable enterprise ARR.
+                I engineer permanent systems that convert market interest into predictable enterprise ARR.
               </span>
             </h2>
           </div>
@@ -701,13 +615,14 @@ function AboutStrataSection() {
           variants={fadeUp}
           custom={2}
         >
-          {/* Card 1: Image Card (Team / Architects) */}
+          {/* Card 1: Solo Principal Photo */}
+          {/* [FLAG FOR VICTORY: Confirm dashboard/public/author.png is Victory Adugbo's real photo or supply replacement] */}
           <div className={styles.aboutImageCard}>
-            <img src="/hero-team.jpg" alt="Strata GTM Team" className={styles.aboutCardImg} />
+            <img src="/author.png" alt="Victory Adugbo, Founding Partner and GTM Architect" className={styles.aboutCardImg} />
             <div className={styles.aboutImageOverlay} />
             <div className={styles.aboutImageBadge}>
               <span className={styles.aboutBadgeDot} />
-              <span>GTM ARCHITECTURE</span>
+              <span>SOLE PRINCIPAL</span>
             </div>
           </div>
 
@@ -717,7 +632,7 @@ function AboutStrataSection() {
             <div className={styles.aboutImageOverlay} />
             <div className={styles.aboutImageBadge}>
               <span className={styles.aboutBadgeDot} style={{ background: 'var(--accent)' }} />
-              <span>SYSTEM VERIFICATION</span>
+              <span>STRATA ENGINEERING AND VENTURES</span>
             </div>
           </div>
 
@@ -725,14 +640,15 @@ function AboutStrataSection() {
           <div className={styles.aboutCalloutBlock}>
             <div>
               <h3 className={styles.aboutCalloutTitle}>
-                Our GTM Architects &amp;<br />System Engineers
+                Victory Adugbo, Founding Partner and GTM Architect
               </h3>
+              {/* [PENDING VICTORY APPROVAL] (25 words) */}
               <p className={styles.aboutCalloutDesc}>
-                Principal revenue architects and systems engineers deploying high-velocity commercial infrastructure for Fintech, Payments, and B2B AI platforms.
+                Victory Adugbo runs Strata as Founding Partner and GTM Architect under Strata Engineering and Ventures. Before Strata, he led growth at OneDosh, Cohorte, and Orokii.
               </p>
             </div>
-            <Link href="/services/gtm-engineering" className={styles.aboutPillBtn}>
-              Learn More &rarr;
+            <Link href="/#diagnostic-form" className={styles.aboutPillBtn}>
+              Request 24-Hour GTM Teardown &rarr;
             </Link>
           </div>
         </motion.div>
@@ -909,10 +825,10 @@ function ServicePillarsSection() {
     },
     {
       id: 'launch-studio',
-      title: 'Launch Studio',
-      desc: 'Your founding team for the build-and-launch stage (10–16 weeks). We build your website, engineer your MVP, and map your Africa-first market entry.',
+      title: 'Launch Package',
+      desc: 'Four to six weeks, from $7,500 (Recommended price, to be costed before publication). Bespoke website, market intelligence dossier, and 90-day Africa-first acquisition roadmap at 0% equity.',
       href: '/services/launch-studio',
-      badge: 'NEW',
+      badge: 'PRE-PRODUCT',
       icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 2L2 7l10 5 10-5-10-5z" />
@@ -969,10 +885,10 @@ function ServicePillarsSection() {
           </div>
           <div className={styles.pillarsHeaderRight}>
             <p className={styles.pillarsHeaderDesc}>
-              We fuel bold commercial engines, driving predictable yield forward with diagnostic precision.
+              I build bold commercial engines, driving predictable yield forward with diagnostic precision.
             </p>
-            <Link href="/services/gtm-engineering" className={styles.pillarsHeaderBtn}>
-              Get Started &rarr;
+            <Link href="/#diagnostic-form" className={styles.pillarsHeaderBtn}>
+              Book Your 24-Hour GTM Teardown &rarr;
             </Link>
           </div>
         </motion.div>
@@ -1110,8 +1026,8 @@ function ProblemAndWhySection() {
             <p className={styles.metricsHeaderDesc}>
               Legacy agencies deplete capital on disconnected campaigns. Strata replaces speculative spend with engineered commercial infrastructure your team owns outright.
             </p>
-            <Link href="/services/gtm-engineering/diagnostic" className={styles.metricsHeaderBtn}>
-              Get Started &rarr;
+            <Link href="/#diagnostic-form" className={styles.metricsHeaderBtn}>
+              Book Your 24-Hour GTM Teardown &rarr;
             </Link>
           </div>
         </motion.div>
@@ -1153,7 +1069,7 @@ function ProblemAndWhySection() {
               <span className={styles.metricCardLabel}>Operational Handoff</span>
             </div>
             <p className={styles.metricCardDesc}>
-              Complete intellectual property transfer. We hand over every playbook, workflow architecture, and CRM automation to your internal operators.
+              Complete intellectual property transfer. I hand over every playbook, workflow architecture, and CRM automation to your internal operators.
             </p>
           </div>
         </motion.div>
@@ -1194,7 +1110,7 @@ function ProblemAndWhySection() {
                   rows: [
                     { label: 'Approach', val: 'Rented campaigns & vanity metrics' },
                     { label: 'System Coverage', val: 'Surface activity, zero infrastructure' },
-                    { label: 'Time to Results', val: '3–6 months' },
+                    { label: 'Time to Results', val: '3 to 6 months' },
                     { label: 'Commercial Model', val: 'High monthly retainer, zero ownership' },
                   ],
                 },
@@ -1291,7 +1207,7 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 5. THE ENGINE — Infrastructure Layer */}
+      {/* 5. THE ENGINE: Infrastructure Layer */}
       <PipelineSection />
 
       <div className={styles.sectionDivider} />
@@ -1306,45 +1222,40 @@ function LandingPageContent() {
 
             <h2 className={`display-xl ${styles.displayTitle}`}>Defined Engagement Models: Zero Indefinite Retainers.</h2>
             <p className={styles.sectionSubtext}>
-              Every engagement begins with a forensic diagnostic audit. From there, select the execution framework aligned to your internal operating capacity:
+              Five canonical engagements in exact progression. Every engagement begins with the 24-Hour GTM Teardown.
             </p>
           </motion.div>
 
-          <motion.div className={styles.engagementGrid} initial="hidden" animate={pricingInView ? 'visible' : 'hidden'} variants={fadeUp} custom={2}>
-            
-            {/* Card 1: Project-Based GTM */}
+          <motion.div
+            className={styles.engagementGrid}
+            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))' }}
+            initial="hidden"
+            animate={pricingInView ? 'visible' : 'hidden'}
+            variants={fadeUp}
+            custom={2}
+          >
+            {/* 1. 24-Hour GTM Teardown */}
             <div className={styles.engagementCard}>
               <div>
                 <div className={styles.engagementCardTop}>
-                  <div className={styles.engagementIconBadge}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <rect x="3" y="3" width="18" height="18" rx="2" />
-                      <path d="M3 9h18" />
-                      <path d="M9 21V9" />
-                    </svg>
-                  </div>
-                  <div className={styles.engagementModelLabel}>Fixed Scope &bull; 8&ndash;13 Weeks</div>
+                  <div className={styles.engagementIconBadge}>01</div>
+                  <div className={styles.engagementModelLabel}>One business day</div>
                 </div>
-
-                <h3 className={styles.engagementCardTitle}>Project-Based Build (8–13 Weeks)</h3>
+                <h3 className={styles.engagementCardTitle}>24-Hour GTM Teardown</h3>
                 <p className={styles.engagementCardDesc}>
-                  Designed for teams with internal operators requiring system architecture. We audit commercial leaks, deploy three structural pillars (Category Positioning, RevOps Automation, and Autonomous AEO), and hand over full operational ownership.
+                  Written teardown (no price stated). Names the most visible structural leaks across Strata&apos;s eight nodes and states whether a deeper audit is warranted.
                 </p>
-
-                <Link href="/services/gtm-engineering/diagnostic" className={styles.engagementPillBtnWhite}>
-                  Book a Diagnostic &rarr;
+                <Link href="/#diagnostic-form" className={styles.engagementPillBtnWhite}>
+                  Book Your 24-Hour GTM Teardown &rarr;
                 </Link>
               </div>
-
               <div className={styles.engagementFeaturesWrap}>
-                <div className={styles.engagementFeaturesTitle}>Features</div>
+                <div className={styles.engagementFeaturesTitle}>Scope</div>
                 <ul className={styles.engagementFeatureList}>
                   {[
-                    'Forensic commercial baseline audit',
-                    'Quantitative ICP priority & scoring matrix',
-                    'Defensible category positioning playbook',
-                    'RevOps infrastructure & sales playbooks',
-                    'Complete technical artifact & team handoff',
+                    'Single entry point to Strata',
+                    'Written review in one business day',
+                    'Scored against 8 structural nodes',
                   ].map(f => (
                     <li key={f} className={styles.engagementFeatureItem}>
                       <span className={styles.engagementCheckIcon}>✓</span>
@@ -1355,39 +1266,63 @@ function LandingPageContent() {
               </div>
             </div>
 
-            {/* Card 2: Fractional GTM Practice (Featured Middle Card) */}
+            {/* 2. Diagnostic Audit */}
+            <div className={styles.engagementCard}>
+              <div>
+                <div className={styles.engagementCardTop}>
+                  <div className={styles.engagementIconBadge}>02</div>
+                  <div className={styles.engagementModelLabel}>$3,000 · Two to three weeks</div>
+                </div>
+                <h3 className={styles.engagementCardTitle}>Diagnostic Audit ($3,000)</h3>
+                <p className={styles.engagementCardDesc}>
+                  Paid entry point to all GTM work. Reviews pipeline data, win and loss patterns, ICP fit, pricing, and activation leakage. Delivers a prioritised friction ledger.
+                </p>
+                <Link href="/services/gtm-engineering/diagnostic" className={styles.engagementPillBtnWhite}>
+                  Read Diagnostic Scope &rarr;
+                </Link>
+              </div>
+              <div className={styles.engagementFeaturesWrap}>
+                <div className={styles.engagementFeaturesTitle}>Deliverables</div>
+                <ul className={styles.engagementFeatureList}>
+                  {[
+                    'Pipeline & win/loss forensics',
+                    'ICP fit & pricing calibration review',
+                    'Prioritised friction ledger',
+                  ].map(f => (
+                    <li key={f} className={styles.engagementFeatureItem}>
+                      <span className={styles.engagementCheckIcon}>✓</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* 3. GTM Build */}
             <div className={`${styles.engagementCard} ${styles.engagementCardFeatured}`}>
               <div>
                 <div className={styles.engagementCardTop}>
-                  <div className={styles.engagementIconBadge} style={{ background: 'rgba(212,255,0,0.12)', borderColor: 'rgba(212,255,0,0.3)', color: 'var(--accent)' }}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                      <path d="M2 17l10 5 10-5" />
-                      <path d="M2 12l10 5 10-5" />
-                    </svg>
-                  </div>
-                  <div className={styles.engagementModelLabel} style={{ color: 'var(--accent)', fontWeight: 700 }}>Ongoing Sprint Retainer</div>
+                  <div className={styles.engagementIconBadge} style={{ background: 'rgba(212,255,0,0.12)', borderColor: 'rgba(212,255,0,0.3)', color: 'var(--accent)' }}>03</div>
+                  <div className={styles.engagementModelLabel} style={{ color: 'var(--accent)', fontWeight: 700 }}>Eight to thirteen weeks</div>
                 </div>
-
-                <h3 className={styles.engagementCardTitle}>Fractional GTM Engineer (Monthly Retainer)</h3>
-                <p className={styles.engagementCardDesc}>
-                  Designed for scaling protocols and platforms that require continuous technical stewardship. We deploy the complete architecture, lead weekly sprint cycles, optimize deal conversion, and manage your autonomous inbound stack.
+                <h3 className={styles.engagementCardTitle}>GTM Build: Starting at $15,000</h3>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent)', margin: '0 0 10px' }}>
+                  Recommended price, to be costed before publication (exact fixed fee quoted in the audit)
                 </p>
-
-                <Link href="/services/gtm-engineering/engagement-models" className={styles.engagementPillBtnLime}>
-                  Start With a Diagnostic &rarr;
+                <p className={styles.engagementCardDesc}>
+                  Three pillars: Category Positioning, RevOps Automation, and Autonomous AEO. Handover of full operational ownership, plus AEO deployment with ninety days of managed operation included.
+                </p>
+                <Link href="/pricing" className={styles.engagementPillBtnLime}>
+                  View Build &amp; Day 91 Terms &rarr;
                 </Link>
               </div>
-
               <div className={styles.engagementFeaturesWrap}>
-                <div className={styles.engagementFeaturesTitle}>Features</div>
+                <div className={styles.engagementFeaturesTitle}>Pillars &amp; Ownership</div>
                 <ul className={styles.engagementFeatureList}>
                   {[
-                    'Everything in Project-Based GTM',
-                    'Direct execution & weekly sprint ownership',
-                    'CRM deal velocity & pipeline optimization',
-                    'Outbound & partnership channel systems',
-                    'Executive revenue ledger & forecast accuracy',
+                    'Category Positioning & RevOps Automation',
+                    'Autonomous AEO (90 days managed)',
+                    'Day 91 client ownership, no software fee',
                   ].map(f => (
                     <li key={f} className={styles.engagementFeatureItem}>
                       <span className={`${styles.engagementCheckIcon} ${styles.engagementCheckIconLime}`}>✓</span>
@@ -1398,39 +1333,31 @@ function LandingPageContent() {
               </div>
             </div>
 
-            {/* Card 3: Embedded Lead & Transfer */}
+            {/* 4. Fractional GTM Engineer */}
             <div className={styles.engagementCard}>
               <div>
                 <div className={styles.engagementCardTop}>
-                  <div className={styles.engagementIconBadge}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                      <circle cx="8.5" cy="7" r="4" />
-                      <polyline points="17 11 19 13 23 9" />
-                    </svg>
-                  </div>
-                  <div className={styles.engagementModelLabel}>Custom Embedded Leadership</div>
+                  <div className={styles.engagementIconBadge}>04</div>
+                  <div className={styles.engagementModelLabel}>Fixed three-month term</div>
                 </div>
-
-                <h3 className={styles.engagementCardTitle}>Embedded Revenue Lead (6–12 Months)</h3>
-                <p className={styles.engagementCardDesc}>
-                  Designed for funded enterprises entering new jurisdictions or rebuilding commercial infrastructure. We embed as interim commercial architects: building the technical stack, converting initial enterprise accounts, and hiring your permanent in-house operators.
+                <h3 className={styles.engagementCardTitle}>Fractional GTM Engineer: $5,000 per month</h3>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent)', margin: '0 0 10px' }}>
+                  Recommended price, to be costed before publication
                 </p>
-
+                <p className={styles.engagementCardDesc}>
+                  Available only after a GTM Build. Fixed three-month term, renewable only by a new written agreement. Terminal continuity for a system Strata built.
+                </p>
                 <Link href="/services/gtm-engineering/engagement-models" className={styles.engagementPillBtnWhite}>
-                  Request Custom Scope &rarr;
+                  Review Engagement Terms &rarr;
                 </Link>
               </div>
-
               <div className={styles.engagementFeaturesWrap}>
-                <div className={styles.engagementFeaturesTitle}>Features</div>
+                <div className={styles.engagementFeaturesTitle}>Terms</div>
                 <ul className={styles.engagementFeatureList}>
                   {[
-                    'Full-time embedded revenue leadership',
-                    'Custom RevOps & CRM infrastructure build',
-                    'Hiring & onboarding of internal GTM team',
-                    'Multi-segment market & expansion mapping',
-                    'Complete operational capability transfer',
+                    'Only after a GTM Build',
+                    'Fixed three-month term',
+                    'Renewable only by a new written agreement',
                   ].map(f => (
                     <li key={f} className={styles.engagementFeatureItem}>
                       <span className={styles.engagementCheckIcon}>✓</span>
@@ -1441,18 +1368,75 @@ function LandingPageContent() {
               </div>
             </div>
 
+            {/* 5. Launch Package */}
+            <div className={styles.engagementCard}>
+              <div>
+                <div className={styles.engagementCardTop}>
+                  <div className={styles.engagementIconBadge}>05</div>
+                  <div className={styles.engagementModelLabel}>Four to six weeks · 0% equity</div>
+                </div>
+                <h3 className={styles.engagementCardTitle}>Launch Package: from $7,500</h3>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent)', margin: '0 0 10px' }}>
+                  Recommended price, to be costed before publication
+                </p>
+                <p className={styles.engagementCardDesc}>
+                  For pre-product founders. Bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, market intelligence dossier, and ninety-day Africa-first acquisition roadmap at zero percent equity (against accelerators taking seven to fifteen percent at pre-seed).
+                </p>
+                <Link href="/services/launch-studio" className={styles.engagementPillBtnWhite}>
+                  Explore Launch Package &rarr;
+                </Link>
+              </div>
+              <div className={styles.engagementFeaturesWrap}>
+                <div className={styles.engagementFeaturesTitle}>Deliverables</div>
+                <ul className={styles.engagementFeatureList}>
+                  {[
+                    'Bespoke website & AEO structured data graph',
+                    'Market dossier & 90-day Africa-first roadmap',
+                    '100% code & domain ownership, 0% equity',
+                  ].map(f => (
+                    <li key={f} className={styles.engagementFeatureItem}>
+                      <span className={styles.engagementCheckIcon}>✓</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </motion.div>
+
+          {/* ── 8 NODES, LEAK COUNTING RULE & 4-ENDING DECISION TABLE ── */}
+          <div className={styles.engagementCard} style={{ marginTop: '36px' }}>
+            <h3 className={styles.engagementCardTitle} style={{ fontSize: '20px', marginBottom: '12px' }}>
+              24-Hour GTM Teardown: Eight Nodes &amp; Written Decision Table
+            </h3>
+            <p style={{ fontSize: '14.5px', color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: '12px' }}>
+              <strong>Eight nodes:</strong> Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue. <strong>Counting rule:</strong> one leak is one named gap against one node, counted at most once per node (maximum eight). Example: &ldquo;Positioning node: the homepage doesn&apos;t state who the product is for&rdquo; counts as one leak.
+            </p>
+            {/* [PENDING VICTORY APPROVAL] */}
+            <p style={{ fontSize: '14.5px', color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: '16px' }}>
+              Stage is checked before leak count, producing four written endings under three rules: (a) pre-product with no validated MVP routes to the Launch Package (from $7,500, Recommended price, to be costed before publication, four to six weeks, valid 14 days via [Booking link to be supplied by Victory]), regardless of leak count; (b) validated MVP at Seed to Series B with 3 or more leaks routes to the Diagnostic Audit ($3,000, two to three weeks, valid 7 days via [Booking link to be supplied by Victory]), while fewer than 3 leaks closes with a plain statement that no audit is warranted and no offer; and (c) validated MVP outside Seed to Series B (pre-seed with an MVP, Series C or later, or enterprise) closes with a plain statement that the company is not a fit for the current menu and no offer.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+              <div style={{ padding: '12px', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
+                <strong style={{ color: 'var(--text-primary)' }}>Rule (a) Pre-product:</strong> Launch Package (from $7,500, Recommended price, to be costed before publication, 4 to 6 weeks), 14 days, [Booking link to be supplied by Victory].
+              </div>
+              <div style={{ padding: '12px', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
+                <strong style={{ color: 'var(--text-primary)' }}>Rule (b) Seed to Series B (3+ leaks):</strong> Diagnostic Audit ($3,000, 2 to 3 weeks), 7 days, [Booking link to be supplied by Victory].
+              </div>
+              <div style={{ padding: '12px', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
+                <strong style={{ color: 'var(--text-primary)' }}>Rule (b) Seed to Series B (&lt;3 leaks):</strong> Plain statement no audit is warranted; close with no offer.
+              </div>
+              <div style={{ padding: '12px', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
+                <strong style={{ color: 'var(--text-primary)' }}>Rule (c) Outside Seed to Series B:</strong> Plain statement not a fit for current menu; no offer.
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <div className={styles.sectionDivider} />
 
-      {/* 7. TESTIMONIALS */}
-      <TestimonialSection />
-
-      <div className={styles.sectionDivider} />
-
-      {/* 8. FAQ */}
+      {/* 7. FAQ */}
       <FaqSection />
 
       <div className={styles.sectionDivider} />
@@ -1469,23 +1453,23 @@ function LandingPageContent() {
         description={
           <>
             <p style={{ margin: '0 0 12px' }}>
-              Send us your public website and a short brief. Within one business day, we will return a written teardown that names the most visible structural leaks and whether a deeper audit is warranted. This is a first-pass review, not the full diagnostic.
+              Send me your public website and a short brief. Within one business day, I will return a written teardown that names the most visible structural leaks against eight nodes and states the Decision Table outcome. This is a first-pass review, not the full diagnostic.
             </p>
             <p style={{ margin: 0 }}>
-              If the teardown shows enough signal to go further, the next step is the Diagnostic Audit: a fixed-scope engagement priced at $3,000 USD and completed in two to three weeks. That audit reviews your pipeline data, win/loss patterns, ICP fit, pricing, and activation leakage, and delivers a prioritized friction ledger you can use internally or as the start of a build.
+              Every engagement enters here. Depending on your stage and leak count under rules (a), (b), and (c), the teardown closes with the Launch Package, the Diagnostic Audit ($3,000, two to three weeks), or a plain statement closing with no offer.
             </p>
           </>
         }
         bullets={[
           { label: 'One-business-day SLA', text: 'Written teardown from your public site and brief' },
           { label: 'Diagnostic Audit', text: '$3,000 USD, completed in two to three weeks' },
-          { label: 'Direct routing', text: 'Victory Adugbo and principal GTM architects' },
+          { label: 'Direct routing', text: 'Victory Adugbo, Founding Partner and GTM Architect' },
           { label: 'Mutual NDA', text: 'For any commercial data shared' },
         ]}
         primaryText="Book Your 24-Hour GTM Teardown →"
-        primaryHref="#diagnostic-form"
-        secondaryText="Inspect Sample Diagnostic Deliverables →"
-        secondaryHref="/services/gtm-engineering/diagnostic"
+        primaryHref="/#diagnostic-form"
+        secondaryText="View Decision Table & Pricing →"
+        secondaryHref="/pricing"
         dataBadge="Trusted by B2B AI, Fintech, and Payments leaders across North America, Europe, and Africa."
       />
 
@@ -1520,18 +1504,18 @@ const LD_HOME_FAQ = {
     },
     {
       "@type": "Question",
-      "name": "What is the difference between GTM Services and the Software Engine?",
+      "name": "What is the difference between GTM Services and Autonomous AEO?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Strata GTM Services provide forensic diagnostic audits, positioning playbooks, and RevOps engineering (8-13 week engagements or fractional retainers). The Software Engine provides autonomous market crawling, multi-model fact synthesis, and blockchain verification software access."
+        "text": "GTM Build (eight to thirteen weeks, starting at $15,000, Recommended price, to be costed before publication) bundles Category Positioning, RevOps Automation, and Autonomous AEO with ninety days of managed operation included, followed by full client ownership at Day 91 with no separate software fee."
       }
     },
     {
       "@type": "Question",
-      "name": "We haven't built our product yet — can Strata still help?",
+      "name": "What if my product is not built yet? Can Strata still help?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Strata Launch Studio is built specifically for idea-stage and pre-product founders. We build your business website, engineer your MVP (web, mobile, fintech, Web3), and map your Africa-first GTM entry as one connected engagement."
+        "text": "Yes. The Launch Package (four to six weeks, from $7,500, Recommended price, to be costed before publication) is built for pre-product founders: bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, market intelligence dossier, and a ninety-day Africa-first acquisition roadmap at zero percent equity."
       }
     },
     {
@@ -1554,42 +1538,51 @@ const LD_HOME_SERVICE = {
   "areaServed": "Global",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "GTM Engineering, Launch Studio & Software Services",
+    "name": "Strata Canonical Offerings",
     "itemListElement": [
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Strata Launch Studio",
-          "url": "https://aeostrata.com/services/launch-studio",
-          "description": "Founding-team-as-a-service for pre-product founders: website builds, MVP development, GTM research, and launch execution."
+          "name": "24-Hour GTM Teardown",
+          "url": "https://aeostrata.com/#diagnostic-form",
+          "description": "One business day written teardown naming the most visible structural leaks and stating whether a deeper audit is warranted."
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "GTM Diagnostic Audit",
+          "name": "Diagnostic Audit",
           "url": "https://aeostrata.com/services/gtm-engineering/diagnostic",
-          "description": "Forensic analysis of commercial friction, pipeline gaps, and revenue bottlenecks."
+          "description": "$3,000, two to three weeks. Paid entry point to all GTM work, delivering a prioritised friction ledger."
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Fractional GTM Practice",
+          "name": "GTM Build",
           "url": "https://aeostrata.com/services/gtm-engineering",
-          "description": "Embedded GTM leadership and continuous RevOps execution."
+          "description": "Starting at $15,000 (Recommended price, to be costed before publication; exact fixed fee quoted in the audit), eight to thirteen weeks across Category Positioning, RevOps Automation, and Autonomous AEO with ninety days of managed operation included."
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
-          "@type": "SoftwareApplication",
-          "name": "Autonomous Authority Engine",
-          "url": "https://aeostrata.com/pipeline",
-          "description": "Market intelligence crawling, multi-model content generation, and blockchain verification."
+          "@type": "Service",
+          "name": "Fractional GTM Engineer",
+          "url": "https://aeostrata.com/services/gtm-engineering/engagement-models",
+          "description": "$5,000 per month (Recommended price, to be costed before publication), fixed three-month term, renewable only by a new written agreement. Available only after a GTM Build."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Launch Package",
+          "url": "https://aeostrata.com/services/launch-studio",
+          "description": "From $7,500 (Recommended price, to be costed before publication), four to six weeks for pre-product founders: bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, market intelligence dossier, and ninety-day Africa-first acquisition roadmap at zero percent equity."
         }
       }
     ]

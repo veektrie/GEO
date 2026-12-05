@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import Link from 'next/link'
 import styles from './diagnostic.module.css'
 
 interface DimensionOption {
@@ -236,11 +237,6 @@ export default function DiagnosticAssessment() {
   const [isCompleted, setIsCompleted] = useState<boolean>(false)
   const [arrTier, setArrTier] = useState<ArrTier>('$1M-$5M')
 
-  // Form submission state
-  const [formData, setFormData] = useState({ name: '', email: '', company: '' })
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
-  const [submitStatus, setSubmitStatus] = useState<{ success: boolean; message: string } | null>(null)
-
   const activeDimension = DIMENSIONS[currentStep]
   const currentAnswer = selectedAnswers[activeDimension?.id]
 
@@ -269,7 +265,6 @@ export default function DiagnosticAssessment() {
     setSelectedAnswers({})
     setCurrentStep(0)
     setIsCompleted(false)
-    setSubmitStatus(null)
   }
 
   // Calculate results
@@ -310,72 +305,12 @@ export default function DiagnosticAssessment() {
 
   const estimatedDrain = ARR_DRAIN_ESTIMATES[arrTier].range
 
-  const handleSubmitLead = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const form = e.currentTarget
-    const name = formData.name || (form.elements.namedItem('name') as HTMLInputElement)?.value || ''
-    const company = formData.company || (form.elements.namedItem('company') as HTMLInputElement)?.value || ''
-    const email = formData.email || (form.elements.namedItem('email') as HTMLInputElement)?.value || ''
-
-    if (!email) return
-
-    setFormData({ name, company, email })
-    setIsSubmitting(true)
-    setSubmitStatus(null)
-
-    try {
-      const res = await fetch('/api/diagnostic', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          company,
-          email,
-          arrTier,
-          healthScore,
-          healthTier,
-          primaryNode: `${lowestDim.nodeNumber}: ${lowestDim.title}`,
-          estimatedDrain,
-          dimensionScores,
-        }),
-      })
-
-      const data = await res.json()
-      if (res.ok) {
-        setSubmitStatus({
-          success: true,
-          message: 'Synthesis dispatch confirmed. A copy has been delivered to your executive inbox.',
-        })
-      } else {
-        setSubmitStatus({
-          success: false,
-          message: data.error || 'Failed to dispatch synthesis. Please try again.',
-        })
-      }
-    } catch {
-      setSubmitStatus({
-        success: false,
-        message: 'Network error occurred during dispatch.',
-      })
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
-  const bookingMailto = `mailto:sales@aeostrata.com?subject=${encodeURIComponent(
-    `[GTM Diagnostic Audit Booking] ${formData.company || 'Enterprise'} (${healthScore}/100)`
-  )}&body=${encodeURIComponent(
-    `Hello Strata Advisory Team,\n\nWe have completed the self-serve GTM Diagnostic assessment with the following baseline results:\n\n- Pipeline Health Score: ${healthScore} / 100 (${healthTier})\n- Primary Leakage Node: ${lowestDim.nodeNumber}: ${lowestDim.title}\n- Current ARR Tier: ${arrTier}\n- Company: ${formData.company || 'Not specified'}\n- Primary Contact: ${formData.name || 'Executive'} (${formData.email || 'Provided on follow-up'})\n\nWe would like to book the formal 3-week $3,000 Forensic Diagnostic Audit to examine our CRM and commercial records directly.\n\nBest regards,`
-  )}`
-
   const handleDownloadBriefing = () => {
     const lines = [
       '================================================================',
-      'STRATA EXECUTIVE GTM FORENSIC DIAGNOSTIC SYNTHESIS',
+      'STRATA EXECUTIVE GTM DIAGNOSTIC SELF-ASSESSMENT SUMMARY',
       '================================================================',
       `Date: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`,
-      `Company: ${formData.company || 'Enterprise'}`,
-      `Contact: ${formData.name || 'Executive'} (${formData.email || 'Confidential'})`,
       `Current ARR Bracket: ${arrTier}`,
       '',
       '----------------------------------------------------------------',
@@ -402,10 +337,10 @@ export default function DiagnosticAssessment() {
       }),
       '',
       '================================================================',
-      'NEXT STEPS & FORMAL AUDIT ENGAGEMENT',
+      'SINGLE ENTRY POINT',
       '================================================================',
-      'Strata 3-Week Forensic Diagnostic Audit ($3,000)',
-      'Direct contact: sales@aeostrata.com | https://aeostrata.com/services/gtm-engineering/diagnostic',
+      'Start with the 24-Hour GTM Teardown: https://aeostrata.com/#diagnostic-form',
+      'Diagnostic Audit ($3,000, two to three weeks) is unlocked under Decision Table rule (b).',
       '================================================================',
     ]
 
@@ -413,7 +348,7 @@ export default function DiagnosticAssessment() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `Strata_GTM_Diagnostic_${(formData.company || 'Executive').replace(/\s+/g, '_')}.txt`
+    a.download = 'Strata_GTM_Diagnostic_Summary.txt'
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -637,127 +572,43 @@ export default function DiagnosticAssessment() {
             </p>
           </div>
 
-          {/* Lead Capture Box */}
+          {/* Single Entry Point Routing Box */}
           <div className={styles.leadBox}>
-            <h3 className={styles.leadTitle}>Receive Full Executive Audit Synthesis</h3>
+            <h3 className={styles.leadTitle}>Next Step: Request the 24-Hour GTM Teardown</h3>
             <p className={styles.leadSubtext}>
-              Dispatch a complete PDF briefing containing your dimension benchmarks, leakage node analysis, and remediation timeline directly to your inbox.
+              Every engagement starts with the 24-Hour GTM Teardown. Download or print this self-assessment summary if helpful, then submit your company domain and brief via the teardown intake form.
             </p>
 
-            {submitStatus?.success ? (
-              <div className={styles.successBox}>
-                <div className={styles.successTitle}>✓ Dispatch Confirmed</div>
-                <div className={styles.successDesc}>
-                  Your executive briefing has been routed to <strong>{formData.email}</strong>. You can also download or print a local copy immediately.
-                </div>
-                <div className={styles.instantActionsRow}>
-                  <button
-                    type="button"
-                    className={styles.btnGhostSmall}
-                    onClick={handleDownloadBriefing}
-                  >
-                    ↓ Download Briefing (.txt)
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.btnGhostSmall}
-                    onClick={handlePrintBriefing}
-                  >
-                    ⎙ Print / Save PDF
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmitLead} className={styles.leadForm}>
-                <div className={styles.formRow2}>
-                  <div className={styles.formGroup}>
-                    <label htmlFor="diag-name" className={styles.inputLabel}>Full Name</label>
-                    <input
-                      id="diag-name"
-                      name="name"
-                      type="text"
-                      placeholder="e.g. Alex Vance"
-                      className={styles.inputField}
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      required
-                    />
-                  </div>
-                  <div className={styles.formGroup}>
-                    <label htmlFor="diag-company" className={styles.inputLabel}>Company Name</label>
-                    <input
-                      id="diag-company"
-                      name="company"
-                      type="text"
-                      placeholder="e.g. Apex Scale Inc."
-                      className={styles.inputField}
-                      value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      required
-                    />
-                  </div>
-                </div>
+            <div className={styles.instantActionsRow} style={{ marginBottom: '20px' }}>
+              <button
+                type="button"
+                className={styles.btnGhostSmall}
+                onClick={handleDownloadBriefing}
+              >
+                ↓ Download Summary (.txt)
+              </button>
+              <button
+                type="button"
+                className={styles.btnGhostSmall}
+                onClick={handlePrintBriefing}
+              >
+                ⎙ Print / Save PDF
+              </button>
+            </div>
 
-                <div className={styles.formGroup}>
-                  <label htmlFor="diag-email" className={styles.inputLabel}>Corporate Work Email</label>
-                  <input
-                    id="diag-email"
-                    name="email"
-                    type="email"
-                    placeholder="executive@company.com"
-                    className={styles.inputField}
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className={styles.btnSubmit}
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? 'Dispatching...' : 'Dispatch Executive Briefing →'}
-                </button>
-
-                <div className={styles.instantActionsRow}>
-                  <button
-                    type="button"
-                    className={styles.btnGhostSmall}
-                    onClick={handleDownloadBriefing}
-                  >
-                    ↓ Instant Download (.txt)
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.btnGhostSmall}
-                    onClick={handlePrintBriefing}
-                  >
-                    ⎙ Print / PDF
-                  </button>
-                </div>
-
-                {submitStatus && !submitStatus.success && (
-                  <div className={`${styles.statusMessage} ${styles.statusError}`}>
-                    {submitStatus.message}
-                  </div>
-                )}
-              </form>
-            )}
-
-            {/* Direct Audit Booking Strip */}
+            {/* Single Entry Point Strip */}
             <div className={styles.bookingBar}>
               <div className={styles.bookingText}>
                 <div className={styles.bookingTitle}>
-                  Formal Forensic Diagnostic Audit ($3,000)
+                  24-Hour GTM Teardown (Single Entry Point)
                 </div>
                 <div className={styles.bookingNote}>
-                  3 weeks. Full CRM export read, win/loss interviews, and prioritized remediation roadmap.
+                  One business day written teardown across eight nodes. The Diagnostic Audit ($3,000, two to three weeks) is offered under Decision Table rule (b) for Seed to Series B companies with 3 or more leaks.
                 </div>
               </div>
-              <a href={bookingMailto} className={styles.bookingBtn}>
-                Book the Forensic Audit →
-              </a>
+              <Link href="/#diagnostic-form" className={styles.bookingBtn}>
+                Book Your 24-Hour GTM Teardown →
+              </Link>
             </div>
 
             <div>

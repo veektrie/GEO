@@ -136,9 +136,9 @@ export default function IcpSegmentationPage() {
             The segment you started with is rarely the segment you should be focused on now. Buying patterns shift. A more profitable, faster-closing cohort emerges, and companies keep ignoring it because they built their process around the first customer they ever won. Strata&apos;s ICP framework replaces that assumption with a ranked, evidence-based read of exactly where your commercial energy belongs.
           </p>
           <div className={styles.heroBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary}>
-              Start with a Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary}>
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="#the-framework" className={styles.ctaBtnGhost}>
               See the framework ↓
             </Link>
@@ -274,15 +274,15 @@ export default function IcpSegmentationPage() {
         {/* ── FINAL CTA ── */}
         <div className={styles.cta}>
           <h2 className={styles.ctaTitle}>
-            Every Engagement Begins With the Diagnostic.
+            Every Engagement Begins With the 24-Hour GTM Teardown.
           </h2>
           <p className={styles.ctaSubtext}>
-            ICP development runs in weeks 1–3. It starts from the data in your existing CRM and pipeline records. Book the diagnostic to begin.
+            ICP development is grounded in the Diagnostic Audit ($3,000, two to three weeks), unlocked via the 24-Hour GTM Teardown.
           </p>
           <div className={styles.ctaBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary} id="cta-icp-diagnostic">
-              Book a GTM Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary} id="cta-icp-diagnostic">
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="/services/gtm-engineering/diagnostic" className={styles.ctaBtnGhost}>
               What the diagnostic covers →
             </Link>

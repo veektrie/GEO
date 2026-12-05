@@ -60,9 +60,9 @@ export default function FaqClient({ faqs }: FaqClientProps) {
           </div>
           <h1 className={styles.heroTitle}>Frequently Answered Questions</h1>
           <p className={styles.heroSubtitle}>
-            Forensic clarity on Strata’s dual practice model: Launch Studio for 0-to-1 product
-            engineering, GTM Engineering for architectural revenue systems, and our autonomous
-            Answer Engine Optimization (AEO) data layer.
+            Clarity on Strata’s five canonical engagements: 24-Hour GTM Teardown, Diagnostic Audit ($3,000),
+            GTM Build, Fractional GTM Engineer, and Launch Package, plus the autonomous Answer Engine
+            Optimization (AEO) pipeline deployed inside GTM Build.
           </p>
         </header>
 
@@ -191,23 +191,22 @@ export default function FaqClient({ faqs }: FaqClientProps) {
         <section className={styles.ctaSection} aria-label="Further consultation">
           <h2 className={styles.ctaTitle}>Have a Specific Architectural Question?</h2>
           <p className={styles.ctaSubtitle}>
-            Our engineering team reviews project briefs, technical stacks, and revenue bottleneck
-            ledgers directly.
+            I review every teardown brief, technical stack, and revenue bottleneck ledger directly.
           </p>
           <div className={styles.ctaButtonGroup}>
             <Link
-              href="/services/gtm-engineering/diagnostic"
+              href="/#diagnostic-form"
               className={styles.ctaPrimaryBtn}
-              id="cta-faq-diagnostic"
+              id="cta-faq-teardown"
             >
-              Commission a Diagnostic Audit ($3,000 USD) →
+              Book Your 24-Hour GTM Teardown →
             </Link>
             <Link
-              href="/services/launch-studio"
+              href="/pricing"
               className={styles.ctaGhostBtn}
-              id="cta-faq-studio"
+              id="cta-faq-pricing"
             >
-              Explore Launch Studio (0-to-1) →
+              View Five Offerings &amp; Decision Table →
             </Link>
           </div>
         </section>

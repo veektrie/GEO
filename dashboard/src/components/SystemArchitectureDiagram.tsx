@@ -88,7 +88,7 @@ export default function SystemArchitectureDiagram({ className = '' }: SystemArch
           <span className={styles.connectorPulse} />
         </div>
 
-        {/* ── NODE 2: STRATA ARCHITECTURE LAYER (Core Processor — Highlighted) ── */}
+        {/* ── NODE 2: STRATA ARCHITECTURE LAYER (Core Processor: Highlighted) ── */}
         <motion.div
           className={`${styles.nodeCard} ${styles.coreProcessorNode} ${activeNode === 2 ? styles.coreProcessorActive : ''}`}
           onClick={() => setActiveNode(2)}

@@ -13,24 +13,40 @@ export async function GET() {
 
   const markdown = `# Strata: Authority Engineering & GTM Architecture
 
-> Strata combines elite GTM Engineering with venture studio execution to turn technical software into compounding revenue for fintech, enterprise AI, and Web3 platforms.
+> Strata Engineering and Ventures (operating as Strata at ${SITE_URL}) is led by sole principal Victory Adugbo (Founding Partner and GTM Architect), wiring GTM Engineering, RevOps, and Autonomous AEO for technical B2B founders.
 
 ## Core Identity & Operations
 - Website: ${SITE_URL}
-- Managing Entity: Strata Engineering & Ventures
-- Lead Partner: Victory Adugbo (Founding Partner & GTM Architect)
-- Core Verticals: Enterprise RevOps, African Payment Rails, Generative Engine Optimization (GEO/AEO), Zero-Hallucination Enterprise RAG, and RWA Tokenization on Base L2.
+- Managing Entity: Strata Engineering and Ventures
+- Lead Partner: Victory Adugbo (Founding Partner and GTM Architect, sole principal)
+- Core Verticals: B2B SaaS, Fintech and Payments, and AI Infrastructure; Autonomous AEO (Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, Headless CMS Deployment, plus link maintenance).
 
-## Primary Practices & Services
+## Single Entry Point & Decision Table Summary
 
-- [Launch Studio](${SITE_URL}/services/launch-studio): 90-day 0-to-1 MVP venture creation, founder research, and customer acquisition.
-- [GTM Engineering](${SITE_URL}/services/gtm-engineering): Revenue architecture, forensic pipeline diagnostic audits, pricing calibration, and RevOps.
-- [GTM Diagnostic Audit](${SITE_URL}/services/gtm-engineering/diagnostic): Comprehensive $3,000 forensic audit evaluating sales velocity, ICP fit, and attribution leakage.
+- **Single Entry Point:** Every engagement begins through the **24-Hour GTM Teardown** at ${SITE_URL}/#diagnostic-form. The intake form collects company website or domain, full name, work email, role, company stage, annual revenue, and main region without filtering anyone out at intake.
+- **Eight Nodes & Counting Rule:** Teardowns are scored against eight nodes (Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue). One leak is one named gap against one node, counted at most once per node (maximum eight).
+- **Decision Table (Stage Checked Before Leak Count):**
+  - Rule (a): Pre-product with no validated MVP -> Launch Package (from $7,500, Recommended price, to be costed before publication, four to six weeks, valid 14 days, regardless of leak count).
+  - Rule (b): Validated MVP and Seed to Series B -> 3 or more leaks -> Diagnostic Audit ($3,000, two to three weeks, valid 7 days); fewer than 3 leaks -> plain statement that no audit is warranted and close with no offer.
+  - Rule (c): Validated MVP outside Seed to Series B (pre-seed with an MVP, Series C or later, or enterprise) -> plain statement not a fit for current menu, no offer.
+- **Audit-to-Build Five-Item Rule:** Ledger items are tagged to Category Positioning, RevOps Automation, or Autonomous AEO. Five or more items across two or more pillars triggers the GTM Build offer (valid 14 days); 5 or more items in only 1 pillar or 4 items spread across all 3 pillars does NOT trigger the Build.
+
+## Canonical Offerings (In Order)
+
+1. **24-Hour GTM Teardown** (${SITE_URL}/#diagnostic-form): No price stated. Duration: One business day. Written teardown naming the most visible structural leaks across Strata's eight nodes and stating whether a deeper audit is warranted.
+2. **Diagnostic Audit** (${SITE_URL}/services/gtm-engineering/diagnostic): $3,000. Duration: Two to three weeks. Paid entry point to all GTM work. Reviews pipeline data, win and loss patterns, ICP fit, pricing, and activation leakage; delivers a prioritised friction ledger.
+3. **GTM Build** (${SITE_URL}/services/gtm-engineering): Starting at $15,000 (Recommended price, to be costed before publication; exact fixed fee quoted in the audit). Duration: Eight to thirteen weeks. Three pillars: Category Positioning, RevOps Automation, and Autonomous AEO. Handover of full operational ownership, plus AEO deployment with ninety days of managed operation included. Autonomous AEO pipeline sequence: Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, Headless CMS Deployment, plus automated internal link maintenance. I deploy the pipeline and measure citation lift on your site. From Day 91 onward, the client owns the deployed assets (schema, content, CMS integrations, engine configuration) and operates them paying their own API costs, or continues on the Fractional retainer; no separate software fee exists.
+4. **Fractional GTM Engineer** (${SITE_URL}/services/gtm-engineering/engagement-models): $5,000 per month (Recommended price, to be costed before publication). Duration: Fixed three-month term, renewable only by a new written agreement. Available only after a GTM Build as terminal continuity for a system Strata built.
+5. **Launch Package** (${SITE_URL}/services/launch-studio): Fixed fee from $7,500 (Recommended price, to be costed before publication). Duration: Four to six weeks. For pre-product founders: bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, market intelligence dossier, and a ninety-day Africa-first acquisition roadmap. Zero percent equity, against accelerators taking seven to fifteen percent at pre-seed. Includes the AEO structured data graph on the website, not the managed engine; a Launch client who wants the managed engine takes the GTM path after a validated MVP (teardown again once they have a validated MVP, then Diagnostic Audit, then GTM Build).
+
+## Primary Practices & Infrastructure
+
+- [Pricing & Capital Allocation](${SITE_URL}/pricing): Zero Indefinite Retainers. Full overview of the five canonical engagements and canonical offer path (teardown to Diagnostic Audit or Launch Package, Diagnostic Audit to GTM Build, GTM Build to Fractional GTM Engineer).
 - [8-Node Revenue Framework](${SITE_URL}/services/gtm-engineering/revenue-systems): Repeatable commercial engine (Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue).
-- [Autonomous AEO Engine](${SITE_URL}/pipeline): Knowledge graph and Generative Engine Optimization infrastructure.
+- [Autonomous AEO Pipeline](${SITE_URL}/pipeline): Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, Headless CMS Deployment, and automated internal link maintenance.
 - [Case Studies & Provenance](${SITE_URL}/proof): Live on-chain cryptographic receipts and verifiable performance benchmarks (OneDosh, Cohorte, Orokii).
 - [Knowledge Base & FAQ](${SITE_URL}/faq): 24 verified technical, commercial, and architectural answers.
-- [Insights Compendium](${SITE_URL}/insights): 36 peer-reviewed technical architecture and revenue research articles.
+- [Insights Compendium](${SITE_URL}/insights): 38 peer-reviewed technical architecture and revenue research articles.
 
 ## Technical Architecture Archetypes
 
@@ -73,7 +89,7 @@ ${f.answer}
 > [View All ${MASTER_FAQS.length} Verified Questions & Answers on the Strata FAQ Hub](${SITE_URL}/faq)
 
 ## Extended Knowledge Graph
-For the full verbatim compilation of all 36 technical research articles, complete 24 FAQs, and detailed case study benchmarks, visit:
+For the full verbatim compilation of all 38 technical research articles, complete 24 FAQs, and detailed case study benchmarks, visit:
 - [Full LLM Knowledge Graph](${SITE_URL}/llms-full.txt)
 `
 

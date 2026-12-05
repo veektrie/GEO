@@ -19,6 +19,16 @@ interface FloatingGlobeCtaProps {
   className?: string
 }
 
+function buildTargetHref(base: string, emailValue: string): string {
+  const trimmed = emailValue.trim()
+  if (!trimmed) return base
+  const [pathPart, hashPart] = base.split('#')
+  const normalizedPath = pathPart || '/'
+  const separator = normalizedPath.includes('?') ? '&' : '?'
+  const withQuery = `${normalizedPath}${separator}email=${encodeURIComponent(trimmed)}`
+  return hashPart ? `${withQuery}#${hashPart}` : withQuery
+}
+
 export default function FloatingGlobeCta({
   eyebrow,
   title,
@@ -36,16 +46,26 @@ export default function FloatingGlobeCta({
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
+  const resolvedPrimaryHref = primaryHref ? buildTargetHref(primaryHref, email) : undefined
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (onPrimaryClick) {
       onPrimaryClick()
-    } else if (primaryHref) {
-      if (email.trim()) {
-        const separator = primaryHref.includes('?') ? '&' : '?'
-        window.location.href = `${primaryHref}${separator}email=${encodeURIComponent(email)}`
+    } else if (resolvedPrimaryHref) {
+      const [pathPart, hashPart] = resolvedPrimaryHref.split('#')
+      const normalizedPath = pathPart.split('?')[0] || '/'
+      if (typeof window !== 'undefined' && window.location.pathname === normalizedPath && hashPart) {
+        window.history.pushState(null, '', resolvedPrimaryHref)
+        if (email.trim()) {
+          window.dispatchEvent(new CustomEvent('strata:prefill-email', { detail: email.trim() }))
+        }
+        const targetEl = document.getElementById(hashPart)
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth' })
+        }
       } else {
-        window.location.href = primaryHref
+        window.location.href = resolvedPrimaryHref
       }
     }
     setSubmitted(true)
@@ -119,9 +139,15 @@ export default function FloatingGlobeCta({
               </div>
 
               {/* Action Pill: Rounded button */}
-              {primaryHref && !onPrimaryClick ? (
+              {resolvedPrimaryHref && !onPrimaryClick ? (
                 <Link
-                  href={email.trim() ? `${primaryHref}${primaryHref.includes('?') ? '&' : '?'}email=${encodeURIComponent(email)}` : primaryHref}
+                  href={resolvedPrimaryHref}
+                  onClick={(e) => {
+                    if (email.trim()) {
+                      e.preventDefault()
+                      handleSubmit(e as unknown as React.FormEvent)
+                    }
+                  }}
                   className={styles.primaryPillBtn}
                 >
                   {submitted ? 'Request Received ✓' : primaryText}

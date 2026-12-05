@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Acquisition & Partnership Systems | Strata GTM Engineering',
     description:
-      'Paid channels burn. Partnerships compound. We build the acquisition systems that connect your positioning to your priority ICP.',
+      'Paid channels burn. Partnerships compound. I build the acquisition systems that connect your positioning to your priority ICP.',
     images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Acquisition & Partnership Systems' }],
   },
   twitter: {
@@ -52,22 +52,22 @@ const ACQUISITION_CHANNELS = [
   {
     num: '01',
     title: 'Signal-Based Outbound',
-    desc: 'Cold outbound is dead; signal-based outbound is not. We build systems that monitor target accounts for specific buying triggers (funding, hires, compliance deadlines) and automatically dispatch highly contextualized messaging when the signal fires.',
+    desc: 'Cold outbound is dead; signal-based outbound is not. I build systems that monitor target accounts for specific buying triggers (funding, hires, compliance deadlines) and automatically dispatch highly contextualized messaging when the signal fires.',
   },
   {
     num: '02',
     title: 'Demand Generation (AEO/SEO)',
-    desc: 'Content built for machines and humans. We deploy the Strata Engine to capture high-intent search queries and AI Overview citations, pulling qualified buyers into your ecosystem while they are actively researching the problem.',
+    desc: 'Content built for machines and humans. I deploy the autonomous AEO pipeline to capture high-intent search queries, pulling qualified buyers into your ecosystem while they are actively researching the problem.',
   },
   {
     num: '03',
     title: 'Partnership & Distributor Programs',
-    desc: 'The highest-converting channel in B2B. We map the ecosystem of non-competitive vendors that already sell to your ICP, build the commercial incentive structure, and create the co-marketing playbooks to activate them.',
+    desc: 'The highest-converting channel in B2B. I map the ecosystem of non-competitive vendors that already sell to your ICP, build the commercial incentive structure, and create the co-marketing playbooks to activate them.',
   },
   {
     num: '04',
     title: 'Paid Acquisition (Account-Based)',
-    desc: 'We do not run broad awareness ads. We run hyper-targeted campaigns against a defined list of named accounts (ABM). The goal is not low cost-per-click; the goal is pipeline velocity within the target account list.',
+    desc: 'I do not run broad awareness ads. I run hyper-targeted campaigns against a defined list of named accounts (ABM). The goal is not low cost-per-click; the goal is pipeline velocity within the target account list.',
   },
 ]
 
@@ -108,7 +108,7 @@ const DELIVERABLES = [
   {
     icon: '▣',
     title: 'Attribution Model setup',
-    desc: 'CRM configuration to track the origin of every deal. We build the dashboards that show exactly which channels are producing pipeline and which are burning cash.',
+    desc: 'CRM configuration to track the origin of every deal. I build the dashboards that show exactly which channels are producing pipeline and which are burning cash.',
   },
 ]
 
@@ -149,9 +149,9 @@ export default function AcquisitionPartnershipsPage() {
             Most companies build acquisition backwards. They start by buying traffic before they have a system to convert it. Strata builds the infrastructure first, then deploys the specific acquisition channels (signal-based outbound, demand generation, and structured partnerships) that connect your positioning to your priority segment.
           </p>
           <div className={styles.heroBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary}>
-              Start with a Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary}>
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="#the-channels" className={styles.ctaBtnGhost}>
               Explore the channels ↓
             </Link>
@@ -188,7 +188,7 @@ export default function AcquisitionPartnershipsPage() {
                 <p>Traffic is easy to buy. Trust is not.</p>
               </div>
               <p>
-                A mature GTM engine does not optimize for lead volume. It optimizes for pipeline velocity. We build acquisition systems that focus exclusively on the priority ICP defined earlier in the process. If a channel does not produce qualified pipeline, we turn it off, regardless of how many emails it collects.
+                A mature GTM engine does not optimize for lead volume. It optimizes for pipeline velocity. I build acquisition systems that focus exclusively on the priority ICP defined earlier in the process. If a channel does not produce qualified pipeline, I turn it off, regardless of how many emails it collects.
               </p>
             </div>
           </div>
@@ -197,7 +197,7 @@ export default function AcquisitionPartnershipsPage() {
           <div className={styles.chapter} id="the-channels">
             <h2 className={styles.chapterTitle}>The Acquisition Architecture</h2>
             <p style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 32 }}>
-              Not every company needs every channel. We design the mix based on your average contract value, sales cycle length, and competitive environment.
+              Not every company needs every channel. I design the mix based on your average contract value, sales cycle length, and competitive environment.
             </p>
             <div className={styles.coverGrid}>
               {ACQUISITION_CHANNELS.map((channel) => (
@@ -285,7 +285,7 @@ export default function AcquisitionPartnershipsPage() {
             <h2 className={styles.chapterTitle}>What the Engagement Delivers</h2>
             <div className={styles.prose}>
               <p>
-                We build the channels and the tracking required to measure them. You receive the playbooks, the commercial structures, and the reporting dashboards.
+                I build the channels and the tracking required to measure them. You receive the playbooks, the commercial structures, and the reporting dashboards.
               </p>
             </div>
             <div className={styles.deliverableList}>
@@ -306,7 +306,7 @@ export default function AcquisitionPartnershipsPage() {
             <h2 className={styles.chapterTitle}>How This Connects to the Full System</h2>
             <div className={styles.prose}>
               <p>
-                Acquisition is step six for a reason. It requires every preceding layer to function efficiently. The ICP dictates who we target. The positioning dictates what we say. The pricing dictates which channels we can afford to use. The revenue systems dictate how we track the results. Attempting acquisition before those layers are built is the most common reason growth stalls.
+                Acquisition is step six for a reason. It requires every preceding layer to function efficiently. The ICP dictates whom to target. The positioning dictates what to say. The pricing dictates which channels are affordable. The revenue systems dictate how results are tracked. Attempting acquisition before those layers are built is the most common reason growth stalls.
               </p>
             </div>
           </div>
@@ -324,12 +324,12 @@ export default function AcquisitionPartnershipsPage() {
             Build the Channels That Bring in the Right Buyers.
           </h2>
           <p className={styles.ctaSubtext}>
-            Acquisition systems require a solid foundation. Book the diagnostic to ensure your infrastructure is ready to scale.
+            Every engagement begins with the 24-Hour GTM Teardown to identify structural leaks before deploying acquisition channels.
           </p>
           <div className={styles.ctaBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary} id="cta-acquisition-diagnostic">
-              Book a GTM Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary} id="cta-acquisition-diagnostic">
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="/services/gtm-engineering/diagnostic" className={styles.ctaBtnGhost}>
               What the diagnostic covers →
             </Link>

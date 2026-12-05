@@ -32,7 +32,7 @@ const LD_SERVICE = {
   name: 'Positioning & Messaging',
   serviceType: 'B2B Positioning Strategy',
   description:
-    'A structured positioning engagement covering competitive category analysis, unique ownership identification, and full messaging architecture across website, sales, and outbound channels. Delivered by Strata\'s GTM Engineering team.',
+    'A structured positioning engagement covering competitive category analysis, unique ownership identification, and full messaging architecture across website, sales, and outbound channels, delivered by Victory Adugbo, Founding Partner and GTM Architect.',
   provider: {
     '@type': 'Organization',
     name: 'Strata',
@@ -67,7 +67,7 @@ const AUDIT_DIMENSIONS = [
   {
     num: '04',
     title: 'Proof Inventory',
-    desc: 'The evidence currently available to support your positioning claims: case studies, data points, customer language, and reference patterns. Positioning without proof is a hypothesis. We map what exists and what needs to be built.',
+    desc: 'The evidence currently available to support your positioning claims: case studies, data points, customer language, and reference patterns. Positioning without proof is a hypothesis. I map what exists and what needs to be built.',
   },
 ]
 
@@ -170,9 +170,9 @@ export default function PositioningMessagingPage() {
             Generic category language makes companies interchangeable. &quot;AI-powered,&quot; &quot;all-in-one,&quot; &quot;built for modern teams&quot; describes your five nearest competitors as accurately as it describes you. Strata&apos;s positioning work identifies the specific territory you can own and builds the messaging architecture that holds it across every buyer interaction.
           </p>
           <div className={styles.heroBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary}>
-              Start with a Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary}>
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="#positioning-audit" className={styles.ctaBtnGhost}>
               See the methodology ↓
             </Link>
@@ -221,7 +221,7 @@ export default function PositioningMessagingPage() {
           <div className={styles.chapter} id="positioning-audit">
             <h2 className={styles.chapterTitle}>The Positioning Audit</h2>
             <p style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 32 }}>
-              Before a word of new positioning is written, we audit what currently exists and where the competitive white space lies. The audit has four structured components.
+              Before a word of new positioning is written, I audit what currently exists and where the competitive white space lies. The audit has four structured components.
             </p>
             <div className={styles.coverGrid}>
               {AUDIT_DIMENSIONS.map((dim) => (
@@ -336,12 +336,12 @@ export default function PositioningMessagingPage() {
             The Claim That Makes Competitors Irrelevant.
           </h2>
           <p className={styles.ctaSubtext}>
-            Positioning work begins after the diagnostic confirms the priority segment. Book the diagnostic to start the process from the correct foundation.
+            Positioning work follows the 24-Hour GTM Teardown and Diagnostic Audit. Start with the teardown to map your visible structural leaks.
           </p>
           <div className={styles.ctaBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary} id="cta-positioning-diagnostic">
-              Book a GTM Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary} id="cta-positioning-diagnostic">
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="/services/gtm-engineering/diagnostic" className={styles.ctaBtnGhost}>
               What the diagnostic covers →
             </Link>

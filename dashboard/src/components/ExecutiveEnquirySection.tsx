@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import styles from './ExecutiveEnquirySection.module.css'
 
 interface StepConfig {
@@ -10,40 +10,42 @@ interface StepConfig {
   subtitle: string
 }
 
+// [PENDING VICTORY APPROVAL]
 const STEPS: StepConfig[] = [
   {
     number: '01',
     label: 'Company',
     title: 'Company & Contact',
-    subtitle: 'Your public website, company stage, and work email.',
+    subtitle: 'Your public website, company stage, and work email. Every submission receives a written teardown.',
   },
   {
     number: '02',
-    label: 'GTM & CRM Stack',
-    title: 'Your GTM & CRM Stack',
-    subtitle: 'The CRM, outbound tools, and growth infrastructure you run today.',
+    label: 'GTM & Funnel',
+    title: 'Your GTM Stack & Leaks',
+    subtitle: 'Your CRM, acquisition channels, and where pipeline or conversion appears to leak today.',
   },
   {
     number: '03',
-    label: 'Revenue Goals',
-    title: 'Revenue Goals & Pipeline Gaps',
-    subtitle: 'Where deals are leaking and what you need to achieve in the next 90 days.',
+    label: '90-Day Context',
+    title: '90-Day Goals & Notes',
+    subtitle: 'What you are working toward in the next 90 days and any public context for the teardown.',
   },
   {
     number: '04',
     label: 'Review & Send',
-    title: 'Review Your Brief',
-    subtitle: 'Check your details before sending them directly to our desk.',
+    title: 'Review Your Teardown Request',
+    subtitle: 'Confirm your details before requesting your 24-Hour GTM Teardown.',
   },
 ]
 
+// [PENDING VICTORY APPROVAL]
 const FOCUS_AREA_OPTIONS = [
-  'CRM & Sales Ops',
-  'AI Search & AEO',
-  'LLM & AI Workflows',
-  'Payments & Billing',
-  'Security & SOC2',
-  'Codebase Cleanup',
+  'Category Positioning',
+  'ICP & Segmentation',
+  'Pricing & Packaging',
+  'CRM & RevOps Automation',
+  'Outbound & Partnerships',
+  'Autonomous AEO & Schema',
 ]
 
 export default function ExecutiveEnquirySection() {
@@ -52,7 +54,7 @@ export default function ExecutiveEnquirySection() {
 
   // Form State
   const [formData, setFormData] = useState({
-    // Step 1: Entity & Contact
+    // Step 1: Entity & Contact (exact 7 fields preserved, zero rejection filter)
     companyUrl: '',
     fullName: '',
     email: '',
@@ -61,20 +63,36 @@ export default function ExecutiveEnquirySection() {
     arr: '$100k to $1M ARR',
     region: 'North America / US',
 
-    // Step 2: Architecture Scope
-    track: 'Fractional CTO & Architecture',
-    cloudProvider: 'Amazon Web Services (AWS)',
-    framework: 'Next.js / React / TypeScript',
-    database: 'PostgreSQL / Supabase',
-    bottleneck: 'Attribution & pipeline leaks',
-    focusAreas: ['CRM & Sales Ops', 'AI Search & AEO'],
+    // Step 2: 24-Hour GTM Teardown Context [PENDING VICTORY APPROVAL]
+    crmPlatform: 'HubSpot CRM',
+    acquisitionChannel: 'Outbound + Founder-Led Sales',
+    bottleneck: 'Positioning & ICP leakage',
+    focusAreas: ['Category Positioning', 'CRM & RevOps Automation'],
 
-    // Step 3: Objectives & Specifications
+    // Step 3: Objectives & Context
     targetMilestone: '',
     brief: '',
     requireNda: true,
     expeditedPriority: false,
   })
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    const emailParam = params.get('email')
+    if (emailParam && emailParam.trim()) {
+      setFormData((prev) => (prev.email ? prev : { ...prev, email: emailParam.trim() }))
+    }
+
+    const handlePrefill = (event: Event) => {
+      const custom = event as CustomEvent<string>
+      if (custom.detail && typeof custom.detail === 'string') {
+        setFormData((prev) => ({ ...prev, email: custom.detail }))
+      }
+    }
+    window.addEventListener('strata:prefill-email', handlePrefill)
+    return () => window.removeEventListener('strata:prefill-email', handlePrefill)
+  }, [])
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [receiptId, setReceiptId] = useState<string>('')
@@ -147,7 +165,7 @@ export default function ExecutiveEnquirySection() {
         body: JSON.stringify({
           access_key: 'db2f6226-2184-4663-a0a1-da0fcf4c7b3f',
           to_email: 'adugbovictory@aeostrata.com',
-          subject: `Architecture Review [${uniqueReceipt}]: ${formData.fullName} (${formData.companyUrl})`,
+          subject: `24-Hour GTM Teardown [${uniqueReceipt}]: ${formData.fullName} (${formData.companyUrl})`,
           from_name: formData.fullName,
           email: formData.email,
           company_url: formData.companyUrl,
@@ -155,16 +173,15 @@ export default function ExecutiveEnquirySection() {
           capital_stage: formData.stage,
           arr_range: formData.arr,
           headquarters_region: formData.region,
-          engagement_track: formData.track,
-          cloud_provider: formData.cloudProvider,
-          application_framework: formData.framework,
-          primary_database: formData.database,
+          engagement_track: '24-Hour GTM Teardown',
+          crm_platform: formData.crmPlatform,
+          acquisition_channel: formData.acquisitionChannel,
           system_bottleneck: formData.bottleneck,
           focus_areas: formData.focusAreas.join(', '),
           target_90d_milestone: formData.targetMilestone,
-          architectural_brief: formData.brief,
+          teardown_brief: formData.brief,
           require_bilateral_nda: formData.requireNda ? 'YES' : 'NO',
-          expedited_response_sla: formData.expeditedPriority ? 'YES (<12h)' : 'STANDARD (24h)',
+          expedited_response_sla: formData.expeditedPriority ? 'YES (<12h)' : 'STANDARD (1 BUSINESS DAY)',
           receipt_id: uniqueReceipt,
         }),
       })
@@ -190,7 +207,7 @@ export default function ExecutiveEnquirySection() {
         <div className={styles.sectionHeader}>
           <h2 className={styles.deskTitle}>Commission a 24-Hour GTM Teardown</h2>
           <p className={styles.deskSubtext}>
-            Engage directly with our principal architects. We isolate structural pipeline leaks, audit your data layers, and identify high-yield conversion vectors. Clinical review. Immediate clarity.
+            Direct review by Victory Adugbo, Founding Partner and GTM Architect. I isolate structural pipeline leaks, audit your public site and brief against eight nodes, and return a written teardown in one business day.
           </p>
 
           <div className={styles.telemetryBadgesRow}>
@@ -213,7 +230,7 @@ export default function ExecutiveEnquirySection() {
                   <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                 </svg>
               </span>
-              <span>Direct routing: Victory Adugbo and principal GTM architects</span>
+              <span>Direct routing: Victory Adugbo, Founding Partner and GTM Architect</span>
             </div>
 
             <div className={styles.telemetryBadge}>
@@ -259,19 +276,19 @@ export default function ExecutiveEnquirySection() {
                   </span>
                 </div>
                 <div className={styles.receiptRow}>
-                  <span className={styles.receiptLabel}>Service Track:</span>
-                  <span className={styles.receiptVal}>{formData.track}</span>
+                  <span className={styles.receiptLabel}>Entry Offer:</span>
+                  <span className={styles.receiptVal}>24-Hour GTM Teardown</span>
                 </div>
                 <div className={styles.receiptRow}>
-                  <span className={styles.receiptLabel}>Technical Stack:</span>
+                  <span className={styles.receiptLabel}>GTM Stack:</span>
                   <span className={styles.receiptVal}>
-                    {formData.framework} on {formData.cloudProvider}
+                    {formData.crmPlatform} ({formData.acquisitionChannel})
                   </span>
                 </div>
                 <div className={styles.receiptRow}>
                   <span className={styles.receiptLabel}>Response SLA:</span>
                   <span className={styles.receiptVal}>
-                    {formData.expeditedPriority ? 'Under 12 business hours (Urgent)' : 'Under 24 business hours'}
+                    {formData.expeditedPriority ? 'Under 12 business hours (Urgent)' : 'One business day'}
                   </span>
                 </div>
                 <div className={styles.receiptRow}>
@@ -282,8 +299,9 @@ export default function ExecutiveEnquirySection() {
                 </div>
               </div>
 
+              {/* [PENDING VICTORY APPROVAL] */}
               <div className={styles.receiptNote}>
-                Your brief is in our hands. A principal systems architect will inspect your stack and send written technical findings within 24 hours.
+                Your teardown request is logged. I review your public site and brief against Strata&apos;s eight nodes and return a written 24-Hour GTM Teardown within one business day.
               </div>
 
               <button
@@ -299,12 +317,10 @@ export default function ExecutiveEnquirySection() {
                     stage: 'Seed / Series A',
                     arr: '$100k to $1M ARR',
                     region: 'North America / US',
-                    track: 'Fractional CTO & Architecture',
-                    cloudProvider: 'Amazon Web Services (AWS)',
-                    framework: 'Next.js / React / TypeScript',
-                    database: 'PostgreSQL / Supabase',
-                    bottleneck: 'Attribution & pipeline leaks',
-                    focusAreas: ['CRM & Sales Ops', 'AI Search & AEO'],
+                    crmPlatform: 'HubSpot CRM',
+                    acquisitionChannel: 'Outbound + Founder-Led Sales',
+                    bottleneck: 'Positioning & ICP leakage',
+                    focusAreas: ['Category Positioning', 'CRM & RevOps Automation'],
                     targetMilestone: '',
                     brief: '',
                     requireNda: true,
@@ -470,89 +486,58 @@ export default function ExecutiveEnquirySection() {
                 </div>
               )}
 
-              {/* Step 2: Technical Stack & Scope */}
+              {/* Step 2: GTM & Funnel Context [PENDING VICTORY APPROVAL] */}
               {currentStep === 2 && (
                 <div>
                   <div className={styles.formRowDual}>
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Service Track</label>
+                      <label className={styles.label}>Primary CRM</label>
                       <select
-                        value={formData.track}
-                        onChange={(e) => setFormData({ ...formData, track: e.target.value })}
+                        value={formData.crmPlatform}
+                        onChange={(e) => setFormData({ ...formData, crmPlatform: e.target.value })}
                         className={styles.select}
                       >
-                        <option value="Fractional CTO & Architecture">Fractional CTO &amp; Architecture</option>
-                        <option value="GTM Diagnostic Audit">GTM Diagnostic Audit</option>
-                        <option value="Launch Studio (MVP in 90 Days)">Launch Studio (MVP in 90 Days)</option>
-                        <option value="RevOps & CRM Systems">RevOps &amp; CRM Systems</option>
-                        <option value="AI Search & AEO Infrastructure">AI Search &amp; AEO Infrastructure</option>
+                        <option value="HubSpot CRM">HubSpot CRM</option>
+                        <option value="Salesforce">Salesforce</option>
+                        <option value="Pipedrive / Attio / Close">Pipedrive / Attio / Close</option>
+                        <option value="Spreadsheets / Manual Tracking">Spreadsheets / Manual Tracking</option>
+                        <option value="Pre-CRM / Pre-Product">Pre-CRM / Pre-Product</option>
                       </select>
                     </div>
 
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Cloud Infrastructure</label>
+                      <label className={styles.label}>Primary Acquisition Motion</label>
                       <select
-                        value={formData.cloudProvider}
-                        onChange={(e) => setFormData({ ...formData, cloudProvider: e.target.value })}
+                        value={formData.acquisitionChannel}
+                        onChange={(e) => setFormData({ ...formData, acquisitionChannel: e.target.value })}
                         className={styles.select}
                       >
-                        <option value="Amazon Web Services (AWS)">Amazon Web Services (AWS)</option>
-                        <option value="Google Cloud (GCP)">Google Cloud (GCP)</option>
-                        <option value="Microsoft Azure">Microsoft Azure</option>
-                        <option value="Supabase / Vercel">Supabase / Vercel</option>
-                        <option value="Other / Self-Hosted">Other / Self-Hosted</option>
+                        <option value="Outbound + Founder-Led Sales">Outbound + Founder-Led Sales</option>
+                        <option value="Inbound Content / SEO / AEO">Inbound Content / SEO / AEO</option>
+                        <option value="Partnerships & Referrals">Partnerships &amp; Referrals</option>
+                        <option value="Paid Acquisition">Paid Acquisition</option>
+                        <option value="Pre-Launch / Validating Idea">Pre-Launch / Validating Idea</option>
                       </select>
                     </div>
                   </div>
 
-                  <div className={styles.formRowTriple}>
-                    <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Primary Framework</label>
-                      <select
-                        value={formData.framework}
-                        onChange={(e) => setFormData({ ...formData, framework: e.target.value })}
-                        className={styles.select}
-                      >
-                        <option value="Next.js / React / TypeScript">Next.js / React / TypeScript</option>
-                        <option value="Python (FastAPI / Django)">Python (FastAPI / Django)</option>
-                        <option value="Go / Rust">Go / Rust</option>
-                        <option value="Node.js">Node.js</option>
-                        <option value="Mobile (React Native / Flutter)">Mobile (React Native / Flutter)</option>
-                      </select>
-                    </div>
-
-                    <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Primary Database</label>
-                      <select
-                        value={formData.database}
-                        onChange={(e) => setFormData({ ...formData, database: e.target.value })}
-                        className={styles.select}
-                      >
-                        <option value="PostgreSQL / Supabase">PostgreSQL / Supabase</option>
-                        <option value="MongoDB">MongoDB</option>
-                        <option value="Redis / ClickHouse">Redis / ClickHouse</option>
-                        <option value="MySQL">MySQL</option>
-                        <option value="Snowflake / BigQuery">Snowflake / BigQuery</option>
-                      </select>
-                    </div>
-
-                    <div className={styles.fieldGroup}>
-                      <label className={styles.label}>Primary Bottleneck</label>
-                      <select
-                        value={formData.bottleneck}
-                        onChange={(e) => setFormData({ ...formData, bottleneck: e.target.value })}
-                        className={styles.select}
-                      >
-                        <option value="Broken attribution and lost revenue data">Broken attribution and lost revenue data</option>
-                        <option value="Slow database queries and scale limits">Slow database queries and scale limits</option>
-                        <option value="High technical debt and messy code">High technical debt and messy code</option>
-                        <option value="Cloud infrastructure costs running too high">Cloud infrastructure costs running too high</option>
-                        <option value="Zero visibility on AI search engines (ChatGPT, Perplexity)">Zero visibility on AI search engines (ChatGPT, Perplexity)</option>
-                      </select>
-                    </div>
+                  <div className={styles.formRowFull}>
+                    <label className={styles.label}>Most Visible Bottleneck</label>
+                    <select
+                      value={formData.bottleneck}
+                      onChange={(e) => setFormData({ ...formData, bottleneck: e.target.value })}
+                      className={styles.select}
+                    >
+                      <option value="Positioning & ICP leakage">Positioning &amp; ICP leakage (unclear who the product is for)</option>
+                      <option value="Broken CRM attribution and deal slippage">Broken CRM attribution and deal slippage</option>
+                      <option value="Pricing & packaging friction">Pricing &amp; packaging friction</option>
+                      <option value="Low outbound reply or conversion rates">Low outbound reply or conversion rates</option>
+                      <option value="Zero visibility across AI answer engines">Zero visibility across AI answer engines (ChatGPT, Perplexity, Claude)</option>
+                      <option value="Pre-product GTM & launch readiness">Pre-product GTM &amp; launch readiness</option>
+                    </select>
                   </div>
 
-                  {/* Facilities Available Checkboxes Row (Matching Template) */}
+                  {/* Focus Areas Checkboxes */}
                   <div className={styles.checkboxSection}>
                     <div className={styles.checkboxSectionLabel}>
                       Focus Areas (Select all that apply)
@@ -580,7 +565,7 @@ export default function ExecutiveEnquirySection() {
                 </div>
               )}
 
-              {/* Step 3: Goals & Main Bottlenecks */}
+              {/* Step 3: Goals & Main Bottlenecks [PENDING VICTORY APPROVAL] */}
               {currentStep === 3 && (
                 <div>
                   <div className={styles.formRowFull}>
@@ -590,28 +575,28 @@ export default function ExecutiveEnquirySection() {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Launch our core product and sign our first 10 paying customers"
+                      placeholder="e.g. Isolate conversion leaks and tighten ICP positioning"
                       value={formData.targetMilestone}
                       onChange={(e) => setFormData({ ...formData, targetMilestone: e.target.value })}
                       className={styles.input}
                     />
                   </div>
 
-                  {/* Additional Notes Textarea (Matching Template) */}
+                  {/* Additional Notes Textarea */}
                   <div className={styles.formRowFull}>
                     <label className={styles.label}>
-                      Technical Notes (Optional)
+                      Public Site &amp; Pipeline Context (Optional)
                     </label>
                     <textarea
                       rows={4}
-                      placeholder="Tell us what is broken, slow, or hard to scale. Add any context here."
+                      placeholder="Share where deals stall, pricing questions, or competitors to benchmark against."
                       value={formData.brief}
                       onChange={(e) => setFormData({ ...formData, brief: e.target.value })}
                       className={styles.textarea}
                     />
                   </div>
 
-                  {/* Single Checkboxes (Matching Template Display the Notes) */}
+                  {/* Single Checkboxes */}
                   <div className={styles.singleCheckboxRow}>
                     <label className={styles.standaloneCheck}>
                       <input
@@ -620,7 +605,7 @@ export default function ExecutiveEnquirySection() {
                         onChange={(e) => setFormData({ ...formData, requireNda: e.target.checked })}
                         className={styles.checkboxInput}
                       />
-                      <span>Send a mutual NDA before we review your codebase or data room</span>
+                      <span>Send a mutual NDA before sharing any internal pipeline data</span>
                     </label>
 
                     <label className={styles.standaloneCheck}>
@@ -630,13 +615,13 @@ export default function ExecutiveEnquirySection() {
                         onChange={(e) => setFormData({ ...formData, expeditedPriority: e.target.checked })}
                         className={styles.checkboxInput}
                       />
-                      <span>Urgent request: direct response within 12 business hours</span>
+                      <span>Urgent request: priority review within 12 business hours</span>
                     </label>
                   </div>
                 </div>
               )}
 
-              {/* Step 4: Review & Send */}
+              {/* Step 4: Review & Send [PENDING VICTORY APPROVAL] */}
               {currentStep === 4 && (
                 <div>
                   <div className={styles.reviewDossier}>
@@ -661,16 +646,16 @@ export default function ExecutiveEnquirySection() {
                       </div>
 
                       <div className={styles.reviewItem}>
-                        <span className={styles.reviewLabel}>Service Track:</span>
+                        <span className={styles.reviewLabel}>Entry Offer:</span>
                         <span className={`${styles.reviewValue} ${styles.reviewValueHighlight}`}>
-                          {formData.track}
+                          24-Hour GTM Teardown
                         </span>
                       </div>
 
                       <div className={styles.reviewItem}>
-                        <span className={styles.reviewLabel}>Technical Stack:</span>
+                        <span className={styles.reviewLabel}>GTM Stack:</span>
                         <span className={styles.reviewValue}>
-                          {formData.framework}, {formData.database} on {formData.cloudProvider}
+                          {formData.crmPlatform} ({formData.acquisitionChannel})
                         </span>
                       </div>
 
@@ -697,7 +682,7 @@ export default function ExecutiveEnquirySection() {
                     <div className={styles.reviewNotice}>
                       <span>🔒</span>
                       <span>
-                        Direct review by Victory Adugbo and principal practice engineers. All data remains confidential under mutual NDA.
+                        Written teardown scored against Strata&apos;s eight nodes, returned within one business day. All submitted context remains confidential under mutual NDA.
                       </span>
                     </div>
                   </div>
@@ -744,7 +729,7 @@ export default function ExecutiveEnquirySection() {
                         SENDING BRIEF...
                       </span>
                     ) : (
-                      <span>Send Architecture Brief &rarr;</span>
+                      <span>Request 24-Hour GTM Teardown &rarr;</span>
                     )}
                   </button>
                 )}

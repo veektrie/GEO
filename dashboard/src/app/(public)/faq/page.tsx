@@ -6,7 +6,7 @@ import { MASTER_FAQS, generateFaqSchema } from '@/data/faqs'
 export const metadata: Metadata = {
   title: 'Frequently Asked Questions | Strata Knowledge Base & Service Architecture',
   description:
-    'Forensic clarity on Strata’s dual practice model: Launch Studio for 0-to-1 product engineering, GTM Engineering for revenue systems, the $3,000 USD Diagnostic Audit, and autonomous AEO data infrastructure.',
+    'Answers on Strata’s five canonical engagements: 24-Hour GTM Teardown, Diagnostic Audit ($3,000), GTM Build, Fractional GTM Engineer, and Launch Package, plus the autonomous AEO pipeline bundled inside GTM Build.',
   keywords: [
     'GTM Engineering FAQ',
     'Launch Studio FAQ',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Frequently Asked Questions | Strata Knowledge Base',
     description:
-      'Forensic answers on Launch Studio, GTM Engineering, and Strata’s autonomous Answer Engine Optimization (AEO) data layer.',
+      'Answers on Strata’s five structured engagements and the autonomous Answer Engine Optimization (AEO) pipeline bundled in GTM Build.',
     url: 'https://aeostrata.com/faq',
     siteName: 'Strata',
     type: 'website',

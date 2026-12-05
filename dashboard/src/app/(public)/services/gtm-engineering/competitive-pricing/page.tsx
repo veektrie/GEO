@@ -154,9 +154,9 @@ export default function CompetitivePricingPage() {
             Pricing decisions made without competitive data produce one of two outcomes: you leave significant revenue on the table from buyers who would have paid more, or you price yourself past the segment you actually need to win first. Strata builds the competitive intelligence required to price with precision and position with authority.
           </p>
           <div className={styles.heroBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary}>
-              Start with a Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary}>
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="#competitive-matrix" className={styles.ctaBtnGhost}>
               See the methodology ↓
             </Link>
@@ -169,7 +169,7 @@ export default function CompetitivePricingPage() {
           {/* ── STAT STRIP ── */}
           <div className={styles.statStrip} style={{ marginTop: 56 }}>
             <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>5–8</div>
+              <div className={styles.statStripNum}>5 to 8</div>
               <div className={styles.statStripLabel}>Named competitors mapped across four dimensions</div>
             </div>
             <div className={styles.statStripCell}>
@@ -312,12 +312,12 @@ export default function CompetitivePricingPage() {
             Know Exactly Where You Are Stronger and What You Can Charge.
           </h2>
           <p className={styles.ctaSubtext}>
-            The competitive and pricing engagement runs from the diagnostic baseline. Book the diagnostic to begin the full intelligence build.
+            Every engagement begins with the 24-Hour GTM Teardown, which evaluates your site and brief across eight structural nodes.
           </p>
           <div className={styles.ctaBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary} id="cta-pricing-diagnostic">
-              Book a GTM Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary} id="cta-pricing-diagnostic">
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="/services/gtm-engineering/diagnostic" className={styles.ctaBtnGhost}>
               What the diagnostic covers →
             </Link>

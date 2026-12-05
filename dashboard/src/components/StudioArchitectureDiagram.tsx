@@ -28,7 +28,7 @@ const BLUEPRINT_NODES: BlueprintNode[] = [
     phaseNumber: 'ENG-01',
     shortLabel: 'Scoping & DB Schema',
     title: 'Technical Scoping, Architecture Spikes & Database Modeling',
-    timeline: 'Weeks 1–3',
+    timeline: 'Weeks 1 to 3',
     x: 140,
     y: 90,
     specs: [
@@ -47,7 +47,7 @@ const BLUEPRINT_NODES: BlueprintNode[] = [
     phaseNumber: 'ENG-02',
     shortLabel: 'Core Loop & Payment Rails',
     title: 'Core Product Loop, Mobile App & Payment Settlement Rails',
-    timeline: 'Weeks 4–9',
+    timeline: 'Weeks 4 to 9',
     x: 390,
     y: 90,
     specs: [
@@ -66,7 +66,7 @@ const BLUEPRINT_NODES: BlueprintNode[] = [
     phaseNumber: 'ENG-03',
     shortLabel: 'AEO & Security Hardening',
     title: 'AEO Structured Data, Security Hardening & Automated CI/CD',
-    timeline: 'Weeks 10–14',
+    timeline: 'Weeks 10 to 14',
     x: 640,
     y: 90,
     specs: [
@@ -87,7 +87,7 @@ const BLUEPRINT_NODES: BlueprintNode[] = [
     phaseNumber: 'GTM-01',
     shortLabel: 'ICP & African Market Mapping',
     title: 'Granular ICP Definition & Pan-African Market Mapping',
-    timeline: 'Weeks 1–3 (Parallel)',
+    timeline: 'Weeks 1 to 3 (Parallel)',
     x: 140,
     y: 250,
     specs: [
@@ -106,7 +106,7 @@ const BLUEPRINT_NODES: BlueprintNode[] = [
     phaseNumber: 'GTM-02',
     shortLabel: 'Waitlist & Outbound Sequences',
     title: 'Interactive Waitlist Engine & Cold Outbound Sequences',
-    timeline: 'Weeks 4–9 (Parallel)',
+    timeline: 'Weeks 4 to 9 (Parallel)',
     x: 390,
     y: 250,
     specs: [
@@ -123,9 +123,9 @@ const BLUEPRINT_NODES: BlueprintNode[] = [
     track: 'gtm',
     trackName: 'Market Intelligence & GTM',
     phaseNumber: 'GTM-03',
-    shortLabel: 'First 100 Paying Users',
-    title: 'Customer Onboarding, First 100 Users & Channel Validation',
-    timeline: 'Weeks 10–14 (Parallel)',
+    shortLabel: 'Onboarding & Validation',
+    title: 'Customer Onboarding & Channel Validation',
+    timeline: 'Weeks 10 to 14 (Parallel)',
     x: 640,
     y: 250,
     specs: [
@@ -152,7 +152,7 @@ const BLUEPRINT_NODES: BlueprintNode[] = [
     specs: [
       '100% intellectual property, GitHub repository, domain DNS, and cloud accounts transferred to founder',
       'Complete system architecture walkthrough and engineering documentation handoff',
-      'Seamless optional continuum into Strata GTM Engineering practice for ongoing revenue scaling',
+      'Seamless optional continuum into Strata GTM Engineering for ongoing revenue scaling',
     ],
     primaryArtifact: 'Clean IP Transfer Agreement + Master Technical Documentation + Live Pipeline',
     securityStandard: 'Zero vendor lock-in. Complete cryptographic key & credential rotation',
@@ -173,7 +173,7 @@ export default function StudioArchitectureDiagram() {
           <div className={styles.badge}>✦ Parallel-Track Architecture</div>
           <h2 className={styles.title}>The Twin-Track Studio Engine</h2>
           <p className={styles.subtitle}>
-            We engineer the product and build the commercial customer pipeline simultaneously: compressing 12–18 months of sequential founder effort into a synchronized engagement.
+            I engineer the product and build the commercial customer pipeline simultaneously: compressing 12 to 18 months of sequential founder effort into a synchronized engagement.
           </p>
         </div>
 

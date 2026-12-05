@@ -170,16 +170,16 @@ export default function GtmEngineeringPage() {
                 A full-scale GTM engineering practice for B2B founders ready to replace disconnected marketing activity with a repeatable, compounding revenue architecture.
               </p>
               <div className={styles.templateCtaRow}>
-                <a
-                  href="mailto:sales@aeostrata.com"
+                <Link
+                  href="/#diagnostic-form"
                   className={styles.templatePillBtn}
                   id="cta-hero-diagnostic"
                 >
-                  <span>Get a GTM Diagnostic</span>
+                  <span>Book Your 24-Hour GTM Teardown</span>
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -261,14 +261,14 @@ export default function GtmEngineeringPage() {
                 />
               </div>
 
-              {/* Card 6: Bottom Right (Wide Card with Radar Orbit Avatars) */}
+              {/* Card 6: Bottom Right (Wide Card) */}
               <div className={styles.bentoWideCard}>
                 <div className={styles.bentoWideText}>
                   <h3 className={styles.bentoWideTitle}>
                     The 8-Node<br />Revenue Engine<br />System
                   </h3>
                 </div>
-                {/* Radar Orbit Visual with 3 floating avatars */}
+                {/* Radar Orbit Visual (No multi-person avatars) */}
                 <div className={styles.bentoRadarWrapper} aria-hidden="true">
                   <svg className={styles.bentoRadarArcs} viewBox="0 0 240 180" fill="none">
                     <circle cx="230" cy="170" r="60" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.3" />
@@ -276,18 +276,6 @@ export default function GtmEngineeringPage() {
                     <circle cx="230" cy="170" r="160" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.2" />
                     <circle cx="230" cy="170" r="210" stroke="#0284c7" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.15" />
                   </svg>
-                  {/* Floating Avatar 1 */}
-                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos1}`}>
-                    <Image src="/studio-avatar-1.jpg" alt="RevOps Leader" width={36} height={36} className={styles.bentoAvatarImg} />
-                  </div>
-                  {/* Floating Avatar 2 */}
-                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos2}`}>
-                    <Image src="/studio-avatar-2.jpg" alt="Enterprise Executive" width={36} height={36} className={styles.bentoAvatarImg} />
-                  </div>
-                  {/* Floating Avatar 3 */}
-                  <div className={`${styles.bentoOrbitAvatar} ${styles.orbitPos3}`}>
-                    <Image src="/studio-avatar-3.jpg" alt="Commercial Architect" width={36} height={36} className={styles.bentoAvatarImg} />
-                  </div>
                 </div>
               </div>
             </div>
@@ -308,7 +296,7 @@ export default function GtmEngineeringPage() {
                 <p>GTM Engineering fixes the system first.</p>
               </div>
               <p>
-                We align market, positioning, ICP, acquisition, conversion, activation, retention, and revenue into a single connected engine. Every dollar and hour spent afterward compounds instead of leaking out.
+                I align market, positioning, ICP, acquisition, conversion, activation, retention, and revenue into a single connected engine. Every dollar and hour spent afterward compounds instead of leaking out.
               </p>
             </div>
           </div>
@@ -320,8 +308,9 @@ export default function GtmEngineeringPage() {
               <p>
                 Traditional agencies buy traffic. Strata builds infrastructure that algorithms understand.
               </p>
+              {/* [PENDING VICTORY APPROVAL] */}
               <p>
-                GTM Engineering connects directly to our core Answer Engine Optimization (AEO) practice. We do not just build your positioning and pricing. We structure your entire revenue system into machine-readable knowledge graphs. When institutional capital queries AI engines for infrastructure solutions, your platform surfaces as the definitive, zero-click answer.
+                The autonomous AEO pipeline runs in sequence: Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, and Headless CMS Deployment, plus automated internal link maintenance on every publish. I deploy the pipeline and measure citation lift on your site. Autonomous AEO is bundled inside GTM Build with ninety days of managed operation included, with no separate software fee.
               </p>
             </div>
           </div>
@@ -404,11 +393,12 @@ export default function GtmEngineeringPage() {
             </div>
           </div>
 
-          {/* ── 6. ENGAGEMENT MODELS ── */}
+          {/* ── 6. ENGAGEMENT MODELS (CANONICAL 5 OFFERS) ── */}
           <div className={styles.sectionHead} id="engagement-models">
-            <h2 className={styles.sectionTitle}>Three Ways to Work Together</h2>
+            <h2 className={styles.sectionTitle}>Five Canonical Engagements. Zero Indefinite Retainers.</h2>
+            {/* [PENDING VICTORY APPROVAL] */}
             <p className={styles.sectionDesc}>
-              Every GTM Engineering engagement enters through the Diagnostic Audit ($3,000 USD, completed in two to three weeks). Based on the friction ledger, there are three ways to continue:
+              Every engagement enters through the 24-Hour GTM Teardown, which routes either to the Diagnostic Audit or, for pre-product founders, to the Launch Package. From the Diagnostic Audit, qualifying teams move to the GTM Build, and at Build handover may continue into the Fractional GTM Engineer retainer. The Fractional retainer is terminal continuity for a system Strata built, on a fixed three-month term renewed only by a new written three-month agreement. A Launch Package graduate who later wants ongoing help takes the teardown again once they have a validated MVP, then the Diagnostic Audit, then the GTM Build.
             </p>
             
             {/* QUALIFICATION FILTER */}
@@ -416,88 +406,171 @@ export default function GtmEngineeringPage() {
               <div className={styles.qualificationGrid}>
                 <div className={styles.qualItem}>
                   <div className={styles.qualLabel}>Entry Point</div>
-                  <div className={styles.qualValue}>Diagnostic Audit ($3,000 USD)</div>
+                  <div className={styles.qualValue}>24-Hour GTM Teardown (One business day)</div>
                 </div>
                 <div className={styles.qualItem}>
-                  <div className={styles.qualLabel}>Target Stage</div>
-                  <div className={styles.qualValue}>Validated MVP or Seed to Series B</div>
+                  <div className={styles.qualLabel}>Paid GTM Entry</div>
+                  <div className={styles.qualValue}>Diagnostic Audit ($3,000, Two to three weeks)</div>
                 </div>
                 <div className={styles.qualItem}>
-                  <div className={styles.qualLabel}>Core Focus</div>
-                  <div className={styles.qualValue}>Repeatable Revenue Architecture</div>
+                  <div className={styles.qualLabel}>Pre-Product Feeder</div>
+                  <div className={styles.qualValue}>Launch Package (from $7,500: Recommended price, to be costed before publication; 0% equity)</div>
                 </div>
               </div>
             </div>
 
             <div className={styles.engagementGrid}>
-              {/* Card 1 */}
+              {/* 1. 24-Hour GTM Teardown */}
               <div className={styles.engagementCard}>
                 <div className={styles.phasedCardHeader}>
-                  <span className={styles.engagementBadge}>PROJECT BASED</span>
-                  <span className={styles.phasedBadge}>8 TO 13 WEEKS</span>
+                  <span className={styles.engagementBadge}>01 / ENTRY POINT</span>
+                  <span className={styles.phasedBadge}>ONE BUSINESS DAY</span>
                 </div>
-                <div className={styles.engagementCardTitle}>Project-Based Build — 8 to 13 weeks</div>
+                <div className={styles.engagementCardTitle}>24-Hour GTM Teardown</div>
                 <div className={styles.engagementCardDesc}>
-                  A defined, phased engagement to rebuild high-priority pillars such as positioning, pricing, CRM, and outbound, then hand the system to your team with training and full operational ownership. Best for teams that have internal operators and want the architecture built and transferred.
+                  Written teardown delivered in one business day. Names the most visible structural leaks across Strata&apos;s eight nodes and states whether a deeper audit is warranted.
                 </div>
                 <div className={styles.bestForBox}>
-                  <strong>Best for:</strong> Teams that have internal operators and want the architecture built and transferred.
+                  <strong>Duration:</strong> One business day (no price stated).
                 </div>
                 <div className={styles.deliverablesList}>
-                  <span className={styles.deliverablePill}>Diagnostic Audit</span>
-                  <span className={styles.deliverablePill}>Pillar Infrastructure</span>
-                  <span className={styles.deliverablePill}>Team Training</span>
+                  <span className={styles.deliverablePill}>Written Leak Review</span>
+                  <span className={styles.deliverablePill}>8-Node Scoring</span>
+                  <span className={styles.deliverablePill}>Clear Next-Step Outcome</span>
                 </div>
-                <Link href="/services/gtm-engineering/diagnostic" className={styles.phasedLink}>
-                  Start with a Diagnostic →
+                <Link href="/#diagnostic-form" className={styles.phasedLink}>
+                  Request 24-Hour GTM Teardown →
                 </Link>
               </div>
 
-              {/* Card 2 */}
+              {/* 2. Diagnostic Audit */}
               <div className={styles.engagementCard}>
                 <div className={styles.phasedCardHeader}>
-                  <span className={styles.engagementBadge}>FRACTIONAL</span>
-                  <span className={styles.phasedBadge}>MONTHLY RETAINER</span>
+                  <span className={styles.engagementBadge}>02 / $3,000</span>
+                  <span className={styles.phasedBadge}>TWO TO THREE WEEKS</span>
                 </div>
-                <div className={styles.engagementCardTitle}>Fractional GTM Engineer — monthly retainer</div>
+                <div className={styles.engagementCardTitle}>Diagnostic Audit: $3,000</div>
                 <div className={styles.engagementCardDesc}>
-                  Ongoing, part-time ownership of the GTM system, with direct execution and a weekly operating rhythm, not advice alone. Best for teams that need hands-on systems leadership without a full-time hire.
+                  Paid entry point to all GTM work. Reviews pipeline data, win and loss patterns, ICP fit, pricing, and activation leakage. Delivers a prioritised friction ledger.
                 </div>
                 <div className={styles.bestForBox}>
-                  <strong>Best for:</strong> Teams that need hands-on systems leadership without a full-time hire.
+                  <strong>Duration:</strong> Two to three weeks. Fixed price: $3,000.
                 </div>
                 <div className={styles.deliverablesList}>
-                  <span className={styles.deliverablePill}>Full GTM Ownership</span>
-                  <span className={styles.deliverablePill}>Direct Execution</span>
-                  <span className={styles.deliverablePill}>Weekly Rhythm</span>
+                  <span className={styles.deliverablePill}>Pipeline &amp; Win/Loss Audit</span>
+                  <span className={styles.deliverablePill}>ICP &amp; Pricing Review</span>
+                  <span className={styles.deliverablePill}>Prioritised Friction Ledger</span>
                 </div>
                 <Link href="/services/gtm-engineering/diagnostic" className={styles.phasedLink}>
-                  Start with a Diagnostic →
+                  Inspect Diagnostic Scope →
                 </Link>
               </div>
 
-              {/* Card 3 */}
+              {/* 3. GTM Build */}
               <div className={styles.engagementCard}>
                 <div className={styles.phasedCardHeader}>
-                  <span className={styles.engagementBadge}>FULL TIME</span>
-                  <span className={styles.phasedBadge}>6 TO 12 MONTHS</span>
+                  <span className={styles.engagementBadge}>03 / CORE BUILD</span>
+                  <span className={styles.phasedBadge}>EIGHT TO THIRTEEN WEEKS</span>
                 </div>
-                <div className={styles.engagementCardTitle}>Embedded Revenue Lead — 6 to 12 months</div>
+                <div className={styles.engagementCardTitle}>
+                  GTM Build: Starting at $15,000
+                </div>
+                <p style={{ fontSize: 12, fontFamily: 'var(--font-mono)', color: 'var(--accent)', margin: '0 0 12px' }}>
+                  Recommended price, to be costed before publication (exact fixed fee quoted in the audit)
+                </p>
                 <div className={styles.engagementCardDesc}>
-                  A full-time placement inside your team, with a defined mandate to build the commercial infrastructure, run the motion, help hire permanent operators, and transfer the system. Best for funded teams entering a new market or rebuilding the function.
+                  Three pillars: Category Positioning, RevOps Automation, and Autonomous AEO. Handover of full operational ownership plus AEO deployment with ninety days of managed operation included.
                 </div>
+                {/* [PENDING VICTORY APPROVAL] */}
                 <div className={styles.bestForBox}>
-                  <strong>Best for:</strong> Funded teams entering a new market or rebuilding the function.
+                  <strong>AEO Pipeline &amp; Day 91 Rule:</strong> The pipeline runs Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, and Headless CMS Deployment, plus link maintenance: &ldquo;I deploy the pipeline and measure citation lift on your site.&rdquo; After ninety days of managed operation, you own the deployed assets (schema, content, CMS integrations, engine configuration) and operate them paying your own API costs, or continue on the Fractional retainer. No separate software fee exists.
                 </div>
                 <div className={styles.deliverablesList}>
-                  <span className={styles.deliverablePill}>Revenue Accountability</span>
-                  <span className={styles.deliverablePill}>Embedded Placement</span>
-                  <span className={styles.deliverablePill}>Scale Mandate</span>
+                  <span className={styles.deliverablePill}>Category Positioning</span>
+                  <span className={styles.deliverablePill}>RevOps Automation</span>
+                  <span className={styles.deliverablePill}>Autonomous AEO (90d Managed)</span>
                 </div>
-                <Link href="/services/gtm-engineering/diagnostic" className={styles.phasedLink}>
-                  Start with a Diagnostic →
+                <Link href="/pricing" className={styles.phasedLink}>
+                  View Full Pricing &amp; Day 91 Terms →
                 </Link>
               </div>
+
+              {/* 4. Fractional GTM Engineer */}
+              <div className={styles.engagementCard}>
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.engagementBadge}>04 / POST-BUILD CONTINUITY</span>
+                  <span className={styles.phasedBadge}>FIXED THREE-MONTH TERM</span>
+                </div>
+                <div className={styles.engagementCardTitle}>
+                  Fractional GTM Engineer: $5,000 per month
+                </div>
+                <p style={{ fontSize: 12, fontFamily: 'var(--font-mono)', color: 'var(--accent)', margin: '0 0 12px' }}>
+                  Recommended price, to be costed before publication
+                </p>
+                <div className={styles.engagementCardDesc}>
+                  Available only after a GTM Build. Terminal continuity for a system Strata built, on a fixed three-month term, renewable only by a new written agreement.
+                </div>
+                <div className={styles.bestForBox}>
+                  <strong>Term:</strong> Fixed three-month term, renewable only by a new written agreement.
+                </div>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Build Graduates Only</span>
+                  <span className={styles.deliverablePill}>Fixed 3-Month Term</span>
+                  <span className={styles.deliverablePill}>New Written Agreement to Renew</span>
+                </div>
+                <Link href="/services/gtm-engineering/engagement-models" className={styles.phasedLink}>
+                  Compare GTM Offers →
+                </Link>
+              </div>
+
+              {/* 5. Launch Package */}
+              <div className={styles.engagementCard}>
+                <div className={styles.phasedCardHeader}>
+                  <span className={styles.engagementBadge}>05 / PRE-PRODUCT FOUNDERS</span>
+                  <span className={styles.phasedBadge}>FOUR TO SIX WEEKS</span>
+                </div>
+                <div className={styles.engagementCardTitle}>
+                  Launch Package: from $7,500
+                </div>
+                <p style={{ fontSize: 12, fontFamily: 'var(--font-mono)', color: 'var(--accent)', margin: '0 0 12px' }}>
+                  Recommended price, to be costed before publication
+                </p>
+                <div className={styles.engagementCardDesc}>
+                  For pre-product founders. Bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, plus market intelligence dossier and ninety-day Africa-first acquisition roadmap. Zero percent equity, against accelerators taking seven to fifteen percent at pre-seed.
+                </div>
+                {/* [PENDING VICTORY APPROVAL] */}
+                <div className={styles.bestForBox}>
+                  <strong>Managed Engine Distinction:</strong> Includes the AEO structured data graph on the website, not the managed engine. A Launch client who wants the managed engine takes the GTM path after a validated MVP.
+                </div>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverablePill}>Bespoke Website &amp; AEO Graph</span>
+                  <span className={styles.deliverablePill}>Market Intelligence Dossier</span>
+                  <span className={styles.deliverablePill}>90-Day Roadmap · 0% Equity</span>
+                </div>
+                <Link href="/services/launch-studio" className={styles.phasedLink}>
+                  Explore Launch Package →
+                </Link>
+              </div>
+            </div>
+
+            {/* ── TEARDOWN 8 NODES, DECISION TABLE & AUDIT-TO-BUILD 5-ITEM RULE ── */}
+            <div className={styles.qualificationBlock} style={{ marginTop: 36 }}>
+              <h3 style={{ margin: '0 0 12px', fontSize: 18, fontWeight: 700, color: 'var(--text-primary)' }}>
+                24-Hour GTM Teardown: Eight Nodes, Leak Counting &amp; Decision Table
+              </h3>
+              <p style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                <strong>Eight nodes:</strong> Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue. <strong>Counting rule:</strong> one leak is one named gap against one node, counted at most once per node, maximum eight. Example: &ldquo;Positioning node: the homepage doesn&apos;t state who the product is for&rdquo; counts as one leak.
+              </p>
+              {/* [PENDING VICTORY APPROVAL] */}
+              <p style={{ margin: '0 0 14px', fontSize: 14.5, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                Every teardown checks company stage before leak count and closes with one of four written endings under three rules: (a) pre-product founders with no validated MVP receive the Launch Package (from $7,500, Recommended price, to be costed before publication, four to six weeks, valid 14 days via [Booking link to be supplied by Victory]), regardless of leak count; (b) validated-MVP companies at Seed to Series B with 3 or more leaks receive the Diagnostic Audit ($3,000, two to three weeks, valid 7 days via [Booking link to be supplied by Victory]), while those with fewer than 3 leaks receive a plain statement that no audit is warranted and close with no offer; and (c) validated-MVP companies outside Seed to Series B (pre-seed with an MVP, Series C or later, or enterprise) receive a plain statement that they are not a fit for the current menu and close with no offer.
+              </p>
+              <h4 style={{ margin: '16px 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--text-primary)' }}>
+                Audit-to-Build Five-Item Rule &amp; Build-to-Fractional Handover
+              </h4>
+              <p style={{ margin: '0 0 10px', fontSize: 14.5, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                Every item in the Diagnostic Audit friction ledger is tagged to one pillar: <strong>Category Positioning</strong> (ICP fit, pricing), <strong>RevOps Automation</strong> (pipeline data, win and loss patterns, activation leakage), or <strong>Autonomous AEO</strong> (discoverability, schema, answer-engine visibility). 5 or more items across 2 or more pillars triggers the GTM Build at the fixed fee quoted in the audit, valid for 14 days via [Booking link to be supplied by Victory]. 5 or more items in only 1 pillar does NOT trigger the Build. 4 items spread across all 3 pillars does NOT trigger the Build. Otherwise the founder keeps the ledger and a fix list to run themselves and the engagement closes. At Build handover, the Fractional GTM Engineer retainer is offered at $5,000 per month (Recommended price, to be costed before publication) on a fixed three-month term.
+              </p>
             </div>
           </div>
 
@@ -517,7 +590,7 @@ export default function GtmEngineeringPage() {
               >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>OneDosh — Stablecoin Remittance</div>
+                    <div className={styles.caseStudyClient}>OneDosh: Stablecoin Remittance</div>
                     <div className={styles.caseStudySubhead}>HubSpot lifecycle modeling and sequence attribution architecture</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
@@ -542,7 +615,7 @@ export default function GtmEngineeringPage() {
               >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>Cohorte — Enterprise AI Sales</div>
+                    <div className={styles.caseStudyClient}>Cohorte: Enterprise AI Sales</div>
                     <div className={styles.caseStudySubhead}>Outbound architecture for European enterprise technical leaders</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
@@ -567,7 +640,7 @@ export default function GtmEngineeringPage() {
               >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>Orokii — Cross-Border Asset Engine</div>
+                    <div className={styles.caseStudyClient}>Orokii: Cross-Border Asset Engine</div>
                     <div className={styles.caseStudySubhead}>0-to-1 acquisition infrastructure and early market entry optimization</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
@@ -682,7 +755,7 @@ export default function GtmEngineeringPage() {
               <div className={`${styles.contrastCell} ${styles.bad}`}>
                 <div className={styles.contrastCellLabel}>NOT FOR</div>
                 <ul>
-                  <li>Pre-product companies still validating the initial product build — that work belongs in Launch Studio first.</li>
+                  <li>Pre-product companies still validating the initial product build: that work belongs in Launch Package first.</li>
                   <li>Teams that only want one-off campaign execution.</li>
                   <li>Founders who are not willing to change processes on the basis of evidence.</li>
                 </ul>
@@ -718,15 +791,15 @@ export default function GtmEngineeringPage() {
         {/* ── 10. FINAL CTA ── */}
         <div className={styles.cta}>
           <h2 className={styles.ctaTitle}>
-            Your Product Deserves a Revenue System That Works as Hard as It Does.
+            Every Engagement Starts With the 24-Hour GTM Teardown.
           </h2>
           <p className={styles.ctaSubtext}>
-            Start with a GTM Diagnostic. See exactly where your system is leaking before you spend another dollar fixing the wrong thing.
+            Submit your public website and short brief. I score it against eight nodes and return a written teardown in one business day with a clear Decision Table outcome.
           </p>
           <div className={styles.ctaBtns}>
-            <a href="mailto:sales@aeostrata.com" className={styles.ctaBtnPrimary} id="cta-footer-diagnostic">
-              Book a GTM Diagnostic
-            </a>
+            <Link href="/#diagnostic-form" className={styles.ctaBtnPrimary} id="cta-footer-diagnostic">
+              Book Your 24-Hour GTM Teardown
+            </Link>
             <Link href="/services/gtm-engineering/diagnostic" className={styles.ctaBtnGhost}>
               What the diagnostic covers →
             </Link>
