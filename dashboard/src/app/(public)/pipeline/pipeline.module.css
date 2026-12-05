@@ -855,7 +855,7 @@
 }
 
 /* ═══════════════════════════════════════════
-   PHASE 5b — PIPELINE PAGE RESPONSIVE
+   PHASE 5b - PIPELINE PAGE RESPONSIVE
    ═══════════════════════════════════════════ */
 
 /* Tablet: ≤1024px */
@@ -864,7 +864,7 @@
   .stepsBody  { padding: 0 24px; }
   .cta        { padding: 64px 24px; }
 
-  /* Overview bar — 2-col wrap */
+  /* Overview bar - 2-col wrap */
   .overviewBar { flex-wrap: wrap; }
   .overviewStep { min-width: calc(50% - 1px); border-bottom: 1px solid var(--border); }
   .overviewStep:nth-child(odd) { border-right: 1px solid var(--border); }
@@ -878,7 +878,7 @@
   .heroSubtext { font-size: 15px; }
   .stepsBody { padding: 0 20px; }
 
-  /* Overview bar — fully stacked */
+  /* Overview bar - fully stacked */
   .overviewBar { flex-direction: column; }
   .overviewStep { min-width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
   .overviewStep:last-child { border-bottom: none; }
@@ -910,16 +910,16 @@
   .hero { padding: 32px 16px 48px; }
   .stepsBody { padding: 0 16px; }
 
-  /* Step number — even smaller */
+  /* Step number - even smaller */
   .step { grid-template-columns: 44px 1fr; }
   .step::before { left: 21px; }
   .stepBubble { width: 32px; height: 32px; font-size: 10px; }
   .stepContent { padding-left: 16px; }
 
-  /* Terminal on mobile — reduce font */
+  /* Terminal on mobile - reduce font */
   .terminalBody { padding: 14px; }
 
-  /* Schema block — horizontal scroll */
+  /* Schema block - horizontal scroll */
   .schemaBlock { font-size: 11px; padding: 14px; }
 
   .cta { padding: 40px 16px; }

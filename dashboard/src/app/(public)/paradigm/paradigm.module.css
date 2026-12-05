@@ -186,7 +186,7 @@
   gap: 10px;
 }
 .contrastCell ul li::before {
-  content: '—';
+  content: '-';
   color: var(--text-muted);
   flex-shrink: 0;
 }
@@ -446,7 +446,7 @@
 }
 
 /* ═══════════════════════════════════════════
-   PHASE 5a — PARADIGM PAGE RESPONSIVE
+   PHASE 5a - PARADIGM PAGE RESPONSIVE
    ═══════════════════════════════════════════ */
 
 /* Tablet: ≤1024px */

@@ -29,6 +29,16 @@ const nextConfig = {
         statusCode: 301,
       },
       {
+        source: '/proof/case-studies',
+        destination: '/teardowns',
+        statusCode: 301,
+      },
+      {
+        source: '/proof/case-studies/:slug*',
+        destination: '/teardowns',
+        statusCode: 301,
+      },
+      {
         source: '/services/gtm-engineering/case-studies/:slug*',
         destination: '/teardowns',
         statusCode: 301,

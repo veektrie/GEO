@@ -21,15 +21,15 @@ const NAV = [
       { id: 'webflow',    label: 'Connecting Webflow' },
       { id: 'wordpress',  label: 'Connecting WordPress' },
       { id: 'nextjs',     label: 'Connecting Next.js' },
-      { id: 'paystack',   label: 'Stripe Attribution' },
+      { id: 'paystack',   label: 'CRM Attribution Setup' },
     ],
   },
   {
     group: 'DASHBOARD GUIDE',
     items: [
       { id: 'telemetry',  label: 'Telemetry panel' },
-      { id: 'revenue',    label: 'Revenue Attribution' },
-      { id: 'capacity',   label: 'Compute Capacity' },
+      { id: 'revenue',    label: 'Citation Measurement' },
+      { id: 'capacity',   label: 'Day 91 Ownership' },
     ],
   },
 ]
@@ -91,14 +91,14 @@ export default function DocsPage() {
             <div id="create-account" className={styles.docArticle}>
               <div className={styles.docArticleTitle}>
                 <span className={styles.docArticleNum}>01</span>
-                Create your Strata account
+                Engagement Entry &amp; Workspace Setup
               </div>
               <p className={styles.docArticleBody}>
-                Navigate to <strong>/onboarding</strong> and complete the 4-step wizard. You will need a business email address and your primary website URL. Your first two deployments are included at no cost (no credit card is required to start).
+                Every engagement starts via the <Link href="/#diagnostic-form" style={{ color: '#00F294' }}>24-Hour GTM Teardown</Link>. Once a client progresses through a Diagnostic Audit into a <strong>GTM Build</strong> (eight to thirteen weeks), I deploy the autonomous AEO pipeline onto your infrastructure and hand over full repository, CMS, and engine configuration access. There is no standalone software subscription or self-serve trial tier.
               </p>
               <div className={styles.callout + ' ' + styles.tip}>
                 <span className={styles.calloutIcon}>⚡</span>
-                <div className={styles.calloutBody}><strong>Note:</strong> If you arrived from the landing page URL input, your domain is pre-filled. Continue through the wizard to proceed.</div>
+                <div className={styles.calloutBody}><strong>Note:</strong> The Launch Package includes the AEO structured data graph on your website, not the managed autonomous engine. Launch clients seeking the managed engine re-enter through a teaser teardown after validating their MVP.</div>
               </div>
             </div>
 
@@ -248,46 +248,41 @@ export async function POST(req: NextRequest) {
 
             <div id="paystack" className={styles.docArticle}>
               <div className={styles.docArticleTitle}>
-                <span className={styles.docArticleNum}>STR</span>
-                Stripe Attribution Setup
+                <span className={styles.docArticleNum}>CRM</span>
+                CRM &amp; Attribution Setup
               </div>
-              <p className={styles.docArticleBody}>To track which articles drive revenue, pass the Strata article ID to your Stripe Checkout Session as a <strong>metadata parameter</strong>.</p>
+              <p className={styles.docArticleBody}>During a GTM Build, deployed articles and schema pages emit structured source parameters into HubSpot or Salesforce lifecycle events via webhook.</p>
               <div className={styles.codeBlock}>
-                <div className={styles.codeBlockHeader}><span className={styles.codeLang}>JS</span> Add to your Stripe session creation API</div>
-                <div className={styles.codeBlockBody}>{`const session = await stripe.checkout.sessions.create({
-  payment_method_types: ['card'],
-  line_items: [{ price: 'price_H5gg...', quantity: 1 }],
-  mode: 'subscription',
-  metadata: {
-    ref_article: articleId // e.g. "1042" — captured from URL parameter
-  },
-  success_url: 'https://yoursite.com/success',
-  cancel_url: 'https://yoursite.com/cancel',
-})`}</div>
+                <div className={styles.codeBlockHeader}><span className={styles.codeLang}>JS</span> Event Attribution Payload Example</div>
+                <div className={styles.codeBlockBody}>{`const eventPayload = {
+  source: 'strata-aeo-pipeline',
+  article_id: articleId, // e.g. "1042" captured from URL parameter
+  utm_medium: 'organic-aeo',
+}`}</div>
               </div>
-              <p className={styles.docArticleBody}>Strata reads this field from Stripe webhooks and attributes the transaction to the source article automatically. Revenue appears in Dashboard → Revenue Attribution within 2 minutes of a successful payment.</p>
+              <p className={styles.docArticleBody}>CRM lifecycle rules bind qualified sign-ups and pipeline stage transitions back to the originating documentation cluster cleanly.</p>
             </div>
           </div>
 
           {/* ── DASHBOARD GUIDE ── */}
           <div className={styles.section}>
             <div className={styles.sectionLabel}>PHASE 03</div>
-            <h2 className={styles.sectionTitle}>Dashboard Guide</h2>
-            <p className={styles.sectionDesc}>Reading the data your engine generates and knowing when to act on it.</p>
+            <h2 className={styles.sectionTitle}>Operations &amp; Handover Guide</h2>
+            <p className={styles.sectionDesc}>Reading Search Console telemetry and operating your deployed assets from Day 91 onward.</p>
 
             <div id="telemetry" className={styles.docArticle}>
               <div className={styles.docArticleTitle}>
                 <span className={styles.docArticleNum}>📊</span>
                 Reading your Telemetry panel
               </div>
-              <p className={styles.docArticleBody}>The Telemetry panel displays live GSC data for all Strata-deployed assets. Key metrics:</p>
+              <p className={styles.docArticleBody}>The Telemetry panel monitors Google Search Console data and structured schema validation for assets deployed inside a GTM Build. I deploy the pipeline and measure citation lift on your site against baseline Search Console performance.</p>
               <table className={styles.docTable}>
-                <thead><tr><th>METRIC</th><th>WHAT IT MEANS</th><th>TARGET</th></tr></thead>
+                <thead><tr><th>SIGNAL</th><th>WHAT IT MONITORS</th><th>CADENCE</th></tr></thead>
                 <tbody>
-                  <tr><td>Impressions</td><td>Times your articles appeared in search results</td><td>+40%/month after Day 30</td></tr>
-                  <tr><td>CTR</td><td>Click-through rate on impressions</td><td>{'>'}4% for target queries</td></tr>
-                  <tr><td>Avg. Position</td><td>Average rank for your target query cluster</td><td>{'<'}10 within 60 days</td></tr>
-                  <tr><td>AI Citations</td><td>Confirmed citations in Google AI Overview / Perplexity</td><td>1+ per pillar cluster</td></tr>
+                  <tr><td>Impressions</td><td>Search impressions on deployed pillar pages</td><td>Daily GSC sync</td></tr>
+                  <tr><td>CTR Drift</td><td>Click-through changes against query cluster baseline</td><td>Continuous check</td></tr>
+                  <tr><td>Link Integrity</td><td>Internal link graph repair and 404 elimination</td><td>Automated on publish</td></tr>
+                  <tr><td>Citation Lift</td><td>Measured visibility across target commercial queries</td><td>Tracked on client site</td></tr>
                 </tbody>
               </table>
             </div>
@@ -295,37 +290,37 @@ export async function POST(req: NextRequest) {
             <div id="revenue" className={styles.docArticle}>
               <div className={styles.docArticleTitle}>
                 <span className={styles.docArticleNum}>$</span>
-                Understanding Revenue Attribution
+                Measuring Commercial Lift
               </div>
               <p className={styles.docArticleBody}>
-                Revenue Attribution shows the total Stripe revenue (in USD) attributed to each Strata article. An article is credited when a buyer visits it and completes a Stripe transaction within the same session (tracked via the <strong>ref_article</strong> metadata parameter). Attribution window: <strong>30 days</strong> (last-touch).
+                Citation lift and pipeline attribution are tracked directly on your domain and CRM against pre-Build baselines established during the Diagnostic Audit. Before-and-after client outcomes are only published separately under Client Results with written client sign-off on exact wording.
               </p>
               <div className={styles.callout + ' ' + styles.tip}>
                 <span className={styles.calloutIcon}>💡</span>
-                <div className={styles.calloutBody}><strong>Note:</strong> Articles with high impressions but low attributed revenue indicate a conversion gap. The content is capturing intent but not closing it. Flag these for a CTA review.</div>
+                <div className={styles.calloutBody}><strong>Note:</strong> High impressions paired with low pipeline conversion point to an ICP boundary or pricing page gap, isolated inside the RevOps layer rather than solved by adding content volume.</div>
               </div>
             </div>
 
             <div id="capacity" className={styles.docArticle}>
               <div className={styles.docArticleTitle}>
                 <span className={styles.docArticleNum}>⚡</span>
-                Compute Credits & Node Limits
+                Day 91 Ownership &amp; API Operations
               </div>
               <p className={styles.docArticleBody}>
-                Each active node includes a monthly credit allocation. A full autonomous cycle (competitor scanning, research, LLM draft expansion, and L2 anchoring) consumes approximately 2,120 credits. If your compute balance runs low, you can buy credit packs directly or enable Auto Credit Top-Up. On <strong>Growth Architect and Master Architect tiers</strong>, capacity can be expanded dynamically.
+                AEO deployment inside every <strong>GTM Build</strong> includes ninety days of managed operation. From <strong>Day 91 onward</strong>, you own 100 percent of the deployed assets (schema, content, CMS integrations, and engine configuration) and operate them paying only your own underlying model and infrastructure API costs, or continue on the fixed three-month <strong>Fractional GTM Engineer</strong> retainer. No separate software fee or monthly credit tier exists.
               </p>
               <table className={styles.docTable}>
-                <thead><tr><th>TIER</th><th>CREDIT CAPACITY</th><th>DEPLOYMENTS</th></tr></thead>
+                <thead><tr><th>PHASE</th><th>OPERATING MODEL</th><th>SOFTWARE LICENSE FEE</th></tr></thead>
                 <tbody>
-                  <tr><td>Foundation Node</td><td>35,000 credits/mo</td><td>15 per month</td></tr>
-                  <tr><td>Growth Architect</td><td>150,000 credits/mo</td><td>50 per month</td></tr>
-                  <tr><td>Master Architect</td><td>Custom SLA</td><td>Unlimited</td></tr>
+                  <tr><td>Days 1 to 90</td><td>Managed operation bundled inside GTM Build</td><td>Included ($0 separate fee)</td></tr>
+                  <tr><td>Day 91 Onward</td><td>Full client ownership using client API keys</td><td>$0 (No ongoing software fee)</td></tr>
+                  <tr><td>Optional Continuity</td><td>Fractional GTM Engineer (fixed 3-month term)</td><td>Renewed only by new written agreement</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          {/* Ask Aria Support Block */}
+          {/* Direct Practice Support Block */}
           <div style={{
             margin: '48px 0 0',
             background: 'rgba(0,242,148,0.04)',
@@ -342,15 +337,15 @@ export async function POST(req: NextRequest) {
                 STRATA SUPPORT
               </div>
               <div style={{ fontSize: 16, fontWeight: 600, color: '#F8FAFC', marginBottom: 6 }}>
-                Need help? Ask Aria.
+                Technical Questions &amp; Teardown Intake
               </div>
               <p style={{ fontSize: 13, color: '#64748B', lineHeight: 1.55, margin: 0 }}>
-                Aria is our intelligent support inbox. For technical questions, integration issues, or account queries, reach out directly.
+                For integration questions on deployed GTM Build pipelines or new scope inquiries, write directly to support or start via the 24-Hour GTM Teardown.
               </p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flexShrink: 0 }}>
-              <a
-                href="mailto:aria@aeostrata.com"
+              <Link
+                href="/#diagnostic-form"
                 style={{
                   background: '#00F294', color: '#030508',
                   borderRadius: 6, padding: '9px 20px',
@@ -360,8 +355,8 @@ export async function POST(req: NextRequest) {
                   whiteSpace: 'nowrap',
                 }}
               >
-                aria@aeostrata.com
-              </a>
+                24-Hour GTM Teardown →
+              </Link>
               <a
                 href="mailto:help@aeostrata.com"
                 style={{

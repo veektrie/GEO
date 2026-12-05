@@ -19,7 +19,7 @@
   --text-secondary: #A0AAB2;
   --text-muted:     #6E7A85;
 
-  /* Primary Accent — Quantum Cyan */
+  /* Primary Accent - Quantum Cyan */
   --accent:        #00F5FF;
   --accent-dim:    rgba(0,245,255,0.15);
   --accent-glow:   0 0 40px rgba(0,245,255,0.25);
@@ -264,7 +264,7 @@ body {
   .display-2xl { font-size: clamp(36px, 11vw, 56px); line-height: 1.0; }
   .display-xl  { font-size: clamp(28px, 9vw,  44px); }
 
-  /* Stacked button pair — primary takes full width */
+  /* Stacked button pair - primary takes full width */
   .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
   .btn-sm { font-size: 12px; padding: 7px 14px; }
 }

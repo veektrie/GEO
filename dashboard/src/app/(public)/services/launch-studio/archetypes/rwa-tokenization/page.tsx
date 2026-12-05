@@ -90,16 +90,16 @@ export default function RwaTokenizationTeardownPage() {
 
           <div className={styles.statStrip} style={{ marginTop: 40 }}>
             <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>10,000+</div>
-              <div className={styles.statStripLabel}>Foundry invariant fuzzing runs with 0 critical exploits</div>
+              <div className={styles.statStripNum}>ERC-3643</div>
+              <div className={styles.statStripLabel}>Permissioned compliance hooks enforced on-chain before transfer</div>
             </div>
             <div className={styles.statStripCell}>
               <div className={styles.statStripNum}>&lt;$0.01</div>
-              <div className={styles.statStripLabel}>Average settlement gas fee per fractional transfer on Base L2</div>
+              <div className={styles.statStripLabel}>Low settlement gas overhead per transfer on Base L2</div>
             </div>
             <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>$5.8M</div>
-              <div className={styles.statStripLabel}>Commercial real estate assets tokenized and subscribed at launch</div>
+              <div className={styles.statStripNum}>90 Days</div>
+              <div className={styles.statStripLabel}>Reference Base L2 protocol &amp; investor onboarding blueprint</div>
             </div>
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function RwaTokenizationTeardownPage() {
                 <li><strong>Web3 Onboarding Friction:</strong> Traditional institutional allocators refuse to manage seed phrases or purchase native gas tokens to participate.</li>
               </ul>
               <p>
-                Our objective: deploy an automated ERC-3643 permissioned protocol on Base L2, while executing a targeted GTM campaign to syndicate a $5.8M commercial property portfolio among qualified international investors.
+                Objective: deploy an ERC-3643 permissioned protocol on Base L2 alongside compliance-gated institutional investor onboarding.
               </p>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function RwaTokenizationTeardownPage() {
             <h2 className={styles.chapterTitle}>The Permissioned ERC-3643 &amp; Oracle State Machine</h2>
             <div className={styles.prose}>
               <p>
-                We deployed the ERC-3643 (T-REX) compliance suite on Coinbase&apos;s Base L2 rollup. Every token transfer hooks into an onchain Identity Registry that validates investor claims before execution.
+                This reference architecture uses the ERC-3643 (T-REX) compliance suite on Base L2 so every transfer checks an onchain Identity Registry before execution.
               </p>
 
               <div style={{ background: '#070A0D', border: '1px solid #1E262C', borderRadius: 8, padding: 20, fontFamily: 'var(--font-mono)', fontSize: 12, color: '#38BDF8', overflowX: 'auto', marginBottom: 24, lineHeight: 1.6 }}>
@@ -178,30 +178,30 @@ export default function RwaTokenizationTeardownPage() {
                 <div className={styles.dataTableHeaderCell}>Track 2: Syndicate GTM &amp; Originators</div>
               </div>
               <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 1–3</div>
+                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 1 to 3</div>
                 <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>Protocol Architecture &amp; Base L2 Setup:</strong> Authored ERC-3643 compliance interfaces, Identity Registry smart contracts, and Foundry test scaffolds.
+                  <strong>Protocol Architecture &amp; Base L2 Setup:</strong> Author ERC-3643 compliance interfaces, Identity Registry contracts, and Foundry test suites.
                 </div>
                 <div className={styles.dataTableCell}>
-                  <strong>Asset Originator Scoping:</strong> Formed partnerships with 3 vetted commercial real estate originators across Lagos and London to structure title deed trusts.
+                  <strong>Asset Originator Scoping:</strong> Structure title deed trust documentation, jurisdictional eligibility, and investor qualification boundaries.
                 </div>
               </div>
               <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 4–8</div>
+                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 4 to 8</div>
                 <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>Invariant Testing &amp; Oracle Feeds:</strong> Executed 10,000+ Foundry fuzz tests. Integrated Chainlink Proof-of-Reserve oracles and automated yield distribution vaults.
+                  <strong>Invariant Testing &amp; Oracle Feeds:</strong> Execute fuzz tests alongside Chainlink Proof-of-Reserve collateral feeds and yield logic.
                 </div>
                 <div className={styles.dataTableCell}>
-                  <strong>Accredited Investor Whitelist:</strong> Deployed passkey investor portal. Verified and whitelisted 140+ accredited investors via automated KYC claims.
+                  <strong>Accredited Investor Whitelist:</strong> Deploy passkey investor portal integrated with automated KYC eligibility claims.
                 </div>
               </div>
               <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 9–12</div>
+                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 9 to 12</div>
                 <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>Audit Pass &amp; Mainnet Deployment:</strong> Successfully passed smart contract security audits. Deployed verified contracts on Base L2 mainnet with multi-sig governance.
+                  <strong>Audit &amp; Mainnet Readiness:</strong> Complete external smart contract audit remediation and multi-sig deployment checklists on Base L2.
                 </div>
                 <div className={styles.dataTableCell}>
-                  <strong>$5.8M Syndication Close:</strong> Closed primary asset syndication round, processing USDC and fiat on-ramp subscriptions with automated quarterly yield distribution.
+                  <strong>Compliance-Gated Onboarding:</strong> Package investor portal, fiat on-ramp webhooks, and operational reporting handover.
                 </div>
               </div>
             </div>
@@ -237,7 +237,7 @@ export default function RwaTokenizationTeardownPage() {
                 <div className={styles.deliverableBody}>
                   <div className={styles.deliverableTitle}>ERC-4337 Account Abstraction &amp; Fiat On-Ramp</div>
                   <div className={styles.deliverableDesc}>
-                    Removed seed phrase complexity for institutional allocators using smart contract wallets with passkey biometrics and embedded fiat checkout (Stripe and Paystack to USDC conversion), achieving an 89% investor onboarding completion rate.
+                    Removed seed phrase complexity for institutional allocators using smart contract wallets with passkey biometrics and embedded fiat-to-USDC settlement rails.
                   </div>
                 </div>
               </div>
@@ -254,7 +254,7 @@ export default function RwaTokenizationTeardownPage() {
         <div className={styles.cta}>
           <h2 className={styles.ctaTitle}>Building a Web3 or RWA Protocol?</h2>
           <p className={styles.ctaSubtext}>
-            Schedule a technical scoping session with our Web3 smart contract engineers. We will review your protocol architecture, token economics, and security audit readiness.
+            Start with a 24-Hour GTM Teardown. I will review your protocol positioning, compliance gates, and technical distribution path.
           </p>
           <div className={styles.ctaBtns}>
             <StudioSubpageInteractiveCTA

@@ -1556,7 +1556,7 @@
   margin-bottom: 24px;
 }
 
-/* COVER GRID — 3-col cards */
+/* COVER GRID - 3-col cards */
 .coverGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1716,7 +1716,7 @@
 }
 .backLink:hover { color: var(--accent); }
 
-/* RESPONSIVE — sub-pages */
+/* RESPONSIVE - sub-pages */
 @media (max-width: 768px) {
   .breadcrumb { padding: 0 20px 24px; }
   .coverGrid { grid-template-columns: 1fr; }

@@ -55,7 +55,7 @@ const RESEARCH_DIMENSIONS = [
   {
     num: '01',
     title: 'Granular ICP Definition',
-    desc: 'Firmographics, technographics, budget authority, and exact buying triggers. We identify who has the budget, the acute pain, and the urgency to purchase today.',
+    desc: 'Firmographics, technographics, budget authority, and buying triggers. I identify who has the budget, the acute pain, and the urgency to evaluate today.',
   },
   {
     num: '02',
@@ -65,7 +65,7 @@ const RESEARCH_DIMENSIONS = [
   {
     num: '03',
     title: 'Competitor Gap Analysis',
-    desc: 'Deep-dive analysis of 5–10 direct and indirect alternatives. We identify pricing models, feature blindspots, positioning weaknesses, and uncontested market niches.',
+    desc: 'Deep-dive analysis of five to ten direct and indirect alternatives. I identify pricing models, feature blindspots, positioning weaknesses, and uncontested market niches.',
   },
   {
     num: '04',
@@ -80,7 +80,7 @@ const RESEARCH_DIMENSIONS = [
   {
     num: '06',
     title: '90-Day Execution Playbook',
-    desc: 'A sequenced weekly action roadmap detailing exact messaging hooks, outreach cadences, lead magnets, and milestones for acquiring your first 100 customers.',
+    desc: 'A sequenced weekly action roadmap detailing messaging hooks, outreach cadences, lead magnets, and milestones for acquiring initial validated accounts.',
   },
 ]
 
@@ -140,7 +140,7 @@ export default function GTMResearchPage() {
             Know Who Buys Before You Spend a Single Dollar.
           </h1>
           <p className={styles.heroSubtext}>
-            We conduct Africa-first market intelligence, define your highest-margin Ideal Customer Profile (ICP), and pressure-test pricing models: delivering a concrete 90-day acquisition roadmap tied to empirical demand.
+            I conduct Africa-first market intelligence, define your priority Ideal Customer Profile (ICP), and pressure-test pricing models: delivering a 90-day acquisition roadmap under the Launch Package.
           </p>
           <div className={styles.heroBtns}>
             <StudioSubpageInteractiveCTA
@@ -162,8 +162,8 @@ export default function GTMResearchPage() {
           {/* ── STAT STRIP ── */}
           <div className={styles.statStrip} style={{ marginTop: 56 }}>
             <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>4–6w</div>
-              <div className={styles.statStripLabel}>Intensive sprint delivering a complete market &amp; pricing dossier</div>
+              <div className={styles.statStripNum}>4 to 6w</div>
+              <div className={styles.statStripLabel}>Launch Package sprint delivering your website, dossier &amp; 90-day roadmap</div>
             </div>
             <div className={styles.statStripCell}>
               <div className={styles.statStripNum}>Pan-Africa</div>
@@ -186,16 +186,16 @@ export default function GTMResearchPage() {
                 <p>Market intelligence is not about reading industry statistics. It is about understanding the exact friction point that will prevent your first customer from paying you.</p>
               </div>
               <p>
-                Strata conducts primary research in your target geography. We interview prospective buyers, map the competitive alternatives they currently use, calibrate pricing resistance, and hand you a battle-tested roadmap for market entry.
+                I conduct primary research in your target geography: mapping prospective buyers, checking the alternatives they use today, calibrating pricing structure, and writing a practical roadmap for market entry.
               </p>
             </div>
           </div>
 
           {/* ── RESEARCH PILLARS (6 DIMENSIONS) ── */}
           <div className={styles.chapter} id="dimensions">
-            <h2 className={styles.chapterTitle}>The Six Pillars of Our GTM Intelligence</h2>
+            <h2 className={styles.chapterTitle}>The Six Pillars of My GTM Intelligence</h2>
             <p className={styles.prose} style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 0 }}>
-              We examine every dimension of your target ecosystem before launch.
+              I examine every commercial dimension of your target ecosystem before launch.
             </p>
             <div className={styles.coverGrid}>
               {RESEARCH_DIMENSIONS.map((item) => (
@@ -213,7 +213,7 @@ export default function GTMResearchPage() {
             <h2 className={styles.chapterTitle}>What You Receive at the End</h2>
             <div className={styles.prose}>
               <p>
-                Our deliverables are engineered for immediate tactical execution, not theoretical academic study.
+                My deliverables are structured for immediate tactical execution, not academic presentation decks.
               </p>
             </div>
             <div className={styles.deliverableList}>

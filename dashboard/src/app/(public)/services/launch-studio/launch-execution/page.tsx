@@ -6,12 +6,12 @@ import StudioSubpageInteractiveCTA from '@/components/StudioSubpageInteractiveCT
 
 // ── SEO Metadata ─────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  title: 'Launch Execution | First 100 Customers & Market Entry | Strata Launch Studio',
+  title: 'Launch Execution | Market Entry & Outbound Systems | Strata Launch Studio',
   description:
-    'Done-with-you and done-for-you launch execution. We build your waitlist infrastructure, run outbound sequences, drive founder brand authority, and secure your first 100 paying customers.',
+    'Market entry execution for pre-product founders under the Launch Package: waitlist infrastructure, outbound sequences, founder authority, and early customer acquisition.',
   keywords: [
     'Startup Launch Execution',
-    'First 100 Customers B2B',
+    'Early Customer Acquisition B2B',
     'Pre-Launch Waitlist Campaign',
     'Founder Outbound Strategy Africa',
     'Launch Studio Execution',
@@ -22,12 +22,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Launch Execution | Strata Launch Studio',
     description:
-      'Your first 100 customers do not come from a single launch tweet. They come from a systematic acquisition engine.',
+      'Early customer acquisition comes from a repeatable distribution engine, not a single launch post.',
     images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Launch Execution' }],
   },
   twitter: {
     title: 'Launch Execution | Strata Launch Studio',
-    description: 'Systematic launch execution: waitlists, outbound, founder brand, and your first 100 customers.',
+    description: 'Systematic launch execution: waitlists, outbound, founder brand, and early customer acquisition.',
   },
 }
 
@@ -59,7 +59,7 @@ const EXECUTION_AREAS = [
   },
   {
     num: '02',
-    title: 'First-100-Customers Outbound',
+    title: 'Early-Stage Outbound Architecture',
     desc: 'Targeted multi-channel outreach across verified email, executive LinkedIn, and WhatsApp B2B cadences designed to book discovery and demo calls directly with decision-makers.',
   },
   {
@@ -87,8 +87,8 @@ const EXECUTION_AREAS = [
 const DELIVERABLES = [
   {
     icon: '◎',
-    title: 'Validated First 100 Customers / Pipeline',
-    desc: 'A cohort of real, qualified users or paying accounts engaged through systematic outreach and organic discovery channels.',
+    title: 'Validated Early Customer Pipeline',
+    desc: 'A cohort of qualified initial users or accounts engaged through systematic outreach and organic discovery workflows.',
   },
   {
     icon: '◈',
@@ -137,10 +137,10 @@ export default function LaunchExecutionPage() {
         <div className={styles.hero}>
           <div className={styles.heroLabel}>LAUNCH STUDIO · PILLAR D</div>
           <h1 className={styles.heroTitle}>
-            Your First 100 Customers Do Not Come from a Tweet.
+            Traction Does Not Come from a Launch Tweet.
           </h1>
           <p className={styles.heroSubtext}>
-            We execute your market entry with you or for you. From high-converting waitlists and cold outbound sequences to founder brand distribution and strategic partnerships: we engineer your initial traction into a repeatable system.
+            I help structure your early market entry: from waitlists and cold outbound sequences to founder narrative and partner distribution, turning early interest into a repeatable pipeline.
           </p>
           <div className={styles.heroBtns}>
             <StudioSubpageInteractiveCTA
@@ -162,8 +162,8 @@ export default function LaunchExecutionPage() {
           {/* ── STAT STRIP ── */}
           <div className={styles.statStrip} style={{ marginTop: 56 }}>
             <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>100</div>
-              <div className={styles.statStripLabel}>Target first-customer cohort acquired through dedicated outbound &amp; waitlists</div>
+              <div className={styles.statStripNum}>90-Day</div>
+              <div className={styles.statStripLabel}>Africa-first acquisition roadmap &amp; outbound execution cadence</div>
             </div>
             <div className={styles.statStripCell}>
               <div className={styles.statStripNum}>Multi-Channel</div>
@@ -186,7 +186,7 @@ export default function LaunchExecutionPage() {
                 <p>A launch is not a single calendar event. It is a 90-day outbound campaign that turns market awareness into signed contracts and active retention.</p>
               </div>
               <p>
-                Strata deploys an active acquisition machine. We construct high-converting outbound sequences, build founder credibility, infiltrate the exact communities where your buyers live, and stay in the trenches until you hit your first 100 validated customers.
+                Strata deploys an active acquisition framework. I construct outbound workflows, tighten founder narrative, target the channels where your buyers live, and set up the repeatable cadence you run internally.
               </p>
             </div>
           </div>
@@ -195,7 +195,7 @@ export default function LaunchExecutionPage() {
           <div className={styles.chapter} id="execution">
             <h2 className={styles.chapterTitle}>The Six Levers of Launch Execution</h2>
             <p className={styles.prose} style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 0 }}>
-              We run a multi-pronged offensive to ensure your product lands with immediate commercial velocity.
+              I run a focused commercial plan to ensure your product lands with qualified buyer conversations.
             </p>
             <div className={styles.coverGrid}>
               {EXECUTION_AREAS.map((area) => (
@@ -267,10 +267,10 @@ export default function LaunchExecutionPage() {
         {/* ── FINAL CTA ── */}
         <div className={styles.cta}>
           <h2 className={styles.ctaTitle}>
-            Ready to Acquire Your First 100 Customers?
+            Ready to Launch Your Acquisition System?
           </h2>
           <p className={styles.ctaSubtext}>
-            Let&rsquo;s design your launch campaign. We will map your outbound channels, write your founder narrative, and begin booking your first customer meetings.
+            Start with the 24-Hour GTM Teardown. I will map your acquisition channels, clarify your founder narrative, and scope the Launch Package for your pre-product build.
           </p>
           <div className={styles.ctaBtns}>
             <StudioSubpageInteractiveCTA

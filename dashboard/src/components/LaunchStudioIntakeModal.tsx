@@ -13,10 +13,10 @@ interface LaunchStudioIntakeModalProps {
 }
 
 const PILLAR_OPTIONS = [
-  { id: 'web-presence', label: 'Web Presence Build' },
-  { id: 'mvp-build', label: 'MVP Development' },
-  { id: 'gtm-research', label: 'GTM Research & Market Dossier' },
-  { id: 'launch-execution', label: 'Launch Execution (First 100)' },
+  { id: 'web-presence', label: 'Bespoke Website & AEO Graph' },
+  { id: 'mvp-build', label: 'Technical Scope / MVP Build' },
+  { id: 'gtm-research', label: 'Market Intelligence Dossier' },
+  { id: 'launch-execution', label: '90-Day Africa-First Acquisition Roadmap' },
 ]
 
 const PLATFORM_OPTIONS = [
@@ -28,23 +28,23 @@ const PLATFORM_OPTIONS = [
 ]
 
 const STAGE_OPTIONS = [
-  { id: 'idea', label: 'Idea Stage' },
+  { id: 'idea', label: 'Pre-Product Concept' },
   { id: 'wireframe', label: 'Wireframes / Figma Ready' },
-  { id: 'mvp_rebuild', label: 'MVP Rebuild / Tech Rescue' },
-  { id: 'spinout', label: 'Corporate Spinout' },
+  { id: 'mvp_rebuild', label: 'Early Prototype / Rebuild' },
+  { id: 'spinout', label: 'New Market Spinout' },
 ]
 
 const TIMELINE_OPTIONS = [
-  { id: '30_days', label: '30 Days (Sprint / Web)' },
-  { id: '60_90_days', label: '60–90 Days (Standard MVP)' },
-  { id: '90_120_plus', label: '90–120+ Days (Complex Fintech / AI)' },
+  { id: '30_days', label: '4 to 6 Weeks (Launch Package)' },
+  { id: '60_90_days', label: '6 to 10 Weeks (Extended MVP Scope)' },
+  { id: '90_120_plus', label: '8 to 13 Weeks (Full Technical Scope)' },
 ]
 
 const BUDGET_OPTIONS = [
-  { id: 'under_5k', label: 'Under $5,000' },
-  { id: '5k_15k', label: '$5,000 – $15,000' },
-  { id: '15k_35k', label: '$15,000 – $35,000' },
-  { id: '35k_plus', label: '$35,000+ (Custom Studio)' },
+  { id: 'under_5k', label: 'Pre-Seed Scoping Inquiry' },
+  { id: '5k_15k', label: 'Launch Package (from $7,500 Recommended)' },
+  { id: '15k_35k', label: '$15,000+ (Extended Technical Scope)' },
+  { id: '35k_plus', label: 'Custom Scoped Proposal' },
 ]
 
 export default function LaunchStudioIntakeModal({

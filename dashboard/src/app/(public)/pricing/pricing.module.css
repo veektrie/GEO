@@ -136,7 +136,7 @@
   }
 }
 
-/* ── Card — matches landing page pricingCard4 exactly ─────────────────────── */
+/* ── Card - matches landing page pricingCard4 exactly ─────────────────────── */
 
 .card {
   background: #111111;
@@ -162,7 +162,7 @@
   background: #111111;
 }
 
-/* Corner badge — top-right, like pricingPopularBadge */
+/* Corner badge - top-right, like pricingPopularBadge */
 .badge {
   position: absolute;
   top: 0;
@@ -321,7 +321,7 @@
   margin-top: 1px;
 }
 
-/* CTA buttons — match landing page exactly */
+/* CTA buttons - match landing page exactly */
 .cta {
   display: block;
   text-align: center;

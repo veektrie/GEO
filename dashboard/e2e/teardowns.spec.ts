@@ -2,9 +2,11 @@ import { test, expect } from '@playwright/test'
 import { TEARDOWNS, TEARDOWNS_INTRO } from '../src/data/teardowns'
 
 test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity Checks', () => {
-  test('redirects /proof and retired case-studies routes to /teardowns with 301', async ({ request }) => {
+  test('redirects /proof, /proof/case-studies, and retired case-studies routes to /teardowns with 301', async ({ request }) => {
     const retiredPaths = [
       '/proof',
+      '/proof/case-studies',
+      '/proof/case-studies/api-security-conquest',
       '/services/gtm-engineering/case-studies/onedosh',
       '/services/gtm-engineering/case-studies/cohorte',
       '/services/gtm-engineering/case-studies/orokii',
@@ -105,17 +107,21 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
       }
 
       // Byline, framing label under byline, and verbatim disclaimer
-      await expect(page.getByText(item.byline, { exact: true })).toBeVisible()
-      await expect(page.getByText(item.framingLabel, { exact: true })).toBeVisible()
-      await expect(page.getByText(item.disclaimer, { exact: true })).toBeVisible()
+      await expect(page.locator('header').getByText(item.byline, { exact: true })).toBeVisible()
+      await expect(page.locator('header').getByText(item.framingLabel, { exact: true })).toBeVisible()
+      await expect(page.locator('main').getByText(item.disclaimer, { exact: true })).toBeVisible()
 
-      // Metadata Description = framingLabel & Canonical URL & Zero JSON-LD
+      // Metadata Description = framingLabel & Canonical URL & Zero Page-Specific Schema / Price Data
       const metaDesc = await page.locator('meta[name="description"]').getAttribute('content')
       expect(metaDesc).toBe(item.framingLabel)
       const canonical = await page.locator('link[rel="canonical"]').getAttribute('href')
       expect(canonical).toBe(`https://aeostrata.com/teardowns/${item.slug}`)
-      const jsonLdCount = await page.locator('script[type="application/ld+json"]').count()
-      expect(jsonLdCount, `Expected zero JSON-LD on /teardowns/${item.slug}`).toBe(0)
+      const jsonLdPayloads = await page.locator('script[type="application/ld+json"]').allInnerTexts()
+      const parsedTypes = jsonLdPayloads.map((raw) => JSON.parse(raw)['@type'])
+      expect(parsedTypes.every((t) => t === 'Organization' || t === 'WebSite')).toBe(true)
+      for (const raw of jsonLdPayloads) {
+        expect(raw).not.toMatch(/price|offers|\$[0-9]/i)
+      }
 
       // Zero em/en dashes in visible copy
       const bodyText = await page.evaluate(() => document.body.innerText)
@@ -154,7 +160,7 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
     await ctx.close()
   })
 
-  test('verifies core rebuilt pages, intake form 7 fields, and llms.txt consistency', async ({ browser, request }) => {
+  test('verifies core rebuilt pages, TeardownDecisionBlock with booking links, docs/terms/careers cleanup, and llms.txt consistency', async ({ browser, request }) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } })
     const page = await ctx.newPage()
 
@@ -162,6 +168,22 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
       await page.goto(route)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
       expect(overflow, `Mobile horizontal overflow on ${route}`).toBe(false)
+
+      const block = page.locator('#decision-table')
+      await expect(block).toBeVisible()
+      await expect(block).toContainText('24-Hour GTM Teardown: Eight Nodes & Written Decision Table')
+      await expect(block.locator('table tbody tr')).toHaveCount(4)
+      await expect(block.locator('a[href^="mailto:adugbovictory@aeostrata.com"]')).toBeVisible()
+      await expect(block.locator('a[href^="mailto:sales@aeostrata.com"]')).toHaveCount(2)
+      expect(await block.innerText()).not.toContain('Booking link to be supplied')
+    }
+
+    for (const cleanRoute of ['/docs', '/terms', '/careers']) {
+      const res = await page.goto(cleanRoute)
+      expect(res?.status()).toBe(200)
+      const txt = await page.evaluate(() => document.body.innerText)
+      expect(txt).not.toMatch(/Foundation Node|Growth Architect|Master Architect|\$1,500|\$3,800|Ask Aria|Lead Machine Learning Architect/i)
+      expect(txt).not.toMatch(/[\u2014\u2013]/)
     }
 
     // Intake form 7 fields

@@ -6,6 +6,7 @@ import Script from "next/script";
 import styles from "./pricing.module.css";
 import landingStyles from "@/app/landing.module.css";
 import StudioEstimator from "@/components/StudioEstimator";
+import TeardownDecisionBlock from "@/components/TeardownDecisionBlock";
 import { PRICING_PAGE_FAQS, generateFaqSchema } from "@/data/faqs";
 
 // ─── Canonical 5 Offers (Exact Order) ─────────────────────────────────────────
@@ -315,112 +316,8 @@ export default function PricingPage() {
         <div className={styles.divider} />
 
         {/* ── 8 Nodes, Counting Rule & Decision Table ── */}
-        <section className={styles.tableSection} aria-label="Teardown Decision Table">
-          <div className={styles.sectionLabel}>
-            <span className={styles.sectionLabelLine} />
-            <span className={styles.sectionLabelText}>Single Entry Point &amp; Decision Table</span>
-          </div>
-          <h2 className="display-lg" style={{ marginBottom: "16px" }}>
-            How the 24-Hour GTM Teardown Decides the Next Step.
-          </h2>
-          <p style={{ fontSize: "15px", color: "var(--text-secondary)", lineHeight: 1.75, marginBottom: "16px" }}>
-            <strong>Eight nodes:</strong> Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue. <strong>Counting rule:</strong> one leak is one named gap against one node, counted at most once per node (maximum eight). Example: &ldquo;Positioning node: the homepage doesn&apos;t state who the product is for&rdquo; counts as one leak.
-          </p>
-          {/* [PENDING VICTORY APPROVAL] */}
-          <p style={{ fontSize: "15px", color: "var(--text-secondary)", lineHeight: 1.75, marginBottom: "28px" }}>
-            Stage is checked before leak count, producing four written endings under three rules: (a) pre-product founders with no validated MVP receive the Launch Package (from $7,500, Recommended price, to be costed before publication; four to six weeks; valid 14 days via [Booking link to be supplied by Victory]), regardless of leak count; (b) validated-MVP companies at Seed to Series B have their leaks counted: 3 or more leaks unlock the Diagnostic Audit ($3,000, two to three weeks, valid 7 days via [Booking link to be supplied by Victory]), while fewer than 3 leaks close with a plain statement that no audit is warranted and no offer; and (c) validated-MVP companies outside Seed to Series B (pre-seed with an MVP, Series C or later, or enterprise) receive a plain statement that they are not a fit for the current menu and close with no offer.
-          </p>
-
-          <div className={styles.tableWrapper} style={{ marginBottom: "32px" }}>
-            <table className={styles.table} role="table">
-              <thead>
-                <tr className={styles.tableHeadRow}>
-                  <th className={styles.tableHeadFeature}>Rule &amp; Stage</th>
-                  <th className={styles.tableHeadPlan}>Leak Count</th>
-                  <th className={styles.tableHeadPlan}>Written Ending &amp; Offer</th>
-                  <th className={styles.tableHeadPlan}>Validity &amp; Link</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className={styles.tableRow}>
-                  <td className={styles.tableCellLabel} style={{ fontWeight: 600, color: "var(--text-primary)" }}>
-                    Rule (a): Pre-product, no validated MVP
-                  </td>
-                  <td className={styles.tableCell}>
-                    <span className={styles.tableCellText}>Regardless of leak count</span>
-                  </td>
-                  <td className={styles.tableCell} style={{ textAlign: "left" }}>
-                    <span className={styles.tableCellText}>
-                      Launch Package: from $7,500 (Recommended price, to be costed before publication), four to six weeks, 0% equity.
-                    </span>
-                  </td>
-                  <td className={styles.tableCell}>
-                    <span className={styles.tableCellText}>14 days · [Booking link to be supplied by Victory]</span>
-                  </td>
-                </tr>
-                <tr className={styles.tableRow}>
-                  <td className={styles.tableCellLabel} style={{ fontWeight: 600, color: "var(--text-primary)" }}>
-                    Rule (b): Validated MVP, Seed to Series B
-                  </td>
-                  <td className={styles.tableCell}>
-                    <span className={styles.tableCellText}>3 or more leaks</span>
-                  </td>
-                  <td className={styles.tableCell} style={{ textAlign: "left" }}>
-                    <span className={styles.tableCellText}>
-                      Diagnostic Audit at $3,000, two to three weeks.
-                    </span>
-                  </td>
-                  <td className={styles.tableCell}>
-                    <span className={styles.tableCellText}>7 days · [Booking link to be supplied by Victory]</span>
-                  </td>
-                </tr>
-                <tr className={styles.tableRow}>
-                  <td className={styles.tableCellLabel} style={{ fontWeight: 600, color: "var(--text-primary)" }}>
-                    Rule (b): Validated MVP, Seed to Series B
-                  </td>
-                  <td className={styles.tableCell}>
-                    <span className={styles.tableCellText}>Fewer than 3 leaks</span>
-                  </td>
-                  <td className={styles.tableCell} style={{ textAlign: "left" }}>
-                    <span className={styles.tableCellText}>
-                      Plain statement that no audit is warranted; close with no offer.
-                    </span>
-                  </td>
-                  <td className={styles.tableCell}>
-                    <span className={styles.tableCellText}>No offer</span>
-                  </td>
-                </tr>
-                <tr className={styles.tableRow}>
-                  <td className={styles.tableCellLabel} style={{ fontWeight: 600, color: "var(--text-primary)" }}>
-                    Rule (c): Validated MVP outside Seed to Series B
-                  </td>
-                  <td className={styles.tableCell}>
-                    <span className={styles.tableCellText}>Not counted</span>
-                  </td>
-                  <td className={styles.tableCell} style={{ textAlign: "left" }}>
-                    <span className={styles.tableCellText}>
-                      Plain statement not a fit for current menu (pre-seed with MVP, Series C or later, enterprise); close with no offer.
-                    </span>
-                  </td>
-                  <td className={styles.tableCell}>
-                    <span className={styles.tableCellText}>No offer</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div className={landingStyles.engagementCard}>
-            <h3 style={{ margin: "0 0 10px", fontSize: "18px", fontWeight: 700, color: "var(--text-primary)" }}>
-              Audit-to-Build Five-Item Rule &amp; Build-to-Fractional Handover
-            </h3>
-            <p style={{ fontSize: "14.5px", color: "var(--text-secondary)", lineHeight: 1.75, margin: "0 0 10px" }}>
-              Inside the Diagnostic Audit, every friction ledger item is tagged to one pillar: <strong>Category Positioning</strong> (ICP fit, pricing), <strong>RevOps Automation</strong> (pipeline data, win/loss patterns, activation leakage), or <strong>Autonomous AEO</strong> (discoverability, schema, answer-engine visibility). 5 or more items across 2 or more pillars unlocks the <strong>GTM Build</strong> at the fixed fee quoted in the audit (valid 14 days via [Booking link to be supplied by Victory]). 5 or more items in only 1 pillar does NOT trigger the Build. 4 items spread across all 3 pillars does NOT trigger the Build. Otherwise the founder keeps the ledger and a fix list to run themselves and the engagement closes.
-            </p>
-            <p style={{ fontSize: "14.5px", color: "var(--text-secondary)", lineHeight: 1.75, margin: 0 }}>
-              At GTM Build handover, qualifying clients are offered the <strong>Fractional GTM Engineer</strong> retainer at $5,000 per month (Recommended price, to be costed before publication) on a fixed three-month term, renewable only by a new written agreement.
-            </p>
-          </div>
+        <section className={styles.tableSection} style={{ paddingTop: 0 }} aria-label="Teardown Decision Table">
+          <TeardownDecisionBlock headingLevel="h2" showBuildRule />
         </section>
 
         <div className={styles.divider} />

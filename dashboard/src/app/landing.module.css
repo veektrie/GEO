@@ -2346,18 +2346,18 @@
 /* ── RESPONSIVE ──────────────────────────────────── */
 
 /* ═══════════════════════════════════════════════════
-   PHASE 3 — LANDING PAGE: ALL SECTION BREAKPOINTS
+   PHASE 3 - LANDING PAGE: ALL SECTION BREAKPOINTS
    ═══════════════════════════════════════════════════ */
 
 /* ── Tablet: ≤1024px ── */
 @media (max-width: 1024px) {
 
-  /* Hero — stack content above terminal */
+  /* Hero - stack content above terminal */
   .heroGrid { grid-template-columns: 1fr; gap: 48px; }
   .heroVisual { max-width: 600px; margin: 0 auto; width: 100%; }
   .heroSub { max-width: 100%; }
 
-  /* Paradigm matrix — 3-col → 1-col stacked */
+  /* Paradigm matrix - 3-col → 1-col stacked */
   .matrixHeader, .matrixBody { grid-template-columns: 1fr; }
   .matrixHeaderCell, .matrixColumn {
     border-right: none;
@@ -2365,30 +2365,30 @@
   }
   .matrixHeaderCell:last-child, .matrixColumn:last-child { border-bottom: none; }
 
-  /* Pipeline "How it Works" — 3 cards → 2 + 1 */
+  /* Pipeline "How it Works" - 3 cards → 2 + 1 */
   .howGrid { grid-template-columns: repeat(2, 1fr); }
 
-  /* Feature bento — 3-col → stack center panel then 2-col cards */
+  /* Feature bento - 3-col → stack center panel then 2-col cards */
   .featureBento { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
   .featureBentoCenterPanel { grid-column: 1 / -1; order: -1; }
 
-  /* Dual header — stacked */
+  /* Dual header - stacked */
   .dualHeader { grid-template-columns: 1fr; gap: 20px; }
 
-  /* Testimonials — 3 → 2 col */
+  /* Testimonials - 3 → 2 col */
   .testimonialGrid { grid-template-columns: repeat(2, 1fr); }
   /* Last card takes full width on 2-col to avoid orphan */
   .testimonialCard:last-child { grid-column: 1 / -1; max-width: 420px; margin: 0 auto; }
 
-  /* Case studies — 2-col stays, just reduce gap */
+  /* Case studies - 2-col stays, just reduce gap */
   .caseCard { padding: 32px; }
 
-  /* Pricing — 3-col → 1-col on tablet */
+  /* Pricing - 3-col → 1-col on tablet */
   .pricingGrid4 { grid-template-columns: 1fr; max-width: 480px; }
   /* Most Popular first on tablet */
   .pricingCard4Popular { order: -1; }
 
-  /* CTA card — stacked */
+  /* CTA card - stacked */
   .ctaCard { grid-template-columns: 1fr; gap: 40px; padding: 60px 48px; }
   .ctaMockup { max-width: 480px; }
 
@@ -2404,7 +2404,7 @@
   .section { padding: 72px 0; }
   .sectionHead { margin-bottom: 40px; }
 
-  /* Hero — hero input row stacks vertically */
+  /* Hero - hero input row stacks vertically */
   .heroInputRow {
     flex-direction: column;
     align-items: stretch;
@@ -2432,39 +2432,39 @@
   }
   .heroNote { flex-wrap: wrap; gap: 8px; justify-content: center; }
 
-  /* Terminal — reduce min-height */
+  /* Terminal - reduce min-height */
   .terminalBody { min-height: 200px; }
 
-  /* Matrix — hide obsolete columns, show only Strata */
+  /* Matrix - hide obsolete columns, show only Strata */
   .matrixColumn.obsolete { display: none; }
   .matrixHeaderCell.obsolete { display: none; }
 
-  /* How it works — 2 col → 1 col */
+  /* How it works - 2 col → 1 col */
   .howGrid { grid-template-columns: 1fr; }
   .howStrip { flex-direction: column; }
   .howStripItem { border-right: none; border-bottom: 1px solid var(--border); }
   .howStripItem:last-child { border-bottom: none; }
 
-  /* Cryptographic synthesis panel — inline grid stacks */
+  /* Cryptographic synthesis panel - inline grid stacks */
   /* (inline styles override, so we target the motion.div wrapper via feature bento section) */
 
-  /* Feature bento — single column */
+  /* Feature bento - single column */
   .featureBento { grid-template-columns: 1fr; }
   .featureBentoCenterPanel { grid-column: auto; order: 0; min-height: 240px; }
 
-  /* Testimonials — single column */
+  /* Testimonials - single column */
   .testimonialGrid { grid-template-columns: 1fr; }
   .testimonialCard:last-child { grid-column: auto; max-width: 100%; }
   .testimonialHeader { gap: 16px; }
   .testimonialQuoteMark { font-size: 48px; }
 
-  /* Case studies — single column */
+  /* Case studies - single column */
   .caseGrid { grid-template-columns: 1fr; }
   .caseCard { padding: 28px 24px; }
   .caseMetrics { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .caseMetricValue { font-size: 28px; }
 
-  /* Pricing — single column */
+  /* Pricing - single column */
   .pricingGrid4 { grid-template-columns: 1fr; }
   .pricingCard4Popular { order: -1; }
 
@@ -2507,11 +2507,11 @@
   .heroSub { font-size: 15px; margin-bottom: 32px; }
   .terminalTitle { display: none; }  /* Less chrome on tiny screens */
 
-  /* Synthesis panel — stack */
+  /* Synthesis panel - stack */
   .synthesisPanel { flex-direction: column !important; gap: 24px !important; }
   .synthesisDivider { width: 100% !important; height: 1px !important; }
 
-  /* How strip — already stacks via howStripItem, tighten text */
+  /* How strip - already stacks via howStripItem, tighten text */
   .howBadge { margin: 16px 16px 0; }
   .howTitle { font-size: 16px; margin: 8px 16px 0; }
   .howDesc { font-size: 13px; margin: 6px 16px 20px; }
@@ -2538,13 +2538,13 @@
 
 
 /* ─────────────────────────────────────────────────── */
-/* PHASE 2 — NAV: HAMBURGER + MOBILE SHEET            */
+/* PHASE 2 - NAV: HAMBURGER + MOBILE SHEET            */
 /* ─────────────────────────────────────────────────── */
 
 /* Hide / show helpers */
 .navDesktopOnly { display: flex; }
 
-/* Hamburger button — hidden on desktop */
+/* Hamburger button - hidden on desktop */
 .navHamburger {
   display: none;
   flex-direction: column;
@@ -2567,7 +2567,7 @@
   border-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Active (open) state — subtle accent glow */
+/* Active (open) state - subtle accent glow */
 .navHamburgerActive {
   background: rgba(212, 255, 0, 0.08);
   border-color: rgba(212, 255, 0, 0.35);
@@ -2910,7 +2910,7 @@
   align-items: center;
 }
 
-/* Trigger button — same visual as .glassNavLinkItem */
+/* Trigger button - same visual as .glassNavLinkItem */
 .navDropdownTrigger {
   font-family: var(--font-body);
   font-size: 15px;
@@ -2986,7 +2986,7 @@
   flex-direction: column;
 }
 
-/* Column label — clean muted uppercase without border underline */
+/* Column label - clean muted uppercase without border underline */
 .navDropdownColLabel {
   font-family: var(--font-body);
   font-size: 11px;
@@ -3131,7 +3131,7 @@
   margin: 4px 0;
 }
 
-/* Mobile — dropdown items shown inline in mobile sheet */
+/* Mobile - dropdown items shown inline in mobile sheet */
 .navMobileServiceGroup {
   display: flex;
   flex-direction: column;

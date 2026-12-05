@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Script from 'next/script'
 import styles from './gtm.module.css'
 import FrameworkDiagram from './FrameworkDiagram'
+import TeardownDecisionBlock from '@/components/TeardownDecisionBlock'
 import { GTM_ENGINEERING_FAQS, generateFaqSchema } from '@/data/faqs'
 
 // ── SEO Metadata ─────────────────────────────────────────────────────────────
@@ -554,24 +555,7 @@ export default function GtmEngineeringPage() {
             </div>
 
             {/* ── TEARDOWN 8 NODES, DECISION TABLE & AUDIT-TO-BUILD 5-ITEM RULE ── */}
-            <div className={styles.qualificationBlock} style={{ marginTop: 36 }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: 18, fontWeight: 700, color: 'var(--text-primary)' }}>
-                24-Hour GTM Teardown: Eight Nodes, Leak Counting &amp; Decision Table
-              </h3>
-              <p style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
-                <strong>Eight nodes:</strong> Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue. <strong>Counting rule:</strong> one leak is one named gap against one node, counted at most once per node, maximum eight. Example: &ldquo;Positioning node: the homepage doesn&apos;t state who the product is for&rdquo; counts as one leak.
-              </p>
-              {/* [PENDING VICTORY APPROVAL] */}
-              <p style={{ margin: '0 0 14px', fontSize: 14.5, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
-                Every teardown checks company stage before leak count and closes with one of four written endings under three rules: (a) pre-product founders with no validated MVP receive the Launch Package (from $7,500, Recommended price, to be costed before publication, four to six weeks, valid 14 days via [Booking link to be supplied by Victory]), regardless of leak count; (b) validated-MVP companies at Seed to Series B with 3 or more leaks receive the Diagnostic Audit ($3,000, two to three weeks, valid 7 days via [Booking link to be supplied by Victory]), while those with fewer than 3 leaks receive a plain statement that no audit is warranted and close with no offer; and (c) validated-MVP companies outside Seed to Series B (pre-seed with an MVP, Series C or later, or enterprise) receive a plain statement that they are not a fit for the current menu and close with no offer.
-              </p>
-              <h4 style={{ margin: '16px 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--text-primary)' }}>
-                Audit-to-Build Five-Item Rule &amp; Build-to-Fractional Handover
-              </h4>
-              <p style={{ margin: '0 0 10px', fontSize: 14.5, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
-                Every item in the Diagnostic Audit friction ledger is tagged to one pillar: <strong>Category Positioning</strong> (ICP fit, pricing), <strong>RevOps Automation</strong> (pipeline data, win and loss patterns, activation leakage), or <strong>Autonomous AEO</strong> (discoverability, schema, answer-engine visibility). 5 or more items across 2 or more pillars triggers the GTM Build at the fixed fee quoted in the audit, valid for 14 days via [Booking link to be supplied by Victory]. 5 or more items in only 1 pillar does NOT trigger the Build. 4 items spread across all 3 pillars does NOT trigger the Build. Otherwise the founder keeps the ledger and a fix list to run themselves and the engagement closes. At Build handover, the Fractional GTM Engineer retainer is offered at $5,000 per month (Recommended price, to be costed before publication) on a fixed three-month term.
-              </p>
-            </div>
+            <TeardownDecisionBlock showBuildRule />
           </div>
 
           {/* ── PUBLIC DISTRIBUTION TEARDOWNS ── */}

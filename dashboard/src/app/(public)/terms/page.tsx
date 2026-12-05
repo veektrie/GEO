@@ -4,7 +4,8 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Terms of Service | Strata',
-  description: 'The terms governing your use of the Strata autonomous content engine.',
+  description:
+    'Engagement and platform terms governing advisory, system builds, and deployed AEO assets from Strata Engineering and Ventures.',
 }
 
 export default function TermsPage() {
@@ -14,13 +15,15 @@ export default function TermsPage() {
         <div className={styles.legalHeader}>
           <div className={styles.legalBadge}>LEGAL DOCUMENT</div>
           <h1 className={styles.legalTitle}>Terms of Service</h1>
-          <p className={styles.legalMeta}>Effective Date: 13 May 2026 · Last Updated: 26 May 2026</p>
+          <p className={styles.legalMeta}>Effective Date: Dec 5, 2026 · Strata Engineering and Ventures</p>
           <p className={styles.legalLead}>
-            These Terms of Service ("Terms") govern your access to and use of the Strata platform. By activating an account or connecting your domain, you agree to these Terms in full.
+            These Terms of Service (&quot;Terms&quot;) govern commercial engagements and deployed system infrastructure delivered by Strata Engineering and Ventures (operating as Strata at aeostrata.com), led by Victory Adugbo. Specific Statement of Work (SOW) documents executed for an engagement supersede general summaries here where they differ.
           </p>
           <div className={styles.legalAlert}>
-            <span className={styles.legalAlertIcon}>⚠</span>
-            <span>Strata is an <strong>autonomous content deployment engine.</strong> Articles are published to your domain without per-article human review. By activating the engine, you accept full responsibility for all published content.</span>
+            <span className={styles.legalAlertIcon}>!</span>
+            <span>
+              Zero Indefinite Retainers: every paid engagement runs on a fixed scope or fixed three-month term, renewable only by a new written agreement.
+            </span>
           </div>
         </div>
 
@@ -30,11 +33,10 @@ export default function TermsPage() {
             <h2 className={styles.legalSectionTitle}>Definitions</h2>
             <div className={styles.legalTable}>
               {[
-                ['"Operator"', 'A subscribing user who has connected a domain and activated the Strata engine.'],
-                ['"Engine"', 'The Strata autonomous system including Competitor Vampire Extraction, Semantic Triangulation, article writing, JSON-LD schema generation, and CMS deployment.'],
-                ['"Allocated Capacity"', 'The volume of compute credits, competitor scans, and CMS deployments included in an Operator\'s active subscription tier per billing cycle.'],
-                ['"Published Content"', 'Any article, structured data, or linked asset deployed by the Engine to an Operator\'s domain or CMS.'],
-                ['"Capacity Expansion"', 'A request to increase an Operator\'s Allocated Capacity beyond their current subscription tier, subject to additional charges.'],
+                ['"Practice"', 'Strata Engineering and Ventures, operating as Strata (aeostrata.com), sole principal Victory Adugbo.'],
+                ['"Client"', 'A company entering a written engagement after completing the 24-Hour GTM Teardown decision gate.'],
+                ['"GTM Build"', 'Fixed-scope eight-to-thirteen-week systems engagement covering Category Positioning, RevOps Automation, and Autonomous AEO.'],
+                ['"Deployed Assets"', 'Website code, JSON-LD schema, content, CRM integrations, and Autonomous AEO configuration delivered under an engagement.'],
               ].map(([k, v]) => (
                 <div key={k} className={styles.legalTableRow}>
                   <div className={styles.legalTableKey}>{k}</div>
@@ -46,27 +48,27 @@ export default function TermsPage() {
 
           <section className={styles.legalSection}>
             <div className={styles.legalSectionNum}>02</div>
-            <h2 className={styles.legalSectionTitle}>Autonomous Deployment</h2>
+            <h2 className={styles.legalSectionTitle}>Engagement Scope &amp; Entry Gate</h2>
             <div className={styles.legalHighlight}>
-              <p>The Strata Engine publishes content to your domain automatically, without requiring per-article approval from the Operator. By activating the Engine, the Operator:</p>
+              <p>All commercial work enters through the 24-Hour GTM Teardown and follows fixed, non-recurring engagement terms:</p>
               <ul className={styles.legalList} style={{ marginTop: 16 }}>
-                <li>Acknowledges that articles will be published live without manual review</li>
-                <li>Accepts full responsibility for reviewing Published Content and removing any content that violates applicable laws, platform policies, or their own editorial standards</li>
-                <li>Understands that the Engine generates content based on publicly available information and competitor data provided by the Operator; Strata does not guarantee factual accuracy beyond its multi-model verification layer</li>
+                <li><strong>24-Hour GTM Teardown:</strong> Written diagnostic assessment of public materials delivered in one business day.</li>
+                <li><strong>Diagnostic Audit:</strong> $3,000 fixed scope over two to three weeks delivering a prioritised friction ledger.</li>
+                <li><strong>GTM Build:</strong> Eight to thirteen weeks, exact fixed fee quoted in the Diagnostic Audit (recommended starting price $15,000, Recommended price, to be costed before publication).</li>
+                <li><strong>Launch Package:</strong> Four to six weeks, zero percent equity, for pre-product founders (recommended fixed fee from $7,500, Recommended price, to be costed before publication).</li>
               </ul>
-              <p style={{ marginTop: 16 }}>Operators may pause or disable the Engine at any time from the dashboard. Strata is not liable for content published prior to pausing.</p>
             </div>
           </section>
 
           <section className={styles.legalSection}>
             <div className={styles.legalSectionNum}>03</div>
-            <h2 className={styles.legalSectionTitle}>Subscription & Allocated Capacity</h2>
-            <p>Each active subscription node allocates a specific volume of compute credits and autonomous deployments per billing cycle:</p>
+            <h2 className={styles.legalSectionTitle}>Fractional Continuity &amp; Day 91 Ownership</h2>
+            <p>No separate standalone software license or subscription fee applies to Strata engagements:</p>
             <div className={styles.legalTable}>
               {[
-                ['Foundation Node : $1,500/mo', '35,000 credits · 15 deployments · 500 pages topology'],
-                ['Growth Architect : $3,800/mo', '150,000 credits · 50 deployments · 10,000 pages topology · Continuous competitor scans'],
-                ['Master Architect : Custom', 'Unlimited Compute · Dedicated SLA · Custom deployments · Private cloud isolation'],
+                ['GTM Build (Days 1 to 90)', 'Includes ninety days of managed Autonomous AEO pipeline operation and citation lift measurement on your site.'],
+                ['Day 91 Onward Ownership', 'Client owns 100% of deployed assets (schema, content, CMS integrations, engine configuration) and operates them paying their own API costs.'],
+                ['Fractional GTM Engineer', 'Available only after a GTM Build at a recommended $5,000 per month (Recommended price, to be costed before publication) on a fixed three-month term, renewable only by a new written agreement.'],
               ].map(([k, v]) => (
                 <div key={k} className={styles.legalTableRow}>
                   <div className={styles.legalTableKey}>{k}</div>
@@ -74,89 +76,52 @@ export default function TermsPage() {
                 </div>
               ))}
             </div>
-            <p className={styles.legalNote}>Each full autonomous cycle (including competitor scanning, research parsing, editor review, and cryptographic anchoring) consumes approximately 2,120 credits. Standard limits refresh monthly. Unused credits do not roll over to the next billing cycle.</p>
           </section>
 
           <section className={styles.legalSection}>
             <div className={styles.legalSectionNum}>04</div>
-            <h2 className={styles.legalSectionTitle}>Payment & Billing</h2>
+            <h2 className={styles.legalSectionTitle}>Payment, Renewal &amp; Termination</h2>
             <ul className={styles.legalList}>
-              <li>All payments are processed securely by <strong>Stripe</strong>. By subscribing, you also agree to Stripe&apos;s Terms of Service.</li>
-              <li>Subscriptions renew automatically on the same day each month (monthly) or each year (annual) unless cancelled before the renewal date.</li>
-              <li>Under the Growth Architect tier, Auto Credit Top-Up may be enabled (which automatically processes a USD transaction when your compute balance falls below 10%).</li>
-              <li>Annual subscriptions are non-refundable after the 14-day cancellation window from the initial purchase date.</li>
-              <li>Monthly subscriptions may be cancelled at any time; access continues until the end of the current billing period.</li>
-              <li>Strata reserves the right to change pricing with 30 days&apos; written notice. Existing subscribers are protected from price increases until their next renewal date.</li>
+              <li>Commercial invoicing, milestones, and acceptance criteria are fixed in the signed written agreement for each Diagnostic Audit, GTM Build, Launch Package, or Fractional GTM Engineer term.</li>
+              <li>Engagements do not auto-renew on an indefinite or rolling month-to-month basis. Any continuation past a fixed three-month Fractional term requires a newly executed written agreement.</li>
+              <li>Offer windows stated inside written teardowns and audits remain valid strictly for the stated window (14 days for Launch Package and GTM Build; 7 days for Diagnostic Audit).</li>
             </ul>
           </section>
 
           <section className={styles.legalSection}>
             <div className={styles.legalSectionNum}>05</div>
-            <h2 className={styles.legalSectionTitle}>Acceptable Use</h2>
-            <p>Operators may not use the Engine to publish content that:</p>
+            <h2 className={styles.legalSectionTitle}>Intellectual Property</h2>
             <ul className={styles.legalList}>
-              <li>Promotes or facilitates illegal goods or services</li>
-              <li>Contains financial misinformation, investment advice, or regulatory representations without appropriate disclosures</li>
-              <li>Is defamatory, harassing, or violates the intellectual property rights of third parties</li>
-              <li>Constitutes &quot;parasite SEO&quot; on domains the Operator does not own or control</li>
-              <li>Intentionally manipulates search results in a manner that violates Google&apos;s Webmaster Guidelines</li>
+              <li><strong>Client Deliverables:</strong> Upon full payment, Clients receive 100% ownership of bespoke websites, domain configurations, schema, CRM playbooks, and deployed AEO configuration built for their engagement.</li>
+              <li><strong>Third-Party Model &amp; API Providers:</strong> From Day 91 onward, ongoing LLM and API usage is billed directly under the Client&apos;s own provider keys and agreements.</li>
             </ul>
-            <p className={styles.legalNote}>Violation of the Acceptable Use policy may result in immediate account suspension without refund.</p>
           </section>
 
           <section className={styles.legalSection}>
             <div className={styles.legalSectionNum}>06</div>
-            <h2 className={styles.legalSectionTitle}>Intellectual Property</h2>
+            <h2 className={styles.legalSectionTitle}>Public Teardowns &amp; Client Results Standard</h2>
             <ul className={styles.legalList}>
-              <li><strong>Your Content:</strong> Articles published by the Engine to your domain belong entirely to the Operator. Strata claims no ownership over Published Content.</li>
-              <li><strong>Platform IP:</strong> The Strata engine, its algorithms, Semantic Triangulation methodology, and all platform code are the exclusive intellectual property of Strata.</li>
-              <li><strong>Competitor Data:</strong> Competitor content extracted during Vampire Extraction is used solely to identify content gaps. Strata does not reproduce competitor content verbatim; it uses it as a semantic signal only.</li>
+              <li>Public distribution teardowns published at <code>/teardowns</code> are analyses of public material only and do not represent paid client engagements or client results.</li>
+              <li>Before-and-after client case write-ups are published under Client Results only after a GTM Build completes and the Client grants written sign-off on exact wording.</li>
             </ul>
           </section>
 
           <section className={styles.legalSection}>
             <div className={styles.legalSectionNum}>07</div>
-            <h2 className={styles.legalSectionTitle}>Service Level & Availability</h2>
+            <h2 className={styles.legalSectionTitle}>Limitation of Liability &amp; Governing Law</h2>
             <ul className={styles.legalList}>
-              <li><strong>Starter / Growth / Authority:</strong> Best-effort availability. No uptime SLA for the MVP phase.</li>
-              <li><strong>Enterprise:</strong> A dedicated SLA is available and must be negotiated separately at the time of contract.</li>
-              <li>Strata will provide advance notice of scheduled maintenance where possible. Unplanned outages will be communicated via the dashboard status banner.</li>
+              <li>To the maximum extent permitted by applicable law, Strata is not liable for indirect or consequential damages or search-ranking fluctuations outside its direct control.</li>
+              <li>Total cumulative liability arising out of an engagement shall not exceed the fees paid by the Client under the applicable written Statement of Work.</li>
+              <li>Unless otherwise specified in a signed written SOW, these Terms are governed by the laws stated in the executed engagement agreement (default placeholder: State of Delaware, subject to formal legal confirmation).</li>
             </ul>
           </section>
 
           <section className={styles.legalSection}>
             <div className={styles.legalSectionNum}>08</div>
-            <h2 className={styles.legalSectionTitle}>Limitation of Liability</h2>
-            <ul className={styles.legalList}>
-              <li>Strata is not liable for search ranking changes, traffic fluctuations, or revenue loss resulting from Published Content or Engine operations.</li>
-              <li>Strata is not liable for content published autonomously that an Operator later finds objectionable or inaccurate, provided the Engine operated within its documented parameters.</li>
-              <li>Our total liability to any Operator shall not exceed the total subscription fees paid by that Operator in the three (3) months preceding the claim.</li>
-            </ul>
-          </section>
-
-          <section className={styles.legalSection}>
-            <div className={styles.legalSectionNum}>09</div>
-            <h2 className={styles.legalSectionTitle}>Termination</h2>
-            <ul className={styles.legalList}>
-              <li>Operators may cancel their subscription at any time from the dashboard settings.</li>
-              <li>Strata may suspend or terminate access immediately for violations of the Acceptable Use policy (Section 05).</li>
-              <li>Upon termination, access to the dashboard is revoked. Account data is retained for 90 days before deletion, unless the Operator requests earlier deletion.</li>
-            </ul>
-          </section>
-
-          <section className={styles.legalSection}>
-            <div className={styles.legalSectionNum}>10</div>
-            <h2 className={styles.legalSectionTitle}>Governing Law</h2>
-            <p>These Terms are governed by the laws of the State of Delaware, United States. Any disputes arising under these Terms shall be resolved by binding arbitration in Wilmington, Delaware, except where prohibited by applicable law.</p>
-          </section>
-
-          <section className={styles.legalSection}>
-            <div className={styles.legalSectionNum}>11</div>
             <h2 className={styles.legalSectionTitle}>Contact</h2>
             <div className={styles.legalContactBlock}>
-              <div><strong>Legal &amp; contract inquiries:</strong> <a href="mailto:adugbovictory@aeostrata.com">adugbovictory@aeostrata.com</a></div>
-              <div><strong>General support:</strong> <a href="mailto:help@aeostrata.com">help@aeostrata.com</a></div>
-              <div><strong>Response time:</strong> Within 5 business days</div>
+              <div><strong>Principal &amp; Legal Inquiries:</strong> <a href="mailto:adugbovictory@aeostrata.com">adugbovictory@aeostrata.com</a></div>
+              <div><strong>Commercial &amp; Support:</strong> <a href="mailto:sales@aeostrata.com">sales@aeostrata.com</a> / <a href="mailto:help@aeostrata.com">help@aeostrata.com</a></div>
             </div>
           </section>
         </div>

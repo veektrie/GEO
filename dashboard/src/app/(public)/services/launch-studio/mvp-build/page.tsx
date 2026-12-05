@@ -8,7 +8,7 @@ import StudioSubpageInteractiveCTA from '@/components/StudioSubpageInteractiveCT
 export const metadata: Metadata = {
   title: 'MVP Development | Web, Mobile, Fintech & Web3 | Strata Launch Studio',
   description:
-    'We engineer minimum viable products scoped to your core value loop. Web applications, iOS & Android mobile apps, fintech payment integrations, and Web3 infrastructure with complete codebase ownership.',
+    'I architect minimum viable products scoped to your core value loop. Web applications, iOS & Android mobile apps, fintech payment integrations, and Web3 infrastructure with complete codebase ownership.',
   keywords: [
     'Startup MVP Development',
     'Fintech MVP Nigeria',
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'MVP Development | Strata Launch Studio',
     description:
-      'Engineered for the core value loop. Web, mobile, fintech, and Web3 MVPs built in 6–10 weeks with 100% IP transfer.',
+      'Engineered for the core value loop. Web, mobile, fintech, and Web3 MVPs built in 6 to 10 weeks with 100% IP transfer.',
     images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata MVP Development' }],
   },
   twitter: {
     title: 'MVP Development | Strata Launch Studio',
-    description: 'Scoped to proof of value. Web, mobile, fintech, and Web3 MVPs built in 6–10 weeks.',
+    description: 'Scoped to proof of value. Web, mobile, fintech, and Web3 MVPs built in 6 to 10 weeks.',
   },
 }
 
@@ -109,7 +109,7 @@ const DELIVERABLES = [
 ]
 
 const COMPARISON_ROWS = [
-  { dimension: 'Build Cycle', studio: '6–10 Weeks', inhouse: '6–12 Months' },
+  { dimension: 'Build Cycle', studio: '6 to 10 Weeks', inhouse: '6 to 12 Months' },
   { dimension: 'Scope Strategy', studio: 'Locked core value loop (zero bloat)', inhouse: 'Feature creep & endless backlog' },
   { dimension: 'Team Composition', studio: 'Principal engineers & architects', inhouse: 'Hiring, payroll & equity overhead' },
   { dimension: 'Fintech / Web3 Stack', studio: 'Pre-built battle-tested modules', inhouse: 'Trial-and-error integrations' },
@@ -141,7 +141,7 @@ export default function MVPBuildPage() {
             Scoped to the Core Value Loop. Engineered to Scale.
           </h1>
           <p className={styles.heroSubtext}>
-            We build minimum viable products that prove your thesis and delight early adopters: web apps, iOS & Android mobile products, fintech payment engines, and Web3 infrastructure in 6–10 weeks.
+            I scope and deliver minimum viable products around your core value loop: web apps, mobile products, fintech payment engines, and Web3 infrastructure in 6 to 10 weeks.
           </p>
           <div className={styles.heroBtns}>
             <StudioSubpageInteractiveCTA
@@ -164,7 +164,7 @@ export default function MVPBuildPage() {
           {/* ── STAT STRIP ── */}
           <div className={styles.statStrip} style={{ marginTop: 56 }}>
             <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>6–10w</div>
+              <div className={styles.statStripNum}>6 to 10w</div>
               <div className={styles.statStripLabel}>End-to-end sprint from technical scoping to production release</div>
             </div>
             <div className={styles.statStripCell}>
@@ -188,16 +188,16 @@ export default function MVPBuildPage() {
                 <p>The job of an MVP is not to be feature-complete. It is to facilitate the single exchange of value between you and your customer as fast as possible.</p>
               </div>
               <p>
-                Strata ruthlessly protects your timeline and budget. We isolate your core value loop, eliminate unnecessary edge cases, and engineer a robust, beautiful product that lets you start onboarding paying users immediately.
+                Strata protects your timeline and scope. I isolate your core value loop, cut unnecessary edge cases, and build a focused product ready to test with real buyers.
               </p>
             </div>
           </div>
 
           {/* ── CAPABILITIES ── */}
           <div className={styles.chapter} id="capabilities">
-            <h2 className={styles.chapterTitle}>Our Full-Stack Engineering Capabilities</h2>
+            <h2 className={styles.chapterTitle}>Full-Stack Engineering Capabilities</h2>
             <p className={styles.prose} style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 0 }}>
-              Whether you are building a B2B SaaS, a consumer mobile app, an African fintech product, or a decentralized protocol, our stack handles it.
+              Whether you are building a B2B SaaS, a mobile product, an African fintech platform, or a decentralized protocol, I scope the technical stack directly around the core value loop.
             </p>
             <div className={styles.coverGrid}>
               {MVP_CAPABILITIES.map((item) => (
@@ -272,7 +272,7 @@ export default function MVPBuildPage() {
             Let&rsquo;s Build Your MVP the Right Way.
           </h2>
           <p className={styles.ctaSubtext}>
-            Schedule an engineering scope call. We will review your product requirements and outline a concrete build sprint.
+            Start with a 24-Hour GTM Teardown. I will review your product thesis and outline the Launch Package scope for pre-product founders.
           </p>
           <div className={styles.ctaBtns}>
             <StudioSubpageInteractiveCTA

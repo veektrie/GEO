@@ -1234,7 +1234,7 @@ export const TRANCHE_1_BATCH_2_POSTS: InsightPost[] = [
       {
         _type: 'callout',
         type: 'data',
-        text: 'Production Capacity: Strata’s reference fintech settlement engine handles $2.4M in initial monthly volume capacity with automated Tier-3 KYC verification and zero ledger balance variance.',
+        text: 'Architectural Standard: Double-entry PostgreSQL ledgers paired with distributed virtual account routing and Tier-3 KYC isolate financial state mutations inside ACID transactions.',
       },
     ],
   },
@@ -1806,7 +1806,7 @@ export const TRANCHE_1_BATCH_3_POSTS: InsightPost[] = [
       {
         _type: 'callout',
         type: 'data',
-        text: 'Live Syndication Metric: Strata’s reference Base L2 architecture supported a $5.8M private debt syndication with instant settlement, sub-second transaction finality, and 100% compliance automation.',
+        text: 'Protocol Architecture: Permissioned ERC-3643 smart contracts on Base L2 pair biometric passkey wallets with on-chain identity verification and oracle collateral checks.',
       },
     ],
   },
@@ -2589,7 +2589,7 @@ export const TRANCHE_2_BATCH_2_POSTS: InsightPost[] = [
       {
         _type: 'callout',
         type: 'data',
-        text: 'Corridor Performance: Strata’s reference cross-border liquidity engine processed $2.4M in monthly pilot settlements with zero currency shortfall and an average end-to-end clearing time of 42 seconds.',
+        text: 'Corridor Design Standard: Cryptographic rate-lock windows paired with automated FX settlement reconciliation protect cross-border treasury spreads under intra-hour volatility.',
       },
     ],
   },

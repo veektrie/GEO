@@ -1,4 +1,4 @@
-/* ── LAUNCH STUDIO PAGE — studio.module.css ──────────────────────────────────
+/* ── LAUNCH STUDIO PAGE - studio.module.css ──────────────────────────────────
    Design tokens: identical to globals.css + gtm.module.css conventions.
    All sizing, spacing, and color values mirror the GTM Engineering page.
    ──────────────────────────────────────────────────────────────────────────── */
@@ -1286,7 +1286,7 @@
   margin-bottom: 24px;
 }
 
-/* ── COVER GRID — 3-col cards ───────────────────────────────────────────────*/
+/* ── COVER GRID - 3-col cards ───────────────────────────────────────────────*/
 .coverGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

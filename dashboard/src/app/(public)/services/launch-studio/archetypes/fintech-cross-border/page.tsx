@@ -91,15 +91,15 @@ export default function FintechCrossBorderTeardownPage() {
           <div className={styles.statStrip} style={{ marginTop: 40 }}>
             <div className={styles.statStripCell}>
               <div className={styles.statStripNum}>100%</div>
-              <div className={styles.statStripLabel}>Zero balance variance with immutable double-entry ledger</div>
+              <div className={styles.statStripLabel}>Zero balance variance target via immutable double-entry ledger</div>
             </div>
             <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>&lt;1.2s</div>
-              <div className={styles.statStripLabel}>Inbound settlement webhook processing latency</div>
+              <div className={styles.statStripNum}>Idempotent</div>
+              <div className={styles.statStripLabel}>Redis mutex &amp; SHA-256 webhook deduplication on settlement events</div>
             </div>
             <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>$2.4M</div>
-              <div className={styles.statStripLabel}>Monthly transaction volume cleared by Day 90</div>
+              <div className={styles.statStripNum}>90 Days</div>
+              <div className={styles.statStripLabel}>Reference fintech rails &amp; KYC compliance architecture</div>
             </div>
           </div>
         </div>
@@ -123,10 +123,10 @@ export default function FintechCrossBorderTeardownPage() {
               <ul>
                 <li><strong>Asynchronous Callback Latency:</strong> Inbound settlement webhooks from NIBSS via banking providers often arrive minutes after user initiation, or fire three duplicate deliveries within milliseconds.</li>
                 <li><strong>Concurrency Contention:</strong> Simultaneous payout requests against an active balance create race conditions if transaction isolation levels are uncalibrated.</li>
-                <li><strong>Corridor Compliance Friction:</strong> Strict regulatory gates (Tier-3 KYC, biometric liveness, PEP/OFAC sanction screenings) introduce an average 40% signup drop-off when unoptimized.</li>
+                <li><strong>Corridor Compliance Friction:</strong> Strict regulatory gates (Tier-3 KYC, biometric liveness, PEP/OFAC sanction screenings) introduce high signup drop-off when pushed into manual post-registration flows.</li>
               </ul>
               <p>
-                Our objective was twofold: build a resilient financial core with zero variance tolerance, and run a parallel GTM engine to secure 20 high-volume import-export commercial accounts before production deployment.
+                Design objective: architect a financial ledger core with strict ACID balance invariants alongside clean KYB/KYC corridor onboarding.
               </p>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function FintechCrossBorderTeardownPage() {
             <h2 className={styles.chapterTitle}>The Immutable Ledger &amp; Settlement Architecture</h2>
             <div className={styles.prose}>
               <p>
-                We enforced strict separation between account identity and financial state. The engine treats user balances as calculated aggregates derived strictly from immutable journal entries.
+                This specification enforces strict separation between account identity and financial state, treating user balances as derived aggregates computed solely from immutable journal entries.
               </p>
               
               <div style={{ background: '#070A0D', border: '1px solid #1E262C', borderRadius: 8, padding: 20, fontFamily: 'var(--font-mono)', fontSize: 12, color: '#38BDF8', overflowX: 'auto', marginBottom: 24, lineHeight: 1.6 }}>
@@ -179,30 +179,30 @@ export default function FintechCrossBorderTeardownPage() {
                 <div className={styles.dataTableHeaderCell}>Track 2: GTM Pipeline &amp; Compliance</div>
               </div>
               <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 1–3</div>
+                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 1 to 3</div>
                 <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>Ledger Schema &amp; Scoping:</strong> Authored normalized double-entry SQL schemas with strict ACID row locking. Integrated primary Paystack DVA rail with automated Flutterwave fallback.
+                  <strong>Ledger Schema &amp; Scoping:</strong> Author normalized double-entry SQL schemas with strict ACID row locking and virtual account rail routing.
                 </div>
                 <div className={styles.dataTableCell}>
-                  <strong>Corridor ICP Mapping:</strong> Conducted 35 discovery sessions with import-export directors across Lagos and Accra. Identified critical pain point: four-day FX settlement cycles.
+                  <strong>Corridor ICP Mapping:</strong> Define cross-border merchant corridors, settlement bottlenecks, and strict onboarding qualification rules.
                 </div>
               </div>
               <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 4–8</div>
+                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 4 to 8</div>
                 <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>Core Build &amp; Rails Integration:</strong> Built NestJS services, automated Tier-3 KYC verification (IdentityPass BVN/NIN), and Redis event idempotency filters.
+                  <strong>Core Build &amp; Rails Integration:</strong> Implement settlement workers, Tier-3 KYC provider SDK hooks, and Redis event idempotency filters.
                 </div>
                 <div className={styles.dataTableCell}>
-                  <strong>Commercial Waitlist &amp; Alpha Cohort:</strong> Deployed high-converting digital presence. Secured letters of intent (LOIs) from 12 mid-market trading firms.
+                  <strong>Commercial Waitlist &amp; Validation:</strong> Launch clear compliance-backed landing flows and corridor readiness documentation.
                 </div>
               </div>
               <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 9–12</div>
+                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 9 to 12</div>
                 <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>Load Testing &amp; Failover:</strong> Executed 50,000 synthetic transaction bursts, automated reconciliation sweeps, and zero-loss disaster recovery tests.
+                  <strong>Load Testing &amp; Failover:</strong> Execute synthetic webhook bursts, automated reconciliation sweeps, and gateway failover checks.
                 </div>
                 <div className={styles.dataTableCell}>
-                  <strong>Production Commercial Onboarding:</strong> Activated initial cohort of 18 enterprise accounts. Cleared $2.4M in settlement volume during the first operational cycle.
+                  <strong>Production Onboarding Handover:</strong> Deliver complete ledger documentation, monitoring runbooks, and activation playbooks.
                 </div>
               </div>
             </div>
@@ -218,7 +218,7 @@ export default function FintechCrossBorderTeardownPage() {
                 <div className={styles.deliverableBody}>
                   <div className={styles.deliverableTitle}>PostgreSQL Over Distributed Event Sourcing</div>
                   <div className={styles.deliverableDesc}>
-                    We deliberately chose PostgreSQL with row-level locks over event-sourcing engines like Kafka or EventStore. At sub-100k daily transactions, ACID guarantees and standard SQL constraints eliminate distributed state desynchronization. Simplicity delivers reliability.
+                    PostgreSQL with row-level locks avoids distributed state desynchronization at early-stage transaction volumes by keeping ledger writes inside standard ACID SQL transactions.
                   </div>
                 </div>
               </div>
@@ -228,7 +228,7 @@ export default function FintechCrossBorderTeardownPage() {
                 <div className={styles.deliverableBody}>
                   <div className={styles.deliverableTitle}>Dual-Provider Virtual Account Orchestration</div>
                   <div className={styles.deliverableDesc}>
-                    Settlement rails in emerging markets suffer unexpected partner downtimes. We routed primary virtual accounts through Paystack DVA with automated circuit-breaker routing to Flutterwave virtual accounts, preserving 99.98% gateway availability.
+                    Settlement rails in emerging markets experience intermittent downtime, so routing primary virtual accounts with automated circuit-breaker failover preserves payment reliability.
                   </div>
                 </div>
               </div>
@@ -238,7 +238,7 @@ export default function FintechCrossBorderTeardownPage() {
                 <div className={styles.deliverableBody}>
                   <div className={styles.deliverableTitle}>Inline Biometric KYC Verification</div>
                   <div className={styles.deliverableDesc}>
-                    Instead of redirecting users to third-party verification portals, we integrated SmileID and IdentityPass SDKs directly into the mobile onboarding flow. Real-time liveness checks reduced verification drop-off by 85%.
+                    Integrating biometric verification SDKs directly inside onboarding removes external redirect steps so users complete identity checks without dropping out of signup.
                   </div>
                 </div>
               </div>
@@ -255,7 +255,7 @@ export default function FintechCrossBorderTeardownPage() {
         <div className={styles.cta}>
           <h2 className={styles.ctaTitle}>Building a High-Reliability Financial Engine?</h2>
           <p className={styles.ctaSubtext}>
-            Schedule an engineering scope session. We will review your transaction models, payment rails, and sprint milestones.
+            Start with a 24-Hour GTM Teardown. I will review your transaction rails, compliance onboarding, and distribution path.
           </p>
           <div className={styles.ctaBtns}>
             <StudioSubpageInteractiveCTA

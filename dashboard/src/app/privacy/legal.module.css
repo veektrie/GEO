@@ -7,7 +7,7 @@
   padding-top: 140px;
 }
 
-/* NAV — kept for any legacy usage but SiteNav component is the primary nav now */
+/* NAV - kept for any legacy usage but SiteNav component is the primary nav now */
 .legalNav {
   display: none;
 }
@@ -193,7 +193,7 @@
 }
 
 .legalList li::before {
-  content: '–';
+  content: '-';
   color: var(--accent);
   flex-shrink: 0;
   margin-top: 2px;

@@ -270,7 +270,10 @@ export default function DiagnosticPage() {
                 Every item in the prioritised friction ledger is tagged to one pillar when the ledger is written: <strong>Category Positioning</strong> (ICP fit and pricing), <strong>RevOps Automation</strong> (pipeline data, win and loss patterns, and activation leakage), or <strong>Autonomous AEO</strong> (discoverability, schema, or answer-engine visibility).
               </p>
               <p style={{ margin: '0 0 12px', fontSize: '15px', lineHeight: 1.75, color: 'var(--text-secondary)' }}>
-                <strong>Five-Item Rule:</strong> 5 or more items across 2 or more pillars triggers an offer for the <strong>GTM Build</strong> at the fixed fee quoted in the audit (recommended starting price $15,000, Recommended price, to be costed before publication; eight to thirteen weeks), valid for <strong>14 days</strong> via [Booking link to be supplied by Victory].
+                <strong>Five-Item Rule:</strong> 5 or more items across 2 or more pillars triggers an offer for the <strong>GTM Build</strong> at the fixed fee quoted in the audit (recommended starting price $15,000, Recommended price, to be costed before publication; eight to thirteen weeks), valid for <strong>14 days</strong> via{' '}
+                <a href="mailto:sales@aeostrata.com?subject=Booking%20Inquiry%3A%20GTM%20Build" style={{ color: 'var(--accent)', fontWeight: 600 }}>
+                  sales@aeostrata.com
+                </a>.
               </p>
               <ul style={{ margin: '0 0 12px', paddingLeft: '20px', fontSize: '14.5px', lineHeight: 1.7, color: 'var(--text-secondary)' }}>
                 <li>5 or more items in only 1 pillar does NOT trigger the Build.</li>

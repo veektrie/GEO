@@ -90,16 +90,16 @@ export default function EnterpriseAiRagTeardownPage() {
 
           <div className={styles.statStrip} style={{ marginTop: 40 }}>
             <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>0.0%</div>
-              <div className={styles.statStripLabel}>Uncited claims across 150,000+ benchmarked queries</div>
+              <div className={styles.statStripNum}>AST + RRF</div>
+              <div className={styles.statStripLabel}>Hybrid BM25 and vector retrieval grounded to source spans</div>
             </div>
             <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>180ms</div>
-              <div className={styles.statStripLabel}>Time-to-first-token (TTFT) streaming latency via SSE</div>
+              <div className={styles.statStripNum}>SSE Stream</div>
+              <div className={styles.statStripLabel}>Streaming responses with source character-offset verification</div>
             </div>
             <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>14</div>
-              <div className={styles.statStripLabel}>Enterprise legal and compliance pilot contracts signed</div>
+              <div className={styles.statStripNum}>90 Days</div>
+              <div className={styles.statStripLabel}>Reference twin-track engineering and enterprise readiness blueprint</div>
             </div>
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function EnterpriseAiRagTeardownPage() {
                 <li><strong>Hallucination Propagation:</strong> Standard prompting permits models to fill informational gaps with plausible falsehoods when retrieval confidence is marginal.</li>
               </ul>
               <p>
-                Our mandate: engineer a deterministic retrieval pipeline with verifiable character-level grounding, while running a direct outbound campaign to sign 10 mid-market corporate pilots.
+                Objective: build a deterministic retrieval pipeline with character-level citation grounding alongside enterprise security and compliance readiness.
               </p>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function EnterpriseAiRagTeardownPage() {
             <h2 className={styles.chapterTitle}>Hierarchical AST Parsing &amp; Hybrid Retrieval Architecture</h2>
             <div className={styles.prose}>
               <p>
-                We bypassed standard PDF text-strippers. The ingestion pipeline converts incoming documents into structured Abstract Syntax Trees (AST), preserving table layouts, section hierarchy, and breadcrumbs.
+                I specify ingesting documents into structured Abstract Syntax Trees (AST) rather than naive PDF text stripping, preserving table layouts, section hierarchy, and breadcrumbs.
               </p>
 
               <div style={{ background: '#070A0D', border: '1px solid #1E262C', borderRadius: 8, padding: 20, fontFamily: 'var(--font-mono)', fontSize: 12, color: '#38BDF8', overflowX: 'auto', marginBottom: 24, lineHeight: 1.6 }}>
@@ -182,30 +182,30 @@ export default function EnterpriseAiRagTeardownPage() {
                 <div className={styles.dataTableHeaderCell}>Track 2: GTM Enterprise Outreach</div>
               </div>
               <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 1–3</div>
+                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 1 to 3</div>
                 <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>AST Parser &amp; Vector Scaffolding:</strong> Built structural document chunker preserving tables and metadata. Configured PostgreSQL <code>pgvector</code> with HNSW indexing.
+                  <strong>AST Parser &amp; Vector Scaffolding:</strong> Structural document chunking preserving tables and metadata, indexed on PostgreSQL <code>pgvector</code> with HNSW.
                 </div>
                 <div className={styles.dataTableCell}>
-                  <strong>Corporate ICP Scoping:</strong> Conducted 28 structured interviews with Managing Partners and General Counsel across leading commercial firms.
+                  <strong>Corporate ICP Scoping:</strong> Define security questionnaires, legal/compliance buying triggers, and strict qualification boundaries.
                 </div>
               </div>
               <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 4–8</div>
+                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 4 to 8</div>
                 <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>Hybrid Search &amp; Verification Loop:</strong> Integrated BM25 and vector search with cross-encoder reranking. Deployed citation verification sub-agent.
+                  <strong>Hybrid Search &amp; Verification Loop:</strong> Combine BM25 and vector search with cross-encoder reranking and span verification.
                 </div>
                 <div className={styles.dataTableCell}>
-                  <strong>Interactive Data Demonstrations:</strong> Ran 40 private document extraction trials for corporate evaluation teams. Generated $180k in validated contract pipeline.
+                  <strong>Guided Data Evaluations:</strong> Deliver reproducible extraction walkthroughs built around customer test corpora and traceable citations.
                 </div>
               </div>
               <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 9–12</div>
+                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 9 to 12</div>
                 <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>Latency &amp; Enterprise Auth:</strong> Implemented Redis semantic caching, SAML SSO integration, and automated SOC2-ready tenant data partitioning.
+                  <strong>Latency &amp; Enterprise Auth:</strong> Semantic caching, SSO integration patterns, and tenant data partitioning.
                 </div>
                 <div className={styles.dataTableCell}>
-                  <strong>Pilot Contract Execution:</strong> Closed 14 enterprise paid pilots with binding performance SLAs and multi-seat annual license commitments.
+                  <strong>Pilot Evaluation Criteria:</strong> Package mutually agreed sandbox milestones, SLA targets, and operational handover docs.
                 </div>
               </div>
             </div>
@@ -221,7 +221,7 @@ export default function EnterpriseAiRagTeardownPage() {
                 <div className={styles.deliverableBody}>
                   <div className={styles.deliverableTitle}>PostgreSQL pgvector Over Standalone Vector Stores</div>
                   <div className={styles.deliverableDesc}>
-                    Rather than synchronizing state between relational databases and external vector providers, we used PostgreSQL with <code>pgvector</code>. ACID transactions, metadata queries, and vector similarity operate within a single engine, eliminating synchronization lag and reducing operational surface area.
+                    Rather than synchronizing state between relational databases and external vector providers, this architecture pairs PostgreSQL directly with <code>pgvector</code> so ACID transactions, metadata queries, and vector similarity operate inside one engine.
                   </div>
                 </div>
               </div>
@@ -231,7 +231,7 @@ export default function EnterpriseAiRagTeardownPage() {
                 <div className={styles.deliverableBody}>
                   <div className={styles.deliverableTitle}>Two-Stage Hybrid Retrieval with Cross-Encoder Reranking</div>
                   <div className={styles.deliverableDesc}>
-                    Combining lexical BM25 search with dense vector embeddings captures both exact statutory numbers and conceptual ideas. Cross-encoder reranking elevated retrieval precision (NDCG@10) from 68% to 94.2%.
+                    Combining lexical BM25 search with dense vector embeddings captures both exact statutory identifiers and conceptual meaning, then cross-encoder reranking narrows context to the highest-precision passages.
                   </div>
                 </div>
               </div>
@@ -258,7 +258,7 @@ export default function EnterpriseAiRagTeardownPage() {
         <div className={styles.cta}>
           <h2 className={styles.ctaTitle}>Building an Enterprise AI or RAG Product?</h2>
           <p className={styles.ctaSubtext}>
-            Schedule an architecture session with our AI engineering team. We will evaluate your document schemas, vector pipeline, and commercial market entry.
+            Start with a 24-Hour GTM Teardown. I will review your AI product positioning, enterprise buyer path, and technical scope.
           </p>
           <div className={styles.ctaBtns}>
             <StudioSubpageInteractiveCTA

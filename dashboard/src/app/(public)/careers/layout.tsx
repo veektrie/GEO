@@ -1,19 +1,22 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Careers | Strata Engine',
-  description: 'Join the team building the future of autonomous content authority. We are hiring machine learning engineers, growth architects, and fullstack builders.',
+  title: 'Specialist Roster | Strata',
+  description:
+    'Strata is a solo-principal GTM Engineering practice led by Victory Adugbo. View project-scoped specialist collaboration details.',
   alternates: {
     canonical: 'https://aeostrata.com/careers',
   },
   openGraph: {
-    title: 'Careers | Strata Engine',
-    description: 'Join the team building the future of autonomous content authority.',
-    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Careers' }],
+    title: 'Specialist Roster | Strata',
+    description:
+      'Strata is operated as a solo-principal practice by Victory Adugbo under Strata Engineering and Ventures, with per-brief specialist contracting only when scoped.',
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Specialist Roster' }],
   },
   twitter: {
-    title: 'Careers | Strata Engine',
-    description: 'Join the team building the future of autonomous content authority. We are hiring ML engineers and growth architects.',
+    title: 'Specialist Roster | Strata',
+    description:
+      'Strata is led directly by sole principal Victory Adugbo, collaborating with vetted specialists only per client engagement brief.',
   },
 }
 

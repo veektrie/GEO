@@ -101,7 +101,7 @@
 
 
 /* ============================================================
-   Strata Careers — Public Talent Page
+   Strata Careers - Public Talent Page
    ============================================================ */
 
 .pageWrap {
@@ -326,7 +326,7 @@
 }
 
 .jdList li::before {
-  content: '–';
+  content: '-';
   position: absolute;
   left: 0;
   color: #334155;

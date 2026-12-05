@@ -9,6 +9,7 @@ import SiteFooter from '@/components/SiteFooter'
 import SolarHero from '@/components/SolarHero'
 import ExecutiveEnquirySection from '@/components/ExecutiveEnquirySection'
 import FloatingGlobeCta from '@/components/FloatingGlobeCta'
+import TeardownDecisionBlock from '@/components/TeardownDecisionBlock'
 
 
 const TERMINAL_SEQUENCE = [
@@ -1441,32 +1442,7 @@ function LandingPageContent() {
           </motion.div>
 
           {/* ── 8 NODES, LEAK COUNTING RULE & 4-ENDING DECISION TABLE ── */}
-          <div className={styles.engagementCard} style={{ marginTop: '36px' }}>
-            <h3 className={styles.engagementCardTitle} style={{ fontSize: '20px', marginBottom: '12px' }}>
-              24-Hour GTM Teardown: Eight Nodes &amp; Written Decision Table
-            </h3>
-            <p style={{ fontSize: '14.5px', color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: '12px' }}>
-              <strong>Eight nodes:</strong> Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue. <strong>Counting rule:</strong> one leak is one named gap against one node, counted at most once per node (maximum eight). Example: &ldquo;Positioning node: the homepage doesn&apos;t state who the product is for&rdquo; counts as one leak.
-            </p>
-            {/* [PENDING VICTORY APPROVAL] */}
-            <p style={{ fontSize: '14.5px', color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: '16px' }}>
-              Stage is checked before leak count, producing four written endings under three rules: (a) pre-product with no validated MVP routes to the Launch Package (from $7,500, Recommended price, to be costed before publication, four to six weeks, valid 14 days via [Booking link to be supplied by Victory]), regardless of leak count; (b) validated MVP at Seed to Series B with 3 or more leaks routes to the Diagnostic Audit ($3,000, two to three weeks, valid 7 days via [Booking link to be supplied by Victory]), while fewer than 3 leaks closes with a plain statement that no audit is warranted and no offer; and (c) validated MVP outside Seed to Series B (pre-seed with an MVP, Series C or later, or enterprise) closes with a plain statement that the company is not a fit for the current menu and no offer.
-            </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-              <div style={{ padding: '12px', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
-                <strong style={{ color: 'var(--text-primary)' }}>Rule (a) Pre-product:</strong> Launch Package (from $7,500, Recommended price, to be costed before publication, 4 to 6 weeks), 14 days, [Booking link to be supplied by Victory].
-              </div>
-              <div style={{ padding: '12px', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
-                <strong style={{ color: 'var(--text-primary)' }}>Rule (b) Seed to Series B (3+ leaks):</strong> Diagnostic Audit ($3,000, 2 to 3 weeks), 7 days, [Booking link to be supplied by Victory].
-              </div>
-              <div style={{ padding: '12px', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
-                <strong style={{ color: 'var(--text-primary)' }}>Rule (b) Seed to Series B (&lt;3 leaks):</strong> Plain statement no audit is warranted; close with no offer.
-              </div>
-              <div style={{ padding: '12px', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
-                <strong style={{ color: 'var(--text-primary)' }}>Rule (c) Outside Seed to Series B:</strong> Plain statement not a fit for current menu; no offer.
-              </div>
-            </div>
-          </div>
+          <TeardownDecisionBlock showBuildRule />
         </div>
       </section>
 
