@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/dashboard/', '/admin/', '/onboarding/', '/api/', '/studio/'],
       },
       // ── Answer Engine Optimization (AEO) Crawlers ──
-      // Explicitly allow LLM retrieval bots to index public services, knowledge, and case studies
+      // Explicitly allow LLM retrieval bots to index public services, knowledge, and public teardowns
       {
         userAgent: [
           'GPTBot',
@@ -28,7 +28,7 @@ export default function robots(): MetadataRoute.Robots {
           '/',
           '/services/',
           '/insights/',
-          '/proof/',
+          '/teardowns/',
           '/paradigm/',
           '/pipeline/',
           '/pricing/',

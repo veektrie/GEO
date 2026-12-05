@@ -209,30 +209,24 @@ export default function AcquisitionPartnershipsPage() {
               ))}
             </div>
 
-            {/* Case Study Integration */}
+            {/* Public Teardowns Link */}
             <Link
-              href="/services/gtm-engineering/case-studies/cohorte"
+              href="/teardowns"
               className={styles.caseStudyCard}
               style={{ marginTop: 32, textDecoration: 'none', color: 'inherit' }}
             >
               <div className={styles.caseStudyCardHeader}>
                 <div className={styles.caseStudyTitleGroup}>
-                  <div className={styles.caseStudyClient}>Case Study: Enterprise AI Infrastructure Startup</div>
-                  <div className={styles.caseStudySubhead}>Engineering a Repeatable Outbound Engine for Enterprise AI Sales</div>
+                  <div className={styles.caseStudyClient}>Public Distribution Teardowns</div>
+                  <div className={styles.caseStudySubhead}>How I Audit Outbound Positioning, Free-Tier Upgrades &amp; Partner Motions</div>
                 </div>
-                <span className={styles.caseStudySectorBadge}>Enterprise B2B AI Outbound</span>
+                <span className={styles.caseStudySectorBadge}>Public Teardowns · Not Client Work</span>
               </div>
               <div className={styles.caseStudyColText}>
-                The client required an enterprise outbound system to reach European C-suite technical decision-makers for RAG and LLM safety tools. Strata constructed automated account tiering (Clay and Apify) and multi-channel demand workflows (HubSpot, LinkedIn Sales Navigator, Make).
-              </div>
-              <div className={styles.caseStudyResultBox}>
-                <div className={styles.caseStudyResultTitle}>Empirical Result</div>
-                <div className={styles.caseStudyColText}>
-                  Reduced enterprise sales cycles by 30% and achieved a 3.5% average positive reply rate from C-suite technical buyers on cold outbound.
-                </div>
+                See how I dissect ICP focus, named-account outreach sequences, and self-serve upgrade triggers across public teardown studies including act101.ai, Heatmap.com, Clay, Glean, and Apollo. None of these is a paid client engagement.
               </div>
               <div style={{ marginTop: 12, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent)' }}>
-                Read Full Teardown →
+                Read All 11 Teardowns →
               </div>
             </Link>
           </div>

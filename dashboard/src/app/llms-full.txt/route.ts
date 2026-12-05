@@ -1,5 +1,6 @@
 import { MASTER_INSIGHT_POSTS } from '@/data/insightsData'
 import { MASTER_FAQS } from '@/data/faqs'
+import { TEARDOWNS, TEARDOWNS_INTRO } from '@/data/teardowns'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
 
@@ -61,7 +62,7 @@ ${bodyText}`
 - **Primary Domain:** ${SITE_URL}
 - **Lead Partner:** Victory Adugbo (Founding Partner and GTM Architect, sole principal)
 - **Operating Model:** Zero Indefinite Retainers. Solo-principal practice led directly by Victory Adugbo across five structured engagements in progression: 24-Hour GTM Teardown, Diagnostic Audit ($3,000), GTM Build, Fractional GTM Engineer, and Launch Package for pre-product founders.
-- **Single Entry Point & Decision Table:** All inquiries enter via the 24-Hour GTM Teardown (${SITE_URL}/#diagnostic-form) with no intake filter. Leaks are counted against 8 nodes (Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue; max 1 per node, max 8). Stage is checked before leak count: (a) pre-product with no validated MVP routes to Launch Package (valid 14 days); (b) validated MVP at Seed to Series B routes to Diagnostic Audit ($3,000, valid 7 days) if 3 or more leaks, or closes with no offer if fewer than 3; (c) validated MVP outside Seed to Series B closes with a plain statement not a fit and no offer. Inside the Diagnostic Audit, 5 or more ledger items across 2 or more pillars (Category Positioning, RevOps Automation, Autonomous AEO) unlocks the GTM Build (valid 14 days).
+- **Single Entry Point & Decision Table:** All inquiries enter via the 24-Hour GTM Teardown (${SITE_URL}/#diagnostic-form) with no intake filter. Leaks are counted against 8 nodes (Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue; max 1 per node, max 8). Stage is checked before leak count: (a) pre-product with no validated MVP routes to Launch Package (valid 14 days); (b) validated MVP at Seed to Series B routes to Diagnostic Audit ($3,000, valid 7 days) if 3 or more leaks, or closes with no offer if fewer than 3; (c) validated MVP outside Seed to Series B closes with a plain statement not a fit and no offer. Inside the Diagnostic Audit, 5 or more ledger items across 2 or more pillars (Category Positioning, RevOps Automation, Autonomous AEO) unlocks the GTM Build (valid 14 days). 5 or more items in only 1 pillar does NOT trigger the Build. 4 items spread across all 3 pillars does NOT trigger the Build. Otherwise, the founder keeps the ledger and a fix list to run themselves, and the engagement closes.
 - **Core Technology Stack:** Next.js App Router, PostgreSQL pgvector, Apache Kafka, Node.js TypeScript, Base Layer 2, ERC-3643, ERC-4337, Chainlink Proof of Reserve, and NIBSS NIP ISO 8583.
 
 ## 1A. Who this is for
@@ -96,10 +97,19 @@ Strata's proprietary commercial revenue engine operates across 8 sequential node
 7. **Node 07: Account Retention:** Net Revenue Retention (NRR) and multi-seat expansion.
 8. **Node 08: Revenue Attribution:** Granular CRM lifecycle stage tracking and pipeline forensics.
 
-## 3. Empirical Case Studies & Benchmarks
-- **OneDosh (Cross-Border Stablecoin Remittance):** Reconstructed lifecycle taxonomy in HubSpot, automated Clay/Instantly enrichment. Result: eliminated 25% of capital waste, lifted verified sign-up velocity by 18% in 90 days.
-- **Cohorte (Enterprise B2B SaaS):** Diagnosed upstream deal qualification leakage. Result: compressed enterprise sales cycle from 48 days down to 14 days with structured technical pilot milestones.
-- **Orokii (B2B Cross-Border Payments):** Deployed multi-currency double-entry ledger architecture and automated NIBSS webhook reconciliation, achieving zero balance variance across 12,000 daily transactions.
+## 3. Public Distribution Teardowns (${TEARDOWNS.length} Public Diagnostics, Not Paid Client Work)
+> ${TEARDOWNS_INTRO}
+
+${TEARDOWNS.map(
+  (t, idx) =>
+    `### Teardown ${idx + 1}: ${t.companyName} (${t.title})
+- **URL:** ${SITE_URL}/teardowns/${t.slug}
+- **Byline:** ${t.byline}
+- **Date:** ${t.date}
+- **Length:** ${t.wordCount} words (${t.readTimeMinutes} minutes)
+- **Framing:** ${t.framingLabel}
+- **Disclaimer:** ${t.disclaimer}`
+).join('\n\n')}
 
 ================================================================================
 

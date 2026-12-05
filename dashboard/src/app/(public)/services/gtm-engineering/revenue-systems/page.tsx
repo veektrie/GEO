@@ -209,30 +209,24 @@ export default function RevenueSystemsPage() {
               ))}
             </div>
 
-            {/* Case Study Integration */}
+            {/* Public Teardowns Link */}
             <Link
-              href="/services/gtm-engineering/case-studies/onedosh"
+              href="/teardowns"
               className={styles.caseStudyCard}
               style={{ marginTop: 32, textDecoration: 'none', color: 'inherit' }}
             >
               <div className={styles.caseStudyCardHeader}>
                 <div className={styles.caseStudyTitleGroup}>
-                  <div className={styles.caseStudyClient}>Case Study: Stablecoin Remittance Platform</div>
-                  <div className={styles.caseStudySubhead}>Rebuilding Revenue Infrastructure for Cross-Border Stablecoin Rails</div>
+                  <div className={styles.caseStudyClient}>Public Distribution Teardowns</div>
+                  <div className={styles.caseStudySubhead}>How I Diagnose Activation, Lifecycle Plumbing &amp; Onboarding Leaks From Public Material</div>
                 </div>
-                <span className={styles.caseStudySectorBadge}>RevOps &amp; CRM Architecture</span>
+                <span className={styles.caseStudySectorBadge}>Public Teardowns · Not Client Work</span>
               </div>
               <div className={styles.caseStudyColText}>
-                The platform operated without lifecycle stages or attribution to separate activated wallets from vanity signups. Strata re-architected HubSpot CRM lifecycle stages, sequence attribution, and data pipelines (Clay and Apollo) across three target payment segments.
-              </div>
-              <div className={styles.caseStudyResultBox}>
-                <div className={styles.caseStudyResultTitle}>Empirical Result</div>
-                <div className={styles.caseStudyColText}>
-                  Reduced capital waste by 25% through attribution clarity and increased user sign-up velocity by 18% within 90 days.
-                </div>
+                Before a Diagnostic Audit or GTM Build begins, inspect how I trace CRM handoffs, activation leakage, and pricing clarity across real SaaS, fintech, and AI products (including act101.ai, Heatmap.com, Moniepoint, Paystack, and Smile ID).
               </div>
               <div style={{ marginTop: 12, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent)' }}>
-                Read Full Teardown →
+                Read All 11 Teardowns →
               </div>
             </Link>
           </div>

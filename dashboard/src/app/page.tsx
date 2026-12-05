@@ -226,7 +226,7 @@ function PipelineSection() {
           </div>
         </motion.div>
 
-        {/* CTA Row to Engine Architecture, Proof Case Studies & RevOps Systems */}
+        {/* CTA Row to Engine Architecture, Public Teardowns & RevOps Systems */}
         <motion.div
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
@@ -237,8 +237,8 @@ function PipelineSection() {
           <Link href="/pipeline" className={styles.heroCtaPrimaryBtn}>
             Explore Engine Architecture &rarr;
           </Link>
-          <Link href="/proof" className={styles.heroCtaSecondaryBtn}>
-            View Proof &amp; Case Studies &rarr;
+          <Link href="/teardowns" className={styles.heroCtaSecondaryBtn}>
+            Read Distribution Teardowns &rarr;
           </Link>
           <Link href="/services/gtm-engineering/revenue-systems" className={styles.heroCtaSecondaryBtn}>
             View RevOps System &rarr;
@@ -683,21 +683,21 @@ function ProcessAndAudienceSection() {
           {[
             {
               num: 'STEP 01',
-              title: 'Diagnose (Weeks 1:3)',
-              sub: 'Commercial Baseline & Audit',
-              desc: 'Confirm the real commercial baseline, lock ICP scoring parameters, audit category positioning against named competitors, and rank revenue bottlenecks.',
+              title: 'Diagnostic Audit (Weeks 1 to 3)',
+              sub: 'Two to three weeks · Commercial Baseline & Friction Ledger',
+              desc: 'Review pipeline data, win and loss patterns, ICP fit, pricing, and activation leakage to deliver a prioritised friction ledger.',
             },
             {
               num: 'STEP 02',
-              title: 'Build (Weeks 4:7)',
-              sub: 'Revenue Architecture & RevOps',
-              desc: 'Stand up CRM pipeline stages, automated deal qualification rules, sales engineering playbooks, and proof/reference infrastructure.',
+              title: 'GTM Build (Weeks 1 to 13)',
+              sub: 'Eight to thirteen weeks · Positioning, RevOps & Autonomous AEO',
+              desc: 'Deploy Category Positioning, RevOps Automation, and the Autonomous AEO pipeline with handover of full operational ownership and ninety days of managed AEO operation included.',
             },
             {
               num: 'STEP 03',
-              title: 'Activate & Scale (Weeks 8+)',
-              sub: 'Acquisition & Continuous Yield',
-              desc: 'Launch named-account outbound, intent-data pipelines, and referral networks while measuring deal velocity and scaling payback efficiency.',
+              title: 'Fractional GTM Engineer (Post-Build)',
+              sub: 'Fixed three-month term · Optional Continuity',
+              desc: 'Available only after a GTM Build handover. Fixed three-month term, renewable only by a new written agreement, providing terminal continuity for the system Strata built.',
             },
           ].map((step, i) => (
             <motion.div
@@ -1559,7 +1559,7 @@ const LD_HOME_FAQ = {
       "name": "How fast can Strata deploy GTM revenue architecture?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Diagnostic findings and commercial baselines are established in Weeks 1-3. Complete RevOps infrastructure and sales playbooks are deployed in Weeks 4-7."
+        "text": "The Diagnostic Audit completes in two to three weeks (Weeks 1 to 3). The GTM Build runs eight to thirteen weeks (Weeks 1 to 13) across Category Positioning, RevOps Automation, and Autonomous AEO, followed by an optional Fractional GTM Engineer engagement on a fixed three-month term after Build handover."
       }
     }
   ]

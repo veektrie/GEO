@@ -133,14 +133,14 @@ export const MASTER_FAQS: FAQItem[] = [
     id: 'gtm-empirical-benchmarks',
     category: 'gtm-engineering',
     featured: false,
-    question: 'What empirical performance benchmarks does Strata deliver for GTM clients?',
+    question: 'Does Strata publish client work or proof before an engagement?',
     answer:
-      'Across our published case studies in cross-border payments, digital assets, and enterprise AI (including OneDosh, Orokii, and Cohorte), Strata has delivered a 25% reduction in capital waste through clean cohort attribution, a 30% compression in enterprise sales cycle duration, a 3.5% sustained cold outbound reply rate from technical C-suite buyers, and 20% year-over-year acquisition growth.',
+      'Strata publishes public distribution teardowns at /teardowns built strictly from public material, showing how I diagnose positioning, pricing, CRM plumbing, and acquisition before writing a proposal. None of those teardowns is a paid client engagement. A Diagnostic Audit produces no before-and-after numbers because an audit does not change the system. Named Client Results only publish after a GTM Build completes and the client signs off on the exact wording.',
     keywords: [
-      'gtm performance benchmarks',
-      'enterprise sales cycle compression',
-      'c suite outbound reply rates',
-      'capital waste reduction attribution',
+      'public distribution teardowns',
+      'client results publication standard',
+      'gtm diagnostic evidence',
+      'before and after client results',
     ],
   },
   {
@@ -215,18 +215,19 @@ export const MASTER_FAQS: FAQItem[] = [
       'website and gtm dossier',
     ],
   },
+  // [PENDING VICTORY APPROVAL]
   {
     id: 'launch-studio-first-100-customers',
     category: 'launch-studio',
     featured: false,
-    question: 'How does Launch Studio help acquire initial customers?',
+    question: 'How does the Launch Package support initial customer acquisition?',
     answer:
-      'In Pillar D (Launch Execution), I build the customer acquisition system alongside the product. This includes high-converting waitlist loops, automated outbound campaigns targeted at high-intent buyers, founder authority positioning, and ecosystem distribution partnerships, tracked through onboarding.',
+      'For pre-product founders, the Launch Package (four to six weeks, fixed fee from $7,500, Recommended price, to be costed before publication, at 0% equity) includes a bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100% code and domain ownership handoff, a market intelligence dossier, and a ninety-day Africa-first acquisition roadmap. I build that launch foundation and hand over the complete roadmap for early distribution. Once you have a validated MVP and want ongoing GTM systems, you take the 24-Hour GTM Teardown, then the Diagnostic Audit, and then the GTM Build.',
     keywords: [
-      'how to get first 100 customers',
-      'b2b startup waitlist system',
-      'early customer acquisition outbound',
-      'launch execution playbook',
+      'launch package acquisition roadmap',
+      'pre-product launch package',
+      'ninety-day africa-first acquisition roadmap',
+      'launch package to gtm build path',
     ],
   },
   {

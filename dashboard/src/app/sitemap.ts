@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getPostSlugs, getCategories } from '@/lib/sanity/queries'
+import { TEARDOWNS } from '@/data/teardowns'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
 
@@ -22,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/paradigm', changeFrequency: 'weekly', priority: 0.85 },
     { url: '/pipeline', changeFrequency: 'weekly', priority: 0.85 },
     { url: '/pricing', changeFrequency: 'weekly', priority: 0.85 },
-    { url: '/proof', changeFrequency: 'weekly', priority: 0.85 },
+    { url: '/teardowns', changeFrequency: 'weekly', priority: 0.9 },
     { url: '/docs', changeFrequency: 'weekly', priority: 0.8 },
     { url: '/faq', changeFrequency: 'weekly', priority: 0.85 },
 
@@ -46,15 +47,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/services/gtm-engineering/customer-success', changeFrequency: 'monthly', priority: 0.8 },
     { url: '/services/gtm-engineering/engagement-models', changeFrequency: 'monthly', priority: 0.8 },
 
-    // GTM Case Studies & Empirical Proof
-    { url: '/services/gtm-engineering/case-studies/onedosh', changeFrequency: 'monthly', priority: 0.8 },
-    { url: '/services/gtm-engineering/case-studies/cohorte', changeFrequency: 'monthly', priority: 0.8 },
-    { url: '/services/gtm-engineering/case-studies/orokii', changeFrequency: 'monthly', priority: 0.8 },
-    { url: '/proof/case-studies', changeFrequency: 'weekly', priority: 0.8 },
-    { url: '/proof/case-studies/api-security-conquest', changeFrequency: 'monthly', priority: 0.75 },
-    { url: '/proof/case-studies/ghost-to-authority', changeFrequency: 'monthly', priority: 0.75 },
-    { url: '/proof/case-studies/rwa-blueprint', changeFrequency: 'monthly', priority: 0.75 },
-    { url: '/proof/case-studies/self-generated-receipt', changeFrequency: 'monthly', priority: 0.75 },
+    // Public Distribution Teardowns
+    ...TEARDOWNS.map((item) => ({
+      url: `/teardowns/${item.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
 
     // Organization & Careers
     { url: '/careers', changeFrequency: 'monthly', priority: 0.7 },

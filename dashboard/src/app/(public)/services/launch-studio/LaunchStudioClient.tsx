@@ -92,44 +92,45 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
 
             {/* Bento Grid */}
             <div className={styles.templateBentoGrid}>
-              {/* Card 1: Top-Left (Stack / Integrations) */}
+              {/* Card 1: Top-Left (Website & AEO Graph) */}
               <div className={styles.bentoCardTopLeft}>
                 <div className={styles.bentoIconRow}>
                   {/* Next.js Icon Badge */}
-                  <div className={styles.bentoIconBadge} title="Next.js">
+                  <div className={styles.bentoIconBadge} title="Next.js Website">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <circle cx="12" cy="12" r="10" fill="#000000" />
                       <path d="M7.5 16.5V7.5H9.5L15.5 15.5V7.5H17.5V16.5H15.5L9.5 8.5V16.5H7.5Z" fill="#FFFFFF" />
                     </svg>
                   </div>
-                  {/* Flutter Icon Badge */}
-                  <div className={styles.bentoIconBadge} title="Flutter / Mobile">
+                  {/* AEO Schema Graph Icon Badge */}
+                  <div className={styles.bentoIconBadge} title="AEO Structured Data Graph">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <rect width="24" height="24" rx="6" fill="#02569B" />
-                      <path d="M14.5 4L7 11.5L9.5 14L19.5 4H14.5Z" fill="#54C5F8" />
-                      <path d="M9.5 14L14.5 19H19.5L12 11.5L9.5 14Z" fill="#01579B" />
-                      <path d="M12 11.5L9.5 14L12 16.5L14.5 14L12 11.5Z" fill="#29B6F6" />
+                      <circle cx="8" cy="8" r="2.2" fill="#54C5F8" />
+                      <circle cx="16" cy="8" r="2.2" fill="#54C5F8" />
+                      <circle cx="12" cy="16.5" r="2.2" fill="#FFFFFF" />
+                      <path d="M9.5 9.8L11.2 14.5M14.5 9.8L12.8 14.5" stroke="#54C5F8" strokeWidth="1.6" />
                     </svg>
                   </div>
-                  {/* Payments / Fintech Icon Badge */}
-                  <div className={styles.bentoIconBadge} title="Fintech & Payments">
+                  {/* CMS Integration Icon Badge */}
+                  <div className={styles.bentoIconBadge} title="CMS Integration & Full Ownership">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <rect width="24" height="24" rx="6" fill="#00C3F7" />
                       <path d="M6 8H18M6 12H18M6 16H13" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
                     </svg>
                   </div>
                 </div>
-                <h3 className={styles.bentoCardTitle}>Full-Stack Build</h3>
+                <h3 className={styles.bentoCardTitle}>Bespoke Website &amp; AEO</h3>
                 <p className={styles.bentoCardDesc}>
-                  Web, mobile, fintech rails, and Web3 engineered in parallel.
+                  Bespoke website, commercial copywriting, AEO structured data graph, CMS integration, and 100% code and domain ownership handoff.
                 </p>
               </div>
 
-              {/* Card 2: Bottom-Left (90 Days Metric) */}
+              {/* Card 2: Bottom-Left (4 to 6 Weeks Metric) */}
               <div className={styles.bentoCardBottomLeft}>
-                <div className={styles.bentoBigNum}>90 Days</div>
+                <div className={styles.bentoBigNum}>4 to 6 Wks</div>
                 <p className={styles.bentoCardDesc}>
-                  From technical concept to live product with verified buyer demand.
+                  Fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity.
                 </p>
               </div>
 
@@ -167,11 +168,11 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                 />
               </div>
 
-              {/* Card 6: Bottom Right (Wide Card with Radar Orbit Avatars) */}
+              {/* Card 6: Bottom Right (Wide Card with Radar Orbit Visual) */}
               <div className={styles.bentoWideCard}>
                 <div className={styles.bentoWideText}>
                   <h3 className={styles.bentoWideTitle}>
-                    Africa-First<br />Launch Execution<br />Engine
+                    Market Dossier &amp;<br />90-Day Africa-First<br />Roadmap
                   </h3>
                 </div>
                 {/* Radar Orbit Visual (No multi-person avatars) */}
@@ -230,7 +231,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                     href="#teardowns"
                     className={`${styles.sidebarLink} ${activeSection === 'teardowns' ? styles.sidebarLinkActive : ''}`}
                   >
-                    Case Studies
+                    Architectural Teardowns
                   </a>
                 </nav>
               </div>
@@ -293,10 +294,10 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                 They fail because the product never reached the right market, in the right form, at the right time. Building alone takes 18 months and a technical co-founder you do not have. Hiring an agency gives you a website but no commercial strategy. Doing your own GTM research produces a document nobody acts on.
               </p>
               <div className={styles.pullQuote}>
-                <p>The founders who win are the ones who build and launch simultaneously with teams who have executed in their target market.</p>
+                <p>The founders who win are the ones who build their market presence and launch strategy simultaneously with an operator who has executed in their target market.</p>
               </div>
               <p>
-                Launch Studio is Strata&rsquo;s answer to the pre-product gap. I work with you directly: delivering your bespoke website, AEO structured data graph, market intelligence dossier, and ninety-day Africa-first acquisition roadmap in four to six weeks at zero percent equity.
+                Launch Studio is Strata&rsquo;s single Launch Package for pre-product founders. I work with you directly: delivering your bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, market intelligence dossier, and ninety-day Africa-first acquisition roadmap in four to six weeks for a fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity.
               </p>
             </div>
 
@@ -307,16 +308,16 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                 <div className={styles.statStripLabel}>of African startups cite poor GTM as primary failure reason</div>
               </div>
               <div className={styles.statStripCell}>
-                <div className={styles.statStripNum}>6 to 18mo</div>
-                <div className={styles.statStripLabel}>average time-to-market without a dedicated build team</div>
+                <div className={styles.statStripNum}>4 to 6 Wks</div>
+                <div className={styles.statStripLabel}>fixed delivery window for website, dossier, and 90-day roadmap</div>
               </div>
               <div className={styles.statStripCell}>
-                <div className={styles.statStripNum}>3x</div>
-                <div className={styles.statStripLabel}>faster market entry with embedded product + GTM execution</div>
+                <div className={styles.statStripNum}>0%</div>
+                <div className={styles.statStripLabel}>equity taken, against accelerators taking 7 to 15 percent at pre-seed</div>
               </div>
               <div className={styles.statStripCell}>
-                <div className={styles.statStripNum}>Day 1</div>
-                <div className={styles.statStripLabel}>AEO &amp; SEO baked into every deliverable from the start</div>
+                <div className={styles.statStripNum}>100%</div>
+                <div className={styles.statStripLabel}>code and domain ownership handoff with AEO structured data graph</div>
               </div>
             </div>
           </div>
@@ -325,7 +326,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
           <div className={styles.sectionHead} id="pillars">
             <h2 className={styles.sectionTitle}>What Is Delivered</h2>
             <p className={styles.sectionDesc}>
-              Four service pillars. Each addresses a distinct stage of the founder journey. Engage one or all four: they are designed to connect.
+              One unified Launch Package for pre-product founders: bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, market intelligence dossier, and ninety-day Africa-first acquisition roadmap.
             </p>
             <div className={styles.pillarList}>
               {pillars.map((pillar) => (
@@ -375,12 +376,12 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                   <span className={styles.phasedNumber}>01</span>
                   <span className={styles.phasedBadge}>WEEK 1</span>
                 </div>
-                <h4>Discovery & Scope</h4>
-                <p>I map your idea, define the core value loop, align on the target market, and scope the exact website and research deliverables before work begins.</p>
+                <h4>Market Intelligence Dossier &amp; Positioning</h4>
+                <p>I map your concept, buyer positioning, and target market before build work begins, grounding the website and commercial copywriting in your Market Intelligence Dossier.</p>
                 <div className={styles.deliverablesList}>
-                  <span className={styles.deliverablePill}>Idea Brief</span>
-                  <span className={styles.deliverablePill}>Scope Document</span>
-                  <span className={styles.deliverablePill}>Stack Decision</span>
+                  <span className={styles.deliverablePill}>Market Dossier</span>
+                  <span className={styles.deliverablePill}>Positioning Brief</span>
+                  <span className={styles.deliverablePill}>Site Architecture</span>
                 </div>
                 <div className={styles.phasedMeta}>Outcome: Full alignment before build starts</div>
               </div>
@@ -388,16 +389,16 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               <div className={styles.phasedCard}>
                 <div className={styles.phasedCardHeader}>
                   <span className={styles.phasedNumber}>02</span>
-                  <span className={styles.phasedBadge}>WEEKS 2 to 4</span>
+                  <span className={styles.phasedBadge}>WEEKS 2 to 3</span>
                 </div>
-                <h4>Build Phase</h4>
-                <p>Website and MVP developed in parallel. Weekly check-ins keep you in the loop at every stage. GTM research runs simultaneously so market insights inform product decisions in real time.</p>
+                <h4>Website, Copywriting &amp; AEO Graph</h4>
+                <p>Bespoke website, commercial copywriting, and AEO structured data graph built in parallel with weekly check-ins so market intelligence shapes every page.</p>
                 <div className={styles.deliverablesList}>
-                  <span className={styles.deliverablePill}>Live Website</span>
-                  <span className={styles.deliverablePill}>MVP Build</span>
-                  <span className={styles.deliverablePill}>GTM Research</span>
+                  <span className={styles.deliverablePill}>Bespoke Website</span>
+                  <span className={styles.deliverablePill}>Commercial Copy</span>
+                  <span className={styles.deliverablePill}>AEO Structured Data Graph</span>
                 </div>
-                <div className={styles.phasedMeta}>Outcome: Working product + market dossier</div>
+                <div className={styles.phasedMeta}>Outcome: Bespoke website + AEO structured data graph</div>
               </div>
 
               <div className={styles.phasedCard}>
@@ -405,29 +406,29 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                   <span className={styles.phasedNumber}>03</span>
                   <span className={styles.phasedBadge}>WEEKS 4 to 6</span>
                 </div>
-                <h4>Launch Execution</h4>
-                <p>Waitlist, outbound sequences, founder brand content, and partnership entry mapped systematically in your ninety-day Africa-first acquisition roadmap.</p>
+                <h4>CMS Integration &amp; 90-Day Roadmap</h4>
+                <p>Headless CMS integration, launch verification, and your ninety-day Africa-first acquisition roadmap covering outbound, founder distribution, and partner entry.</p>
                 <div className={styles.deliverablesList}>
-                  <span className={styles.deliverablePill}>Acquisition System</span>
-                  <span className={styles.deliverablePill}>First 100 Users</span>
-                  <span className={styles.deliverablePill}>Channel Validation</span>
+                  <span className={styles.deliverablePill}>CMS Integration</span>
+                  <span className={styles.deliverablePill}>90-Day Acquisition Roadmap</span>
+                  <span className={styles.deliverablePill}>100% Ownership Handoff</span>
                 </div>
-                <div className={styles.phasedMeta}>Outcome: Live product with validated acquisition channel</div>
+                <div className={styles.phasedMeta}>Outcome: Live website + 90-day acquisition roadmap</div>
               </div>
 
               <div className={styles.phasedCard}>
                 <div className={styles.phasedCardHeader}>
                   <span className={styles.phasedNumber}>04</span>
-                  <span className={styles.phasedBadge}>ONGOING</span>
+                  <span className={styles.phasedBadge}>POST-MVP PATH</span>
                 </div>
-                <h4>Handoff & Continuum</h4>
-                <p>100 percent code and domain ownership handoff with documentation. Once you have a validated MVP, you can take the 24-Hour GTM Teardown again and continue into the Diagnostic Audit and GTM Build.</p>
+                <h4>Handoff &amp; GTM Path</h4>
+                <p>100 percent code and domain ownership handoff at zero percent equity. The Launch Package includes the AEO structured data graph on the website, not the managed engine; any Launch client wanting the managed AEO engine takes the 24-Hour GTM Teardown again once they have a validated MVP, then the Diagnostic Audit ($3,000), then the GTM Build.</p>
                 <div className={styles.deliverablesList}>
-                  <span className={styles.deliverablePill}>Full IP Transfer</span>
-                  <span className={styles.deliverablePill}>Documentation</span>
-                  <span className={styles.deliverablePill}>GTM Continuum</span>
+                  <span className={styles.deliverablePill}>100% Code &amp; Domain</span>
+                  <span className={styles.deliverablePill}>0% Equity</span>
+                  <span className={styles.deliverablePill}>GTM Path After MVP</span>
                 </div>
-                <div className={styles.phasedMeta}>Outcome: Total ownership + optional scale path</div>
+                <div className={styles.phasedMeta}>Outcome: Complete ownership + post-MVP scale path</div>
               </div>
             </div>
           </div>
@@ -503,7 +504,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                   <div className={styles.teardownTag}>FINTECH · RAILS &amp; LEDGER</div>
                   <div className={styles.teardownCardTitle}>African Settlement &amp; Double-Entry Ledger Engine</div>
                   <div className={styles.teardownCardDesc}>
-                    NIBSS virtual accounts, Tier-3 automated KYC, double-entry ledger with zero balance variance, and $2.4M initial transaction flow.
+                    NIBSS virtual accounts, Tier-3 automated KYC, double-entry ledger with zero balance variance, and auditable settlement architecture.
                   </div>
                 </div>
                 <div>
@@ -520,7 +521,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                   <div className={styles.teardownTag}>AI SYSTEMS · PGVECTOR RAG</div>
                   <div className={styles.teardownCardTitle}>Zero-Hallucination Enterprise Knowledge RAG Engine</div>
                   <div className={styles.teardownCardDesc}>
-                    Hierarchical AST document parser, pgvector hybrid search, adversarial verification loop, and 14 signed enterprise legal pilots.
+                    Hierarchical AST document parser, pgvector hybrid search, adversarial verification loop, and citation-grounded retrieval workflows.
                   </div>
                 </div>
                 <div>
@@ -537,7 +538,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                   <div className={styles.teardownTag}>WEB3 · BASE L2 PROTOCOL</div>
                   <div className={styles.teardownCardTitle}>Institutional RWA Tokenization Protocol on Base L2</div>
                   <div className={styles.teardownCardDesc}>
-                    ERC-3643 permissioned smart contracts, Chainlink Proof-of-Reserve oracles, ERC-4337 investor portal, and $5.8M syndication close.
+                    ERC-3643 permissioned smart contracts, Chainlink Proof-of-Reserve oracles, ERC-4337 investor portal, and compliance-gated onboarding flows.
                   </div>
                 </div>
                 <div>
@@ -583,7 +584,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
           {/* ── ACT III : 8. INTERACTIVE BUILD & SPRINT ESTIMATOR (DIRECTLY ABOVE LAUNCH PACKAGE) ── */}
           <div id="estimator">
             <p className={styles.sectionDesc} style={{ maxWidth: 840, margin: '0 auto 24px', textAlign: 'center' }}>
-              The calculator below estimates calendar time from the architecture components you select. The canonical Launch Package is delivered in four to six weeks (from $7,500, Recommended price, to be costed before publication). Extended custom architectures may take longer; the estimate is not a guaranteed delivery date.
+              The calculator below models your Launch Package timeline across target market focus, included deliverables, and founder readiness. The canonical Launch Package is delivered in four to six weeks for a fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity.
             </p>
             <StudioEstimator />
           </div>

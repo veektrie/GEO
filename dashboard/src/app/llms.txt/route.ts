@@ -1,5 +1,6 @@
 import { MASTER_INSIGHT_POSTS } from '@/data/insightsData'
 import { MASTER_FAQS } from '@/data/faqs'
+import { TEARDOWNS, TEARDOWNS_INTRO } from '@/data/teardowns'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
 
@@ -45,7 +46,7 @@ export async function GET() {
   - Rule (a): Pre-product with no validated MVP -> Launch Package (from $7,500, Recommended price, to be costed before publication, four to six weeks, valid 14 days, regardless of leak count).
   - Rule (b): Validated MVP and Seed to Series B -> 3 or more leaks -> Diagnostic Audit ($3,000, two to three weeks, valid 7 days); fewer than 3 leaks -> plain statement that no audit is warranted and close with no offer.
   - Rule (c): Validated MVP outside Seed to Series B (pre-seed with an MVP, Series C or later, or enterprise) -> plain statement not a fit for current menu, no offer.
-- **Audit-to-Build Five-Item Rule:** Ledger items are tagged to Category Positioning, RevOps Automation, or Autonomous AEO. Five or more items across two or more pillars triggers the GTM Build offer (valid 14 days); 5 or more items in only 1 pillar or 4 items spread across all 3 pillars does NOT trigger the Build.
+- **Audit-to-Build Five-Item Rule:** Ledger items are tagged to Category Positioning, RevOps Automation, or Autonomous AEO. Five or more items across two or more pillars triggers the GTM Build offer (valid 14 days). 5 or more items in only 1 pillar does NOT trigger the Build. 4 items spread across all 3 pillars does NOT trigger the Build. Otherwise, the founder keeps the ledger and a fix list to run themselves, and the engagement closes.
 
 ## Canonical Offerings (In Order)
 
@@ -60,8 +61,8 @@ export async function GET() {
 - [Pricing & Capital Allocation](${SITE_URL}/pricing): Zero Indefinite Retainers. Full overview of the five canonical engagements and canonical offer path (teardown to Diagnostic Audit or Launch Package, Diagnostic Audit to GTM Build, GTM Build to Fractional GTM Engineer).
 - [8-Node Revenue Framework](${SITE_URL}/services/gtm-engineering/revenue-systems): Repeatable commercial engine (Market, Positioning, ICP, Acquisition, Conversion, Activation, Retention, Revenue).
 - [Autonomous AEO Pipeline](${SITE_URL}/pipeline): Competitor Extraction, Semantic Triangulation, JSON-LD Schema Injection, Headless CMS Deployment, and automated internal link maintenance.
-- [Case Studies & Provenance](${SITE_URL}/proof): Live on-chain cryptographic receipts and verifiable performance benchmarks (OneDosh, Cohorte, Orokii).
-- [Knowledge Base & FAQ](${SITE_URL}/faq): 24 verified technical, commercial, and architectural answers.
+- [Public Distribution Teardowns](${SITE_URL}/teardowns): ${TEARDOWNS.length} teardowns from public material showing how Strata diagnoses distribution (not paid client work).
+- [Knowledge Base & FAQ](${SITE_URL}/faq): ${MASTER_FAQS.length} verified technical, commercial, and architectural answers.
 - [Insights Compendium](${SITE_URL}/insights): 38 peer-reviewed technical architecture and revenue research articles.
 
 ## Technical Architecture Archetypes
@@ -104,8 +105,16 @@ ${f.answer}
 
 > [View All ${MASTER_FAQS.length} Verified Questions & Answers on the Strata FAQ Hub](${SITE_URL}/faq)
 
+## Public Distribution Teardowns (${TEARDOWNS.length} Teardowns, Not Paid Client Engagements)
+> ${TEARDOWNS_INTRO}
+
+${TEARDOWNS.map(
+  (t) =>
+    `- [${t.companyName}: ${t.title}](${SITE_URL}/teardowns/${t.slug}) (${t.date}, ${t.wordCount} words, ${t.readTimeMinutes} min read): ${t.framingLabel}`
+).join('\n')}
+
 ## Extended Knowledge Graph
-For the full verbatim compilation of all 38 technical research articles, complete 24 FAQs, and detailed case study benchmarks, visit:
+For the full verbatim compilation of all 38 technical research articles, complete ${MASTER_FAQS.length} FAQs, and public teardown index metadata, visit:
 - [Full LLM Knowledge Graph](${SITE_URL}/llms-full.txt)
 `
 

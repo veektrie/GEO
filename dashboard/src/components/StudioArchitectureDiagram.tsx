@@ -11,6 +11,7 @@ interface BlueprintNode {
   title: string
   shortLabel: string
   timeline: string
+  timelineBadge: string
   x: number
   y: number
   specs: string[]
@@ -20,143 +21,150 @@ interface BlueprintNode {
 }
 
 const BLUEPRINT_NODES: BlueprintNode[] = [
-  // ── Track 1: Engineering Core ──
+  // Track 1: Website & AEO Build
   {
     id: 'eng_1',
     track: 'eng',
-    trackName: 'Engineering & Systems',
-    phaseNumber: 'ENG-01',
-    shortLabel: 'Scoping & DB Schema',
-    title: 'Technical Scoping, Architecture Spikes & Database Modeling',
-    timeline: 'Weeks 1 to 3',
+    trackName: 'Website & AEO Build',
+    phaseNumber: 'WEB-01',
+    shortLabel: 'Positioning & Site Scope',
+    title: 'Positioning Brief, Information Architecture & Commercial Copywriting',
+    timeline: 'Week 1',
+    timelineBadge: 'Week 1',
     x: 140,
     y: 90,
     specs: [
-      'Relational PostgreSQL schema design with strict foreign keys and index optimization',
-      'Architecture spikes validating 3rd party API rate limits and webhook resilience',
-      'Entity-Relationship Diagrams (ERD) and OpenAPI 3.1 specification freeze',
+      'Commercial copywriting anchored on buyer pain, category claim, and clear next-step conversion',
+      'Next.js page architecture and semantic section structure mapped to high-intent queries',
+      'Repository, domain, and hosting ownership structured for 100 percent founder transfer',
     ],
-    primaryArtifact: 'Normalized Database DDL + OpenAPI 3.1 Schema (.sql / .json)',
-    securityStandard: 'Row-Level Security (RLS) policies & encrypted session storage',
-    techStack: ['Next.js 15', 'TypeScript', 'PostgreSQL', 'Prisma / Drizzle', 'Supabase'],
+    primaryArtifact: 'Positioning Brief + Website Wireframe & Commercial Copy Deck',
+    securityStandard: 'Zero vendor lock-in repository and DNS ownership structure',
+    techStack: ['Next.js', 'TypeScript', 'Commercial Copy', 'Site Architecture'],
   },
   {
     id: 'eng_2',
     track: 'eng',
-    trackName: 'Engineering & Systems',
-    phaseNumber: 'ENG-02',
-    shortLabel: 'Core Loop & Payment Rails',
-    title: 'Core Product Loop, Mobile App & Payment Settlement Rails',
-    timeline: 'Weeks 4 to 9',
+    trackName: 'Website & AEO Build',
+    phaseNumber: 'WEB-02',
+    shortLabel: 'Bespoke Site & AEO Graph',
+    title: 'Bespoke Website Build & AEO Structured Data Graph',
+    timeline: 'Weeks 2 to 3',
+    timelineBadge: 'Wks 2 to 3',
     x: 390,
     y: 90,
     specs: [
-      'Core user value loop development with optimistic UI updates and sub-200ms latency',
-      'Multi-rail payment orchestration (Paystack, Flutterwave, Stripe) with webhook idempotency',
-      'Cross-platform mobile compilation (Flutter / React Native) with biometrics',
+      'Bespoke Next.js website build with responsive layouts, sub-second TTFB, and clean conversion flows',
+      'Full Schema.org JSON-LD AEO structured data graph on the website for answer-engine discovery',
+      'Technical metadata, canonical tags, and structured entity linking across core pages',
     ],
-    primaryArtifact: 'Production-ready Web/Mobile Monorepo + Double-Entry Ledger Engine',
-    securityStandard: 'PCI-DSS compliant webhook signature verification & double-entry balancing',
-    techStack: ['Flutter', 'Tailwind CSS', 'Paystack API', 'Flutterwave', 'Base L2 / Wagmi'],
+    primaryArtifact: 'Bespoke Website + AEO Structured Data Graph (JSON-LD)',
+    securityStandard: 'Schema.org validation, strict HTTPS headers & clean static/SSR builds',
+    techStack: ['Next.js', 'JSON-LD Schema', 'CSS Modules', 'Vercel'],
   },
   {
     id: 'eng_3',
     track: 'eng',
-    trackName: 'Engineering & Systems',
-    phaseNumber: 'ENG-03',
-    shortLabel: 'AEO & Security Hardening',
-    title: 'AEO Structured Data, Security Hardening & Automated CI/CD',
-    timeline: 'Weeks 10 to 14',
+    trackName: 'Website & AEO Build',
+    phaseNumber: 'WEB-03',
+    shortLabel: 'CMS Integration & QA',
+    title: 'Headless CMS Integration & Launch Readiness',
+    timeline: 'Weeks 4 to 6',
+    timelineBadge: 'Wks 4 to 6',
     x: 640,
     y: 90,
     specs: [
-      'Complete Schema.org JSON-LD graph (Organization, Service, FAQ, SoftwareApp) for AI citations',
-      'Automated GitHub Actions CI/CD with unit testing, linting, and automated Docker containerization',
-      'Observability instrumentation with PostHog event telemetry and Sentry exception tracking',
+      'Headless CMS integration so your team can publish and update pages without developer bottlenecks',
+      'End-to-end intake form routing, analytics verification, and cross-device QA',
+      'Production deployment verified on your domain before full ownership transfer',
     ],
-    primaryArtifact: 'Complete AEO Schema Graph + Automated Deployment Pipeline',
-    securityStandard: 'Automated vulnerability scanning, rate limiting & OWASP Top-10 compliance',
-    techStack: ['JSON-LD', 'Vercel / AWS', 'PostHog', 'Sentry', 'GitHub Actions'],
+    primaryArtifact: 'Integrated Headless CMS + Production Website Deployment',
+    securityStandard: 'Role-scoped CMS API tokens & isolated environment credentials',
+    techStack: ['Headless CMS', 'Webhooks', 'Analytics', 'Domain DNS'],
   },
 
-  // ── Track 2: GTM Intelligence & Pipeline ──
+  // Track 2: Market Intelligence & Roadmap
   {
     id: 'gtm_1',
     track: 'gtm',
-    trackName: 'Market Intelligence & GTM',
+    trackName: 'Market Intelligence & Roadmap',
     phaseNumber: 'GTM-01',
-    shortLabel: 'ICP & African Market Mapping',
-    title: 'Granular ICP Definition & Pan-African Market Mapping',
-    timeline: 'Weeks 1 to 3 (Parallel)',
+    shortLabel: 'Market Dossier & Positioning',
+    title: 'Market Intelligence Dossier & Positioning Calibration',
+    timeline: 'Week 1 (Parallel)',
+    timelineBadge: 'Week 1',
     x: 140,
     y: 250,
     specs: [
-      'Total Addressable Market (TAM/SAM/SOM) segmentation across Nigeria, Kenya, SA, Ghana',
-      'Quantitative ICP persona profiling with acute pain trigger points and budget authority',
-      'Willingness-to-pay validation and competitor pricing elasticity matrix',
+      'Market intelligence dossier covering target buyer segments across Africa-first and cross-border markets',
+      'Competitor landscape matrix, positioning whitespace, and pricing model benchmarks',
+      'Buyer pain triggers, decision-maker roles, and willingness-to-pay framing',
     ],
-    primaryArtifact: 'Comprehensive GTM Market Dossier (.pdf) + ICP Priority Sheet',
-    securityStandard: 'GDPR / NDPR compliant B2B data gathering protocols',
-    techStack: ['Apollo.io', 'Clay.com', 'Hunter.io', 'Statista Africa', 'Google Sheets'],
+    primaryArtifact: 'Market Intelligence Dossier (.pdf) + ICP Priority Sheet',
+    securityStandard: 'GDPR / NDPR compliant B2B market research protocols',
+    techStack: ['Market Intelligence', 'Competitor Matrix', 'ICP Framing'],
   },
   {
     id: 'gtm_2',
     track: 'gtm',
-    trackName: 'Market Intelligence & GTM',
+    trackName: 'Market Intelligence & Roadmap',
     phaseNumber: 'GTM-02',
-    shortLabel: 'Waitlist & Outbound Sequences',
-    title: 'Interactive Waitlist Engine & Cold Outbound Sequences',
-    timeline: 'Weeks 4 to 9 (Parallel)',
+    shortLabel: 'Copy & Channel Alignment',
+    title: 'Commercial Messaging & Channel Prioritization',
+    timeline: 'Weeks 2 to 3 (Parallel)',
+    timelineBadge: 'Wks 2 to 3',
     x: 390,
     y: 250,
     specs: [
-      'Custom viral waitlist with priority access mechanics and automated teaser sequences',
-      'Multi-channel cold outbound cadences across verified executive email, LinkedIn, and WhatsApp',
-      'Founder authority content distribution strategy establishing early domain expertise',
+      'Commercial copywriting aligning website messaging directly with findings from the market dossier',
+      'Prioritized acquisition channel scoring across outbound, founder distribution, and partner entry',
+      'Lead capture and qualification flow wired directly into your website',
     ],
-    primaryArtifact: 'Live Waitlist Infrastructure + 100+ Qualified Account Lead Lists',
-    securityStandard: 'SPF / DKIM / DMARC domain reputation protection & anti-spam warming',
-    techStack: ['Instantly.ai', 'SendGrid', 'LinkedIn Sales Nav', 'Web3Forms API', 'WhatsApp B2B'],
+    primaryArtifact: 'Aligned Commercial Messaging + Channel Priority Matrix',
+    securityStandard: 'SPF / DKIM / DMARC domain readiness checklist',
+    techStack: ['Commercial Copy', 'Channel Matrix', 'Lead Capture'],
   },
   {
     id: 'gtm_3',
     track: 'gtm',
-    trackName: 'Market Intelligence & GTM',
+    trackName: 'Market Intelligence & Roadmap',
     phaseNumber: 'GTM-03',
-    shortLabel: 'Onboarding & Validation',
-    title: 'Customer Onboarding & Channel Validation',
-    timeline: 'Weeks 10 to 14 (Parallel)',
+    shortLabel: '90-Day Acquisition Roadmap',
+    title: '90-Day Africa-First Acquisition Roadmap',
+    timeline: 'Weeks 4 to 6 (Parallel)',
+    timelineBadge: 'Wks 4 to 6',
     x: 640,
     y: 250,
     specs: [
-      'Live customer onboarding discovery calls converting waitlist users into paying customers',
-      'Activation telemetry monitoring to track time-to-first-value (TTFV) and reduce churn',
-      'Quantitative channel attribution playbook identifying your single highest-ROI acquisition channel',
+      'Week-by-week 90-day Africa-first acquisition roadmap mapped to concrete buyer channels',
+      'Outbound targeting criteria, founder distribution cadence, and partnership entry steps',
+      'Clear milestone checklist leading toward MVP validation and post-launch GTM readiness',
     ],
-    primaryArtifact: 'First 100 Paying/Active Customer Cohort + Validated Playbook',
-    securityStandard: 'Customer PII isolation & commercial SLA contract templates',
-    techStack: ['HubSpot CRM', 'Cal.com', 'Mixpanel', 'Notion Knowledge Base'],
+    primaryArtifact: '90-Day Africa-First Acquisition Roadmap + Execution Playbook',
+    securityStandard: 'Compliant outbound domain hygiene and sender protection',
+    techStack: ['90-Day Roadmap', 'Outbound Criteria', 'Partner Entry'],
   },
 
-  // ── Convergence Node ──
+  // Convergence Node
   {
     id: 'conv_node',
     track: 'convergence',
-    trackName: 'Convergence & Scale',
-    phaseNumber: 'CONV-01',
-    shortLabel: '100% IP Transfer & Scale',
-    title: 'Market-Ready Launch, Clean IP Transfer & GTM Engineering Continuum',
-    timeline: 'Day 90+ (Milestone)',
+    trackName: 'Ownership Handoff & GTM Path',
+    phaseNumber: 'HANDOFF',
+    shortLabel: '100% Ownership Handoff',
+    title: '100% Code and Domain Ownership Handoff (0% Equity)',
+    timeline: 'Weeks 4 to 6 (Completion)',
+    timelineBadge: 'Wks 4 to 6',
     x: 880,
     y: 170,
     specs: [
-      '100% intellectual property, GitHub repository, domain DNS, and cloud accounts transferred to founder',
-      'Complete system architecture walkthrough and engineering documentation handoff',
-      'Seamless optional continuum into Strata GTM Engineering for ongoing revenue scaling',
+      '100 percent code, GitHub repository, CMS workspace, and domain ownership transferred to the founder',
+      'Complete walkthrough documentation at zero percent equity (against accelerators taking 7 to 15 percent)',
+      'Any Launch client wanting the managed AEO engine takes the 24-Hour GTM Teardown again once they have a validated MVP, then the Diagnostic Audit, then the GTM Build',
     ],
-    primaryArtifact: 'Clean IP Transfer Agreement + Master Technical Documentation + Live Pipeline',
-    securityStandard: 'Zero vendor lock-in. Complete cryptographic key & credential rotation',
-    techStack: ['Git Handoff', 'AWS/Vercel Org Transfer', 'Strata GTM Continuum'],
+    primaryArtifact: '100% Code & Domain Ownership Handoff + Dossier + 90-Day Roadmap',
+    securityStandard: 'Zero vendor lock-in. Complete credential and repository rotation',
+    techStack: ['GitHub Transfer', 'Domain DNS', '0% Equity', 'GTM Path'],
   },
 ]
 
@@ -170,10 +178,10 @@ export default function StudioArchitectureDiagram() {
     <div className={styles.diagramWrapper}>
       <div className={styles.header}>
         <div>
-          <div className={styles.badge}>✦ Parallel-Track Architecture</div>
-          <h2 className={styles.title}>The Twin-Track Studio Engine</h2>
+          <div className={styles.badge}>✦ 4 to 6 Week Delivery Architecture</div>
+          <h2 className={styles.title}>The Launch Package Pipeline</h2>
           <p className={styles.subtitle}>
-            I engineer the product and build the commercial customer pipeline simultaneously: compressing 12 to 18 months of sequential founder effort into a synchronized engagement.
+            I deliver your bespoke website, commercial copywriting, AEO structured data graph, CMS integration, market intelligence dossier, and ninety-day Africa-first acquisition roadmap in four to six weeks at zero percent equity.
           </p>
         </div>
 
@@ -183,21 +191,21 @@ export default function StudioArchitectureDiagram() {
             className={`${styles.filterBtn} ${filterTrack === 'all' ? styles.filterBtnActive : ''}`}
             onClick={() => setFilterTrack('all')}
           >
-            Twin Track (All)
+            Both Tracks (All)
           </button>
           <button
             type="button"
             className={`${styles.filterBtn} ${filterTrack === 'eng' ? styles.filterBtnActive : ''}`}
             onClick={() => setFilterTrack('eng')}
           >
-            Engineering Track
+            Website &amp; AEO
           </button>
           <button
             type="button"
             className={`${styles.filterBtn} ${filterTrack === 'gtm' ? styles.filterBtnActive : ''}`}
             onClick={() => setFilterTrack('gtm')}
           >
-            GTM Pipeline
+            Dossier &amp; Roadmap
           </button>
         </div>
       </div>
@@ -243,10 +251,10 @@ export default function StudioArchitectureDiagram() {
 
           {/* Track Labels on Left */}
           <text x="24" y="95" fill="#00F5FF" fontFamily="var(--font-mono, monospace)" fontSize="10" fontWeight="700" letterSpacing="1">
-            TRACK 1: ENGINEERING CORE
+            TRACK 1: WEBSITE &amp; AEO
           </text>
           <text x="24" y="255" fill="#10B981" fontFamily="var(--font-mono, monospace)" fontSize="10" fontWeight="700" letterSpacing="1">
-            TRACK 2: GTM INTELLIGENCE
+            TRACK 2: DOSSIER &amp; ROADMAP
           </text>
 
           {/* Horizontal Track Backbone Lines */}
@@ -256,13 +264,13 @@ export default function StudioArchitectureDiagram() {
           {/* Synchronized Vertical Parallel Beams */}
           <g opacity="0.35">
             <line x1="140" y1="90" x2="140" y2="250" stroke="#94A3B8" strokeWidth="1" strokeDasharray="3 3" />
-            <text x="145" y="174" fill="#64748B" fontFamily="var(--font-mono, monospace)" fontSize="9">SYNC 01: SCOPE FREEZE</text>
+            <text x="145" y="174" fill="#64748B" fontFamily="var(--font-mono, monospace)" fontSize="9">WEEK 1: DOSSIER &amp; SCOPE</text>
 
             <line x1="390" y1="90" x2="390" y2="250" stroke="#94A3B8" strokeWidth="1" strokeDasharray="3 3" />
-            <text x="395" y="174" fill="#64748B" fontFamily="var(--font-mono, monospace)" fontSize="9">SYNC 02: MVP + WAITLIST</text>
+            <text x="395" y="174" fill="#64748B" fontFamily="var(--font-mono, monospace)" fontSize="9">WEEKS 2 TO 3: SITE &amp; AEO</text>
 
             <line x1="640" y1="90" x2="640" y2="250" stroke="#94A3B8" strokeWidth="1" strokeDasharray="3 3" />
-            <text x="645" y="174" fill="#64748B" fontFamily="var(--font-mono, monospace)" fontSize="9">SYNC 03: LIVE PILOTING</text>
+            <text x="645" y="174" fill="#64748B" fontFamily="var(--font-mono, monospace)" fontSize="9">WEEKS 4 TO 6: CMS &amp; ROADMAP</text>
           </g>
 
           {/* Convergence Beams to Final Node */}
@@ -338,7 +346,7 @@ export default function StudioArchitectureDiagram() {
                   fontFamily="var(--font-mono, monospace)"
                   fontSize="9"
                 >
-                  {node.timeline.split(' ')[0]}
+                  {node.timelineBadge}
                 </text>
 
                 {/* Node Main Title */}

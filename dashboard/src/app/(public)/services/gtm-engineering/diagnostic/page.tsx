@@ -105,9 +105,9 @@ const DELIVERABLES = [
 ]
 
 const COMPARISON_ROWS = [
-  { dimension: 'Duration', diagnostic: 'Weeks 1-3', full: 'Weeks 1-13+' },
+  { dimension: 'Duration', diagnostic: 'Two to three weeks', full: 'Eight to thirteen weeks (GTM Build)' },
   { dimension: 'Output', diagnostic: 'Diagnosis and action plan', full: 'Built systems, playbooks, infrastructure' },
-  { dimension: 'Commitment', diagnostic: 'Defined scope, no ongoing obligation', full: 'Project-based, fractional, or embedded' },
+  { dimension: 'Commitment', diagnostic: 'Defined scope, no ongoing obligation', full: 'GTM Build fixed scope, then optional fixed three-month Fractional term' },
   { dimension: 'Best for', diagnostic: 'Founders who need clarity before committing budget', full: 'Founders ready to build the full engine' },
   { dimension: 'Leads to', diagnostic: 'Informed decision on next step', full: 'Active, running revenue system' },
 ]

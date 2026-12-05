@@ -293,7 +293,7 @@ export default async function PostPage({
               </div>
             )}
 
-            {/* Post Footer (tags, share, related) — client for clipboard */}
+            {/* Post Footer (tags, share, related): client for clipboard */}
             <PostFooterClient
               tags={post.tags || []}
               slug={slug}

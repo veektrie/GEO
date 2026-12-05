@@ -62,7 +62,7 @@ export default async function InsightsPage() {
                 <div className={styles.heroLabel}>Insights · Authority Intelligence</div>
                 <h1 className={styles.heroTitle}>The Authority<br />Compendium.</h1>
                 <p className={styles.heroSub}>
-                  Signal over noise. Each piece of research published here passes the same triangulation standard as our client deliverables.
+                  Signal over noise. Each piece of research published here passes the same triangulation standard as my GTM architecture work.
                 </p>
               </div>
               <div className={styles.heroRight}>

@@ -191,7 +191,7 @@ export const TRANCHE_1_BATCH_1_POSTS: InsightPost[] = [
       {
         _type: 'block',
         style: 'h2',
-        children: [{ _type: 'span', text: 'Empirical Evidence: Cutting Capital Waste by 25% at OneDosh' }],
+        children: [{ _type: 'span', text: 'Pipeline Attribution Example: Separating Active Users from Signup Noise' }],
       },
       {
         _type: 'block',
@@ -199,14 +199,14 @@ export const TRANCHE_1_BATCH_1_POSTS: InsightPost[] = [
         children: [
           {
             _type: 'span',
-            text: 'In our published case teardown of OneDosh (a cross-border stablecoin remittance platform), the company struggled with significant user churn between registered accounts and transacting wallets. Our forensic audit reconstructed their HubSpot lifecycle taxonomy and deployed automated data enrichment pipelines via Clay and Instantly.',
+            text: 'In cross-border fintech and SaaS funnels, teams routinely track top-of-funnel registrations without linking activation events to downstream transaction volume. A clean forensic audit maps HubSpot lifecycle transitions against product activation triggers so acquisition spend only scales on cohorts that reach first value.',
           },
         ],
       },
       {
         _type: 'callout',
         type: 'data',
-        text: 'System Outcome: OneDosh eliminated 25% of capital waste by terminating spend on non-converting cohorts and lifted verified sign-up velocity by 18% within 90 days.',
+        text: 'Diagnostic Principle: An audit isolates where capital and sales attention leak across the eight revenue nodes so the GTM Build targets verified bottlenecks rather than assumptions.',
       },
       {
         _type: 'block',
@@ -343,7 +343,7 @@ export const TRANCHE_1_BATCH_1_POSTS: InsightPost[] = [
       {
         _type: 'block',
         style: 'h2',
-        children: [{ _type: 'span', text: 'Case Evidence: 30% Sales Cycle Compression at Cohorte' }],
+        children: [{ _type: 'span', text: 'System Output: Outbound Qualification and Pipeline Discipline' }],
       },
       {
         _type: 'block',
@@ -351,14 +351,14 @@ export const TRANCHE_1_BATCH_1_POSTS: InsightPost[] = [
         children: [
           {
             _type: 'span',
-            text: 'At Cohorte (an enterprise B2B AI safety and governance platform), enterprise European buyers were stalling due to complex architectural messaging. Strata deployed a programmatic account-tiering system across 500 targeted European enterprises, integrated directly with HubSpot and LinkedIn Sales Navigator.',
+            text: 'For enterprise B2B software and AI infrastructure teams, outbound fails when technical buyers receive generic copy routed from unverified lists. A fractional GTM engineer connects account-tiering enrichment in Clay with CRM routing so sales conversations start around real buyer context and technical qualification boundaries.',
           },
         ],
       },
       {
         _type: 'callout',
         type: 'data',
-        text: 'Empirical Result: Compressed enterprise sales cycles by 30% and achieved a sustained 3.5% positive cold reply rate across technical C-suite buyers.',
+        text: 'Operating Standard: Replacing high-volume cold templates with named-account enrichment and clean qualification gates removes stalled opportunities before pipeline bloat begins.',
       },
       {
         _type: 'block',
@@ -515,7 +515,7 @@ export const TRANCHE_1_BATCH_1_POSTS: InsightPost[] = [
       {
         _type: 'block',
         style: 'h2',
-        children: [{ _type: 'span', text: 'Orokii Case Evidence: 20% YoY Acquisition Lift' }],
+        children: [{ _type: 'span', text: 'Putting the Eight Nodes Into Operating Rhythm' }],
       },
       {
         _type: 'block',
@@ -523,7 +523,7 @@ export const TRANCHE_1_BATCH_1_POSTS: InsightPost[] = [
         children: [
           {
             _type: 'span',
-            text: 'In our 0-to-1 work with Orokii (digital cross-border asset rails), the platform required lead generation infrastructure and pipeline visibility between engineering sprints and commercial outreach. Aligning their operating rhythm against the 8-Node framework delivered a 20% YoY acquisition growth lift, a 15% improvement in activation, and unlocked institutional venture funding within Year 1.',
+            text: 'When product delivery outpaces commercial instrumentation, early teams often operate engineering sprints and sales outreach on disconnected timelines. Aligning positioning, ICP boundaries, acquisition loops, and CRM instrumentation under the 8-Node framework turns disconnected channel tests into a repeatable revenue sequence.',
           },
         ],
       },
@@ -1560,7 +1560,7 @@ export const TRANCHE_1_BATCH_3_POSTS: InsightPost[] = [
         children: [
           {
             _type: 'span',
-            text: 'LLMs are trained to avoid synthesizing unsubstantiated marketing claims. When your copy states "Our architecture reduces sales cycles by 30% across Cohorte pilots," the model accepts this as an empirical fact. When copy says "Our platform offers unmatched efficiency," the model rejects it as low-signal fluff.',
+            text: 'LLMs are trained to avoid synthesizing unsubstantiated marketing claims. When your copy states specific, checkable operational mechanics (such as pricing rules, security scope, and documented architecture), the model treats the page as high-signal evidence. When copy says "Our platform offers unmatched efficiency," the model rejects it as low-signal fluff.',
           },
         ],
       },
@@ -1575,7 +1575,7 @@ export const TRANCHE_1_BATCH_3_POSTS: InsightPost[] = [
         children: [
           {
             _type: 'span',
-            text: 'In our live deployment tracking at Strata (/proof), domains that verify technical releases and architectural documentation via immutable hashes on public ledgers demonstrate higher persistence in answer engine memory caches.',
+            text: 'In Strata’s technical deployment framework, domains that verify structured documentation, clear entity schema, and unambiguous authorship demonstrate stronger persistence across generative citation caches.',
           },
         ],
       },
@@ -2139,7 +2139,7 @@ export const TRANCHE_2_BATCH_1_POSTS: InsightPost[] = [
       {
         _type: 'callout',
         type: 'data',
-        text: 'Empirical Cohort Data: Cohorte compressed their average enterprise contract velocity from 78 days down to 14 days by deploying Strata’s standardized diagnostic security vault.',
+        text: 'Operating Discipline: Mutual Action Plans compress late-stage enterprise deals by replacing open-ended follow-ups with mutually committed sandbox, security, and procurement dates.',
       },
     ],
   },
@@ -2915,7 +2915,7 @@ export const TRANCHE_2_BATCH_3_POSTS: InsightPost[] = [
         children: [
           {
             _type: 'span',
-            text: 'In our live monitoring suite at Strata (/proof), we run automated daily testing matrices across 250 commercial buyer personas. Each test simulates an enterprise buyer evaluating solutions: varying prompt phrasing, geography, and technical constraints: to audit whether AI engines recommend our clients or competitor platforms.',
+            text: 'In structured answer engine evaluation suites, teams test buyer-intent queries across personas (varying prompt phrasing, geography, and technical constraints) to audit how AI engines surface and cite competing platforms.',
           },
         ],
       },

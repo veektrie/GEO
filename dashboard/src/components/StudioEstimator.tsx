@@ -4,166 +4,99 @@ import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import styles from './studio-estimator.module.css'
 
-interface Archetype {
+interface LaunchTrack {
   id: string
   name: string
   baseWeeks: number
-  platformId: string
-  pillarId: string
   desc: string
-  complexity: 'Low (Level 1)' | 'Moderate (Level 2)' | 'High (Level 3)' | 'Mission-Critical (Level 4)'
-  deliverables: string[]
-  isExtended?: boolean
+  focusNote: string
 }
 
-const ARCHETYPES: Archetype[] = [
+const LAUNCH_TRACKS: LaunchTrack[] = [
   {
-    id: 'web_flagship',
-    name: 'Marketing & Conversion Flagship',
-    baseWeeks: 3,
-    platformId: 'web-nextjs',
-    pillarId: 'web-presence',
-    desc: 'Next.js App Router, AEO structured schemas, high-converting copywriting, and CMS.',
-    complexity: 'Low (Level 1)',
-    deliverables: [
-      'Custom Next.js web application with sub-second TTFB',
-      'Full Schema.org JSON-LD graph for Perplexity/ChatGPT discovery',
-      'Headless CMS integration & conversion tracking instrumentation',
-    ],
+    id: 'b2b_saas',
+    name: 'B2B SaaS Launch Package',
+    baseWeeks: 4,
+    desc: 'Bespoke Next.js website, commercial copywriting, AEO structured data graph, and CMS integration.',
+    focusNote: 'Bespoke B2B SaaS positioning, conversion architecture, and technical buyer copywriting',
   },
   {
-    id: 'saas_mvp',
-    name: 'Standard Web & Mobile SaaS MVP',
-    baseWeeks: 8,
-    platformId: 'web-nextjs',
-    pillarId: 'mvp-build',
-    desc: 'Web app or mobile app, PostgreSQL, Auth/RBAC, Stripe/Paystack checkout, and transactional emails.',
-    complexity: 'Moderate (Level 2)',
-    deliverables: [
-      'Core user authentication, onboarding flows, and workspace logic',
-      'Relational schema design with optimized indexing and RLS security',
-      'Billing, subscription management, and webhook handling',
-    ],
+    id: 'fintech_payments',
+    name: 'Fintech & Payments Launch Package',
+    baseWeeks: 5,
+    desc: 'Bespoke fintech website, trust-focused commercial copywriting, AEO structured data graph, and CMS.',
+    focusNote: 'Trust and compliance positioning copywriting tailored to B2B fintech and payment buyers',
   },
   {
-    id: 'fintech_rails',
-    name: 'Fintech Settlement & Ledger Engine',
-    baseWeeks: 14,
-    platformId: 'fintech-rails',
-    pillarId: 'mvp-build',
-    desc: 'Paystack, Flutterwave, NIBSS, Tier-3 KYC verification, double-entry ledger, and webhooks.',
-    complexity: 'Mission-Critical (Level 4)',
-    isExtended: true,
-    deliverables: [
-      'Double-entry immutable ledger with audit trail & reconciliation',
-      'Multi-rail payment orchestration (Paystack, Flutterwave, NIBSS)',
-      'Automated Tier-1 to Tier-3 KYC verification & webhook idempotency',
-      'Bank-grade secret management and PCI/NDPR compliance architecture',
-    ],
+    id: 'ai_product',
+    name: 'AI Product Launch Package',
+    baseWeeks: 5,
+    desc: 'Technical AI website, category positioning copywriting, AEO structured data graph, and CMS integration.',
+    focusNote: 'Technical capability framing and structured Schema.org graph for answer-engine indexing',
   },
   {
-    id: 'ai_rag_engine',
-    name: 'Enterprise AI & Knowledge RAG',
-    baseWeeks: 13,
-    platformId: 'ai-rag',
-    pillarId: 'mvp-build',
-    desc: 'Vector embeddings (pgvector/Pinecone), multi-document chunking, citations, and agent pipelines.',
-    complexity: 'High (Level 3)',
-    isExtended: true,
-    deliverables: [
-      'High-precision document parser & semantic chunking pipeline',
-      'Vector indexing (pgvector / Pinecone) with hybrid search reranking',
-      'Citation verification engine to eliminate hallucinations',
-      'Low-latency streaming responses with custom system guardrails',
-    ],
-  },
-  {
-    id: 'web3_protocol',
-    name: 'Web3 Protocol & Smart Contracts',
-    baseWeeks: 11,
-    platformId: 'web3-solidity',
-    pillarId: 'mvp-build',
-    desc: 'Solidity contracts, Base/EVM rollups, Hardhat unit testing, escrow/staking, and Wagmi.',
-    complexity: 'High (Level 3)',
-    isExtended: true,
-    deliverables: [
-      'Gas-optimized Solidity smart contracts with automated invariant tests',
-      'Escrow, tokenization, or staking protocol on Base / Arbitrum',
-      'Front-end wallet connect (RainbowKit/Wagmi) & event indexing',
-    ],
-  },
-  {
-    id: 'fintech_ai_hybrid',
-    name: 'Deeptech Hybrid (Fintech + AI Engine)',
-    baseWeeks: 17,
-    platformId: 'fintech-rails',
-    pillarId: 'mvp-build',
-    desc: 'Complex architecture combining automated financial rails with AI underwriting/intelligence.',
-    complexity: 'Mission-Critical (Level 4)',
-    isExtended: true,
-    deliverables: [
-      'Integrated payment rails, virtual accounts & double-entry ledger',
-      'Custom LLM/RAG decision engine with continuous evaluation suite',
-      'Enterprise multi-tenant security architecture & automated failover',
-      'Complete end-to-end load testing and penetration test readiness',
-    ],
+    id: 'africa_crossborder',
+    name: 'Africa-First Cross-Border Launch',
+    baseWeeks: 5,
+    desc: 'Bespoke website, commercial copywriting, AEO graph, CMS, and regional GTM market intelligence.',
+    focusNote: 'Regional ICP segmentation and channel mapping across Africa, Europe, the UK, and North America',
   },
 ]
 
-interface Addon {
+interface LaunchModule {
   id: string
   label: string
-  weekDelta: number
-  platformId?: string
-  pillarId?: string
+  weekImpact: string
   scopeItem: string
 }
 
-const ADDONS: Addon[] = [
+const LAUNCH_MODULES: LaunchModule[] = [
   {
-    id: 'mobile_cross',
-    label: 'Native iOS & Android Mobile App (Flutter)',
-    weekDelta: 3,
-    platformId: 'mobile-flutter',
-    scopeItem: 'Cross-platform Flutter build published to Apple App Store & Google Play',
+    id: 'website_copy',
+    label: 'Bespoke Website & Commercial Copywriting',
+    weekImpact: 'Included',
+    scopeItem: 'Bespoke website with commercial copywriting built for conversion',
+  },
+  {
+    id: 'aeo_cms',
+    label: 'AEO Structured Data Graph & CMS Integration',
+    weekImpact: 'Included',
+    scopeItem: 'AEO structured data graph (JSON-LD) on the website and headless CMS integration',
   },
   {
     id: 'gtm_dossier',
-    label: 'GTM Research Dossier & Competitor Matrix',
-    weekDelta: 1,
-    pillarId: 'gtm-research',
-    scopeItem: 'Africa-first market intelligence, ICP segmentation & 90-day acquisition roadmap',
+    label: 'Market Intelligence Dossier',
+    weekImpact: 'Included',
+    scopeItem: 'Market intelligence dossier covering ICP, positioning, and competitor landscape',
   },
   {
-    id: 'launch_first100',
-    label: 'Launch Execution Engine (First 100 Customers)',
-    weekDelta: 3,
-    pillarId: 'launch-execution',
-    scopeItem: 'Custom waitlist engine, cold outbound sequences & founder brand distribution',
-  },
-  {
-    id: 'multi_tenant_rbac',
-    label: 'Enterprise Multi-Tenancy & RBAC Permissions',
-    weekDelta: 2,
-    scopeItem: 'Granular organization roles, audit logs, and team permission gates',
+    id: 'acquisition_roadmap',
+    label: '90-Day Africa-First Acquisition Roadmap & Full Handoff',
+    weekImpact: 'Included',
+    scopeItem: '90-day Africa-first acquisition roadmap and 100 percent code and domain ownership handoff',
   },
 ]
 
 const STAGES = [
-  { id: 'idea', label: 'Idea Stage', weekModifier: 1 },
-  { id: 'wireframe', label: 'Figma / PRD Ready', weekModifier: 0 },
-  { id: 'mvp_rebuild', label: 'MVP Rescue / Refactor', weekModifier: 2 },
-  { id: 'spinout', label: 'Corporate Spinout', weekModifier: 2 },
+  { id: 'idea', label: 'Concept & Brief', weekModifier: 1 },
+  { id: 'wireframe', label: 'PRD / Messaging Ready', weekModifier: 0 },
+  { id: 'brand_ready', label: 'Brand Assets Ready', weekModifier: 0 },
+  { id: 'domain_ready', label: 'Domain & Stack Ready', weekModifier: 0 },
 ]
 
 export default function StudioEstimator() {
-  const [selectedArchetypeId, setSelectedArchetypeId] = useState<string>('fintech_rails')
-  const [selectedAddons, setSelectedAddons] = useState<string[]>(['gtm_dossier', 'launch_first100'])
+  const [selectedTrackId, setSelectedTrackId] = useState<string>('b2b_saas')
+  const [selectedModules, setSelectedModules] = useState<string[]>([
+    'website_copy',
+    'aeo_cms',
+    'gtm_dossier',
+    'acquisition_roadmap',
+  ])
   const [selectedStageId, setSelectedStageId] = useState<string>('idea')
 
-  const selectedArchetype = useMemo(
-    () => ARCHETYPES.find((a) => a.id === selectedArchetypeId) || ARCHETYPES[0],
-    [selectedArchetypeId]
+  const selectedTrack = useMemo(
+    () => LAUNCH_TRACKS.find((t) => t.id === selectedTrackId) || LAUNCH_TRACKS[0],
+    [selectedTrackId]
   )
 
   const selectedStage = useMemo(
@@ -171,101 +104,94 @@ export default function StudioEstimator() {
     [selectedStageId]
   )
 
-  const toggleAddon = (id: string) => {
-    setSelectedAddons((prev) =>
+  const toggleModule = (id: string) => {
+    setSelectedModules((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     )
   }
 
-  // Calculate estimated sprint duration
-  const { totalWeeksMin, totalWeeksMax, totalDaysMin, totalDaysMax, isExtendedBuild } = useMemo(() => {
-    let weeks = selectedArchetype.baseWeeks + selectedStage.weekModifier
-    selectedAddons.forEach((addonId) => {
-      const found = ADDONS.find((a) => a.id === addonId)
-      if (found) weeks += found.weekDelta
-    })
-
-    const minW = Math.max(2, weeks - 1)
-    const maxW = weeks + 2
+  // Calculate estimated Launch Package sprint duration strictly within 4 to 6 weeks
+  const { totalWeeksMin, totalWeeksMax, totalDaysMin, totalDaysMax } = useMemo(() => {
+    const rawWeeks = selectedTrack.baseWeeks + selectedStage.weekModifier
+    const minW = Math.min(5, Math.max(4, rawWeeks - 1))
+    const maxW = Math.min(6, Math.max(minW + 1, rawWeeks))
     const minD = minW * 7
     const maxD = maxW * 7
-    const isExtended = maxD >= 90 || selectedArchetype.isExtended
 
     return {
       totalWeeksMin: minW,
       totalWeeksMax: maxW,
       totalDaysMin: minD,
       totalDaysMax: maxD,
-      isExtendedBuild: isExtended,
     }
-  }, [selectedArchetype, selectedStage, selectedAddons])
+  }, [selectedTrack, selectedStage])
 
-  // Canonical Launch Package offer
-  const recommendedTier = 'Launch Package (from $7,500: Recommended price, to be costed before publication)'
+  const canonicalOffer = 'Launch Package'
+  const canonicalPrice = 'from $7,500 (Recommended price, to be costed before publication)'
 
   return (
     <>
       <div className={styles.estimatorWrapper} id="scope-estimator">
         <div className={styles.header}>
-          <div className={styles.badge}>✦ Interactive Scope Architecture</div>
-          <h2 className={styles.title}>Studio Build &amp; Sprint Estimator</h2>
+          <div className={styles.badge}>✦ Launch Package Scope Estimator</div>
+          <h2 className={styles.title}>Launch Package Timeline &amp; Scope</h2>
           <p className={styles.subtitle}>
-            Select your target architecture and initial components to calculate an honest, milestone-driven build timeline.
+            Configure your pre-product Launch Package focus and founder readiness within the canonical four-to-six-week delivery window at zero percent equity.
           </p>
         </div>
 
         <div className={styles.grid}>
           {/* Left: Interactive Controls */}
           <div className={styles.configSection}>
-            {/* 1. Core Architecture */}
+            {/* 1. Target Launch Track */}
             <div>
               <div className={styles.sectionLabel}>
-                <span>1. Target Product Architecture</span>
-                <span className={styles.sectionHint}>Select core build type</span>
+                <span>1. Target Market &amp; Launch Focus</span>
+                <span className={styles.sectionHint}>Select your category</span>
               </div>
               <div className={styles.archetypeGrid}>
-                {ARCHETYPES.map((arch) => {
-                  const isActive = arch.id === selectedArchetypeId
+                {LAUNCH_TRACKS.map((track) => {
+                  const isActive = track.id === selectedTrackId
                   return (
                     <button
-                      key={arch.id}
+                      key={track.id}
                       type="button"
-                      onClick={() => setSelectedArchetypeId(arch.id)}
+                      onClick={() => setSelectedTrackId(track.id)}
                       className={`${styles.archetypeBtn} ${isActive ? styles.archetypeBtnActive : ''}`}
                     >
                       <div className={styles.archetypeName}>
-                        <span>{arch.name}</span>
-                        <span className={styles.archetypeWeeks}>~{arch.baseWeeks}w base</span>
+                        <span>{track.name}</span>
+                        <span className={styles.archetypeWeeks}>4 to 6w</span>
                       </div>
-                      <div className={styles.archetypeDesc}>{arch.desc}</div>
+                      <div className={styles.archetypeDesc}>{track.desc}</div>
                     </button>
                   )
                 })}
               </div>
             </div>
 
-            {/* 2. Add-on Capabilities */}
+            {/* 2. Included Launch Package Scope */}
             <div>
               <div className={styles.sectionLabel}>
-                <span>2. Capability &amp; GTM Add-Ons</span>
-                <span className={styles.sectionHint}>Multi-select parallel modules</span>
+                <span>2. Included Launch Package Deliverables</span>
+                <span className={styles.sectionHint}>All core deliverables included</span>
               </div>
               <div className={styles.addonsList}>
-                {ADDONS.map((addon) => {
-                  const isChecked = selectedAddons.includes(addon.id)
+                {LAUNCH_MODULES.map((mod) => {
+                  const isChecked = selectedModules.includes(mod.id)
                   return (
                     <div
-                      key={addon.id}
-                      onClick={() => toggleAddon(addon.id)}
+                      key={mod.id}
+                      onClick={() => toggleModule(mod.id)}
                       className={`${styles.addonItem} ${isChecked ? styles.addonItemActive : ''}`}
                     >
                       <div className={styles.addonLeft}>
                         <div className={`${styles.checkbox} ${isChecked ? styles.checkboxChecked : ''}`}>
                           {isChecked && '✓'}
                         </div>
-                        <span className={styles.addonLabel}>{addon.label}</span>
+                        <span className={styles.addonLabel}>{mod.label}</span>
                       </div>
-                      <span className={styles.addonImpact}>+{addon.weekDelta}w</span>
+                      <span className={styles.addonImpact}>{mod.weekImpact}</span>
                     </div>
                   )
                 })}
@@ -299,51 +225,39 @@ export default function StudioEstimator() {
           {/* Right: Real-time Output Card */}
           <div className={styles.resultCard}>
             <div className={styles.resultHeader}>
-              <div className={styles.resultTag}>ESTIMATED STUDIO TIMELINE</div>
+              <div className={styles.resultTag}>CANONICAL DELIVERY WINDOW</div>
               <div className={styles.resultTimeline}>
                 {totalWeeksMin} to {totalWeeksMax} Weeks
               </div>
               <div className={styles.resultDaysNotice}>
-                ~{totalDaysMin} to {totalDaysMax} Calendar Days
+                {totalDaysMin} to {totalDaysMax} Calendar Days (Four to six weeks)
               </div>
-
-              {isExtendedBuild && (
-                <div className={styles.extendedNotice}>
-                  ⚡ <strong>Extended Architecture Notice:</strong> Builds with multi-rail fintech settlements (NIBSS, Paystack, KYC) or AI Knowledge RAG typically require <strong>90 to 120+ days</strong> to ensure production-grade security gating, ledger reconciliation, and edge-case testing.
-                </div>
-              )}
             </div>
 
             <div className={styles.metricsRow}>
               <div className={styles.metricBox}>
                 <div className={styles.metricKey}>Canonical Offer</div>
-                <div className={styles.metricVal}>{recommendedTier}</div>
+                <div className={styles.metricVal}>{canonicalOffer} (0% equity)</div>
               </div>
               <div className={styles.metricBox}>
-                <div className={styles.metricKey}>Complexity Rating</div>
-                <div className={styles.metricVal}>{selectedArchetype.complexity}</div>
+                <div className={styles.metricKey}>Fixed Fee</div>
+                <div className={styles.metricVal}>{canonicalPrice}</div>
               </div>
             </div>
 
             <div>
-              <div className={styles.deliverablesHeading}>Included Architecture Scope:</div>
+              <div className={styles.deliverablesHeading}>Included Launch Package Scope:</div>
               <ul className={styles.scopeList}>
-                {selectedArchetype.deliverables.map((item, idx) => (
-                  <li key={idx} className={styles.scopeItem}>
-                    <span className={styles.scopeDot}>•</span>
-                    <span>{item}</span>
+                <li className={styles.scopeItem}>
+                  <span className={styles.scopeDot}>•</span>
+                  <span>{selectedTrack.focusNote}</span>
+                </li>
+                {LAUNCH_MODULES.map((mod) => (
+                  <li key={mod.id} className={styles.scopeItem}>
+                    <span className={styles.scopeDot}>✓</span>
+                    <span>{mod.scopeItem}</span>
                   </li>
                 ))}
-                {selectedAddons.map((addonId) => {
-                  const found = ADDONS.find((a) => a.id === addonId)
-                  if (!found) return null
-                  return (
-                    <li key={addonId} className={styles.scopeItem}>
-                      <span className={styles.scopeDot}>+</span>
-                      <span>{found.scopeItem}</span>
-                    </li>
-                  )
-                })}
               </ul>
             </div>
 
@@ -355,7 +269,7 @@ export default function StudioEstimator() {
               Book Your 24-Hour GTM Teardown →
             </Link>
             <div className={styles.disclaimer}>
-              Pre-product founders route into the Launch Package via the 24-Hour GTM Teardown under Decision Table rule (a).
+              Pre-product founders route into the Launch Package (four to six weeks, from $7,500: Recommended price, to be costed before publication, zero percent equity) via the 24-Hour GTM Teardown under Decision Table rule (a).
             </div>
           </div>
         </div>

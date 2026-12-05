@@ -29,7 +29,7 @@ const coverImageProjection = `
   }
 `
 
-// ── List query — index & category archive ────────────────────────────────────
+// ── List query: index & category archive ─────────────────────────────────────
 
 export const postsListQuery = groq`
   *[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))]

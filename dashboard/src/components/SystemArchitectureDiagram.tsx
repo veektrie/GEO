@@ -109,7 +109,7 @@ export default function SystemArchitectureDiagram({ className = '' }: SystemArch
               <span className={styles.coreItemDot} />
               <div className={styles.coreItemText}>
                 <strong>Category Positioning Logic</strong>
-                <span className={styles.coreItemSub}>Enterprise narrative & messaging hierarchy</span>
+                <span className={styles.coreItemSub}>Category narrative & messaging hierarchy</span>
               </div>
             </div>
 

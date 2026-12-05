@@ -219,11 +219,11 @@ export default function GtmEngineeringPage() {
                 </p>
               </div>
 
-              {/* Card 2: Bottom-Left (-30% Sales Cycles Metric) */}
+              {/* Card 2: Bottom-Left (Eight-Node Architecture Metric) */}
               <div className={styles.bentoCardBottomLeft}>
-                <div className={styles.bentoBigNum}>-30%</div>
+                <div className={styles.bentoBigNum}>8 Nodes</div>
                 <p className={styles.bentoCardDesc}>
-                  B2B sales cycle compression through structured ICP qualification.
+                  Full revenue throughline from Market and Positioning to Retention and Revenue.
                 </p>
               </div>
 
@@ -242,11 +242,11 @@ export default function GtmEngineeringPage() {
                 </div>
               </div>
 
-              {/* Card 4: Top Middle-Right (-25% Lime Stat Card) */}
+              {/* Card 4: Top Middle-Right (3 Pillars Lime Card) */}
               <div className={styles.bentoCardLime}>
-                <div className={styles.bentoLimeStat}>-25%</div>
+                <div className={styles.bentoLimeStat}>3 Pillars</div>
                 <p className={styles.bentoLimeDesc}>
-                  Capital waste reduction delivered via clean cohort attribution &amp; lifecycle tagging.
+                  Category Positioning, RevOps Automation, and Autonomous AEO delivered in one build.
                 </p>
               </div>
 
@@ -574,87 +574,93 @@ export default function GtmEngineeringPage() {
             </div>
           </div>
 
-          {/* ── CASE STUDIES: SYSTEMIC EXECUTION ── */}
-          <div className={styles.sectionHead} id="case-studies">
-            <h2 className={styles.sectionTitle}>Case Studies: Systemic Execution</h2>
+          {/* ── PUBLIC DISTRIBUTION TEARDOWNS ── */}
+          <div className={styles.sectionHead} id="teardowns">
+            <h2 className={styles.sectionTitle}>Public Distribution Teardowns</h2>
             <p className={styles.sectionDesc}>
-              Empirical case studies demonstrating how Strata transforms technical platforms into scalable, predictable revenue engines. Select any case study to read the full technical teardown.
+              Teardowns of real companies, built from public material. Each one shows how I think about distribution before I build anything. None of these is a paid client engagement.
             </p>
 
             <div className={styles.caseStudyGrid}>
-              {/* Case Study 1 */}
+              {/* Teardown 1 */}
               <Link
-                href="/services/gtm-engineering/case-studies/onedosh"
+                href="/teardowns/act101-ai"
                 className={styles.caseStudyCard}
                 style={{ textDecoration: 'none', color: 'inherit' }}
               >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>OneDosh: Stablecoin Remittance</div>
-                    <div className={styles.caseStudySubhead}>HubSpot lifecycle modeling and sequence attribution architecture</div>
+                    <div className={styles.caseStudyClient}>act101.ai</div>
+                    <div className={styles.caseStudySubhead}>act101.ai, A Distribution Teardown: What Is Working, What Is Not, and the Three Moves That Matter Most</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
-                    <span className={styles.caseStudySectorBadge}>Stablecoin Remittance</span>
-                    <span className={styles.caseStudyEngagement}>Strata GTM Practice</span>
+                    <span className={styles.caseStudySectorBadge}>AI Developer Tools</span>
+                    <span className={styles.caseStudyEngagement}>Dec 3, 2026 · 2,037 words · Not a paid engagement</span>
                   </div>
                 </div>
                 <div className={styles.caseStudyColText} style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
-                  Rebuilt the HubSpot lifecycle model and attribution layer to isolate active transaction wallets from sign-up noise across corporate and consumer segments. Read the full case study at `/services/gtm-engineering/case-studies/onedosh`.
+                  Distribution teardown, prepared for the discovery meeting with Kage Martin, founder of act101.ai, on Dec 7, 2026. Not a paid engagement.
                 </div>
                 <div className={styles.caseStudyFooter}>
-                  <span className={styles.caseStudyStackLabel}>Architecture: HubSpot CRM · Clay · Apollo · Custom Event Taxonomy</span>
-                  <span className={styles.phasedLink}>Read Full Case Study →</span>
+                  <span className={styles.caseStudyStackLabel}>9 min read · Public Distribution Teardown</span>
+                  <span className={styles.phasedLink}>Read Teardown →</span>
                 </div>
               </Link>
 
-              {/* Case Study 2 */}
+              {/* Teardown 2 */}
               <Link
-                href="/services/gtm-engineering/case-studies/cohorte"
+                href="/teardowns/heatmap"
                 className={styles.caseStudyCard}
                 style={{ textDecoration: 'none', color: 'inherit' }}
               >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>Cohorte: Enterprise AI Sales</div>
-                    <div className={styles.caseStudySubhead}>Outbound architecture for European enterprise technical leaders</div>
+                    <div className={styles.caseStudyClient}>Heatmap.com</div>
+                    <div className={styles.caseStudySubhead}>Heatmap.com: A Distribution Teardown</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
-                    <span className={styles.caseStudySectorBadge}>Enterprise AI Sales</span>
-                    <span className={styles.caseStudyEngagement}>Strata GTM Practice</span>
+                    <span className={styles.caseStudySectorBadge}>E-Commerce Analytics</span>
+                    <span className={styles.caseStudyEngagement}>Dec 5, 2026 · 2,205 words · Not a paid engagement</span>
                   </div>
                 </div>
                 <div className={styles.caseStudyColText} style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
-                  Engineered outbound architecture targeting European enterprise technical leaders (CTOs, CISOs) using Clay and custom CRM routing. Read the full case study at `/services/gtm-engineering/case-studies/cohorte`.
+                  First-pass teardown from public material, prepared for Kenn Palm, for a discovery discussion. Not a paid engagement.
                 </div>
                 <div className={styles.caseStudyFooter}>
-                  <span className={styles.caseStudyStackLabel}>Architecture: Clay · Apify · HubSpot CRM · LinkedIn Sales Navigator · Make</span>
-                  <span className={styles.phasedLink}>Read Full Case Study →</span>
+                  <span className={styles.caseStudyStackLabel}>10 min read · 7-Workstream Scorecard &amp; 3 Moves</span>
+                  <span className={styles.phasedLink}>Read Teardown →</span>
                 </div>
               </Link>
 
-              {/* Case Study 3 */}
+              {/* Teardown 3 */}
               <Link
-                href="/services/gtm-engineering/case-studies/orokii"
+                href="/teardowns/strata-self-analysis"
                 className={styles.caseStudyCard}
                 style={{ textDecoration: 'none', color: 'inherit' }}
               >
                 <div className={styles.caseStudyCardHeader}>
                   <div className={styles.caseStudyTitleGroup}>
-                    <div className={styles.caseStudyClient}>Orokii: Cross-Border Asset Engine</div>
-                    <div className={styles.caseStudySubhead}>0-to-1 acquisition infrastructure and early market entry optimization</div>
+                    <div className={styles.caseStudyClient}>Self-analysis: Strata, by Strata</div>
+                    <div className={styles.caseStudySubhead}>Teardown turned inward on aeostrata.com positioning, pricing &amp; entry rules</div>
                   </div>
                   <div className={styles.caseStudyMetaGroup}>
-                    <span className={styles.caseStudySectorBadge}>Cross-Border Asset Engine</span>
-                    <span className={styles.caseStudyEngagement}>Strata GTM Practice</span>
+                    <span className={styles.caseStudySectorBadge}>Self-Analysis</span>
+                    <span className={styles.caseStudyEngagement}>Dec 5, 2026 · 2,184 words · Not a client teardown</span>
                   </div>
                 </div>
                 <div className={styles.caseStudyColText} style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
-                  Executed 0-to-1 acquisition infrastructure and funnel optimization during pre-launch and early market entry. Read the full case study at `/services/gtm-engineering/case-studies/orokii`.
+                  Self-analysis: Strata, by Strata. Not a client teardown.
                 </div>
                 <div className={styles.caseStudyFooter}>
-                  <span className={styles.caseStudyStackLabel}>Architecture: Programmatic Outbound · Referral Architecture · Executive Dashboards</span>
-                  <span className={styles.phasedLink}>Read Full Case Study →</span>
+                  <span className={styles.caseStudyStackLabel}>10 min read · Complete Self-Audit</span>
+                  <span className={styles.phasedLink}>Read Teardown →</span>
                 </div>
+              </Link>
+            </div>
+
+            <div style={{ marginTop: 24 }}>
+              <Link href="/teardowns" className={styles.phasedLink}>
+                View All 11 Public Teardowns →
               </Link>
             </div>
           </div>

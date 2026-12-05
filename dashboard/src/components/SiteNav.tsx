@@ -153,7 +153,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'Launch Execution',
             href: '/services/launch-studio/launch-execution',
-            desc: 'First 100 enterprise customers & market entry',
+            desc: '90-day Africa-first acquisition roadmap',
             isNew: true,
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -170,7 +170,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
     key: 'engine',
     label: 'The Engine',
     align: 'center',
-    isActive: (p) => p === '/pipeline' || p === '/paradigm' || p.startsWith('/proof'),
+    isActive: (p) => p === '/pipeline' || p === '/paradigm',
     cols: [
       {
         colLabel: 'Autonomous Architecture',
@@ -225,14 +225,12 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
         ],
       },
       {
-        colLabel: 'Evidence & Proof',
-        colBadge: 'LIVE',
+        colLabel: 'Public Teardowns',
         items: [
           {
-            label: 'Citation Proof Engine',
-            href: '/proof',
-            desc: 'Live tracker across Google, Perplexity & ChatGPT',
-            badge: 'LIVE',
+            label: 'All Distribution Teardowns',
+            href: '/teardowns',
+            desc: 'Eleven teardowns from public material (not paid client work)',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -241,9 +239,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'Case Studies Library',
-            href: '/proof/case-studies',
-            desc: 'Forensic teardowns of category conquest',
+            label: 'act101.ai Teardown',
+            href: '/teardowns/act101-ai',
+            desc: 'Developer quality gate & distribution diagnostic (2,037 words)',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -252,9 +250,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'Self-Generated Receipt',
-            href: '/proof/case-studies/self-generated-receipt',
-            desc: 'Zero-to-one B2B SaaS citation ramp',
+            label: 'Heatmap.com Teardown',
+            href: '/teardowns/heatmap',
+            desc: 'Seven-workstream GTM scorecard & three moves (2,205 words)',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2 3 2V8l-6-6z" />
@@ -264,9 +262,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'RWA Authority Blueprint',
-            href: '/proof/case-studies/rwa-blueprint',
-            desc: 'Dominance in tokenized finance category',
+            label: 'Self-analysis: Strata, by Strata',
+            href: '/teardowns/strata-self-analysis',
+            desc: 'Teardown turned inward on aeostrata.com (2,184 words)',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="3" y1="21" x2="21" y2="21" />
@@ -701,6 +699,12 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
                 </div>
               )
             })}
+            <Link
+              href="/teardowns"
+              className={`${styles.glassNavLinkItem} ${pathname.startsWith('/teardowns') ? styles.glassNavLinkActive : ''}`}
+            >
+              Teardowns
+            </Link>
           </div>
 
           {/* Desktop CTA */}
@@ -849,6 +853,19 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
                 </div>
               )
             })}
+            <div
+              className={`${styles.navMobileSection} ${pathname.startsWith('/teardowns') ? styles.navMobileSectionOpen : ''}`}
+            >
+              <Link
+                href="/teardowns"
+                className={styles.navMobileAccordionTrigger}
+                style={{ textDecoration: 'none' }}
+                onClick={() => setMenuOpen(false)}
+              >
+                <span>Teardowns</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
           </div>
 
           <div className={styles.navMobileFooter}>

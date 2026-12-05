@@ -59,13 +59,12 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           <Link href="/services/launch-studio/launch-execution" className={styles.newFooterLink}>Launch Execution</Link>
         </div>
 
-        {/* Col 4: Software & Proof */}
+        {/* Col 4: Engine & Teardowns */}
         <div className={styles.newFooterCol}>
-          <div className={styles.newFooterColTitle}>Engine &amp; Proof</div>
+          <div className={styles.newFooterColTitle}>Engine &amp; Teardowns</div>
           <Link href="/pipeline" className={styles.newFooterLink}>Software Engine</Link>
           <Link href="/paradigm" className={styles.newFooterLink}>Paradigm Analysis</Link>
-          <Link href="/proof" className={styles.newFooterLink}>Cryptographic Proof</Link>
-          <Link href="/proof/case-studies" className={styles.newFooterLink}>Case Studies</Link>
+          <Link href="/teardowns" className={styles.newFooterLink}>Teardowns</Link>
           <Link href="/insights" className={styles.newFooterLink}>Insights &amp; Research</Link>
           <Link href="/pricing" className={styles.newFooterLink}>Plans &amp; Pricing</Link>
         </div>
@@ -110,7 +109,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
       <div className={styles.newFooterBottom}>
         <div className={`container ${styles.newFooterBottomContent}`}>
           <div className={styles.newFooterBottomLeft} style={{ flexWrap: 'wrap' }}>
-            <span>© 2026 Strata. Autonomous content authority engine &amp; GTM practice.</span>
+            <span>© 2026 Strata. GTM Engineering &amp; Autonomous AEO Practice.</span>
             <span className={styles.newFooterDomain}>aeostrata.com is the web address of Strata Engineering and Ventures.</span>
           </div>
           <div className={styles.newFooterPaymentBadges}>
