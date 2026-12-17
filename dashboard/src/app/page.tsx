@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import styles from './landing.module.css'
 import SiteNav from '@/components/SiteNav'
+import SolarHero from '@/components/SolarHero'
 import SiteFooter from '@/components/SiteFooter'
 import ExecutiveEnquirySection from '@/components/ExecutiveEnquirySection'
 import FloatingGlobeCta from '@/components/FloatingGlobeCta'
@@ -75,7 +76,7 @@ function PipelineSection() {
 
           <h2 className={`display-xl ${styles.displayTitle}`}>The outbound system</h2>
           <p className={styles.sectionSubtext}>
-            Wrong accounts, unverified data, weak sending infrastructure and replies that never reach the CRM are where pipeline leaks. I build the system that closes those leaks: targeting and signals, enrichment and verification, deliverability, personalisation with a fact check, HubSpot RevOps wiring, and experiments measured on positive reply rate, qualified meetings, cost per qualified account and pipeline created.
+            Wrong accounts, unverified data, weak sending infrastructure and replies that never reach the CRM are where pipeline leaks. We build the system that closes those leaks: targeting and signals, enrichment and verification, deliverability, personalisation with a fact check, HubSpot RevOps wiring, and experiments measured on positive reply rate, qualified meetings, cost per qualified account and pipeline created.
           </p>
         </motion.div>
 
@@ -477,7 +478,7 @@ const HOME_FAQS = [
   },
   {
     q: 'How is this different from hiring a marketing agency?',
-    a: 'Agencies optimise for campaign activity and lead volume. I build the system underneath: targeting, verified data, deliverability, sequencers and HubSpot wiring, measured on qualified pipeline.',
+    a: 'Agencies optimise for campaign activity and lead volume. We build the system underneath: targeting, verified data, deliverability, sequencers and HubSpot wiring, measured on qualified pipeline.',
   },
   {
     q: 'Who is this for?',
@@ -597,7 +598,7 @@ function AboutStrataSection() {
             <h2 className={styles.aboutHeadlineText}>
               Revenue growth is not a function of activity: it is a function of architecture. For Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP, I bridge the gap between a working product and repeatable pipeline. From category positioning to automated CRM and outbound infrastructure,{' '}
               <span className={styles.aboutHeadlineDim}>
-                I build outbound systems that turn buying signals into qualified pipeline.
+                We build outbound systems that turn buying signals into qualified pipeline.
               </span>
             </h2>
           </div>
@@ -718,7 +719,7 @@ function ProcessAndAudienceSection() {
             Who this is for
           </h3>
           <p style={{ maxWidth: 820, margin: '0 auto 10px', fontSize: 15, lineHeight: 1.65, color: 'var(--text-secondary)' }}>
-            I work with the technical founder, or the first GTM hire, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP. The product works, and the pipeline leaks. 
+            We work with Seed to Series B B2B SaaS, fintech and payments teams. The product works, and the pipeline leaks. 
           </p>
           <p style={{ maxWidth: 820, margin: '0 auto', fontSize: 14, lineHeight: 1.6, color: 'var(--text-muted)' }}>
             Strata works with teams selling into global markets.
@@ -739,7 +740,7 @@ function ProcessAndAudienceSection() {
             <ul className={styles.audienceCardList}>
               <li className={styles.audienceCardItem}>
                 <span style={{ color: '#32D74B' }}>•</span>
-                I work with the technical founder, or the first GTM hire, at a Seed to Series B B2B SaaS, fintech and payments, or AI company with a validated MVP.
+                We work with Seed to Series B B2B SaaS, fintech and payments teams.
               </li>
               <li className={styles.audienceCardItem}>
                 <span style={{ color: '#32D74B' }}>•</span>
@@ -916,7 +917,7 @@ function ServicePillarsSection() {
           </div>
           <div className={styles.pillarsHeaderRight}>
             <p className={styles.pillarsHeaderDesc}>
-              I build bold commercial engines, driving predictable yield forward with diagnostic precision.
+              We build bold commercial engines, driving predictable yield forward with diagnostic precision.
             </p>
             <Link href="/#diagnostic-form" className={styles.pillarsHeaderBtn}>
               Request a GTM teardown &rarr;
@@ -1221,24 +1222,7 @@ function LandingPageContent() {
       <SiteNav />
 
       {/* 1. HERO (MONUMENTAL ARCHES HERO) */}
-      <section className={styles.section}>
-        <div className="container">
-          <div className={styles.sectionHead}>
-            <p className={styles.sectionSubtext}>GTM ENGINEER AT STRATA</p>
-            <h1 className={`display-xl ${styles.displayTitle}`}>Signal-based outbound, engineered to pipeline.</h1>
-            <p className={styles.sectionSubtext}>
-              I build outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment waterfalls, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.
-            </p>
-            <p className={styles.sectionSubtext}>
-              Clay. Apollo. HubSpot. Smartlead. Instantly. SPF, DKIM and DMARC. Python where the plumbing needs code.
-            </p>
-            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <Link href="/#diagnostic-form" className={styles.heroCtaPrimaryBtn}>Request a GTM teardown</Link>
-              <Link href="/#outbound-system" className={styles.heroCtaSecondaryBtn}>See how the system works</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SolarHero />
 
       <div className={styles.sectionDivider} />
 
@@ -1467,7 +1451,7 @@ function LandingPageContent() {
         description={
           <>
             <p style={{ margin: '0 0 12px' }}>
-              Send me your public website and a short brief. I will return a written teardown that names the most visible pipeline leaks and states whether a deeper diagnostic audit is warranted. This is a first-pass review, not the full diagnostic.
+              Send us your public website and a short brief. We will return a written teardown that names the most visible pipeline leaks and states whether a deeper diagnostic audit is warranted. This is a first-pass review, not the full diagnostic.
             </p>
             <p style={{ margin: 0 }}>
               Every engagement enters here. The teardown closes with a recommended next step, or a plain statement that no further work is warranted.
@@ -1540,7 +1524,7 @@ const LD_HOME_SERVICE = {
   "@type": "ProfessionalService",
   "name": "Strata",
   "url": "https://aeostrata.com",
-  "description": "Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams, built by Victory Adugbo, GTM Engineer at Strata.",
+  "description": "Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams, built by the Strata GTM engineering team.",
   "areaServed": "Global",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
