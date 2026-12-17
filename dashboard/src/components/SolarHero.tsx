@@ -26,56 +26,55 @@ interface HeroContent {
 
 const HERO_VARIANTS: Record<HeroVariant, HeroContent> = {
   clarity: {
-    eyebrow: 'GTM ENGINEER AT STRATA',
+    eyebrow: 'GTM ENGINEERING · SEED TO SERIES B B2B SAAS, FINTECH & AI',
     h1: 'Signal-based outbound, engineered to pipeline.',
-    h2: 'I build outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment waterfalls, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
+    h2: 'We build outbound systems for B2B SaaS, fintech and payments teams. Product works, pipeline leaks: we close the leak.',
     primaryCtaLabel: 'Request a GTM teardown',
     primaryCtaAction: '#diagnostic-form',
     secondaryCtaLabel: 'See how the system works',
     secondaryCtaAnchor: '#outbound-system',
     deRiskingMicrocopy: [
-      'Victory Adugbo, GTM Engineer at Strata',
-      'Clay. Apollo. HubSpot. Smartlead. Instantly.',
-      'SPF, DKIM and DMARC. Python where the plumbing needs code.',
+      '✓ Written teardown, leaks named plainly',
+      '✓ Strata GTM engineering team',
+      '✓ Full system ownership handoff',
     ],
   },
   pain: {
-    eyebrow: 'GTM ENGINEER AT STRATA',
-    h1: 'The product works. The pipeline leaks.',
-    h2: 'Wrong accounts, unverified data, weak sending infrastructure and replies that never reach the CRM. I fix the outbound system end to end, from targeting and signals to deliverability and HubSpot reporting.',
+    eyebrow: 'STOP RENTING CAMPAIGNS. BUILD YOUR REVENUE SYSTEM.',
+    h1: 'More Marketing Activity Won’t Fix a Broken Revenue System.',
+    h2: 'We engineer the revenue system underneath outbound: targeting, verified data, deliverability and HubSpot wiring.',
     primaryCtaLabel: 'Request a GTM teardown',
     primaryCtaAction: '#diagnostic-form',
-    secondaryCtaLabel: 'See how the system works',
-    secondaryCtaAnchor: '#outbound-system',
+    secondaryCtaLabel: 'Compare Strata vs. Traditional Agencies',
+    secondaryCtaAnchor: '#structural-contrast',
     deRiskingMicrocopy: [
-      'Victory Adugbo, GTM Engineer at Strata',
-      'Measured on qualified meetings and cost per qualified account',
+      '✓ Full system ownership handoff',
+      '✓ Seed to Series B B2B SaaS, Fintech & AI',
     ],
   },
   roi: {
-    eyebrow: 'GTM ENGINEER AT STRATA',
-    h1: 'Signal-based outbound, engineered to pipeline.',
-    h2: 'ICP and TAM, buying signals, verified enrichment, healthy sending domains and sequencers wired into HubSpot. Commercial systems, measured on pipeline created.',
+    eyebrow: 'SEED TO SERIES B B2B SAAS, FINTECH & PAYMENTS, AND AI',
+    h1: 'Accelerate Pipeline Velocity with Zero Headcount Added.',
+    h2: 'We replace open-ended retainers with defined GTM engineering engagements and full system handoff.',
     primaryCtaLabel: 'Request a GTM teardown',
     primaryCtaAction: '#diagnostic-form',
     secondaryCtaLabel: 'See how the system works',
     secondaryCtaAnchor: '#outbound-system',
     deRiskingMicrocopy: [
-      'Victory Adugbo, GTM Engineer at Strata',
-      'Clay. Apollo. HubSpot. Smartlead. Instantly.',
+      '✓ Written teardown, leaks named plainly',
+      '✓ Full RevOps and playbook transfer',
     ],
   },
   contrarian: {
-    eyebrow: 'GTM ENGINEER AT STRATA',
-    h1: 'Most GTM work is outbound. Run it like a system.',
-    h2: 'Targeting, signals, enrichment waterfalls, deliverability, personalisation with a fact check, and RevOps wiring. One operator, end to end.',
+    eyebrow: 'ENGINEERED OUTBOUND, MEASURED ON PIPELINE',
+    h1: 'Outbound systems, built as infrastructure.',
+    h2: 'We connect signals, enrichment, sending infrastructure and CRM into one outbound system.',
     primaryCtaLabel: 'Request a GTM teardown',
     primaryCtaAction: '#diagnostic-form',
     secondaryCtaLabel: 'See how the system works',
     secondaryCtaAnchor: '#outbound-system',
     deRiskingMicrocopy: [
-      'Victory Adugbo, GTM Engineer at Strata',
-      'SPF, DKIM and DMARC. Python where the plumbing needs code.',
+      '✓ HubSpot, Clay, Apollo, Smartlead and Instantly',
     ],
   },
 }
@@ -109,7 +108,7 @@ export default function SolarHero({
       <div className={styles.bgImageWrapper} aria-hidden="true">
         <Image
           src="/strata-monumental-hero.jpg"
-          alt="Victory Adugbo, GTM Engineer at Strata"
+          alt="Strata Revenue Architecture and Monumental Arches Landscape"
           fill
           priority
           sizes="100vw"
@@ -183,6 +182,16 @@ export default function SolarHero({
               <span>HubSpot</span>
             </div>
 
+            {/* Salesforce */}
+            <div className={styles.logoItem} title="Salesforce CRM">
+              <span className={`${styles.logoIcon} ${styles.salesforceColor}`}>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.6.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3z" />
+                </svg>
+              </span>
+              <span>Salesforce</span>
+            </div>
+
             {/* Clay */}
             <div className={styles.logoItem} title="Clay Data Enrichment">
               <span className={`${styles.logoIcon} ${styles.clayColor}`}>
@@ -207,33 +216,33 @@ export default function SolarHero({
             </div>
 
             {/* Stripe */}
-            <div className={styles.logoItem} title="Smartlead Sending Infrastructure">
+            <div className={styles.logoItem} title="Stripe Billing & Ledger">
               <span className={`${styles.logoIcon} ${styles.stripeColor}`}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.97 16.035.5 12.875.5c-6.222 0-10.428 3.254-10.428 8.687 0 4.192 2.932 6.301 7.42 7.95 2.502.93 3.376 1.558 3.376 2.535 0 .978-.85 1.47-2.316 1.47-2.28 0-5.111-1.074-7.065-2.19l-.916 5.568c2.102 1.05 4.969 1.58 7.982 1.58 6.544 0 10.686-3.114 10.686-8.775 0-4.307-2.827-6.368-7.638-8.17z" />
                 </svg>
               </span>
-              <span>Smartlead</span>
+              <span>Stripe</span>
             </div>
 
             {/* Webflow */}
-            <div className={styles.logoItem} title="Instantly Sending Infrastructure">
+            <div className={styles.logoItem} title="Webflow Commercial Sites">
               <span className={`${styles.logoIcon} ${styles.webflowColor}`}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M17.4 6.6c-1.3 0-2.4.6-3.1 1.6-.7-1-1.8-1.6-3.1-1.6-1.5 0-2.8.9-3.4 2.2L6 17.4h2.7l1.2-4.5c.3-1.1 1.1-1.9 2.2-1.9 1 0 1.8.7 2.1 1.7l1.2 4.7h2.7l1.2-4.5c.3-1.1 1.1-1.9 2.2-1.9 1.1 0 1.9.8 2.1 1.9l1.1 4.5h2.7L22 9c-.6-1.4-2.1-2.4-4.6-2.4z" />
                 </svg>
               </span>
-              <span>Instantly</span>
+              <span>Webflow</span>
             </div>
 
             {/* Next.js */}
-            <div className={styles.logoItem} title="Python Automation">
+            <div className={styles.logoItem} title="Next.js Enterprise Stack">
               <span className={`${styles.logoIcon} ${styles.nextjsColor}`}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm3.8 14.6l-6.3-8.3h1.8l5.4 7.2v-7.2h1.5v9.3h-1.4l-1-1z" />
                 </svg>
               </span>
-              <span>Python</span>
+              <span>Next.js</span>
             </div>
           </div>
         </motion.div>
