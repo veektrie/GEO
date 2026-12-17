@@ -27,7 +27,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
             />
           </Link>
           <p className={styles.newFooterTagline}>
-            Eliminate deal slippage caused by fragmented tooling and uncalibrated positioning. Start with a 24-hour written teardown, then commission the Diagnostic Audit if a full read of your data is warranted. The audit isolates pipeline friction and recommends the right next engagement. A detailed systems specification is produced in the project-based build that follows.
+            Eliminate deal slippage caused by fragmented tooling and uncalibrated positioning. Start with a written GTM teardown, then commission the Diagnostic Audit if a full read of your data is warranted. The audit isolates pipeline friction and recommends the right next engagement. A detailed systems specification is produced in the project-based build that follows.
           </p>
           <div className={styles.newFooterSocials}>
             {SOCIALS.map(s => (
@@ -54,9 +54,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           </div>
           <Link href="/services/launch-studio" className={styles.newFooterLink}>Studio Overview</Link>
           <Link href="/pricing" className={styles.newFooterLink}>Launch Package</Link>
-          <Link href="/services/launch-studio/mvp-build" className={styles.newFooterLink}>MVP Development</Link>
           <Link href="/services/launch-studio/gtm-research" className={styles.newFooterLink}>GTM Research</Link>
-          <Link href="/services/launch-studio/launch-execution" className={styles.newFooterLink}>Launch Execution</Link>
         </div>
 
         {/* Col 4: Engine & Teardowns */}
@@ -74,7 +72,6 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
           <div className={styles.newFooterColTitle}>Resources &amp; Legal</div>
           <Link href="/docs" className={styles.newFooterLink}>Documentation</Link>
           <Link href="/faq" className={styles.newFooterLink}>FAQ &amp; Knowledge Base</Link>
-          <Link href="/careers" className={styles.newFooterLink}>Careers</Link>
           <Link href="/terms" className={styles.newFooterLink}>Terms of Service</Link>
           <Link href="/privacy" className={styles.newFooterLink}>Privacy Policy</Link>
           <Link href="/login?bypass=true" className={styles.newFooterLink}>Platform Sign In</Link>
@@ -99,7 +96,7 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
               className={styles.newFooterLink}
               style={{ color: 'var(--accent)', fontWeight: 700 }}
             >
-              24-Hour GTM Teardown &rarr;
+              Request a GTM teardown &rarr;
             </Link>
           </div>
         </div>
@@ -109,8 +106,8 @@ export default function SiteFooter({ onOpenWaitlist }: SiteFooterProps) {
       <div className={styles.newFooterBottom}>
         <div className={`container ${styles.newFooterBottomContent}`}>
           <div className={styles.newFooterBottomLeft} style={{ flexWrap: 'wrap' }}>
-            <span>© 2026 Strata. GTM Engineering &amp; Autonomous AEO Practice.</span>
-            <span className={styles.newFooterDomain}>aeostrata.com is the web address of Strata Engineering and Ventures.</span>
+            <span>© 2026 Strata. GTM Engineer at Strata, signal-based outbound systems.</span>
+            <span className={styles.newFooterDomain}>aeostrata.com</span>
           </div>
           <div className={styles.newFooterPaymentBadges}>
             {/* Visa */}
