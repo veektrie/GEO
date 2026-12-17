@@ -10,7 +10,6 @@ interface StepConfig {
   subtitle: string
 }
 
-// [PENDING VICTORY APPROVAL]
 const STEPS: StepConfig[] = [
   {
     number: '01',
@@ -34,18 +33,17 @@ const STEPS: StepConfig[] = [
     number: '04',
     label: 'Review & Send',
     title: 'Review Your Teardown Request',
-    subtitle: 'Confirm your details before requesting your 24-Hour GTM Teardown.',
+    subtitle: 'Confirm your details before requesting your GTM teardown.',
   },
 ]
 
-// [PENDING VICTORY APPROVAL]
 const FOCUS_AREA_OPTIONS = [
   'Category Positioning',
   'ICP & Segmentation',
   'Pricing & Packaging',
   'CRM & RevOps Automation',
   'Outbound & Partnerships',
-  'Autonomous AEO & Schema',
+  'Outbound Infrastructure & Deliverability',
 ]
 
 export default function ExecutiveEnquirySection() {
@@ -63,7 +61,7 @@ export default function ExecutiveEnquirySection() {
     arr: '$100k to $1M ARR',
     region: 'North America / US',
 
-    // Step 2: 24-Hour GTM Teardown Context [PENDING VICTORY APPROVAL]
+    // Step 2: GTM teardown context
     crmPlatform: 'HubSpot CRM',
     acquisitionChannel: 'Outbound + Founder-Led Sales',
     bottleneck: 'Positioning & ICP leakage',
@@ -165,7 +163,7 @@ export default function ExecutiveEnquirySection() {
         body: JSON.stringify({
           access_key: 'db2f6226-2184-4663-a0a1-da0fcf4c7b3f',
           to_email: 'adugbovictory@aeostrata.com',
-          subject: `24-Hour GTM Teardown [${uniqueReceipt}]: ${formData.fullName} (${formData.companyUrl})`,
+          subject: `GTM Teardown Request [${uniqueReceipt}]: ${formData.fullName} (${formData.companyUrl})`,
           from_name: formData.fullName,
           email: formData.email,
           company_url: formData.companyUrl,
@@ -173,7 +171,7 @@ export default function ExecutiveEnquirySection() {
           capital_stage: formData.stage,
           arr_range: formData.arr,
           headquarters_region: formData.region,
-          engagement_track: '24-Hour GTM Teardown',
+          engagement_track: 'GTM Teardown',
           crm_platform: formData.crmPlatform,
           acquisition_channel: formData.acquisitionChannel,
           system_bottleneck: formData.bottleneck,
@@ -181,7 +179,7 @@ export default function ExecutiveEnquirySection() {
           target_90d_milestone: formData.targetMilestone,
           teardown_brief: formData.brief,
           require_bilateral_nda: formData.requireNda ? 'YES' : 'NO',
-          expedited_response_sla: formData.expeditedPriority ? 'YES (<12h)' : 'STANDARD (1 BUSINESS DAY)',
+          expedited_priority: formData.expeditedPriority ? 'YES' : 'NO',
           receipt_id: uniqueReceipt,
         }),
       })
@@ -205,9 +203,9 @@ export default function ExecutiveEnquirySection() {
       <div className={styles.container}>
         {/* Section Top Header */}
         <div className={styles.sectionHeader}>
-          <h2 className={styles.deskTitle}>Commission a 24-Hour GTM Teardown</h2>
+          <h2 className={styles.deskTitle}>Request a GTM teardown</h2>
           <p className={styles.deskSubtext}>
-            Direct review by Victory Adugbo, Founding Partner and GTM Architect. I isolate structural pipeline leaks, audit your public site and brief against eight nodes, and return a written teardown in one business day.
+            Direct review by Victory Adugbo, GTM Engineer at Strata. I isolate structural pipeline leaks, audit your public site and brief against eight nodes, and return a written teardown with the next steps that follow from it.
           </p>
 
           <div className={styles.telemetryBadgesRow}>
@@ -218,7 +216,7 @@ export default function ExecutiveEnquirySection() {
                   <polyline points="12 6 12 12 16 14" />
                 </svg>
               </span>
-              <span>24-hour SLA: written GTM teardown within one business day</span>
+              <span>Written teardown: scored against eight revenue nodes</span>
             </div>
 
             <div className={styles.telemetryBadge}>
@@ -230,7 +228,7 @@ export default function ExecutiveEnquirySection() {
                   <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                 </svg>
               </span>
-              <span>Direct routing: Victory Adugbo, Founding Partner and GTM Architect</span>
+              <span>Direct routing: Victory Adugbo, GTM Engineer at Strata</span>
             </div>
 
             <div className={styles.telemetryBadge}>
@@ -240,7 +238,7 @@ export default function ExecutiveEnquirySection() {
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
               </span>
-              <span>Mutual NDA: complete data and commercial confidentiality guaranteed</span>
+              <span>Confidential: submitted context stays between you and Strata</span>
             </div>
           </div>
         </div>
@@ -277,7 +275,7 @@ export default function ExecutiveEnquirySection() {
                 </div>
                 <div className={styles.receiptRow}>
                   <span className={styles.receiptLabel}>Entry Offer:</span>
-                  <span className={styles.receiptVal}>24-Hour GTM Teardown</span>
+                  <span className={styles.receiptVal}>GTM teardown</span>
                 </div>
                 <div className={styles.receiptRow}>
                   <span className={styles.receiptLabel}>GTM Stack:</span>
@@ -286,9 +284,9 @@ export default function ExecutiveEnquirySection() {
                   </span>
                 </div>
                 <div className={styles.receiptRow}>
-                  <span className={styles.receiptLabel}>Response SLA:</span>
+                  <span className={styles.receiptLabel}>Priority:</span>
                   <span className={styles.receiptVal}>
-                    {formData.expeditedPriority ? 'Under 12 business hours (Urgent)' : 'One business day'}
+                    {formData.expeditedPriority ? 'Expedited requested' : 'Standard'}
                   </span>
                 </div>
                 <div className={styles.receiptRow}>
@@ -299,9 +297,8 @@ export default function ExecutiveEnquirySection() {
                 </div>
               </div>
 
-              {/* [PENDING VICTORY APPROVAL] */}
               <div className={styles.receiptNote}>
-                Your teardown request is logged. I review your public site and brief against Strata&apos;s eight nodes and return a written 24-Hour GTM Teardown within one business day.
+                Your teardown request is logged. I review your public site and brief against Strata&apos;s eight nodes and reply with the written teardown and the next steps that follow from it.
               </div>
 
               <button
@@ -486,7 +483,7 @@ export default function ExecutiveEnquirySection() {
                 </div>
               )}
 
-              {/* Step 2: GTM & Funnel Context [PENDING VICTORY APPROVAL] */}
+              {/* Step 2: GTM & Funnel Context */}
               {currentStep === 2 && (
                 <div>
                   <div className={styles.formRowDual}>
@@ -565,7 +562,7 @@ export default function ExecutiveEnquirySection() {
                 </div>
               )}
 
-              {/* Step 3: Goals & Main Bottlenecks [PENDING VICTORY APPROVAL] */}
+              {/* Step 3: Goals & Main Bottlenecks */}
               {currentStep === 3 && (
                 <div>
                   <div className={styles.formRowFull}>
@@ -621,7 +618,7 @@ export default function ExecutiveEnquirySection() {
                 </div>
               )}
 
-              {/* Step 4: Review & Send [PENDING VICTORY APPROVAL] */}
+              {/* Step 4: Review and send */}
               {currentStep === 4 && (
                 <div>
                   <div className={styles.reviewDossier}>
@@ -648,7 +645,7 @@ export default function ExecutiveEnquirySection() {
                       <div className={styles.reviewItem}>
                         <span className={styles.reviewLabel}>Entry Offer:</span>
                         <span className={`${styles.reviewValue} ${styles.reviewValueHighlight}`}>
-                          24-Hour GTM Teardown
+                          GTM teardown
                         </span>
                       </div>
 
@@ -682,7 +679,7 @@ export default function ExecutiveEnquirySection() {
                     <div className={styles.reviewNotice}>
                       <span>🔒</span>
                       <span>
-                        Written teardown scored against Strata&apos;s eight nodes, returned within one business day. All submitted context remains confidential under mutual NDA.
+                        Written teardown scored against Strata&apos;s eight nodes. Submitted context is treated as confidential.
                       </span>
                     </div>
                   </div>
@@ -729,7 +726,7 @@ export default function ExecutiveEnquirySection() {
                         SENDING BRIEF...
                       </span>
                     ) : (
-                      <span>Request 24-Hour GTM Teardown &rarr;</span>
+                      <span>Request a GTM teardown &rarr;</span>
                     )}
                   </button>
                 )}
