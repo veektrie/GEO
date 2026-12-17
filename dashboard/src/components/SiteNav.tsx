@@ -40,7 +40,7 @@ interface DropdownMenuConfig {
 const NAV_DROPDOWNS: DropdownMenuConfig[] = [
   {
     key: 'services',
-    label: 'Services',
+    label: 'GTM Engineering',
     align: 'left',
     isActive: (p) => p.startsWith('/services'),
     cols: [
@@ -109,13 +109,13 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
         ],
       },
       {
-        colLabel: 'Launch Studio',
+        colLabel: 'Engagements',
         colBadge: 'NEW',
         items: [
           {
-            label: 'Launch Package',
-            href: '/services/launch-studio',
-            desc: 'Pre-product website, market dossier & 90-day roadmap (4 to 6 weeks)',
+            label: 'Engagement Models',
+            href: '/services/gtm-engineering/engagement-models',
+            desc: 'Diagnostic, build and fractional GTM engineering',
             isNew: true,
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -127,9 +127,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'MVP Development',
-            href: '/services/launch-studio/mvp-build',
-            desc: 'Web, Mobile, Fintech & Web3 monorepo',
+            label: 'GTM Teardown',
+            href: '/teardowns',
+            desc: 'Written teardown of pipeline leaks',
             isNew: true,
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -139,9 +139,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'GTM Research',
-            href: '/services/launch-studio/gtm-research',
-            desc: 'ICP discovery, market & channel intelligence',
+            label: 'ICP & Segmentation',
+            href: '/services/gtm-engineering/icp-segmentation',
+            desc: 'ICP, TAM and account tiering',
             isNew: true,
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -151,9 +151,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'Launch Execution',
-            href: '/services/launch-studio/launch-execution',
-            desc: '90-day Africa-first acquisition roadmap',
+            label: 'Customer Success',
+            href: '/services/gtm-engineering/customer-success',
+            desc: 'Retention and expansion signals',
             isNew: true,
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -168,17 +168,17 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
   },
   {
     key: 'engine',
-    label: 'The Engine',
+    label: 'Teardowns',
     align: 'center',
     isActive: (p) => p === '/pipeline' || p === '/paradigm',
     cols: [
       {
-        colLabel: 'Autonomous Architecture',
+        colLabel: 'How a teardown works',
         items: [
           {
-            label: 'The 6-Layer Pipeline',
-            href: '/pipeline',
-            desc: 'Autonomous extraction, verification & CMS deployment',
+            label: 'All Teardowns',
+            href: '/teardowns',
+            desc: 'Distribution teardowns from public material',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="3" width="6" height="6" rx="1" />
@@ -188,9 +188,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'The AEO Paradigm',
-            href: '/paradigm',
-            desc: 'From legacy SEO to generative answer engines',
+            label: 'Request a Teardown',
+            href: '/#diagnostic-form',
+            desc: 'Request a written GTM teardown',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
@@ -198,9 +198,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'Semantic Triplet Graph',
-            href: '/pipeline#step-02',
-            desc: 'Multi-model consensus fact verification',
+            label: 'Engagement Models',
+            href: '/services/gtm-engineering/engagement-models',
+            desc: 'How engagements are structured',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="6" cy="6" r="3" />
@@ -212,9 +212,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'Headless CMS Webhooks',
-            href: '/pipeline#step-04',
-            desc: 'Zero-touch automated schema publishing',
+            label: 'FAQ',
+            href: '/faq',
+            desc: 'Common questions, answered plainly',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="4 17 10 11 4 5" />
@@ -283,17 +283,17 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
   },
   {
     key: 'pricing',
-    label: 'Pricing',
+    label: 'FAQ',
     align: 'center',
     isActive: (p) => p === '/pricing' || p === '/services/gtm-engineering/engagement-models',
     cols: [
       {
-        colLabel: 'Core Offerings',
+        colLabel: 'Questions',
         items: [
           {
-            label: 'All Offerings & Pricing',
-            href: '/pricing',
-            desc: 'Five canonical engagements from Teardown to Launch Package',
+            label: 'FAQ',
+            href: '/faq',
+            desc: 'Engagements, scope and how fees are quoted',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="5" width="20" height="14" rx="2" />
@@ -302,9 +302,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: '24-Hour GTM Teardown',
+            label: 'Request a GTM Teardown',
             href: '/#diagnostic-form',
-            desc: 'One business day written teardown of structural leaks',
+            desc: 'Written teardown of structural pipeline leaks',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="2" width="20" height="8" rx="2" />
@@ -315,9 +315,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'Interactive Scope Estimator',
-            href: '/services/launch-studio#estimator',
-            desc: 'Estimate Launch Package architecture and timeline',
+            label: 'Contact',
+            href: '/#diagnostic-form',
+            desc: 'Start a conversation with Victory',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="4" y1="21" x2="4" y2="14" />
@@ -353,7 +353,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'GTM Diagnostic Audit',
             href: '/services/gtm-engineering/diagnostic',
-            desc: '$3,000 fixed-scope audit (two to three weeks)',
+            desc: 'Fixed-scope audit, fee quoted on request',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 11l3 3L22 4" />
@@ -362,9 +362,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'Launch Package',
-            href: '/services/launch-studio',
-            desc: 'Pre-product website, GTM dossier & 90-day roadmap',
+            label: 'GTM Engineering',
+            href: '/services/gtm-engineering',
+            desc: 'Signal-based outbound systems, end to end',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -380,7 +380,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
     key: 'insights',
     label: 'Insights',
     align: 'right',
-    isActive: (p) => p.startsWith('/insights') || p === '/docs' || p === '/faq' || p === '/careers' || p === '/privacy',
+    isActive: (p) => p.startsWith('/insights') || p === '/docs' || p === '/faq' || p === '/privacy',
     cols: [
       {
         colLabel: 'Research & Publications',
@@ -388,7 +388,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'Research Publications',
             href: '/insights',
-            desc: 'Technical papers on AEO, LLMs & revenue systems',
+            desc: 'Writing on outbound, RevOps and revenue systems',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
@@ -397,9 +397,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'Answer Engine Mechanics',
+            label: 'Outbound Systems',
             href: '/insights',
-            desc: 'Reverse-engineering AI citation algorithms',
+            desc: 'Signals, enrichment, deliverability and sequencers',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
@@ -423,7 +423,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
         ],
       },
       {
-        colLabel: 'Docs & Organization',
+        colLabel: 'About',
         items: [
           {
             label: 'System Documentation',
@@ -442,7 +442,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'FAQ & Knowledge Base',
             href: '/faq',
-            desc: 'Answers on Strata’s five canonical engagements, architecture & pricing',
+            desc: 'Answers on engagements, scope and fees',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
@@ -452,9 +452,9 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
             ),
           },
           {
-            label: 'Careers at Strata',
-            href: '/careers',
-            desc: 'Role index and talent inquiries',
+            label: 'Contact',
+            href: '/#diagnostic-form',
+            desc: 'Victory Adugbo, GTM Engineer at Strata',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -465,7 +465,7 @@ const NAV_DROPDOWNS: DropdownMenuConfig[] = [
           {
             label: 'Security & Protocol',
             href: '/privacy',
-            desc: 'Data isolation & cryptographic proof standards',
+            desc: 'Privacy and data handling',
             icon: (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -710,7 +710,7 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
           {/* Desktop CTA */}
           <div className={`${styles.glassRightGroup} ${styles.navDesktopOnly}`}>
             <Link href="/#diagnostic-form" className={styles.glassCtaWhite}>
-              24-Hour GTM Teardown
+              Request a GTM Teardown
             </Link>
           </div>
 
@@ -881,7 +881,7 @@ export default function SiteNav({ onOpenWaitlist }: SiteNavProps) {
               className={`${styles.navMobileBtn} ${styles.navMobileBtnPrimary}`}
               onClick={() => setMenuOpen(false)}
             >
-              24-Hour GTM Teardown ↗
+              Request a GTM Teardown ↗
             </Link>
           </div>
         </div>

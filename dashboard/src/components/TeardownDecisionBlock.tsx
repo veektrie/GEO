@@ -14,16 +14,16 @@ const EIGHT_NODES = [
 
 const PILLARS = [
   {
-    title: 'Category Positioning',
-    desc: 'ICP fit and pricing findings.',
+    title: 'Targeting and Signals',
+    desc: 'ICP fit, TAM, account tiering and buying-signal findings.',
   },
   {
-    title: 'RevOps Automation',
-    desc: 'Pipeline data, win and loss patterns, and activation leakage.',
+    title: 'Enrichment and Deliverability',
+    desc: 'Data quality, verification, sending infrastructure and inbox health findings.',
   },
   {
-    title: 'Autonomous AEO',
-    desc: 'Discoverability, schema, and answer-engine visibility findings.',
+    title: 'HubSpot RevOps',
+    desc: 'Lifecycle, routing, scoring and pipeline reporting findings.',
   },
 ]
 
@@ -41,18 +41,17 @@ export default function TeardownDecisionBlock({
   return (
     <div className={styles.wrapper} id="decision-table">
       <div className={styles.headerRow}>
-        <div className={styles.eyebrow}>Single Entry Path · Stage Checked Before Leak Count</div>
+        <div className={styles.eyebrow}>The Entry Point</div>
         <Heading className={styles.title}>
-          24-Hour GTM Teardown: Eight Nodes &amp; Written Decision Table
+          GTM Teardown: Eight Nodes, One Written Decision
         </Heading>
         <p className={styles.subtitle}>
-          Every 24-Hour GTM Teardown enters through the unfiltered intake form. I check company stage before counting structural leaks across the eight nodes, and close every teardown with one of four written endings under three rules.
+          Every engagement starts with a written teardown. I review your public site, positioning and pipeline against eight revenue nodes, name the leaks I find, and close with a clear written recommendation for what should happen next.
         </p>
       </div>
 
-      {/* Eight-Node Sequence & Counting Rule */}
       <div className={styles.nodesSection}>
-        <div className={styles.subLabel}>Eight Revenue Nodes (Max 1 Leak Per Node · Max 8)</div>
+        <div className={styles.subLabel}>Eight Revenue Nodes</div>
         <div className={styles.nodesGrid}>
           {EIGHT_NODES.map((node) => (
             <div key={node.num} className={styles.nodeCell}>
@@ -64,46 +63,40 @@ export default function TeardownDecisionBlock({
 
         <div className={styles.countingGrid}>
           <div className={styles.ruleCard}>
-            <strong>Counting rule:</strong> One leak is one named gap against one node, counted at most once per node, maximum eight.
+            <strong>What counts as a leak:</strong> one named gap against one node, with the evidence for it stated in the teardown.
           </div>
           <div className={styles.ruleCard}>
-            <strong>Example leak:</strong> &ldquo;Positioning node: the homepage doesn&apos;t state who the product is for&rdquo; counts as one leak.
+            <strong>Example leak:</strong> &ldquo;Positioning node: the homepage doesn&apos;t state who the product is for.&rdquo;
           </div>
         </div>
       </div>
 
-      {/* Four-Outcome Stage-First Decision Table */}
       <div className={styles.tableSection}>
-        <div className={styles.subLabel}>Written Decision Table (Applied in Strict Order)</div>
+        <div className={styles.subLabel}>What the Teardown Can Conclude</div>
         <div className={styles.tableScroll}>
           <table className={styles.table}>
             <thead>
               <tr>
-                <th scope="col">Rule &amp; Stage</th>
-                <th scope="col">Leak Count</th>
-                <th scope="col">Written Ending &amp; Offer</th>
-                <th scope="col">Validity &amp; Next Step</th>
+                <th scope="col">Finding</th>
+                <th scope="col">Written Ending</th>
+                <th scope="col">Next Step</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>
-                  <span className={styles.ruleTag}>RULE (A)</span>
-                  <span className={styles.stageText}>Pre-product, no validated MVP</span>
-                </td>
-                <td>Regardless of leak count</td>
-                <td>
-                  <strong>Launch Package: from $7,500</strong>, four to six weeks, 0% equity.
-                  <span className={styles.recNote}>Recommended price, to be costed before publication</span>
+                  <span className={styles.stageText}>Structural leaks across the outbound system</span>
                 </td>
                 <td>
-                  <span className={styles.validityBadge}>Valid 14 days</span>
+                  A detailed review of pipeline: targeting, signals, enrichment, deliverability and HubSpot wiring, with a prioritised fix list.
+                </td>
+                <td>
                   <div>
                     <a
-                      href="mailto:adugbovictory@aeostrata.com?subject=Booking%20Inquiry%3A%20Launch%20Package"
+                      href="mailto:adugbovictory@aeostrata.com?subject=GTM%20Teardown%20Request"
                       className={styles.bookingLink}
                     >
-                      Book via email (Launch Package) →
+                      Request a GTM teardown →
                     </a>
                   </div>
                 </td>
@@ -111,47 +104,23 @@ export default function TeardownDecisionBlock({
 
               <tr>
                 <td>
-                  <span className={styles.ruleTag}>RULE (B) · QUALIFYING</span>
-                  <span className={styles.stageText}>Validated MVP, Seed to Series B</span>
-                </td>
-                <td>3 or more leaks</td>
-                <td>
-                  <strong>Diagnostic Audit: $3,000</strong>, two to three weeks.
+                  <span className={styles.stageText}>A sound system with isolated gaps</span>
                 </td>
                 <td>
-                  <span className={styles.validityBadge}>Valid 7 days</span>
-                  <div>
-                    <a
-                      href="mailto:sales@aeostrata.com?subject=Booking%20Inquiry%3A%20Diagnostic%20Audit"
-                      className={styles.bookingLink}
-                    >
-                      Book via email (Diagnostic Audit) →
-                    </a>
-                  </div>
+                  A plain statement of the gaps and a fix list you can run internally. No larger engagement is recommended.
+                </td>
+                <td>
+                  <span className={styles.noOffer}>Fix list only</span>
                 </td>
               </tr>
 
               <tr>
                 <td>
-                  <span className={styles.ruleTag}>RULE (B) · NO AUDIT</span>
-                  <span className={styles.stageText}>Validated MVP, Seed to Series B</span>
+                  <span className={styles.stageText}>Not a fit for the current practice</span>
                 </td>
-                <td>Fewer than 3 leaks</td>
-                <td>Plain statement that no audit is warranted; close with no offer.</td>
                 <td>
-                  <span className={styles.noOffer}>No offer</span>
+                  A plain statement that Strata is not the right fit, with the reasoning stated. The engagement closes there.
                 </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span className={styles.ruleTag}>RULE (C) · OUTSIDE MENU</span>
-                  <span className={styles.stageText}>
-                    Validated MVP outside Seed to Series B (pre-seed with MVP, Series C or later, enterprise)
-                  </span>
-                </td>
-                <td>Not counted</td>
-                <td>Plain statement that the company is not a fit for the current menu; close with no offer.</td>
                 <td>
                   <span className={styles.noOffer}>No offer</span>
                 </td>
@@ -161,10 +130,9 @@ export default function TeardownDecisionBlock({
         </div>
       </div>
 
-      {/* Audit-to-Build Five-Item Rule & Build-to-Fractional Handover */}
       {showBuildRule && (
         <div className={styles.buildSection}>
-          <div className={styles.subLabel}>Audit-to-Build Five-Item Rule &amp; Build-to-Fractional Handover</div>
+          <div className={styles.subLabel}>Where a Build Follows</div>
 
           <div className={styles.pillarsGrid}>
             {PILLARS.map((p) => (
@@ -177,33 +145,26 @@ export default function TeardownDecisionBlock({
 
           <div className={styles.outcomesGrid}>
             <div className={styles.outcomeTrigger}>
-              <div className={styles.outcomeEyebrow}>Rule Met · Triggers Build</div>
-              <div className={styles.outcomeTitle}>5 or more items across 2 or more pillars</div>
+              <div className={styles.outcomeEyebrow}>If the Teardown Supports It</div>
+              <div className={styles.outcomeTitle}>A scoped GTM Build, quoted in writing</div>
               <p className={styles.outcomeText}>
-                Unlocks the <strong>GTM Build</strong> (starting at $15,000, Recommended price, to be costed before publication; exact fixed fee quoted in the audit; eight to thirteen weeks), valid <strong>14 days</strong> via{' '}
-                <a
-                  href="mailto:sales@aeostrata.com?subject=Booking%20Inquiry%3A%20GTM%20Build"
-                  className={styles.bookingLink}
-                >
-                  sales@aeostrata.com
-                </a>
-                . At GTM Build handover, qualifying clients are offered the <strong>Fractional GTM Engineer</strong> retainer ($5,000 per month, Recommended price, to be costed before publication) on a fixed three-month term, renewable only by a new written agreement.
+                Where the teardown finds structural leaks across targeting, enrichment and deliverability, or RevOps, the recommendation can be a <strong>GTM Build</strong>: a scoped engagement to fix the system, with scope, duration and fee quoted in writing before any work starts. Where a fractional arrangement follows a build, it is agreed in writing on its own terms.
               </p>
             </div>
 
             <div className={styles.outcomeBoundary}>
-              <div className={styles.outcomeEyebrow}>Explicit Boundary 1</div>
-              <div className={styles.outcomeTitle}>5 or more items in only 1 pillar</div>
+              <div className={styles.outcomeEyebrow}>Honest Boundary</div>
+              <div className={styles.outcomeTitle}>Isolated gaps do not become a build</div>
               <p className={styles.outcomeText}>
-                Does NOT trigger the Build. You keep the prioritised friction ledger and a fix list to run internally, and the engagement closes.
+                If the findings sit in one area only, you keep the prioritised fix list to run internally and the engagement closes. A build is recommended only where the system itself is the problem.
               </p>
             </div>
 
             <div className={styles.outcomeBoundary}>
-              <div className={styles.outcomeEyebrow}>Explicit Boundary 2</div>
-              <div className={styles.outcomeTitle}>4 items spread across all 3 pillars</div>
+              <div className={styles.outcomeEyebrow}>Fees</div>
+              <div className={styles.outcomeTitle}>Quoted after the teardown</div>
               <p className={styles.outcomeText}>
-                Does NOT trigger the Build. You keep the prioritised friction ledger and a fix list to run internally, and the engagement closes.
+                Fees are quoted in writing after the teardown, based on the scope the findings support. No price is promised before the system has been reviewed.
               </p>
             </div>
           </div>

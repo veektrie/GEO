@@ -9,16 +9,16 @@ const OG_IMAGE = {
   url: '/logo-horizontal.jpeg',
   width: 1080,
   height: 360,
-  alt: 'Strata | GTM Engineering & Autonomous AEO',
+  alt: 'Strata | Signal-Based Outbound GTM Engineering',
 }
 
 export const metadata: Metadata = {
   title: {
-    default: 'Strata | GTM Engineering & Autonomous Revenue Architecture',
+    default: 'Strata | Signal-Based Outbound GTM Engineering',
     template: '%s | Strata',
   },
   description:
-    'GTM Engineering and Autonomous AEO for Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP, plus Launch Package for pre-product founders.',
+    'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: SITE_URL,
@@ -26,18 +26,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Strata',
-    title: 'Strata | GTM Engineering & Autonomous Revenue Architecture',
+    title: 'Strata | Signal-Based Outbound GTM Engineering',
     description:
-      'GTM Engineering, RevOps automation, category positioning, and Autonomous AEO for Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP, plus Launch Package for pre-product founders.',
+      'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
     url: SITE_URL,
     images: [OG_IMAGE],
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Strata | GTM Engineering & Autonomous Revenue Architecture',
+    title: 'Strata | Signal-Based Outbound GTM Engineering',
     description:
-      'GTM Engineering, RevOps automation, category positioning, and Autonomous AEO for Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP, plus Launch Package for pre-product founders.',
+      'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
     images: ['/logo-horizontal.jpeg'],
   },
   icons: {
@@ -69,11 +69,10 @@ const LD_ORGANIZATION = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Strata',
-  legalName: 'Strata Engineering and Ventures',
   url: SITE_URL,
   logo: `${SITE_URL}/logo-dark.jpeg`,
   description:
-    'GTM Engineering, RevOps automation, category positioning, and Autonomous AEO for Seed to Series B B2B SaaS, fintech and payments, and AI companies with a validated MVP, plus Launch Package as a feeder branch for pre-product founders.',
+    'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
   contactPoint: [
     { '@type': 'ContactPoint', email: 'sales@aeostrata.com', contactType: 'sales' },
     { '@type': 'ContactPoint', email: 'help@aeostrata.com', contactType: 'customer support' },
@@ -86,7 +85,7 @@ const LD_WEBSITE = {
   '@type': 'WebSite',
   url: SITE_URL,
   name: 'Strata',
-  description: 'GTM Engineering and Autonomous AEO for Seed to Series B B2B SaaS, fintech and payments, and AI companies.',
+  description: 'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
