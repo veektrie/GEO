@@ -4,28 +4,15 @@ import FaqClient from './FaqClient'
 import { MASTER_FAQS, generateFaqSchema } from '@/data/faqs'
 
 export const metadata: Metadata = {
-  title: 'Frequently Asked Questions | Strata Knowledge Base & Service Architecture',
-  description:
-    'Answers on Strata’s five canonical engagements: 24-Hour GTM Teardown, Diagnostic Audit ($3,000), GTM Build, Fractional GTM Engineer, and Launch Package, plus the autonomous AEO pipeline bundled inside GTM Build.',
-  keywords: [
-    'GTM Engineering FAQ',
-    'Launch Studio FAQ',
-    'Startup MVP Development Africa',
-    'Answer Engine Optimization AEO',
-    'Generative Engine Optimization GEO',
-    'GTM Diagnostic Audit Cost',
-    'B2B Revenue Systems Architecture',
-    'African Fintech Payment Rails',
-    'Base L2 Tokenization Studio',
-    'Fractional GTM Engineer Retainer',
-  ],
+  title: 'GTM Engineering FAQ | Strata',
+  description: 'Direct answers on GTM engineering, signal-based outbound, Clay enrichment, deliverability, HubSpot RevOps, GTM teardowns and engagement models for B2B SaaS, fintech and payments teams.',
+  keywords: ['GTM engineering FAQ','signal-based outbound','Clay enrichment waterfall','cold email deliverability','SPF DKIM DMARC','HubSpot RevOps','GTM teardown','answer engine optimization'],
   alternates: {
     canonical: 'https://aeostrata.com/faq',
   },
   openGraph: {
-    title: 'Frequently Asked Questions | Strata Knowledge Base',
-    description:
-      'Answers on Strata’s five structured engagements and the autonomous Answer Engine Optimization (AEO) pipeline bundled in GTM Build.',
+    title: 'GTM Engineering FAQ | Strata',
+    description: 'Direct answers on GTM engineering, signal-based outbound, Clay enrichment, deliverability, HubSpot RevOps, GTM teardowns and engagement models for B2B SaaS, fintech and payments teams.',
     url: 'https://aeostrata.com/faq',
     siteName: 'Strata',
     type: 'website',
@@ -33,8 +20,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: 'Frequently Asked Questions | Strata',
-    description:
-      'Direct answers regarding product builds, GTM revenue architecture, and machine-readable data infrastructure.',
+    description: 'Direct answers on GTM engineering, signal-based outbound, enrichment, deliverability, HubSpot and teardowns.',
     card: 'summary_large_image',
   },
 }
