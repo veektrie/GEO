@@ -11,11 +11,12 @@ interface FaqClientProps {
 
 const CATEGORY_LABELS: Record<FAQCategory | 'all', string> = {
   all: 'All Questions',
-  'launch-studio': 'Launch Studio',
   'gtm-engineering': 'GTM Engineering',
-  'aeo-platform': 'AEO & Search Discovery',
-  'pricing-commercials': 'Pricing & Commercial Terms',
-  'tech-architecture': 'Technical Architecture & Rails',
+  'data-enrichment': 'Data and Enrichment',
+  deliverability: 'Deliverability',
+  'revops-measurement': 'HubSpot and Measurement',
+  'teardown-engagements': 'Teardown and Engagements',
+  'aeo-seo': 'AEO and SEO',
 }
 
 export default function FaqClient({ faqs }: FaqClientProps) {
@@ -56,13 +57,11 @@ export default function FaqClient({ faqs }: FaqClientProps) {
         <header className={styles.hero}>
           <div className={styles.heroBadge}>
             <span>◎</span>
-            <span>Canonical Knowledge Base</span>
+            <span>Strata FAQ</span>
           </div>
-          <h1 className={styles.heroTitle}>Frequently Answered Questions</h1>
+          <h1 className={styles.heroTitle}>GTM Engineering Questions, Answered Directly</h1>
           <p className={styles.heroSubtitle}>
-            Clarity on Strata’s five canonical engagements: 24-Hour GTM Teardown, Diagnostic Audit ($3,000),
-            GTM Build, Fractional GTM Engineer, and Launch Package, plus the autonomous Answer Engine
-            Optimization (AEO) pipeline deployed inside GTM Build.
+            Direct answers on GTM engineering, signal-based outbound, Clay enrichment, deliverability, HubSpot RevOps, teardowns and engagements. We write the answer first, then the evidence.
           </p>
         </header>
 
@@ -140,14 +139,18 @@ export default function FaqClient({ faqs }: FaqClientProps) {
         {/* ── FAQ List (Semantic Native Accordion) ── */}
         {filteredFaqs.length > 0 ? (
           <div className={styles.faqList}>
-            {filteredFaqs.map((faq) => (
+            {filteredFaqs.map((faq, index) => (
+              <>
+              {(index === 0 || filteredFaqs[index - 1].category !== faq.category) && (
+                <h2 key={`cat-${faq.category}`} className={styles.categoryHeading}>{CATEGORY_LABELS[faq.category]}</h2>
+              )}
               <details key={faq.id} className={styles.faqCard} id={faq.id}>
                 <summary className={styles.faqSummary}>
                   <div className={styles.faqSummaryLeft}>
                     <span className={styles.faqCategoryPill}>
                       {CATEGORY_LABELS[faq.category]}
                     </span>
-                    <span>{faq.question}</span>
+                    <h3>{faq.question}</h3>
                   </div>
                   <span className={styles.faqIcon} aria-hidden="true">+</span>
                 </summary>
@@ -165,6 +168,7 @@ export default function FaqClient({ faqs }: FaqClientProps) {
                   )}
                 </div>
               </details>
+              </>
             ))}
           </div>
         ) : (
@@ -189,9 +193,9 @@ export default function FaqClient({ faqs }: FaqClientProps) {
 
         {/* ── Call To Action ── */}
         <section className={styles.ctaSection} aria-label="Further consultation">
-          <h2 className={styles.ctaTitle}>Have a Specific Architectural Question?</h2>
+          <h2 className={styles.ctaTitle}>Still have a pipeline leak to name?</h2>
           <p className={styles.ctaSubtitle}>
-            I review every teardown brief, technical stack, and revenue bottleneck ledger directly.
+            We review every teardown brief directly and state the leaks in priority order.
           </p>
           <div className={styles.ctaButtonGroup}>
             <Link
@@ -199,14 +203,14 @@ export default function FaqClient({ faqs }: FaqClientProps) {
               className={styles.ctaPrimaryBtn}
               id="cta-faq-teardown"
             >
-              Book Your 24-Hour GTM Teardown →
+              Request a GTM teardown
             </Link>
             <Link
               href="/pricing"
               className={styles.ctaGhostBtn}
               id="cta-faq-pricing"
             >
-              View Five Offerings &amp; Decision Table →
+              See engagement models
             </Link>
           </div>
         </section>
