@@ -91,7 +91,7 @@ class LLMProvider:
         We return a single sentinel so the retry loop in generate() still works
         as defence-in-depth against transient gateway errors.
         """
-        if os.environ.get("CENCORI_API_KEY"):
+        if os.environ.get("CENCORI_API_KEY") or getattr(self, "client", None):
             return ["cencori"]
         return []
 
