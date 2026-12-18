@@ -171,10 +171,10 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
 
       const block = page.locator('#decision-table')
       await expect(block).toBeVisible()
-      await expect(block).toContainText('24-Hour GTM Teardown: Eight Nodes & Written Decision Table')
-      await expect(block.locator('table tbody tr')).toHaveCount(4)
+      await expect(block).toContainText('GTM Teardown: Eight Nodes, One Written Decision')
+      await expect(block.locator('table tbody tr')).toHaveCount(3)
       await expect(block.locator('a[href^="mailto:adugbovictory@aeostrata.com"]')).toBeVisible()
-      await expect(block.locator('a[href^="mailto:sales@aeostrata.com"]')).toHaveCount(2)
+      await expect(block.locator('a[href^="mailto:sales@aeostrata.com"]')).toHaveCount(0)
       expect(await block.innerText()).not.toContain('Booking link to be supplied')
     }
 
