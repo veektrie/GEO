@@ -1494,26 +1494,42 @@ const LD_HOME_FAQ = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What does Strata build?",
+      "name": "What is GTM engineering?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment waterfalls, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record."
+        "text": "GTM engineering is building the systems that turn target accounts into pipeline: ICP and TAM, buying signals, enrichment, sending infrastructure, CRM wiring and experiment measurement. We treat outbound as a commercial system with owners and metrics, not a sequence of one-off campaigns. The output is qualified pipeline at a measured cost per qualified account."
       }
     },
     {
       "@type": "Question",
-      "name": "How does an engagement start?",
+      "name": "What is signal-based outbound?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Request a GTM teardown. I review your public website and a short brief, name the most visible pipeline leaks, and state plainly whether a deeper diagnostic audit is warranted."
+        "text": "Signal-based outbound triggers outreach from observable buying signals instead of static list criteria. Hiring, funding, leadership change, technographic shift and intent activity tell us an account has a reason to talk now. We score signals before copy is written, so personalisation references a real event, not a template swap."
       }
     },
     {
       "@type": "Question",
-      "name": "What are the engagement models?",
+      "name": "What is a GTM teardown and what does it cover?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A diagnostic audit over two to three weeks, a GTM build over eight to thirteen weeks, and a fractional GTM engineer engagement on a fixed three-month term after a build. Fees are quoted after the diagnostic, once scope is clear."
+        "text": "A GTM teardown is a written review of where pipeline leaks: targeting, signals, data quality, sending infrastructure, personalisation, reply handling and HubSpot wiring. We name the leaks in priority order and state the fix for each. Request a teardown through the site or @Strataincbot on Telegram."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What engagement models does Strata offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Engagements run in sequence: GTM teardown, Diagnostic Audit, GTM Build, then Fractional GTM Engineer where ongoing operation is needed. Scope and duration are stated in writing before work starts. Fees are quoted on request or after diagnostic review, because honest pricing needs the leak map first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is Strata for and who is it not for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Strata is for B2B SaaS, fintech and cross-border payments teams with a validated product and a pipeline leak. It is not for pre-product ideas looking for validation, teams wanting guaranteed meetings, or anyone asking for spam volume. If the product works and pipeline leaks, that is the conversation."
       }
     }
   ]
