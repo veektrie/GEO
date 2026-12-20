@@ -17,7 +17,7 @@ const STAYS = [
 
 export default function EngagementSection() {
   return (
-    <section className={styles.section} aria-labelledby="engagement-heading">
+    <section id="engagement" className={styles.section} aria-labelledby="engagement-heading">
       <div className={styles.inner}>
         <div className={styles.rule} />
         <div className={styles.head}>

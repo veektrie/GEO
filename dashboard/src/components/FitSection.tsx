@@ -18,7 +18,7 @@ const NOT_FIT = [
 
 export default function FitSection() {
   return (
-    <section className={styles.section} aria-labelledby="fit-heading">
+    <section id="fit" className={styles.section} aria-labelledby="fit-heading">
       <div className={styles.photo}>
         <Image
           src="/strata-monumental-hero.jpg"
