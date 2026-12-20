@@ -115,10 +115,10 @@ function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
       <aside className={styles.sidebar}>
         <div className={styles.sidebarLogo}>
           <Image
-            src="/logo-dark.jpeg"
+            src="/strata-logo-horizontal-white.svg"
             alt="Strata"
             width={100}
-            height={34}
+            height={26}
             style={{ objectFit: 'contain', display: 'block' }}
             priority
           />

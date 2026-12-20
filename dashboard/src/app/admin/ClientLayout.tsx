@@ -28,7 +28,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return (
       <div className={styles.bootScreen}>
         <div className={styles.bootLogo}>
-          <Image src="/logo-dark.jpeg" alt="Strata" width={120} height={40} style={{ objectFit: 'contain' }} />
+          <Image src="/strata-logo-horizontal-white.svg" alt="Strata" width={120} height={31} style={{ objectFit: 'contain', display: 'block' }} />
         </div>
         <div className={styles.bootSubtitle}>ADMIN COMMAND CENTER</div>
         <div className={styles.bootBar}>
@@ -48,10 +48,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className={styles.sidebarHeader}>
           <div className={styles.adminLogo}>
             <Image
-              src="/logo-dark.jpeg"
+              src="/strata-logo-horizontal-white.svg"
               alt="Strata"
               width={100}
-              height={34}
+              height={26}
               style={{ objectFit: 'contain', display: 'block' }}
               priority
             />

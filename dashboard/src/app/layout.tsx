@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     images: ['/logo-horizontal.jpeg'],
   },
   icons: {
-    icon: '/logo.jpeg',
-    apple: '/logo-dark.jpeg',
-    shortcut: '/logo.jpeg',
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+    shortcut: '/favicon.svg',
   },
   robots: {
     index: true,
@@ -70,7 +70,7 @@ const LD_ORGANIZATION = {
   '@type': 'Organization',
   name: 'Strata',
   url: SITE_URL,
-  logo: `${SITE_URL}/logo-dark.jpeg`,
+  logo: `${SITE_URL}/strata-logo-horizontal-black.svg`,
   description:
     'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
   contactPoint: [
