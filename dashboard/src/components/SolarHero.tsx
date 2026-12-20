@@ -3,7 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import styles from './SolarHero.module.css'
-import { HERO_BG, STACK_LOGOS } from './heroAssets'
+import { HERO_BG, HERO_BRUSH, STACK_LOGOS } from './heroAssets'
 
 export type HeroVariant = 'clarity' | 'pain' | 'roi' | 'contrarian'
 
@@ -16,6 +16,7 @@ export interface SolarHeroProps {
 // Hero variant B, strata terraces, approved by Victory 20 December 2026.
 // Centered copy over dark layered strata with a lime signal pathway.
 // Stack logo carousel in the proof band, ranking once under it. No label above the carousel.
+// Sub-line sits on the approved white brush splash, not a square box.
 export default function SolarHero({ onOpenDiagnostic }: SolarHeroProps) {
   const handlePrimaryClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (onOpenDiagnostic) {
@@ -37,11 +38,20 @@ export default function SolarHero({ onOpenDiagnostic }: SolarHeroProps) {
             <br />
             engineered to <em>pipeline.</em>
           </h1>
-          <p className={styles.sub}>
-            For <strong>B2B SaaS, fintech and payments</strong> teams past
-            product-market fit. We build the targeting, enrichment, sending
-            and CRM system in your accounts. You keep the keys.
-          </p>
+          <div className={styles.subWrap}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className={styles.brush}
+              src={HERO_BRUSH}
+              alt=""
+              aria-hidden="true"
+            />
+            <p className={styles.sub}>
+              For <strong>B2B SaaS, fintech and payments</strong> teams past
+              product-market fit. We build the targeting, enrichment, sending
+              and CRM system in your accounts. You keep the keys.
+            </p>
+          </div>
           <div className={styles.actions}>
             <a
               href="/#diagnostic-form"
