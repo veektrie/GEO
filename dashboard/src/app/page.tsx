@@ -13,8 +13,8 @@ import FitSection from '@/components/FitSection'
 import HomeFaqSection from '@/components/HomeFaqSection'
 import { generateFaqSchema, getFeaturedFaqs } from '@/data/faqs'
 import SiteFooter from '@/components/SiteFooter'
-import ExecutiveEnquirySection from '@/components/ExecutiveEnquirySection'
-import FloatingGlobeCta from '@/components/FloatingGlobeCta'
+import TeardownFormSection from '@/components/TeardownFormSection'
+import ClosingCtaBand from '@/components/ClosingCtaBand'
 import TeardownDecisionBlock from '@/components/TeardownDecisionBlock'
 
 
@@ -1341,37 +1341,12 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* GTM teardown intake */}
-      <ExecutiveEnquirySection />
+      {/* Final teardown form, approved mock 2026-12-20 */}
+      <TeardownFormSection />
 
-      <div className={styles.sectionDivider} />
+      {/* Closing CTA band near footer, separate from form, approved mock 2026-12-20 */}
+      <ClosingCtaBand />
 
-      {/* 9. FINAL CTA (FLOATING GLOBE TEMPLATE) */}
-      <FloatingGlobeCta
-        eyebrow="GTM ENGINEER AT STRATA"
-        title="Commission a GTM Teardown"
-        description={
-          <>
-            <p style={{ margin: '0 0 12px' }}>
-              Send us your public website and a short brief. We will return a written teardown that names the most visible pipeline leaks and states whether a deeper diagnostic audit is warranted. This is a first-pass review, not the full diagnostic.
-            </p>
-            <p style={{ margin: 0 }}>
-              Every engagement enters here. The teardown closes with a recommended next step, or a plain statement that no further work is warranted.
-            </p>
-          </>
-        }
-        bullets={[
-          { label: 'Written teardown', text: 'From your public site and brief' },
-          { label: 'Diagnostic Audit', text: 'Two to three weeks, fee quoted after teardown' },
-          { label: 'Direct routing', text: 'Victory Adugbo, GTM Engineer at Strata' },
-          { label: 'Mutual NDA', text: 'For any commercial data shared' },
-        ]}
-        primaryText="Request a GTM teardown →"
-        primaryHref="/#diagnostic-form"
-        secondaryText="See engagement models"
-        secondaryHref="/#pricing"
-        dataBadge="Built for Seed to Series B B2B SaaS, fintech and payments, and AI companies across Africa, Europe, the UK, and North America."
-      />
 
       {/* FOOTER */}
       <SiteFooter />
