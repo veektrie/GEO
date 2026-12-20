@@ -1,277 +1,135 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import Script from 'next/script'
-import styles from '../../studio.module.css'
-import StudioSubpageInteractiveCTA from '@/components/StudioSubpageInteractiveCTA'
+import {
+  ArchetypeClose,
+  ArchetypeHero,
+  BuildPlan,
+  LayerFlow,
+  Meta,
+  Rows,
+  styles,
+  techArticleSchema,
+} from '@/components/Archetype'
+
+const TITLE = 'Reference Architecture: Permissioned RWA Tokenization on Base L2 | Strata'
+const DESCRIPTION =
+  'Reference architecture, not a client case study. A proposed design for ERC-3643 style compliance hooks, investor eligibility, reserve evidence and a 90-day build plan.'
+const URL = 'https://aeostrata.com/services/launch-studio/archetypes/rwa-tokenization'
 
 export const metadata: Metadata = {
-  title: 'RWA Tokenization Protocol on Base L2 Architecture Teardown | Strata Launch Studio',
-  description:
-    'Technical teardown of an institutional Real-World Asset (RWA) tokenization protocol on Base L2 with ERC-3643 compliance, Chainlink oracles, and 100% IP transfer in 90 days.',
-  keywords: [
-    'RWA Tokenization Protocol',
-    'Base L2 Smart Contracts Solidity',
-    'ERC-3643 Permissioned Tokens',
-    'Chainlink Proof of Reserve Oracle',
-    'Launch Studio Web3 Engineering',
-  ],
-  alternates: {
-    canonical: 'https://aeostrata.com/services/launch-studio/archetypes/rwa-tokenization',
-  },
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: URL },
   openGraph: {
-    title: 'RWA Tokenization Protocol on Base L2 Architecture Teardown | Strata',
-    description: 'Engineering compliant institutional real-world asset tokenization protocols on Base L2.',
-    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Web3 RWA Teardown' }],
+    title: TITLE,
+    description: DESCRIPTION,
+    url: URL,
+    siteName: 'Strata',
+    type: 'article',
+    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata reference architecture' }],
   },
+  twitter: { title: TITLE, description: DESCRIPTION, card: 'summary_large_image' },
 }
 
-const LD_ARTICLE = {
-  '@context': 'https://schema.org',
-  '@type': 'TechArticle',
-  headline: 'Engineering a Compliant Real-World Asset Tokenization Protocol on Base L2 in 90 Days',
-  description:
-    'Technical case study detailing Solidity smart contract architecture, ERC-3643 compliance hooks, Chainlink Proof-of-Reserve oracles, and accredited investor syndicate GTM execution.',
-  url: 'https://aeostrata.com/services/launch-studio/archetypes/rwa-tokenization',
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': 'https://aeostrata.com/services/launch-studio/archetypes/rwa-tokenization',
-  },
-  datePublished: '2026-10-06T00:00:00Z',
-  dateModified: '2026-10-07T00:00:00Z',
-  inLanguage: 'en-US',
-  publisher: {
-    '@type': 'Organization',
-    name: 'Strata',
-    url: 'https://aeostrata.com',
-    logo: {
-      '@type': 'ImageObject',
-      url: 'https://aeostrata.com/logo-horizontal.jpeg',
-    },
-  },
-  author: {
-    '@type': 'Organization',
-    name: 'Strata Launch Studio',
-    url: 'https://aeostrata.com',
-  },
-  about: [
-    { '@type': 'Thing', name: 'Real-World Asset (RWA) Tokenization' },
-    { '@type': 'Thing', name: 'ERC-3643 Permissioned Token Standard' },
-    { '@type': 'Thing', name: 'Base L2 Solidity Architecture' },
-    { '@type': 'Thing', name: 'Chainlink Proof of Reserve Oracle' },
-  ],
-}
+const LD_ARTICLE = techArticleSchema({
+  name: 'Reference Architecture: Permissioned RWA Tokenization on Base L2',
+  description: DESCRIPTION,
+  url: URL,
+  about: ['Real-World Asset Tokenization', 'ERC-3643 Compliance', 'Investor Eligibility', 'Reserve Evidence'],
+})
 
-export default function RwaTokenizationTeardownPage() {
+export default function RwaTokenizationArchetypePage() {
   return (
-    <>
+    <div className={styles.page}>
       <Script
-        id="ld-cs-rwa"
+        id="ld-archetype-rwa"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_ARTICLE) }}
       />
-
-      <div className={styles.page}>
-        {/* Breadcrumb */}
-        <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-          <Link href="/services/launch-studio">Launch Studio</Link>
-          <span className={styles.breadcrumbSep}>›</span>
-          <span className={styles.breadcrumbCurrent}>RWA Protocol on Base L2 Teardown</span>
-        </nav>
-
-        {/* Hero */}
-        <div className={styles.hero}>
-          <div className={styles.heroLabel}>ARCHITECTURAL TEARDOWN : WEB3 &amp; RWA PROTOCOLS</div>
-          <h1 className={styles.heroTitle}>
-            Engineering an Institutional RWA Tokenization Protocol on Base L2
-          </h1>
-          <p className={styles.heroSubtext}>
-            How Strata designed, audited, and deployed a permissioned asset tokenization engine with ERC-3643 compliance hooks, Chainlink Proof-of-Reserve oracles, and an Account Abstraction investor portal (delivered in a 90-day twin-track sprint).
-          </p>
-
-          <div className={styles.statStrip} style={{ marginTop: 40 }}>
-            <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>ERC-3643</div>
-              <div className={styles.statStripLabel}>Permissioned compliance hooks enforced on-chain before transfer</div>
-            </div>
-            <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>&lt;$0.01</div>
-              <div className={styles.statStripLabel}>Low settlement gas overhead per transfer on Base L2</div>
-            </div>
-            <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>90 Days</div>
-              <div className={styles.statStripLabel}>Reference Base L2 protocol &amp; investor onboarding blueprint</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Body */}
-        <div className={styles.body}>
-          {/* Chapter 1: The Technical Challenge */}
-          <div className={styles.chapter}>
-            <div className={styles.chapterLabel}>01 : ARCHITECTURAL CHALLENGE</div>
-            <h2 className={styles.chapterTitle}>Bridging Off-Chain Legal Deed Custody with On-Chain Liquidity</h2>
-            <div className={styles.prose}>
-              <p>
-                Standard ERC-20 tokens are permissionless by design: anyone can transfer tokens to any wallet address. When tokenizing real-world private debt or commercial real estate, this creates existential legal liabilities. Regulatory frameworks (such as SEC Regulation D / Regulation S or UK FCA financial promotions rules) strictly forbid unverified, non-accredited secondary trading.
-              </p>
-              <div className={styles.pullQuote}>
-                &ldquo;A compliant real-world asset smart contract must verify the identity, jurisdiction, and accreditation claims of both sender and receiver directly at the execution level before permitting onchain state modifications.&rdquo;
-              </div>
-              <p>
-                Institutional asset originators face three core friction points:
-              </p>
-              <ul>
-                <li><strong>Identity Governance:</strong> Ensuring non-transferability to sanctioned or unverified wallets without requiring central custodial intermediaries.</li>
-                <li><strong>Collateral Attestation:</strong> Verifying that onchain token minting strictly reflects legally held, independently audited title deeds in real estate trusts.</li>
-                <li><strong>Web3 Onboarding Friction:</strong> Traditional institutional allocators refuse to manage seed phrases or purchase native gas tokens to participate.</li>
-              </ul>
-              <p>
-                Objective: deploy an ERC-3643 permissioned protocol on Base L2 alongside compliance-gated institutional investor onboarding.
-              </p>
-            </div>
-          </div>
-
-          {/* Chapter 2: Technical Architecture */}
-          <div className={styles.chapter}>
-            <div className={styles.chapterLabel}>02 : TECHNICAL SPECIFICATION</div>
-            <h2 className={styles.chapterTitle}>The Permissioned ERC-3643 &amp; Oracle State Machine</h2>
-            <div className={styles.prose}>
-              <p>
-                This reference architecture uses the ERC-3643 (T-REX) compliance suite on Base L2 so every transfer checks an onchain Identity Registry before execution.
-              </p>
-
-              <div style={{ background: '#070A0D', border: '1px solid #1E262C', borderRadius: 8, padding: 20, fontFamily: 'var(--font-mono)', fontSize: 12, color: '#38BDF8', overflowX: 'auto', marginBottom: 24, lineHeight: 1.6 }}>
-                <div style={{ color: '#64748B', marginBottom: 8 }}>// Core ERC-3643 Transfer Compliance Hook (Solidity 0.8.24)</div>
-                <div>function canTransfer(address _from, address _to, uint256 _amount) public view returns (bool) &#123;</div>
-                <div>&nbsp;&nbsp;// 1. Verify sender and receiver identity claims on Base L2</div>
-                <div>&nbsp;&nbsp;if (!identityRegistry.isVerified(_from) || !identityRegistry.isVerified(_to)) return false;</div>
-                <div>&nbsp;&nbsp;// 2. Validate compliance rule engine: country restrictions, investor limits</div>
-                <div>&nbsp;&nbsp;if (!complianceEngine.canTransfer(_from, _to, _amount)) return false;</div>
-                <div>&nbsp;&nbsp;// 3. Validate Chainlink Proof-of-Reserve oracle threshold</div>
-                <div>&nbsp;&nbsp;if (!proofOfReserveOracle.isCollateralized()) return false;</div>
-                <div>&nbsp;&nbsp;return true;</div>
-                <div>&#125;</div>
-              </div>
-
-              <p>
-                The protocol enforces three cryptographic layers:
-              </p>
-              <ol>
-                <li><strong>Onchain Identity Claims (ONCHAINID):</strong> Investors complete biometric verification offchain. An accredited compliance issuer signs a cryptographic claim stored in the contract. Tokens cannot be sent to unverified addresses.</li>
-                <li><strong>Chainlink Proof-of-Reserve (PoR):</strong> Real estate title deed custodians update offchain reserve attestations. If physical custody is challenged, onchain minting halts automatically.</li>
-                <li><strong>ERC-4337 Account Abstraction:</strong> Institutional allocators sign transactions using passkey biometrics on their phones. Smart contract paymasters sponsor gas fees, allowing zero-crypto fiat participation.</li>
-              </ol>
-            </div>
-          </div>
-
-          {/* Chapter 3: Twin-Track Execution Blueprint */}
-          <div className={styles.chapter}>
-            <div className={styles.chapterLabel}>03 : TWIN-TRACK SPRINT BLUEPRINT</div>
-            <h2 className={styles.chapterTitle}>90-Day Parallel Protocol Engineering &amp; Syndicate GTM</h2>
-            <div
-              className={styles.dataTable}
-              style={{ ['--cols' as string]: '120px 1fr 1fr' }}
-            >
-              <div className={styles.dataTableHeader} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={styles.dataTableHeaderCell}>Phase</div>
-                <div className={styles.dataTableHeaderCell}>Track 1: Smart Contracts &amp; Protocol</div>
-                <div className={styles.dataTableHeaderCell}>Track 2: Syndicate GTM &amp; Originators</div>
-              </div>
-              <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 1 to 3</div>
-                <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>Protocol Architecture &amp; Base L2 Setup:</strong> Author ERC-3643 compliance interfaces, Identity Registry contracts, and Foundry test suites.
-                </div>
-                <div className={styles.dataTableCell}>
-                  <strong>Asset Originator Scoping:</strong> Structure title deed trust documentation, jurisdictional eligibility, and investor qualification boundaries.
-                </div>
-              </div>
-              <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 4 to 8</div>
-                <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>Invariant Testing &amp; Oracle Feeds:</strong> Execute fuzz tests alongside Chainlink Proof-of-Reserve collateral feeds and yield logic.
-                </div>
-                <div className={styles.dataTableCell}>
-                  <strong>Accredited Investor Whitelist:</strong> Deploy passkey investor portal integrated with automated KYC eligibility claims.
-                </div>
-              </div>
-              <div className={styles.dataTableRow} style={{ gridTemplateColumns: '120px 1fr 1fr' }}>
-                <div className={`${styles.dataTableCell} ${styles.dim}`}>Weeks 9 to 12</div>
-                <div className={`${styles.dataTableCell} ${styles.accent}`}>
-                  <strong>Audit &amp; Mainnet Readiness:</strong> Complete external smart contract audit remediation and multi-sig deployment checklists on Base L2.
-                </div>
-                <div className={styles.dataTableCell}>
-                  <strong>Compliance-Gated Onboarding:</strong> Package investor portal, fiat on-ramp webhooks, and operational reporting handover.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Chapter 4: Key Architectural Decisions */}
-          <div className={styles.chapter}>
-            <div className={styles.chapterLabel}>04 : ARCHITECTURAL DECISION RECORDS (ADRS)</div>
-            <h2 className={styles.chapterTitle}>Key Engineering Decisions &amp; Trade-Offs</h2>
-            <div className={styles.deliverableList}>
-              <div className={styles.deliverableItem}>
-                <div className={styles.deliverableIcon}>01</div>
-                <div className={styles.deliverableBody}>
-                  <div className={styles.deliverableTitle}>ERC-3643 Permissioned Standard on Base L2</div>
-                  <div className={styles.deliverableDesc}>
-                    Selected ERC-3643 for its onchain Identity Registry and modular compliance controller. Every token transfer queries an onchain identity check ensuring both parties hold valid, unexpired claims before execution: guaranteeing full regulatory compliance without central custody.
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.deliverableItem}>
-                <div className={styles.deliverableIcon}>02</div>
-                <div className={styles.deliverableBody}>
-                  <div className={styles.deliverableTitle}>Chainlink Proof-of-Reserve (PoR) Oracle Integration</div>
-                  <div className={styles.deliverableDesc}>
-                    Connected legal escrow title documents and independent property valuations to automated Chainlink PoR feeds. If offchain collateral valuation drops or legal custody is challenged, the contract halts minting and alerts token holders immediately.
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.deliverableItem}>
-                <div className={styles.deliverableIcon}>03</div>
-                <div className={styles.deliverableBody}>
-                  <div className={styles.deliverableTitle}>ERC-4337 Account Abstraction &amp; Fiat On-Ramp</div>
-                  <div className={styles.deliverableDesc}>
-                    Removed seed phrase complexity for institutional allocators using smart contract wallets with passkey biometrics and embedded fiat-to-USDC settlement rails.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Back Link */}
-          <Link href="/services/launch-studio" className={styles.backLink}>
-            ← Back to Launch Studio Overview
-          </Link>
-        </div>
-
-        {/* Final CTA */}
-        <div className={styles.cta}>
-          <h2 className={styles.ctaTitle}>Building a Web3 or RWA Protocol?</h2>
-          <p className={styles.ctaSubtext}>
-            Start with a 24-Hour GTM Teardown. I will review your protocol positioning, compliance gates, and technical distribution path.
-          </p>
-          <div className={styles.ctaBtns}>
-            <StudioSubpageInteractiveCTA
-              buttonText="Scope a Web3 Protocol Sprint"
-              icon="→"
-              className={styles.ctaBtnPrimary}
-              id="cta-teardown-rwa"
-              pillarId="mvp-build"
-              initialPlatforms={['web3-solidity', 'web-nextjs']}
-              initialTimeline="90_120_plus"
-            />
-            <Link href="/services/launch-studio" className={styles.ctaBtnGhost}>
-              Explore Launch Studio Overview →
-            </Link>
-          </div>
-        </div>
-      </div>
-    </>
+      <ArchetypeHero
+        title="A permissioned RWA protocol,"
+        slab="specified on Base L2."
+        cta="Scope a protocol build"
+        sub={
+          <>
+            A reference design for tokenising real-world assets with{' '}
+            <strong>compliance hooks, investor eligibility checks and reserve evidence</strong>. No audit,
+            deployment or client result is claimed.
+          </>
+        }
+      />
+      <LayerFlow
+        layers={[
+          {
+            num: '01 / ASSET',
+            title: 'Legal wrapper first',
+            body: 'The off-chain asset, custodian and investor rights are specified before token mechanics are chosen.',
+          },
+          {
+            num: '02 / TOKEN',
+            title: 'Permissioned transfers',
+            body: 'ERC-3643 style identity and compliance modules gate minting, holding and transfer by eligibility.',
+          },
+          {
+            num: '03 / EVIDENCE',
+            title: 'Reserve signals',
+            body: 'Oracle and attestation feeds expose reserve state, with stale or missing evidence pausing sensitive actions.',
+          },
+          {
+            num: '04 / OPERATE',
+            title: 'Admin with limits',
+            body: 'Roles, pauses and upgrades are explicit, logged and separated, so no single key quietly controls the system.',
+          },
+        ]}
+      />
+      <BuildPlan
+        specify="Asset, jurisdiction and investor eligibility mapped with counsel. Token, identity and reserve requirements specified."
+        build="Contracts, compliance modules and investor onboarding built on testnet with invariant and access-control tests."
+        harden="Independent security review, oracle failure drills and launch gates. Mainnet stays conditional on legal and audit outcomes."
+      />
+      <section className={styles.innerTight}>
+        <Rows
+          rows={[
+            {
+              num: '01',
+              title: 'Compliance in the transfer path',
+              body: 'Eligibility is checked when tokens move, not only when an account opens. The reference design treats every transfer as a regulated event.',
+              right: <Meta lines={['ERC-3643', 'Identity registry', 'Transfer rules']} />,
+            },
+            {
+              num: '02',
+              title: 'Evidence, not promises',
+              body: 'Reserve claims need named evidence, refresh cadence and a failure mode. A stale feed should stop the system, not decorate it.',
+              right: <Meta lines={['Oracles', 'Attestations', 'Stale-feed pause']} />,
+            },
+            {
+              num: '03',
+              title: 'Audit is a gate, not copy',
+              body: 'This page does not claim an audit. A real build earns that word only when an independent report exists and can be named.',
+              right: <Meta lines={['Testnet first', 'Security review', 'Named report']} />,
+            },
+          ]}
+        />
+      </section>
+      <ArchetypeClose
+        title="Building a tokenised asset product?"
+        cta="Check protocol fit"
+        sub={
+          <>
+            Start with the legal wrapper and the evidence trail. <strong>Scoped after fit check.</strong>
+          </>
+        }
+        related={[
+          {
+            label: 'Cross-border settlement with a double-entry ledger.',
+            href: '/services/launch-studio/archetypes/fintech-cross-border',
+          },
+          {
+            label: 'Enterprise knowledge retrieval, citation-bound by design.',
+            href: '/services/launch-studio/archetypes/enterprise-ai-rag',
+          },
+        ]}
+      />
+    </div>
   )
 }
