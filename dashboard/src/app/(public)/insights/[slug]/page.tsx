@@ -82,7 +82,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       {relatedPosts.length ? (
         <section className={styles.innerTight}>
           <div className={styles.rule} /><h2 className={styles.title2}>Keep reading</h2>
-          <div style={{ marginTop: 48 }}>{relatedPosts.map((p: never, i: number) => <ArticleRow key={(p as { _id: string })._id} post={p} index={i} />)}</div>
+          <div style={{ marginTop: 48 }}>{relatedPosts.map((p, i) => <ArticleRow key={p._id} post={p} index={i} />)}</div>
         </section>
       ) : null}
       <DarkClose title="Your signals, ranked." cta="Rank my accounts" related={[{ label: 'All insights', href: '/insights' }, { label: 'Teardowns', href: '/teardowns' }]}
