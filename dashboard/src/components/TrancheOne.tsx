@@ -91,12 +91,14 @@ export function DarkClose({
   cta,
   ctaHref = '/#diagnostic-form',
   ledger,
+  related,
 }: {
   title: string
   sub: ReactNode
   cta: string
   ctaHref?: string
   ledger?: [string, string][]
+  related?: { label: string; href: string }[]
 }) {
   return (
     <section className={styles.dark}>
@@ -117,6 +119,17 @@ export function DarkClose({
         <Link href={ctaHref} className={styles.ctaGreen}>
           {cta}
         </Link>
+        {related ? (
+          <p className={styles.related}>
+            Related:{' '}
+            {related.map((item, i) => (
+              <span key={item.href}>
+                {i > 0 ? ' / ' : ''}
+                <Link href={item.href}>{item.label}</Link>
+              </span>
+            ))}
+          </p>
+        ) : null}
       </div>
     </section>
   )
