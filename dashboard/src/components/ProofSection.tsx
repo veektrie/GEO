@@ -157,7 +157,7 @@ export default function ProofSection() {
         <div className={styles.outcome}>
           <p>Start where the proof starts: a teardown of your pipeline, in writing.</p>
           <Link href="/#diagnostic-form" className={styles.cta}>
-            Request a GTM teardown
+            Talk to us
           </Link>
         </div>
       </div>

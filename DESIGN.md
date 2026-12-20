@@ -9,6 +9,7 @@ Brand: Strata. Domain: aeostrata.com. Positioning: signal-based outbound, engine
 - One idea per page, section or slide.
 - One call to action per page, section or slide.
 - Call to action buttons have rounded edges, never pointed or square corners. Border radius 12 px on web and on the 1080 base canvas, 24 px on the 2160 export canvas. Same radius on every call to action across the site and sections, including hero, leak to system, proof and engagement sections. Rounded, not a pill: the button keeps its rectangular slab shape with softened corners. Victory direction, 20 December 2026.
+- Call to action copy varies per section, never repeat the same call to action wording down the page. Same teardown destination, copy matched to the section: hero Request a GTM teardown, leak to system Find your leak, proof Talk to us, engagement Keep the keys, start the teardown, fit Check your fit. Victory direction, 20 December 2026.
 - Exact approved copy only. Never invent a number, price, client, result, date or claim.
 - No pills. Metadata goes in a sentence, caption, ledger or table.
 - No eyebrow text. The heading stands on its own.
@@ -112,7 +113,8 @@ Realistic photo rules: photorealistic editorial photo, no text, no logos, no rea
 - Salesforce is part of the stack. The HubSpot and Salesforce field mapping article backs it. Stripe, Webflow and Next.js are not proof logos.
 - Python, JavaScript and REST APIs are build skills in the stack strip. Recognisable tool wordmarks carry the marquee. Where a clean logo asset is unavailable, use a text wordmark in the same mono style, never a low quality logo.
 - Top 4 percent proof placement: in the hero proof layer, under the moving logos. Wording: Our GTM engineers ranked in the top 4% of 3,392 GTM engineers assessed: #137 overall, Grade A, LFGTME Rolodex.
-- Leak to system section, approved mock 20 December 2026: three leaks, wrong accounts, unverified data, broken sending, resolving into three steps, targeting and signals, enrichment and verification, sending infrastructure and HubSpot, with the whole stack strip below labelled The whole stack, built in your accounts. One call to action: Request a GTM teardown.
+- Leak to system section, approved mock 20 December 2026: three leaks, wrong accounts, unverified data, broken sending, resolving into three steps, targeting and signals, enrichment and verification, sending infrastructure and HubSpot, with the whole stack strip below labelled The whole stack, built in your accounts. One call to action: Find your leak.
+- Fit section, approved combined mock 20 December 2026: hybrid photo band, aqueduct as the pipeline, headline Product works. Pipeline leaks., diagram labels on the bridge only, dominant dark fit panel with quiet offset not-fit column below. One call to action: Check your fit. No engineer ranking and no website footer in the section, ranking stays once in the hero.
 - Teardown is the entry point. Never call a teardown free in website or client copy. The one confirmed campaign exception stays in that campaign only.
 - No prices on the site until Victory confirms costing for that exact offer.
 - FAQ: 25 grouped questions, direct self-contained answers, category heading, question heading, answer after. FAQPage schema generated from the same source as visible text, identical wording.
