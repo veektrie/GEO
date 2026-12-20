@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Sign In | Strata Engine',
-  description: 'Sign in to your Strata Engine dashboard.',
+  title: 'Client Access | Strata',
+  description: 'Sign in to your agreed Strata client workspace.',
   robots: {
     index: false,
     follow: false,
