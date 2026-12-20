@@ -1,292 +1,36 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import Script from 'next/script'
-import styles from '../studio.module.css'
-import StudioSubpageInteractiveCTA from '@/components/StudioSubpageInteractiveCTA'
+import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
-// ── SEO Metadata ─────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  title: 'GTM Research & Market Intelligence | Strata Launch Studio',
-  description:
-    'Africa-first market intelligence, ICP definition, competitor positioning mapping, and pricing research. Know who buys, where they are, and what they will pay before you spend on marketing.',
-  keywords: [
-    'GTM Research Africa',
-    'Startup Market Intelligence Nigeria',
-    'Ideal Customer Profile B2B Africa',
-    'Competitor Positioning Analysis',
-    'Launch Studio Market Research',
-  ],
-  alternates: {
-    canonical: 'https://aeostrata.com/services/launch-studio/gtm-research',
-  },
-  openGraph: {
-    title: 'GTM Research & Market Intelligence | Strata Launch Studio',
-    description:
-      'Know who buys, where they are, and what they will pay before you spend a single dollar on acquisition.',
-    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata GTM Research' }],
-  },
-  twitter: {
-    title: 'GTM Research & Market Intelligence | Strata',
-    description: 'Africa-first market intelligence, ICP mapping, and validated 90-day acquisition roadmaps.',
-  },
+  title: "GTM Research | Strata Launch Studio",
+  description: "GTM research for launches and new motions: buyers, competitors and the words the market already uses, turned into positioning and targeting decisions.",
+  alternates: { canonical: "https://aeostrata.com/services/launch-studio/gtm-research" },
+  openGraph: { title: "GTM Research | Strata Launch Studio", description: "Research before a page is written.", url: "https://aeostrata.com/services/launch-studio/gtm-research", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata GTM Research" }] },
+  twitter: { title: "GTM Research | Strata Launch Studio", description: "Research before a page is written.", card: 'summary_large_image' },
 }
 
-// ── JSON-LD ───────────────────────────────────────────────────────────────────
 const LD_SERVICE = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'GTM Research & Market Intelligence',
-  serviceType: 'Market Research & Go-to-Market Strategy',
-  url: 'https://aeostrata.com/services/launch-studio/gtm-research',
-  mainEntityOfPage: 'https://aeostrata.com/services/launch-studio/gtm-research',
-  category: 'Market Intelligence & GTM Strategy',
-  description:
-    'Comprehensive early-stage market research covering ICP profiling, competitive positioning, African regulatory landscapes, willingness-to-pay testing, and 90-day acquisition channel roadmaps.',
-  provider: {
-    '@type': 'Organization',
-    name: 'Strata',
-    url: 'https://aeostrata.com',
-  },
-  areaServed: { '@type': 'Place', name: 'Africa' },
+  '@context': 'https://schema.org', '@type': 'Service', name: "GTM Research",
+  description: "GTM research for launches and new motions: buyers, competitors and the words the market already uses, turned into positioning and targeting decisions.",
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
 }
 
-// ── Static Data ───────────────────────────────────────────────────────────────
-const RESEARCH_DIMENSIONS = [
-  {
-    num: '01',
-    title: 'Granular ICP Definition',
-    desc: 'Firmographics, technographics, budget authority, and buying triggers. I identify who has the budget, the acute pain, and the urgency to evaluate today.',
-  },
-  {
-    num: '02',
-    title: 'Pan-African Market Mapping',
-    desc: 'Operational intelligence across key markets: Nigeria, Kenya, South Africa, Ghana, and Egypt. Payment behaviors, infrastructure limitations, and regulatory considerations.',
-  },
-  {
-    num: '03',
-    title: 'Competitor Gap Analysis',
-    desc: 'Deep-dive analysis of five to ten direct and indirect alternatives. I identify pricing models, feature blindspots, positioning weaknesses, and uncontested market niches.',
-  },
-  {
-    num: '04',
-    title: 'Willingness-to-Pay Testing',
-    desc: 'Van Westendorp price sensitivity analysis and qualitative interviews with target buyers to determine optimal packaging, tiers, and price elasticity.',
-  },
-  {
-    num: '05',
-    title: 'High-Intent Channel Discovery',
-    desc: 'Auditing outbound channels, community hubs, executive forums, search demand, and partnership ecosystems where your specific buyers actively seek solutions.',
-  },
-  {
-    num: '06',
-    title: '90-Day Execution Playbook',
-    desc: 'A sequenced weekly action roadmap detailing messaging hooks, outreach cadences, lead magnets, and milestones for acquiring initial validated accounts.',
-  },
-]
-
-const DELIVERABLES = [
-  {
-    icon: '◎',
-    title: 'GTM Research Dossier',
-    desc: 'A structured, forensic document synthesizing ICP profiles, buying personas, objection maps, and African market dynamics into one actionable reference.',
-  },
-  {
-    icon: '◈',
-    title: 'Competitive Positioning Matrix',
-    desc: 'Feature-by-feature and narrative comparison of named competitors, highlighting your defensible differentiators and key counter-positioning angles.',
-  },
-  {
-    icon: '▣',
-    title: 'Pricing & Unit Economics Model',
-    desc: 'Calibrated pricing tiers, packaging recommendations, CAC:LTV estimates, and discount policies modeled against real market feedback.',
-  },
-  {
-    icon: '◆',
-    title: '90-Day Go-to-Market Roadmap',
-    desc: 'Step-by-step tactical sprint plan outlining channels to test, expected conversion rates, resource requirements, and acquisition milestones.',
-  },
-]
-
-const COMPARISON_ROWS = [
-  { dimension: 'Data Source', strata: 'Direct customer interviews & live market tests', desk: 'Recycled Gartner/Statista industry reports' },
-  { dimension: 'Actionability', strata: 'Weekly tactical playbook ready to execute', desk: '100-page generic theoretical slides' },
-  { dimension: 'African Market Context', strata: 'Deep localized operational understanding', desk: 'US/EU assumptions applied blindly' },
-  { dimension: 'Integration with Build', strata: 'Feeds directly into product & website scope', desk: 'Completely disconnected from engineering' },
-  { dimension: 'Outcome', strata: 'Pre-qualified pipeline and first target accounts', desk: 'Static PDF on a shared drive' },
-]
-
-// ── Page Component ────────────────────────────────────────────────────────────
-export default function GTMResearchPage() {
+export default function GtmResearchPage() {
   return (
-    <>
-      <Script
-        id="ld-gtm-research"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_SERVICE) }}
-      />
-
-      <div className={styles.page}>
-        {/* ── BREADCRUMB ── */}
-        <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-          <Link href="/services/launch-studio">Launch Studio</Link>
-          <span className={styles.breadcrumbSep}>›</span>
-          <span className={styles.breadcrumbCurrent}>GTM Research &amp; Market Intelligence</span>
-        </nav>
-
-        {/* ── HERO ── */}
-        <div className={styles.hero}>
-          <div className={styles.heroLabel}>LAUNCH STUDIO · PILLAR C</div>
-          <h1 className={styles.heroTitle}>
-            Know Who Buys Before You Spend a Single Dollar.
-          </h1>
-          <p className={styles.heroSubtext}>
-            I conduct Africa-first market intelligence, define your priority Ideal Customer Profile (ICP), and pressure-test pricing models: delivering a 90-day acquisition roadmap under the Launch Package.
-          </p>
-          <div className={styles.heroBtns}>
-            <StudioSubpageInteractiveCTA
-              buttonText="Commission Market Research"
-              icon="→"
-              className={styles.ctaBtnPrimary}
-              id="cta-gtm-research-primary"
-              pillarId="gtm-research"
-              initialTimeline="30_days"
-            />
-            <Link href="#dimensions" className={styles.ctaBtnGhost}>
-              Explore research methodology ↓
-            </Link>
-          </div>
-        </div>
-
-        {/* ── BODY ── */}
-        <div className={styles.body}>
-          {/* ── STAT STRIP ── */}
-          <div className={styles.statStrip} style={{ marginTop: 56 }}>
-            <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>4 to 6w</div>
-              <div className={styles.statStripLabel}>Launch Package sprint delivering your website, dossier &amp; 90-day roadmap</div>
-            </div>
-            <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>Pan-Africa</div>
-              <div className={styles.statStripLabel}>Localized operational insight across Lagos, Nairobi, Johannesburg &amp; Cairo</div>
-            </div>
-            <div className={styles.statStripCell}>
-              <div className={styles.statStripNum}>90-Day</div>
-              <div className={styles.statStripLabel}>Actionable acquisition roadmap with validated messaging hooks</div>
-            </div>
-          </div>
-
-          {/* ── THE PROBLEM ── */}
-          <div className={styles.chapter}>
-            <h2 className={styles.chapterTitle}>Building Without Market Intelligence Is Guesswork</h2>
-            <div className={styles.prose}>
-              <p>
-                Too many African founders launch products based on assumptions borrowed from Silicon Valley playbooks. But African markets have distinct purchasing dynamics: trust deficits, payment rail friction, currency volatility, and relationship-driven enterprise procurement.
-              </p>
-              <div className={styles.pullQuote}>
-                <p>Market intelligence is not about reading industry statistics. It is about understanding the exact friction point that will prevent your first customer from paying you.</p>
-              </div>
-              <p>
-                I conduct primary research in your target geography: mapping prospective buyers, checking the alternatives they use today, calibrating pricing structure, and writing a practical roadmap for market entry.
-              </p>
-            </div>
-          </div>
-
-          {/* ── RESEARCH PILLARS (6 DIMENSIONS) ── */}
-          <div className={styles.chapter} id="dimensions">
-            <h2 className={styles.chapterTitle}>The Six Pillars of My GTM Intelligence</h2>
-            <p className={styles.prose} style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 0 }}>
-              I examine every commercial dimension of your target ecosystem before launch.
-            </p>
-            <div className={styles.coverGrid}>
-              {RESEARCH_DIMENSIONS.map((item) => (
-                <div key={item.num} className={styles.coverCard}>
-                  <div className={styles.coverCardNum}>{item.num}</div>
-                  <div className={styles.coverCardTitle}>{item.title}</div>
-                  <div className={styles.coverCardDesc}>{item.desc}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* ── DELIVERABLES ── */}
-          <div className={styles.chapter}>
-            <h2 className={styles.chapterTitle}>What You Receive at the End</h2>
-            <div className={styles.prose}>
-              <p>
-                My deliverables are structured for immediate tactical execution, not academic presentation decks.
-              </p>
-            </div>
-            <div className={styles.deliverableList}>
-              {DELIVERABLES.map((item) => (
-                <div key={item.title} className={styles.deliverableItem}>
-                  <div className={styles.deliverableIcon}>{item.icon}</div>
-                  <div className={styles.deliverableBody}>
-                    <div className={styles.deliverableTitle}>{item.title}</div>
-                    <div className={styles.deliverableDesc}>{item.desc}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* ── COMPARISON TABLE ── */}
-          <div className={styles.chapter}>
-            <h2 className={styles.chapterTitle}>Strata GTM Intelligence vs Generic Desk Research</h2>
-            <div
-              className={styles.dataTable}
-              style={{ ['--cols' as string]: '1fr 1fr 1fr' }}
-            >
-              <div
-                className={styles.dataTableHeader}
-                style={{ gridTemplateColumns: '1fr 1fr 1fr' }}
-              >
-                <div className={styles.dataTableHeaderCell}>Dimension</div>
-                <div className={styles.dataTableHeaderCell}>Strata Launch Studio Research</div>
-                <div className={styles.dataTableHeaderCell}>Generic Desk Research</div>
-              </div>
-              {COMPARISON_ROWS.map((row) => (
-                <div
-                  key={row.dimension}
-                  className={styles.dataTableRow}
-                  style={{ gridTemplateColumns: '1fr 1fr 1fr' }}
-                >
-                  <div className={`${styles.dataTableCell} ${styles.dim}`}>{row.dimension}</div>
-                  <div className={`${styles.dataTableCell} ${styles.accent}`}>{row.strata}</div>
-                  <div className={styles.dataTableCell}>{row.desk}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* ── BACK LINK ── */}
-          <Link href="/services/launch-studio" className={styles.backLink}>
-            ← Back to Launch Studio Overview
-          </Link>
-        </div>
-
-        {/* ── FINAL CTA ── */}
-        <div className={styles.cta}>
-          <h2 className={styles.ctaTitle}>
-            De-Risk Your Market Entry Today.
-          </h2>
-          <p className={styles.ctaSubtext}>
-            Commission your GTM Research Dossier. Get the clarity and commercial confidence you need before committing your build budget.
-          </p>
-          <div className={styles.ctaBtns}>
-            <StudioSubpageInteractiveCTA
-              buttonText="Request Research Scoping"
-              icon="→"
-              className={styles.ctaBtnPrimary}
-              id="cta-gtm-research-footer"
-              pillarId="gtm-research"
-              initialTimeline="30_days"
-            />
-            <Link href="/services/launch-studio/launch-execution" className={styles.ctaBtnGhost}>
-              Next: Launch Execution →
-            </Link>
-          </div>
-        </div>
-      </div>
-    </>
+    <div className={styles.page}>
+      <Script id="ld-gtm-research" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_SERVICE) }} />
+      <Hero title="Research before" slab="a page is written." cta="Start with research" note="Research engagements scoped after fit check."
+        sub={<>GTM research for launches and new motions: <strong>buyers, competitors and the words the market already uses</strong>, turned into positioning and targeting decisions.</>} />
+      <section className={styles.innerTight}>
+        <Rows rows={[
+          { num: "01", title: "Buyer research", body: "Interviews, reviews and community language mined for the problem as buyers state it, not as the roadmap states it.", right: <Meta lines={["Interviews", "Reviews", "Language"]} /> },
+          { num: "02", title: "Competitor map", body: "Who else claims the buyer, what proof they show, where the gaps and stale claims sit.", right: <Meta lines={["Competitors", "Proof", "Gaps"]} /> },
+          { num: "03", title: "Decision memo", body: "ICP, claim, offer and first accounts, written as decisions your team can build on, not a slide archive.", right: <Meta lines={["ICP", "Claim", "First accounts"]} /> },
+        ]} />
+      </section>
+      <DarkClose title="Guessing is the expensive research method." cta="Get the decision memo" related={[{ label: "MVP Build", href: "/services/launch-studio/mvp-build" }, { label: "Launch Execution", href: "/services/launch-studio/launch-execution" }, { label: "Positioning and Messaging", href: "/services/gtm-engineering/positioning-messaging" }]}
+        sub={<>A short research pass prevents a long launch aimed at the wrong buyer. <strong>Decisions in writing, then build.</strong></>} />
+    </div>
   )
 }
