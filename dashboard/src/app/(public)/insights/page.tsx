@@ -34,7 +34,7 @@ export default async function InsightsPage() {
         ) : null}
       </section>
       <section className={styles.innerTight}>
-        {rest.length ? rest.map((post: never, i: number) => <ArticleRow key={(post as { _id: string })._id} post={post} index={i} />) : <p className={t3.empty}>No articles yet.</p>}
+        {rest.length ? rest.map((post, i) => <ArticleRow key={post._id} post={post} index={i} />) : <p className={t3.empty}>No articles yet.</p>}
       </section>
       <DarkClose title="Reading is step one." cta="Turn the lens on us" related={[{ label: 'Teardowns', href: '/teardowns' }, { label: 'Paradigm', href: '/paradigm' }, { label: 'Pipeline', href: '/pipeline' }]}
         sub={<>The teardown is where the same lens turns on your funnel. <strong>37+ teardowns, written findings, fix order.</strong></>} />
