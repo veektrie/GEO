@@ -99,16 +99,6 @@
   padding-bottom: 3px;
 }
 
-.note {
-  margin: 22px 0 0;
-  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: center;
-}
-
 .proof {
   background: #0b0f12;
   border-top: 5px solid #d4ff00;
@@ -117,17 +107,6 @@
   text-align: center;
   padding: 30px 0 34px;
   overflow: hidden;
-}
-
-.proofLabel {
-  margin: 0;
-  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #00f5ff;
-  text-align: center;
 }
 
 .carousel {

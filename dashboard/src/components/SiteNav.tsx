@@ -406,8 +406,8 @@ export default function SiteNav(_props: SiteNavProps) {
                 37+ teardowns. <em>Yours next.</em>
               </h2>
               <p>
-                Written findings on where pipeline leaks, in priority order. Then
-                your call.
+                We name where pipeline leaks, in priority order. Then your
+                call.
               </p>
               <Link
                 href="/#diagnostic-form"
@@ -416,11 +416,7 @@ export default function SiteNav(_props: SiteNavProps) {
               >
                 Start with teardown
               </Link>
-              <p className={styles.panelNote}>
-                COMPANY EMAIL ONLY.
-                <br />
-                NO NEWSLETTER, NO SPAM.
-              </p>
+              <p className={styles.panelNote}>NO NEWSLETTER, NO SPAM.</p>
               <p className={`${styles.panelNote} ${styles.stackNote}`}>
                 CLAY / APOLLO / HUBSPOT / SALESFORCE
                 <br />
@@ -524,7 +520,7 @@ export default function SiteNav(_props: SiteNavProps) {
 
           <div className={styles.mobileFoot}>
             <p>
-              <strong>37+ teardowns.</strong> Written findings, then your call.
+              <strong>37+ teardowns.</strong> Then your call.
             </p>
             <Link
               href="/#diagnostic-form"
@@ -533,7 +529,6 @@ export default function SiteNav(_props: SiteNavProps) {
             >
               Find your leak
             </Link>
-            <p className={styles.mobileNote}>COMPANY EMAIL ONLY</p>
           </div>
         </div>
       )}

@@ -1,21 +1,26 @@
+/* Previous floating glass style: centered, inset, transparent, never full width. */
 .shell {
   position: fixed;
   top: 24px;
-  left: 36px;
-  right: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1120px, calc(100% - 48px));
   z-index: 1000;
   font-family: 'Bricolage Grotesque', sans-serif;
-  color: #0b0f12;
+  color: #fff;
 }
 
 .bar {
   min-height: 64px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(11, 15, 18, 0.28);
+  background: rgba(14, 15, 18, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
-  padding: 8px 18px 8px 22px;
+  padding: 8px 16px 8px 20px;
 }
 
 .logoLink {
@@ -26,9 +31,11 @@
 }
 
 .logo {
-  width: 150px;
+  width: 134px;
   height: auto;
   display: block;
+  border-radius: 6px;
+  mix-blend-mode: screen;
 }
 
 .desktopLinks {
@@ -41,10 +48,10 @@
 .navLink,
 .servicesTrigger {
   font: inherit;
-  font-size: 17.5px;
+  font-size: 16.5px;
   font-weight: 600;
   line-height: 1;
-  color: #0b0f12;
+  color: rgba(255, 255, 255, 0.84);
   text-decoration: none;
   padding: 9px 11px;
   border: 0;
@@ -57,24 +64,25 @@
 .navLink:hover,
 .servicesTrigger:hover,
 .navLinkActive {
-  background: rgba(11, 15, 18, 0.07);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
 }
 
 .servicesTriggerOpen {
-  background: #0b0f12;
-  color: #fff;
+  background: #d4ff00;
+  color: #0b0f12;
 }
 
 .chevron {
   display: inline-block;
   margin-left: 5px;
   font-size: 13px;
-  color: #0b0f12;
+  color: rgba(255, 255, 255, 0.84);
   transition: transform 0.18s ease;
 }
 
 .servicesTriggerOpen .chevron {
-  color: #d4ff00;
+  color: #0b0f12;
   transform: rotate(180deg);
 }
 
@@ -82,7 +90,7 @@
   display: inline-block;
   background: #d4ff00;
   color: #0b0f12;
-  font-size: 17.5px;
+  font-size: 16.5px;
   font-weight: 700;
   line-height: 1;
   padding: 13px 20px;
@@ -110,15 +118,19 @@
 .mobileRow:focus-visible,
 .mobileSubLink:focus-visible,
 .mobileCta:focus-visible {
-  outline: 3px solid #0b0f12;
+  outline: 3px solid #d4ff00;
   outline-offset: 2px;
 }
 
 .dropdown {
   margin-top: 10px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 16px 40px rgba(11, 15, 18, 0.3);
+  background: rgba(14, 16, 21, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  color: #fff;
   display: grid;
   grid-template-columns: 1fr 1fr 310px;
   overflow: hidden;
@@ -141,7 +153,7 @@
 }
 
 .dropdownColumn + .dropdownColumn {
-  border-left: 1px solid rgba(11, 15, 18, 0.1);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .label {
@@ -149,7 +161,7 @@
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: rgba(11, 15, 18, 0.62);
+  color: rgba(255, 255, 255, 0.62);
   margin: 0;
 }
 
@@ -163,10 +175,10 @@
 
 .dropdownItem {
   display: block;
-  color: #0b0f12;
+  color: #fff;
   text-decoration: none;
   padding: 13px 0 11px;
-  border-bottom: 1px solid rgba(11, 15, 18, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 6px;
 }
 
@@ -191,7 +203,7 @@
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.35;
-  color: rgba(11, 15, 18, 0.68);
+  color: rgba(255, 255, 255, 0.68);
   margin-top: 3px;
 }
 
@@ -202,7 +214,8 @@
 }
 
 .startPanel {
-  background: #0b0f12;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
   color: #fff;
   padding: 28px;
 }
@@ -261,9 +274,9 @@
   margin-left: auto;
   width: 44px;
   height: 44px;
-  border: 2px solid #0b0f12;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 6px;
-  background: #fff;
+  background: transparent;
   cursor: pointer;
   flex-direction: column;
   align-items: center;
@@ -275,7 +288,7 @@
   display: block;
   width: 20px;
   height: 2px;
-  background: #0b0f12;
+  background: #fff;
 }
 
 .mobileSheet {
@@ -284,13 +297,12 @@
 
 @media (max-width: 1100px) {
   .shell {
-    left: 18px;
-    right: 18px;
+    width: calc(100% - 36px);
     top: 18px;
   }
 
   .logo {
-    width: 140px;
+    width: 128px;
   }
 
   .navLink,
