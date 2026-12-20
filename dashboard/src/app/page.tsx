@@ -10,6 +10,8 @@ import LeakSystemSection from '@/components/LeakSystemSection'
 import ProofSection from '@/components/ProofSection'
 import EngagementSection from '@/components/EngagementSection'
 import FitSection from '@/components/FitSection'
+import HomeFaqSection from '@/components/HomeFaqSection'
+import { generateFaqSchema, getFeaturedFaqs } from '@/data/faqs'
 import SiteFooter from '@/components/SiteFooter'
 import ExecutiveEnquirySection from '@/components/ExecutiveEnquirySection'
 import FloatingGlobeCta from '@/components/FloatingGlobeCta'
@@ -460,120 +462,6 @@ function FeatureSection() {
               </div>
             ))}
           </div>
-        </motion.div>
-      </div>
-    </section>
-  )
-}
-
-// -- FAQ Data -----------------------------------------------------------------
-const HOME_FAQS = [
-  {
-    q: 'What does Strata build?',
-    a: 'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment waterfalls, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
-  },
-  {
-    q: 'How does an engagement start?',
-    a: 'Request a GTM teardown. I review your public website and a short brief, name the most visible pipeline leaks, and state plainly whether a deeper diagnostic audit is warranted.',
-  },
-  {
-    q: 'What are the engagement models?',
-    a: 'A diagnostic audit over two to three weeks, a GTM build over eight to thirteen weeks, and a fractional GTM engineer engagement on a fixed three-month term after a build. Fees are quoted after the diagnostic, once scope is clear.',
-  },
-  {
-    q: 'How is this different from hiring a marketing agency?',
-    a: 'Agencies optimise for campaign activity and lead volume. We build the system underneath: targeting, verified data, deliverability, sequencers and HubSpot wiring, measured on qualified pipeline.',
-  },
-  {
-    q: 'Who is this for?',
-    a: 'Technical founders and first GTM hires at Seed to Series B B2B SaaS, fintech, payments and AI companies with a validated product. The product works, and the pipeline leaks.',
-  },
-  {
-    q: 'What do I need in place before starting?',
-    a: 'A validated product, some pipeline history even if it is messy, and willingness to change processes on the basis of evidence.',
-  },
-  {
-    q: 'How is success measured?',
-    a: 'Positive reply rate, qualified meetings booked, cost per qualified account and pipeline created. No vanity metrics.',
-  },
-]
-
-function FaqSection() {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.1 })
-
-  return (
-    <section className={styles.section} ref={ref}>
-      <div className="container">
-        <motion.div
-          className={styles.sectionHead}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          variants={fadeUp}
-        >
-          <h2 className={`display-xl ${styles.displayTitle}`}>Frequently Asked Questions</h2>
-          <p className={styles.sectionSubtext}>
-            Everything you need to know about how Strata GTM Engineering works.
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          variants={fadeUp}
-          custom={2}
-          style={{ maxWidth: 760, margin: '0 auto' }}
-        >
-          {HOME_FAQS.map((faq, i) => (
-            <details
-              key={i}
-              style={{
-                borderBottom: '1px solid rgba(255,255,255,0.08)',
-                padding: '0',
-              }}
-            >
-              <summary
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '20px 0',
-                  cursor: 'pointer',
-                  listStyle: 'none',
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '16px',
-                  fontWeight: 600,
-                  color: 'var(--text-primary)',
-                  gap: '16px',
-                }}
-              >
-                <span>{faq.q}</span>
-                <span style={{
-                  flexShrink: 0,
-                  width: 24,
-                  height: 24,
-                  borderRadius: '50%',
-                  border: '1.5px solid rgba(255,255,255,0.2)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: 16,
-                  color: 'var(--accent)',
-                  fontWeight: 300,
-                }}>+</span>
-              </summary>
-              <p style={{
-                padding: '0 0 20px 0',
-                margin: 0,
-                fontSize: '15px',
-                lineHeight: 1.7,
-                color: 'var(--text-secondary)',
-                fontFamily: 'var(--font-sans)',
-              }}>
-                {faq.a}
-              </p>
-            </details>
-          ))}
         </motion.div>
       </div>
     </section>
@@ -1240,6 +1128,9 @@ function LandingPageContent() {
       {/* Fit and not fit, approved combined mock 2026-12-20 */}
       <FitSection />
 
+      {/* FAQ, featured five, approved mock 2026-12-20 */}
+      <HomeFaqSection />
+
       <div className={styles.sectionDivider} />
 
       {/* ABOUT STRATA (IMAGE TEMPLATE 1:1) */}
@@ -1450,11 +1341,6 @@ function LandingPageContent() {
 
       <div className={styles.sectionDivider} />
 
-      {/* 7. FAQ */}
-      <FaqSection />
-
-      <div className={styles.sectionDivider} />
-
       {/* GTM teardown intake */}
       <ExecutiveEnquirySection />
 
@@ -1504,52 +1390,7 @@ function LandingPageContent() {
   )
 }
 
-const LD_HOME_FAQ = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is GTM engineering?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "GTM engineering is building the systems that turn target accounts into pipeline: ICP and TAM, buying signals, enrichment, sending infrastructure, CRM wiring and experiment measurement. We treat outbound as a commercial system with owners and metrics, not a sequence of one-off campaigns. The output is qualified pipeline at a measured cost per qualified account."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is signal-based outbound?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Signal-based outbound triggers outreach from observable buying signals instead of static list criteria. Hiring, funding, leadership change, technographic shift and intent activity tell us an account has a reason to talk now. We score signals before copy is written, so personalisation references a real event, not a template swap."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is a GTM teardown and what does it cover?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A GTM teardown is a written review of where pipeline leaks: targeting, signals, data quality, sending infrastructure, personalisation, reply handling and HubSpot wiring. We name the leaks in priority order and state the fix for each. Request a teardown through the site or @Strataincbot on Telegram."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What engagement models does Strata offer?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Engagements run in sequence: GTM teardown, Diagnostic Audit, GTM Build, then Fractional GTM Engineer where ongoing operation is needed. Scope and duration are stated in writing before work starts. Fees are quoted on request or after diagnostic review, because honest pricing needs the leak map first."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Who is Strata for and who is it not for?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Strata is for B2B SaaS, fintech and cross-border payments teams with a validated product and a pipeline leak. It is not for pre-product ideas looking for validation, teams wanting guaranteed meetings, or anyone asking for spam volume. If the product works and pipeline leaks, that is the conversation."
-      }
-    }
-  ]
-};
+const LD_HOME_FAQ = generateFaqSchema(getFeaturedFaqs())
 
 const LD_HOME_SERVICE = {
   "@context": "https://schema.org",
