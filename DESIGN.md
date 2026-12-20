@@ -118,6 +118,8 @@ Realistic photo rules: photorealistic editorial photo, no text, no logos, no rea
 - Teardown is the entry point. Never call a teardown free in website or client copy. The one confirmed campaign exception stays in that campaign only.
 - No prices on the site until Victory confirms costing for that exact offer.
 - Homepage FAQ section, approved mock 20 December 2026: featured five of the twenty-five below the fit section, full visible answers, note Five of twenty-five with a Full FAQ page link, one call to action Still have a question to /faq. No engineer ranking and no website footer in the section.
+- Closing CTA section, approved option B 20 December 2026: Tech Black band above the footer, headline Start where the pipeline breaks., four shrinking strata layers Target, Enrich, Send, Record with the real stack, one rectangular call to action Map the break to the teardown form, three point ledger. No bot mention, no ranking repeat.
+- Footer, approved option A 20 December 2026: quiet white utility footer, black logo, tagline, On this page and Explore columns with verified links only, Start here column with one rectangular call to action Find your leak to the teardown form, legal bar, giant pale aeostrata.com cropped at the page edge. No ranking repeat, no bot mention.
 - FAQ: 25 grouped questions, direct self-contained answers, category heading, question heading, answer after. FAQPage schema generated from the same source as visible text, identical wording.
 
 ## 8. Social share image
