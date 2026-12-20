@@ -9,6 +9,7 @@ import SolarHero from '@/components/SolarHero'
 import LeakSystemSection from '@/components/LeakSystemSection'
 import ProofSection from '@/components/ProofSection'
 import EngagementSection from '@/components/EngagementSection'
+import FitSection from '@/components/FitSection'
 import SiteFooter from '@/components/SiteFooter'
 import ExecutiveEnquirySection from '@/components/ExecutiveEnquirySection'
 import FloatingGlobeCta from '@/components/FloatingGlobeCta'
@@ -1235,6 +1236,9 @@ function LandingPageContent() {
 
       {/* How an engagement runs, approved final mock 2026-12-20 */}
       <EngagementSection />
+
+      {/* Fit and not fit, approved combined mock 2026-12-20 */}
+      <FitSection />
 
       <div className={styles.sectionDivider} />
 

@@ -62,7 +62,7 @@ export default function EngagementSection() {
             </h3>
             <p>Nothing lives in our accounts. If we part ways, your pipeline does not leave with us.</p>
             <Link href="/#diagnostic-form" className={styles.cta}>
-              Request a GTM teardown
+              Keep the keys, start the teardown
             </Link>
           </div>
           <div className={styles.ownRight}>

@@ -87,7 +87,7 @@ export default function LeakSystemSection() {
         <div className={styles.outcome}>
           <p>One system from signal to pipeline, documented and handed over to your team.</p>
           <Link href="/#diagnostic-form" className={styles.cta}>
-            Request a GTM teardown
+            Find your leak
           </Link>
         </div>
 
