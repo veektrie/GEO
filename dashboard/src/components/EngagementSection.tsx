@@ -2,7 +2,7 @@ import Link from 'next/link'
 import styles from './EngagementSection.module.css'
 
 const STEPS = [
-  { no: '01 / ENTRY', title: 'Teardown', body: 'One written decision: what leaks, what to fix first, what to stop.', meta: ['ICP, DATA, SENDING, CRM', 'WRITTEN FINDINGS'] },
+  { no: '01 / ENTRY', title: 'Teardown', body: 'One written decision: what leaks, what to fix first, what to stop.', meta: ['ICP, DATA, SENDING, CRM', 'PRIORITY ORDER'] },
   { no: '02 / BUILD', title: 'Build', body: 'Targeting, signals, Clay enrichment, sending infrastructure, HubSpot as the record.', meta: ['YOUR ACCOUNTS', 'YOUR TOOLS'] },
   { no: '03 / RUN', title: 'Run', body: 'Campaigns run with your team. Losers get killed. Signals that convert get scaled.', meta: ['WEEKLY REVIEWS', 'MEASURED IN CRM'] },
   { no: '04 / HANDOVER', title: 'Handover', body: 'Every workflow documented, your owner trained, keys handed over.', meta: ['DOCS AND PLAYBOOK', 'TEAM TRAINED'] },

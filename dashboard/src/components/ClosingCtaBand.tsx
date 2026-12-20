@@ -8,8 +8,8 @@ const LAYERS = [
 ] as const
 
 const LEDGER = [
-  { num: '01', lead: 'Written findings.', body: 'Every leak named.' },
-  { num: '02', lead: 'Company email only.', body: 'No personal inboxes.' },
+  { num: '01', lead: 'Every leak named.', body: 'Layer by layer.' },
+  { num: '02', lead: 'Priority order.', body: 'Fix first what pays first.' },
   { num: '03', lead: 'You own the system.', body: 'Built in your accounts.' },
 ]
 

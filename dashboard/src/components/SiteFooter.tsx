@@ -78,11 +78,7 @@ export default function SiteFooter(_props: SiteFooterProps) {
             <Link href="/#diagnostic-form" className={styles.cta}>
               Find your leak
             </Link>
-            <p className={styles.note}>
-              COMPANY EMAIL ONLY.
-              <br />
-              NO NEWSLETTER, NO SPAM.
-            </p>
+            <p className={styles.note}>NO NEWSLETTER, NO SPAM.</p>
           </div>
         </div>
         <div className={styles.bar}>

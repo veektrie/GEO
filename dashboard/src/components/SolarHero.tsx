@@ -15,7 +15,7 @@ export interface SolarHeroProps {
 
 // Hero variant B, strata terraces, approved by Victory 20 December 2026.
 // Centered copy over dark layered strata with a lime signal pathway.
-// Whole stack logos move in a carousel, ranking once under the carousel.
+// Stack logo carousel in the proof band, ranking once under it. No label above the carousel.
 export default function SolarHero({ onOpenDiagnostic }: SolarHeroProps) {
   const handlePrimaryClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (onOpenDiagnostic) {
@@ -55,15 +55,13 @@ export default function SolarHero({ onOpenDiagnostic }: SolarHeroProps) {
               See 37+ teardowns
             </Link>
           </div>
-          <p className={styles.note}>Written findings. Company email only.</p>
         </div>
       </section>
 
       <section
         className={styles.proof}
-        aria-label="The whole stack: Clay, Apollo, LinkedIn Sales Navigator, Smartlead, Instantly, HubSpot, Salesforce, n8n, Zapier, GA4, Microsoft Clarity"
+        aria-label="Tools we build in: Clay, Apollo, LinkedIn Sales Navigator, Smartlead, Instantly, HubSpot, Salesforce, n8n, Zapier, GA4, Microsoft Clarity"
       >
-        <p className={styles.proofLabel}>The whole stack, in a moving carousel</p>
         <div className={styles.carousel}>
           <div className={styles.track}>
             {[0, 1].map((copy) => (
