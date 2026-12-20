@@ -9,7 +9,7 @@ Brand: Strata. Domain: aeostrata.com. Positioning: signal-based outbound, engine
 - One idea per page, section or slide.
 - One call to action per page, section or slide.
 - Call to action buttons have rounded edges, never pointed or square corners. Border radius 12 px on web and on the 1080 base canvas, 24 px on the 2160 export canvas. Same radius on every call to action across the site and sections, including hero, leak to system, proof and engagement sections. Rounded, not a pill: the button keeps its rectangular slab shape with softened corners. Victory direction, 20 December 2026.
-- Call to action copy varies per section, never repeat the same call to action wording down the page. Same teardown destination, copy matched to the section: hero Request a GTM teardown, leak to system Find your leak, proof Talk to us, engagement Keep the keys, start the teardown, fit Check your fit. Victory direction, 20 December 2026.
+- Call to action copy varies per section, never repeat the same call to action wording down the page. Same teardown destination, copy matched to the section: hero Request a GTM teardown, leak to system Find your leak, proof Talk to us, engagement Keep the keys, start the teardown, fit Check your fit, FAQ Still have a question (to the full FAQ page at /faq, the one section call to action that does not go to the teardown form). Victory direction, 20 December 2026.
 - Exact approved copy only. Never invent a number, price, client, result, date or claim.
 - No pills. Metadata goes in a sentence, caption, ledger or table.
 - No eyebrow text. The heading stands on its own.
@@ -117,6 +117,7 @@ Realistic photo rules: photorealistic editorial photo, no text, no logos, no rea
 - Fit section, approved combined mock 20 December 2026: hybrid photo band, aqueduct as the pipeline, headline Product works. Pipeline leaks., diagram labels on the bridge only, dominant dark fit panel with quiet offset not-fit column below. One call to action: Check your fit. No engineer ranking and no website footer in the section, ranking stays once in the hero.
 - Teardown is the entry point. Never call a teardown free in website or client copy. The one confirmed campaign exception stays in that campaign only.
 - No prices on the site until Victory confirms costing for that exact offer.
+- Homepage FAQ section, approved mock 20 December 2026: featured five of the twenty-five below the fit section, full visible answers, note Five of twenty-five with a Full FAQ page link, one call to action Still have a question to /faq. No engineer ranking and no website footer in the section.
 - FAQ: 25 grouped questions, direct self-contained answers, category heading, question heading, answer after. FAQPage schema generated from the same source as visible text, identical wording.
 
 ## 8. Social share image
