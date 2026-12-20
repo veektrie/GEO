@@ -32,10 +32,10 @@ export default function SiteFooter(_props: SiteFooterProps) {
           <div>
             <Link href="/" className={styles.logoLink} aria-label="Strata home">
               <Image
-                src="/logo-horizontal.jpeg"
+                src="/strata-logo-horizontal-black.svg"
                 alt="Strata"
                 width={230}
-                height={77}
+                height={60}
                 className={styles.logo}
               />
             </Link>
