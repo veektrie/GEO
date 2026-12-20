@@ -260,10 +260,10 @@ export default function SiteNav(_props: SiteNavProps) {
         <nav className={styles.bar} aria-label="Main navigation">
           <Link href="/" className={styles.logoLink} aria-label="Strata home">
             <Image
-              src="/logo-horizontal.jpeg"
+              src="/strata-logo-horizontal-white.svg"
               alt="Strata"
               width={230}
-              height={77}
+              height={60}
               priority
               className={styles.logo}
             />
@@ -445,10 +445,10 @@ export default function SiteNav(_props: SiteNavProps) {
               onClick={() => setMenuOpen(false)}
             >
               <Image
-                src="/logo-horizontal.jpeg"
+                src="/strata-logo-horizontal-black.svg"
                 alt="Strata"
                 width={230}
-                height={77}
+                height={60}
                 className={styles.mobileLogo}
               />
             </Link>
