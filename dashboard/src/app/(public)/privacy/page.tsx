@@ -24,8 +24,20 @@ export default function PrivacyPage() {
           </div>
         </div>
 
+        <nav className={styles.legalToc} aria-label="Sections">
+          <a href="#section-01">01 Data We Collect</a>
+          <a href="#section-02">02 Multi-Tenant Data Isolation</a>
+          <a href="#section-03">03 How We Use Your Data</a>
+          <a href="#section-04">04 Third-Party API Integrations</a>
+          <a href="#section-05">05 Data Retention</a>
+          <a href="#section-06">06 Your Rights</a>
+          <a href="#section-07">07 Security</a>
+          <a href="#section-08">08 Contact</a>
+          <a href="#section-09">09 Changes to This Policy</a>
+        </nav>
+
         <div className={styles.legalBody}>
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-01">
             <div className={styles.legalSectionNum}>01</div>
             <h2 className={styles.legalSectionTitle}>Data We Collect</h2>
             <p>We collect the following categories of data to operate the Strata engine:</p>
@@ -46,7 +58,7 @@ export default function PrivacyPage() {
             </div>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-02">
             <div className={styles.legalSectionNum}>02</div>
             <h2 className={styles.legalSectionTitle}>Multi-Tenant Data Isolation</h2>
             <div className={styles.legalHighlight}>
@@ -60,7 +72,7 @@ export default function PrivacyPage() {
             </div>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-03">
             <div className={styles.legalSectionNum}>03</div>
             <h2 className={styles.legalSectionTitle}>How We Use Your Data</h2>
             <ul className={styles.legalList}>
@@ -73,7 +85,7 @@ export default function PrivacyPage() {
             <p className={styles.legalNote}>We do not sell your data. We do not use your data for advertising. We do not share your data with third parties beyond the integrations you explicitly authorize.</p>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-04">
             <div className={styles.legalSectionNum}>04</div>
             <h2 className={styles.legalSectionTitle}>Third-Party API Integrations</h2>
             <p>When you connect third-party services, the following data flows apply:</p>
@@ -92,7 +104,7 @@ export default function PrivacyPage() {
             </div>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-05">
             <div className={styles.legalSectionNum}>05</div>
             <h2 className={styles.legalSectionTitle}>Data Retention</h2>
             <ul className={styles.legalList}>
@@ -103,7 +115,7 @@ export default function PrivacyPage() {
             </ul>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-06">
             <div className={styles.legalSectionNum}>06</div>
             <h2 className={styles.legalSectionTitle}>Your Rights</h2>
             <p>You have the right to:</p>
@@ -115,7 +127,7 @@ export default function PrivacyPage() {
             </ul>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-07">
             <div className={styles.legalSectionNum}>07</div>
             <h2 className={styles.legalSectionTitle}>Security</h2>
             <ul className={styles.legalList}>
@@ -127,7 +139,7 @@ export default function PrivacyPage() {
             </ul>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-08">
             <div className={styles.legalSectionNum}>08</div>
             <h2 className={styles.legalSectionTitle}>Contact</h2>
             <p>For privacy-related inquiries, data access requests, or deletion requests:</p>
@@ -139,7 +151,7 @@ export default function PrivacyPage() {
             </div>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-09">
             <div className={styles.legalSectionNum}>09</div>
             <h2 className={styles.legalSectionTitle}>Changes to This Policy</h2>
             <p>We may update this Privacy Policy as the platform evolves. Material changes will be communicated via the email address on your account at least 14 days before they take effect. Continued use of the platform after that date constitutes acceptance of the updated policy.</p>
