@@ -1,11 +1,10 @@
 'use client'
 
 import { useState, useEffect, Suspense } from 'react'
-import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabaseClient'
-import styles from '../onboarding/onboarding.module.css'
+import styles from './login.module.css'
 
 function EyeIcon({ open }: { open: boolean }) {
   return open ? (
@@ -88,119 +87,112 @@ function LoginContent() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.card}>
-        <div className={styles.header}>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
-            <Image
-              src="/logo-dark.jpeg"
-              alt="Strata"
-              width={120}
-              height={40}
-              style={{ objectFit: 'contain' }}
-              priority
-            />
-          </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Sign in to your account</p>
-        </div>
+      <div className={styles.inner}>
+        <div className={styles.rule} />
+        <p className={styles.kicker}>CLIENT ACCESS</p>
+        <h1 className={styles.title}>
+          Client
+          <br />
+          <span className={styles.slab}>access.</span>
+        </h1>
+        <p className={styles.sub}>
+          Agreed client workspaces only. This is not a public self-serve product.
+        </p>
 
-        <div className={styles.stepContent}>
-          {/* Email */}
-          <div className={styles.field}>
-            <label className="label">Email</label>
-            <input
-              className="input"
-              type="email"
-              placeholder="you@company.com"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && handleLogin()}
-            />
-          </div>
-
-          {/* Password with eye toggle */}
-          <div className={styles.field}>
-            <label className="label">Password</label>
-            <div style={{ position: 'relative' }}>
-              <input
-                className="input"
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Your password"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && handleLogin()}
-                style={{ paddingRight: 44 }}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(v => !v)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                style={{
-                  position: 'absolute',
-                  right: 12,
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  background: 'none',
-                  border: 'none',
-                  cursor: 'pointer',
-                  color: 'var(--text-muted)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  padding: 0,
-                  transition: 'color 0.15s',
-                }}
-                onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent)')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
-              >
-                <EyeIcon open={showPassword} />
-              </button>
+        <div className={styles.grid}>
+          <div className={styles.art} aria-hidden="true">
+            <div className={styles.layers}>
+              <div className={`${styles.layer} ${styles.l1}`} />
+              <div className={`${styles.layer} ${styles.l2}`} />
+              <div className={`${styles.layer} ${styles.l3}`} />
+              <div className={`${styles.layer} ${styles.l4}`} />
             </div>
+            <h2>Your system, in your accounts.</h2>
+            <p>Documentation, records and workflows stay with your team.</p>
           </div>
 
-          {error && <p className={styles.error} style={{ marginBottom: 16 }}>{error}</p>}
+          <div className={styles.panel}>
+            <h2>Sign in</h2>
+            <p className={styles.panelSub}>Use the email agreed for your workspace.</p>
 
-          <button
-            className="btn btn-primary"
-            style={{ 
-              width: '100%', 
-              justifyContent: 'center', 
-              marginTop: 12, 
-              marginBottom: 20,
-              height: 44
-            }}
-            onClick={handleLogin}
-            disabled={loading}
-          >
-            {loading ? (
-              <>
-                <span className="spinner" style={{ marginRight: 8 }} />
-                Signing In...
-              </>
-            ) : (
-              'Sign In ↗'
-            )}
-          </button>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                handleLogin()
+              }}
+            >
+              <div className={styles.field}>
+                <label htmlFor="login-email">EMAIL</label>
+                <input
+                  id="login-email"
+                  className={styles.input}
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@company.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
 
-          <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 13, marginTop: 8 }}>
-            No account?{' '}
-            <Link href="/onboarding" style={{ color: 'var(--accent)', textDecoration: 'none' }}>
-              Get started free
-            </Link>
-          </p>
+              <div className={styles.field}>
+                <label htmlFor="login-password">PASSWORD</label>
+                <div className={styles.inputWrap}>
+                  <input
+                    id="login-password"
+                    className={styles.input}
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    placeholder="Your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className={styles.eye}
+                  >
+                    <EyeIcon open={showPassword} />
+                  </button>
+                </div>
+              </div>
+
+              {error && (
+                <p className={styles.error} role="alert">
+                  {error}
+                </p>
+              )}
+
+              <button type="submit" className={styles.submit} disabled={loading}>
+                {loading ? 'Signing in...' : 'Sign in'}
+              </button>
+            </form>
+
+            <p className={styles.small}>
+              Need access or a password reset?{' '}
+              <a href="mailto:adugbovictory@aeostrata.com">Contact Strata</a>.
+            </p>
+          </div>
         </div>
       </div>
+
+      <section className={styles.dark}>
+        <div className={styles.darkInner}>
+          <div className={styles.rule} />
+          <h2>Not a client yet?</h2>
+          <p className={styles.sub}>Start with the written teardown of your pipeline.</p>
+          <Link href="/#diagnostic-form" className={styles.cta}>
+            Request a GTM teardown
+          </Link>
+        </div>
+      </section>
     </div>
   )
 }
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)' }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'rgba(212,255,0,0.5)', letterSpacing: '0.15em' }}>
-          LOADING SECURE PORTAL...
-        </div>
-      </div>
-    }>
+    <Suspense fallback={<div className={styles.loading}>LOADING...</div>}>
       <LoginContent />
     </Suspense>
   )
