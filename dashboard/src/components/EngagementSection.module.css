@@ -1,0 +1,272 @@
+.section {
+  background: #ffffff;
+  color: #0b0f12;
+  font-family: var(--font-display), 'Bricolage Grotesque', sans-serif;
+  padding: 96px 24px;
+}
+
+.inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.rule {
+  width: 80px;
+  height: 6px;
+  background: #d4ff00;
+  margin-bottom: 40px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 56px;
+  align-items: end;
+}
+
+.head h2 {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.slab {
+  display: inline-block;
+  background: #d4ff00;
+  padding: 2px 12px 8px;
+  margin-top: 8px;
+}
+
+.sub {
+  font-size: 1.125rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #1e252b;
+  max-width: 360px;
+  margin: 0;
+  padding-bottom: 10px;
+}
+
+.timeline {
+  margin-top: 72px;
+  position: relative;
+}
+
+.spine {
+  position: absolute;
+  left: 8px;
+  width: 75%;
+  top: 8px;
+  height: 2px;
+  background: #0b0f12;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.step {
+  padding-right: 32px;
+}
+
+.node {
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border: 2px solid #0b0f12;
+  border-radius: 5px;
+  position: relative;
+  z-index: 1;
+}
+
+.step:first-child .node {
+  background: #d4ff00;
+}
+
+.no {
+  font-family: var(--font-mono), 'IBM Plex Mono', monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-top: 28px;
+  color: #1e252b;
+}
+
+.step h3 {
+  font-size: 2rem;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  margin: 10px 0 0;
+}
+
+.step p {
+  min-height: 88px;
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #1e252b;
+  margin: 14px 0 0;
+  max-width: 230px;
+}
+
+.meta {
+  font-family: var(--font-mono), 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  font-weight: 600;
+  margin-top: 20px;
+  border-top: 1px solid #c9ced3;
+  padding-top: 14px;
+}
+
+.meta span {
+  display: block;
+}
+
+.own {
+  margin-top: 72px;
+  background: #0b0f12;
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.ownLeft {
+  padding: 56px;
+}
+
+.ownLeft h3 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.green {
+  color: #d4ff00;
+}
+
+.ownLeft p {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #d6dbe0;
+  margin: 24px 0 0;
+  max-width: 440px;
+}
+
+.cta {
+  display: inline-block;
+  background: #d4ff00;
+  color: #0b0f12;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  padding: 16px 28px;
+  border-radius: 12px;
+  text-decoration: none;
+  margin-top: 36px;
+}
+
+.cta:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.ownRight {
+  background: #1e252b;
+  padding: 56px 56px 40px;
+}
+
+.label {
+  font-family: var(--font-mono), 'IBM Plex Mono', monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #d4ff00;
+  margin-bottom: 12px;
+}
+
+.item {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid #39434d;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.tick {
+  font-family: var(--font-mono), 'IBM Plex Mono', monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #d4ff00;
+}
+
+.item strong {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  display: block;
+}
+
+.item span {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #c3cad1;
+  display: block;
+  margin-top: 4px;
+}
+
+@media (max-width: 960px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 0;
+  }
+
+  .spine {
+    display: none;
+  }
+
+  .own {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 64px 20px 56px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .step p {
+    min-height: 0;
+    max-width: none;
+  }
+
+  .ownLeft,
+  .ownRight {
+    padding: 36px 24px;
+  }
+
+  .cta {
+    display: block;
+    text-align: center;
+  }
+}

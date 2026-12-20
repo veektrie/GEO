@@ -8,6 +8,7 @@ import SiteNav from '@/components/SiteNav'
 import SolarHero from '@/components/SolarHero'
 import LeakSystemSection from '@/components/LeakSystemSection'
 import ProofSection from '@/components/ProofSection'
+import EngagementSection from '@/components/EngagementSection'
 import SiteFooter from '@/components/SiteFooter'
 import ExecutiveEnquirySection from '@/components/ExecutiveEnquirySection'
 import FloatingGlobeCta from '@/components/FloatingGlobeCta'
@@ -1231,6 +1232,9 @@ function LandingPageContent() {
 
       {/* Proof you can inspect, approved mock 2026-12-20 */}
       <ProofSection />
+
+      {/* How an engagement runs, approved final mock 2026-12-20 */}
+      <EngagementSection />
 
       <div className={styles.sectionDivider} />
 
