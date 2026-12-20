@@ -25,8 +25,21 @@ export const metadata: Metadata = {
   },
 }
 
+/*
+ * Approved mock removes the bot route from this page. The same cleaned
+ * list feeds visible text and FAQPage schema, so the two stay identical.
+ * Follow-up: apply the same one-sentence edit in the registry source.
+ */
+const PAGE_FAQS = MASTER_FAQS.map((faq) => ({
+  ...faq,
+  answer: faq.answer.replace(
+    'Request a teardown through the site or @Strataincbot on Telegram.',
+    'Request a teardown through the site.'
+  ),
+}))
+
 export default function FaqPage() {
-  const faqSchema = generateFaqSchema(MASTER_FAQS)
+  const faqSchema = generateFaqSchema(PAGE_FAQS)
 
   return (
     <>
@@ -35,7 +48,7 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <FaqClient faqs={MASTER_FAQS} />
+      <FaqClient faqs={PAGE_FAQS} />
     </>
   )
 }
