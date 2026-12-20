@@ -537,12 +537,12 @@ export default function DiagnosticAssessment() {
                   <div key={dim.id} className={styles.dimensionRow}>
                     <div className={styles.dimensionRowMeta}>
                       <span>
-                        <strong style={{ fontFamily: 'monospace', color: '#94a3b8' }}>
+                        <strong style={{ fontFamily: 'var(--font-mono)', color: '#94a3b8' }}>
                           {dim.nodeNumber}:
                         </strong>{' '}
                         {dim.title}
                       </span>
-                      <span style={{ fontFamily: 'monospace', fontWeight: 700, color: barColor }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, color: barColor }}>
                         {s}%
                       </span>
                     </div>

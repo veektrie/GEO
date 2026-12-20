@@ -3,7 +3,7 @@
    Terminal-grade, high-density operational UI
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 /* ── TOKENS ─────────────────────────────────────────────── */
 .shell {
@@ -31,8 +31,8 @@
   --text-secondary:#CBD5E1;
   --text-muted:    #64748B;
 
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
 
   --radius-sm: 6px;
   --radius-md: 10px;

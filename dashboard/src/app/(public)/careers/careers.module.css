@@ -107,7 +107,7 @@
 .pageWrap {
   background: #030508;
   color: #F8FAFC;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   min-height: 100vh;
   padding: 100px 24px 120px;
 }
@@ -125,7 +125,7 @@
 }
 
 .sectionTag {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.16em;
   color: #00F294;
@@ -208,7 +208,7 @@
 }
 
 .roleDept {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -251,7 +251,7 @@
 }
 
 .toggleBtn {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   color: #64748B;
   border: 1px solid rgba(255, 255, 255, 0.07);
@@ -300,7 +300,7 @@
 .jdCol {}
 
 .jdHeading {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
