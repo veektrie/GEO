@@ -346,3 +346,44 @@
     font-size: 12px;
   }
 }
+
+/* Moving proof logo marquee */
+.marquee {
+  overflow: hidden;
+  max-width: 980px;
+  width: 100%;
+}
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: logoMarquee 30s linear infinite;
+}
+.marquee:hover .marqueeTrack,
+.marquee:focus-within .marqueeTrack {
+  animation-play-state: paused;
+}
+.marquee .logosGrid {
+  flex-wrap: nowrap;
+  padding-right: 18px;
+}
+@keyframes logoMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.rankProof {
+  margin: 16px auto 0;
+  max-width: 720px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #ffffff;
+  text-shadow: 0 1px 8px rgba(15, 23, 42, 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow: visible; }
+  .marqueeTrack { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .marquee .logosGrid { flex-wrap: wrap; padding-right: 0; }
+  .marquee .logosGrid[aria-hidden="true"] { display: none; }
+}
