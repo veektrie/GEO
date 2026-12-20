@@ -6,6 +6,7 @@ import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import styles from './landing.module.css'
 import SiteNav from '@/components/SiteNav'
 import SolarHero from '@/components/SolarHero'
+import LeakSystemSection from '@/components/LeakSystemSection'
 import SiteFooter from '@/components/SiteFooter'
 import ExecutiveEnquirySection from '@/components/ExecutiveEnquirySection'
 import FloatingGlobeCta from '@/components/FloatingGlobeCta'
@@ -1223,6 +1224,9 @@ function LandingPageContent() {
 
       {/* 1. HERO (MONUMENTAL ARCHES HERO) */}
       <SolarHero />
+
+      {/* Leak to system diagram, approved mock 2026-12-20 */}
+      <LeakSystemSection />
 
       <div className={styles.sectionDivider} />
 
