@@ -8,7 +8,7 @@ Brand: Strata. Domain: aeostrata.com. Positioning: signal-based outbound, engine
 
 - One idea per page, section or slide.
 - One call to action per page, section or slide.
-- Call to action buttons have rounded edges, never pointed or square corners. Border radius 12 px on web and on the 1080 base canvas, 24 px on the 2160 export canvas. Same radius on every call to action across the site and sections, including hero, leak to system, proof and engagement sections. Rounded, not a pill: the button keeps its rectangular slab shape with softened corners. Victory direction, 20 December 2026.
+- Call to action buttons have rounded edges, never pointed or square corners. Rectangular slab with softened corners, border radius 6 px on web and on the 1080 base canvas, 12 px on the 2160 export canvas. Same radius on every call to action across the site and sections, including hero, leak to system, proof and engagement sections. Rounded, not a pill: the button keeps its rectangular slab shape with softened corners. Victory direction, 20 December 2026.
 - Call to action copy varies per section, never repeat the same call to action wording down the page. Same teardown destination, copy matched to the section: hero Request a GTM teardown, leak to system Find your leak, proof Talk to us, engagement Keep the keys, start the teardown, fit Check your fit, FAQ Still have a question (to the full FAQ page at /faq, the one section call to action that does not go to the teardown form). Victory direction, 20 December 2026.
 - Exact approved copy only. Never invent a number, price, client, result, date or claim.
 - No pills. Metadata goes in a sentence, caption, ledger or table.
