@@ -333,7 +333,7 @@ export async function POST(req: NextRequest) {
             gap: 32,
           }}>
             <div>
-              <div style={{ fontSize: 11, fontFamily: 'monospace', letterSpacing: '0.1em', color: '#00F294', textTransform: 'uppercase', marginBottom: 8 }}>
+              <div style={{ fontSize: 11, fontFamily: 'var(--font-mono)', letterSpacing: '0.1em', color: '#00F294', textTransform: 'uppercase', marginBottom: 8 }}>
                 STRATA SUPPORT
               </div>
               <div style={{ fontSize: 16, fontWeight: 600, color: '#F8FAFC', marginBottom: 6 }}>
@@ -351,7 +351,7 @@ export async function POST(req: NextRequest) {
                   borderRadius: 6, padding: '9px 20px',
                   fontSize: 12, fontWeight: 700,
                   textDecoration: 'none', textAlign: 'center',
-                  fontFamily: 'monospace', letterSpacing: '0.04em',
+                  fontFamily: 'var(--font-mono)', letterSpacing: '0.04em',
                   whiteSpace: 'nowrap',
                 }}
               >

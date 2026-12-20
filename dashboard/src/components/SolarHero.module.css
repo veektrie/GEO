@@ -125,7 +125,7 @@
 
 /* ── Main H1 Title ─────────────────────────────────────────────────────────── */
 .title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(38px, 5.2vw, 70px);
   font-weight: 500;
   line-height: 1.08;
@@ -136,7 +136,7 @@
   text-align: center;
 }
 
-/* ── H2 Subtitle (Prominent, High-Contrast Space Grotesk) ─────────────────── */
+/* ── H2 Subtitle (Prominent, High-Contrast Bricolage Grotesque) ─────────────────── */
 .subtitle {
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: clamp(17px, 1.6vw, 21px);

@@ -94,7 +94,7 @@ function SemiGauge({ value, max = 100, color, label, unit = '%' }: {
         {/* Value text */}
         <text x={cx} y={cy - 8} textAnchor="middle"
           fill="#E2E8F0" fontSize="18" fontWeight="600"
-          fontFamily="'JetBrains Mono', monospace">
+          fontFamily="'IBM Plex Mono', monospace">
           {value}{unit === '%' ? '%' : ''}
         </text>
       </svg>
@@ -312,8 +312,8 @@ export default function IntelligenceMonitor() {
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={kpis?.burnTimeline ?? []} margin={{ top: 4, right: 4, bottom: 0, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
-                <XAxis dataKey="hour" tick={{ fontSize: 9, fill: '#475569', fontFamily: 'JetBrains Mono' }} tickLine={false} axisLine={false} />
-                <YAxis tick={{ fontSize: 9, fill: '#475569', fontFamily: 'JetBrains Mono' }} tickLine={false} axisLine={false} width={40} />
+                <XAxis dataKey="hour" tick={{ fontSize: 9, fill: '#475569', fontFamily: 'IBM Plex Mono' }} tickLine={false} axisLine={false} />
+                <YAxis tick={{ fontSize: 9, fill: '#475569', fontFamily: 'IBM Plex Mono' }} tickLine={false} axisLine={false} width={40} />
                 <Tooltip content={<CustomTooltip />} />
                 {Object.entries(PROVIDER_COLORS).map(([provider, color]) => (
                   <Area key={provider} type="monotone" dataKey={provider}
@@ -406,7 +406,7 @@ export default function IntelligenceMonitor() {
                       formatter={(v: any, name: any) => [`${v.toLocaleString()} tokens`, name]}
                       contentStyle={{
                         background: 'var(--bg-elevated)', border: '1px solid var(--border-bright)',
-                        borderRadius: 8, fontFamily: 'JetBrains Mono', fontSize: 11
+                        borderRadius: 8, fontFamily: 'IBM Plex Mono', fontSize: 11
                       }}
                     />
                   </PieChart>
