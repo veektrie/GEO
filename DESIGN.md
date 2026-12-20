@@ -198,3 +198,4 @@ Before anything reaches Victory:
 - Past-tense claim words never appear as claims: deployed, shipped, audited, delivered, forensic teardown, zero-hallucination guarantee, 100 percent IP transfer. Zero hallucination may appear only to reject it as a claim. Audit is named only as a future gate.
 - 90 days is a 90-day build plan, a proposed sequence for a scoped engagement, not a past delivery claim, with Specify, Build, Harden phases and approval gates named.
 - Scoped wording only, no prices on archetype pages. Rectangular softened CTA, copy varied per page, related reference cards link the three archetypes to each other.
+- Tranche 5 production verification (20 December 2026): fintech, enterprise RAG and RWA archetypes all carry the reference architecture label live, with no client case study claim.
