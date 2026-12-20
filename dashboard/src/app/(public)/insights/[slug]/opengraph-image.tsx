@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { getPostBySlug, getPostSlugs } from '@/lib/sanity/queries'
 
-export const alt = 'Strata Verified Technical Research'
+export const alt = 'Strata Insights article'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -18,12 +18,12 @@ export default async function Image({
   const { slug } = await params
   const post = await getPostBySlug(slug)
 
-  const title = post?.title || 'Strata Technical Research & Revenue Architecture'
-  const categoryTitle = post?.category?.title || 'AUTHORITY INTELLIGENCE'
+  const title = post?.title || 'Strata Insights'
+  const categoryTitle = post?.category?.title || 'INSIGHTS'
   const categoryColor = post?.category?.color || '#D4FF00'
   const readTime = post?.readTime ? `${post.readTime} MIN READ` : '10 MIN READ'
   const authorName = post?.author?.name || 'Victory Adugbo'
-  const authorRole = post?.author?.role || 'Founding Partner & GTM Architect'
+  const authorRole = post?.author?.role || 'GTM Engineer, Strata'
   const excerptText = post?.excerpt ? `${post.excerpt.slice(0, 140)}...` : ''
 
   return new ImageResponse(
@@ -97,7 +97,7 @@ export default async function Image({
                 textTransform: 'uppercase',
               }}
             >
-              Authority Compendium
+              Insights
             </div>
           </div>
 
@@ -121,6 +121,7 @@ export default async function Image({
               {categoryTitle}
             </div>
 
+            {post?.aiCited ? (
             <div
               style={{
                 display: 'flex',
@@ -148,6 +149,7 @@ export default async function Image({
               />
               <span style={{ display: 'flex' }}>AI Cited</span>
             </div>
+            ) : null}
           </div>
         </div>
 
