@@ -190,3 +190,11 @@ Before anything reaches Victory:
 - Login: client access for agreed workspaces only, never public self-serve or free signup framing. Labelled fields with autocomplete, rectangular softened sign in CTA, non-client route to the teardown form.
 - Privacy and terms: design structure only until legal review. Existing legal text stays verbatim, no placeholder legal copy is published, section index repeats existing headings only. Legal review is required before any privacy or terms wording change, including governing law, entity, retention and processor details.
 - Logo: transparent SVG horizontal variants only in navbar and footer, no background box and no blend mode. White on dark glass navbar, black on white mobile sheet and footer, green variant available for dark surfaces. Raster logo remains only for social share and schema metadata.
+
+## Tranche 5 archetype reference architectures
+
+- All three archetype pages (fintech cross-border, enterprise AI RAG, RWA tokenization) are reference architectures, confirmed by Victory 20 December 2026. They are not client case studies and no shipped system, audit, deployment or result is claimed.
+- Honest labelling everywhere: dark label above the headline reads REFERENCE ARCHITECTURE / NOT A CLIENT CASE STUDY, hero note states no client engagement, shipped system, audit or result is claimed, and title, description, Open Graph, Twitter and TechArticle structured data all say reference architecture, not case study.
+- Past-tense claim words never appear as claims: deployed, shipped, audited, delivered, forensic teardown, zero-hallucination guarantee, 100 percent IP transfer. Zero hallucination may appear only to reject it as a claim. Audit is named only as a future gate.
+- 90 days is a 90-day build plan, a proposed sequence for a scoped engagement, not a past delivery claim, with Specify, Build, Harden phases and approval gates named.
+- Scoped wording only, no prices on archetype pages. Rectangular softened CTA, copy varied per page, related reference cards link the three archetypes to each other.
