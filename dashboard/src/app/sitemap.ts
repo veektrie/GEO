@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }> = [
     // Flagships & Hubs
     { url: '', changeFrequency: 'weekly', priority: 1.0 },
+    { url: '/services', changeFrequency: 'weekly', priority: 0.9 },
     { url: '/services/launch-studio', changeFrequency: 'weekly', priority: 0.95 },
     { url: '/services/gtm-engineering', changeFrequency: 'weekly', priority: 0.95 },
     { url: '/insights', changeFrequency: 'daily', priority: 0.9 },
