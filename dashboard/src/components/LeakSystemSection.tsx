@@ -27,7 +27,7 @@ const STEPS = [
 
 const STACK = [
   { group: 'Target and enrich', tools: ['Clay', 'Apollo', 'LinkedIn Sales Navigator', 'Buying signals'] },
-  { group: 'Send and record', tools: ['Smartlead', 'Instantly', 'HubSpot'] },
+  { group: 'Send and record', tools: ['Smartlead', 'Instantly', 'HubSpot', 'Salesforce'] },
   { group: 'Automate and build', tools: ['n8n', 'Zapier', 'REST APIs', 'Python', 'JavaScript'] },
   { group: 'Measure', tools: ['GA4', 'Microsoft Clarity'] },
 ]

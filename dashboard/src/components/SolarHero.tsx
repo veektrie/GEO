@@ -171,7 +171,7 @@ export default function SolarHero({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className={styles.marquee} role="img" aria-label="Tools we build with: Clay, Apollo, LinkedIn Sales Navigator, Smartlead, Instantly, HubSpot, n8n, Zapier, GA4, Microsoft Clarity">
+          <div className={styles.marquee} role="img" aria-label="Tools we build with: Clay, Apollo, LinkedIn Sales Navigator, Smartlead, Instantly, HubSpot, Salesforce, n8n, Zapier, GA4, Microsoft Clarity">
             <div className={styles.marqueeTrack}>
             <div className={styles.logosGrid}>
               <div className={styles.logoItem}><span>Clay</span></div>
@@ -180,6 +180,7 @@ export default function SolarHero({
               <div className={styles.logoItem}><span>Smartlead</span></div>
               <div className={styles.logoItem}><span>Instantly</span></div>
               <div className={styles.logoItem}><span>HubSpot</span></div>
+              <div className={styles.logoItem}><span>Salesforce</span></div>
               <div className={styles.logoItem}><span>n8n</span></div>
               <div className={styles.logoItem}><span>Zapier</span></div>
               <div className={styles.logoItem}><span>GA4</span></div>
@@ -192,6 +193,7 @@ export default function SolarHero({
               <div className={styles.logoItem}><span>Smartlead</span></div>
               <div className={styles.logoItem}><span>Instantly</span></div>
               <div className={styles.logoItem}><span>HubSpot</span></div>
+              <div className={styles.logoItem}><span>Salesforce</span></div>
               <div className={styles.logoItem}><span>n8n</span></div>
               <div className={styles.logoItem}><span>Zapier</span></div>
               <div className={styles.logoItem}><span>GA4</span></div>
