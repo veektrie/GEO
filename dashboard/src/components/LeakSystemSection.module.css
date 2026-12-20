@@ -196,18 +196,6 @@
   outline-offset: 3px;
 }
 
-.proof {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 0.85rem;
-  color: #1e252b;
-  margin: 48px 0 0;
-  border-top: 1px solid #c9ced3;
-  padding-top: 24px;
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-}
 
 @media (max-width: 860px) {
   .section {
