@@ -6,24 +6,31 @@ import styles from './careers.module.css'
 
 const SPECIALIST_TRACKS = [
   {
-    id: 'revops-crm',
-    title: 'RevOps & CRM Automation (Project-Scoped)',
-    department: 'Per-Engagement Contract',
+    id: 'gtm-engineering',
+    title: 'GTM engineering',
     summary:
-      'HubSpot and Salesforce lifecycle schema builds, Clay waterfall enrichment, webhook integrations, and pipeline reporting contracted per GTM Build brief.',
+      'Clay and Apollo waterfalls, signal scoring, sequencer infrastructure, deliverability and experiments.',
+    meta: ['Clay', 'Apollo', 'Smartlead'],
   },
   {
-    id: 'technical-aeo',
-    title: 'Technical Content & Schema Engineering (Project-Scoped)',
-    department: 'Per-Engagement Contract',
+    id: 'revenue-systems',
+    title: 'Revenue systems',
     summary:
-      'Technical documentation writers and Next.js / CMS engineers engaged strictly for client-scoped builds with Victory Adugbo acting as lead architect.',
+      'HubSpot and Salesforce records, routing clocks, lifecycle definitions and reporting a sales team trusts.',
+    meta: ['HubSpot', 'Salesforce', 'Routing'],
+  },
+  {
+    id: 'research-messaging',
+    title: 'Research and messaging',
+    summary:
+      'Buyer evidence, positioning and sequences tied to a real problem, not spray and pray.',
+    meta: ['Research', 'Positioning', 'Sequences'],
   },
 ]
 
 export default function CareersPage() {
   const [selectedTrack, setSelectedTrack] = useState('')
-  const [formData, setFormData] = useState({ name: '', email: '' })
+  const [formData, setFormData] = useState({ name: '', email: '', portfolio: '' })
   const [cvFile, setCvFile] = useState<File | null>(null)
   const [cvDragOver, setCvDragOver] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -90,7 +97,7 @@ export default function CareersPage() {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          resumeUrl: cvUrl,
+          resumeUrl: [cvUrl, formData.portfolio.trim()].filter(Boolean).join(' | '),
           roleApplied: selectedTrack || 'Project Specialist Roster',
           expectedSalary: 'Project-Scoped Contract',
           department: 'Specialist Roster',
@@ -108,92 +115,112 @@ export default function CareersPage() {
   }
 
   return (
-    <div className={styles.pageWrap}>
-      <div className={styles.container}>
-        <header className={styles.hero}>
-          <div className={styles.sectionTag}>SOLO PRINCIPAL PRACTICE &amp; SPECIALIST ROSTER</div>
-          <h1 className={styles.heroTitle}>How Strata Staffs Client Builds</h1>
-          <p className={styles.heroSubtitle}>
-            Victory Adugbo runs Strata as sole principal (Founding Partner and GTM Architect) under Strata Engineering and Ventures. There are no salaried full-time openings today. Specialists are contracted per engagement and named directly inside the client proposal only when contracted for that engagement.
-          </p>
-        </header>
+    <div className={styles.page}>
+      <div className={styles.inner}>
+        <div className={styles.rule} />
+        <p className={styles.kicker}>CAREERS / EXPRESSION OF INTEREST</p>
+        <h1 className={styles.title}>
+          Build outbound
+          <br />
+          <span className={styles.slab}>like a system.</span>
+        </h1>
+        <p className={styles.sub}>
+          Strata builds signal-based outbound for B2B SaaS, fintech and payments teams.{' '}
+          <strong>Operators who like evidence, clean data and documented systems</strong> belong here.
+        </p>
+        <p className={styles.note}>
+          No salaried full-time openings today. Specialists are contracted per engagement and named
+          inside the client proposal only when contracted for that engagement. Live vacancies,
+          location, employment type and compensation appear only when confirmed.
+        </p>
 
-        <section className={styles.rolesSection}>
-          <div className={styles.rolesGrid}>
-            {SPECIALIST_TRACKS.map((track) => (
-              <article key={track.id} className={styles.roleCard}>
-                <div className={styles.roleCardHeader}>
-                  <div className={styles.roleMain}>
-                    <div className={styles.roleHeader}>
-                      <h2 className={styles.roleTitle}>{track.title}</h2>
-                      <span className={styles.roleDept}>{track.department}</span>
-                    </div>
-                    <p className={styles.roleDesc}>{track.summary}</p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.openSection}>
-          <div className={styles.openCard}>
-            <div className={styles.openCardLeft}>
-              <h3 className={styles.openTitle}>Independent Specialist Introductions</h3>
-              <p className={styles.openDesc}>
-                If you build production RevOps systems, schema pipelines, or full-stack web infrastructure and work as an independent contractor, share your CV below or write directly to{' '}
-                <a href="mailto:adugbovictory@aeostrata.com" style={{ color: '#00F294', textDecoration: 'none' }}>
-                  adugbovictory@aeostrata.com
-                </a>
-                . Looking for client GTM work instead? Start with a{' '}
-                <Link href="/#diagnostic-form" style={{ color: '#00F294', textDecoration: 'none' }}>
-                  24-Hour GTM Teardown
-                </Link>
-                .
-              </p>
+        <div className={styles.tracks}>
+          {SPECIALIST_TRACKS.map((track, i) => (
+            <div key={track.id} className={styles.row}>
+              <div className={styles.num}>
+                {String(i + 1).padStart(2, '0')}
+                <i />
+              </div>
+              <div>
+                <h2>{track.title}</h2>
+                <p>{track.summary}</p>
+              </div>
+              <div className={styles.meta}>
+                {track.meta.map((m) => (
+                  <div key={m}>{m}</div>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </div>
 
-        <section className={styles.formSection} id="apply-form">
-          <div className={styles.formCard}>
+      <section className={styles.formSection} id="apply-form">
+        <div className={styles.formGrid}>
+          <div>
+            <div className={styles.rule} />
+            <h2 className={styles.title2}>Show the work.</h2>
+            <p className={styles.sub}>
+              A portfolio link beats a polished claim. Share a system, teardown, workflow or
+              result you can explain honestly.
+            </p>
+            <ul className={styles.ticks}>
+              <li>What you built and which tools owned each stage</li>
+              <li>What broke, how you measured it, what changed</li>
+              <li>Dummy or sample work labelled clearly</li>
+            </ul>
+            <p className={styles.direct}>
+              Prefer email? Write to{' '}
+              <a href="mailto:adugbovictory@aeostrata.com">adugbovictory@aeostrata.com</a>.
+              Looking for client GTM work instead? Start with a{' '}
+              <Link href="/#diagnostic-form">GTM teardown</Link>.
+            </p>
+          </div>
+
+          <div className={styles.panel}>
             {submitted ? (
-              <div className={styles.successCard}>
-                <div className={styles.successIcon}>✓</div>
-                <h3 className={styles.formTitle}>Profile Received</h3>
-                <p className={styles.formSubtitle}>
-                  Thank you. I keep specialist profiles on file for future client engagements where that specific skill is contracted.
+              <div>
+                <div className={styles.successIcon} aria-hidden="true">✓</div>
+                <h3>Profile received.</h3>
+                <p className={styles.panelSub}>
+                  Thank you. Specialist profiles stay on file for future client engagements where
+                  that specific skill is contracted.
                 </p>
                 <button
                   onClick={() => {
                     setSubmitted(false)
-                    setFormData({ name: '', email: '' })
+                    setFormData({ name: '', email: '', portfolio: '' })
                     setCvFile(null)
                     setSelectedTrack('')
                   }}
-                  className={styles.backBtn}
+                  className={styles.submit}
                 >
-                  Submit Another Profile
+                  Submit another profile
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
-                <h3 className={styles.formTitle}>Register on the Specialist Roster</h3>
-                <p className={styles.formSubtitle}>
-                  Share your contact details and portfolio or CV. Project-scoped outreach happens strictly when a client brief matches your background.
+                <h3>Register on the specialist roster</h3>
+                <p className={styles.panelSub}>
+                  Project-scoped outreach happens strictly when a client brief matches your
+                  background.
                 </p>
 
-                {errorMsg && <div className={styles.errorBanner}>{errorMsg}</div>}
+                {errorMsg && (
+                  <div className={styles.error} role="alert">
+                    {errorMsg}
+                  </div>
+                )}
 
-                <div className={styles.formGroup}>
-                  <label htmlFor="role-select">Primary Discipline</label>
+                <div className={styles.field}>
+                  <label htmlFor="role-select">PRIMARY DISCIPLINE</label>
                   <select
                     id="role-select"
                     value={selectedTrack}
                     onChange={(e) => setSelectedTrack(e.target.value)}
-                    className={styles.formSelect}
+                    className={styles.select}
                   >
-                    <option value="">General Project Specialist</option>
+                    <option value="">General project specialist</option>
                     {SPECIALIST_TRACKS.map((track) => (
                       <option key={track.id} value={track.title}>
                         {track.title}
@@ -202,36 +229,62 @@ export default function CareersPage() {
                   </select>
                 </div>
 
-                <div className={styles.formGroup}>
-                  <label htmlFor="name-field">Full name</label>
+                <div className={styles.field}>
+                  <label htmlFor="name-field">FULL NAME</label>
                   <input
                     type="text"
                     id="name-field"
                     required
+                    autoComplete="name"
                     value={formData.name}
                     onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-                    placeholder="Your full name"
-                    className={styles.formInput}
+                    placeholder="Your name"
+                    className={styles.input}
                   />
                 </div>
 
-                <div className={styles.formGroup}>
-                  <label htmlFor="email-field">Email address</label>
+                <div className={styles.field}>
+                  <label htmlFor="email-field">EMAIL</label>
                   <input
                     type="email"
                     id="email-field"
                     required
+                    autoComplete="email"
                     value={formData.email}
                     onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                     placeholder="you@example.com"
-                    className={styles.formInput}
+                    className={styles.input}
                   />
                 </div>
 
-                <div className={styles.formGroup}>
-                  <label>CV or resume (optional)</label>
-                  <div
-                    className={`${styles.dropZone} ${cvDragOver ? styles.dropZoneActive : ''} ${cvFile ? styles.dropZoneFilled : ''}`}
+                <div className={styles.field}>
+                  <label htmlFor="portfolio-field">PORTFOLIO OR WORK SAMPLE URL</label>
+                  <input
+                    type="url"
+                    id="portfolio-field"
+                    autoComplete="url"
+                    value={formData.portfolio}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, portfolio: e.target.value }))
+                    }
+                    placeholder="https://"
+                    className={styles.input}
+                  />
+                </div>
+
+                <div className={styles.field}>
+                  <label htmlFor="cv-field">CV UPLOAD (OPTIONAL)</label>
+                  <input
+                    ref={fileInputRef}
+                    id="cv-field"
+                    type="file"
+                    accept=".pdf,.doc,.docx"
+                    style={{ display: 'none' }}
+                    onChange={(e) => handleFileChange(e.target.files?.[0] || null)}
+                  />
+                  <button
+                    type="button"
+                    className={`${styles.dropZone} ${cvDragOver ? styles.dropZoneActive : ''}`}
                     onClick={() => fileInputRef.current?.click()}
                     onDragOver={(e) => {
                       e.preventDefault()
@@ -240,48 +293,58 @@ export default function CareersPage() {
                     onDragLeave={() => setCvDragOver(false)}
                     onDrop={handleDrop}
                   >
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept=".pdf,.doc,.docx"
-                      style={{ display: 'none' }}
-                      onChange={(e) => handleFileChange(e.target.files?.[0] || null)}
-                    />
                     {cvFile ? (
-                      <div className={styles.dropZoneFile}>
-                        <span className={styles.dropZoneFileIcon}>📄</span>
-                        <span className={styles.dropZoneFileName}>{cvFile.name}</span>
-                        <button
-                          type="button"
-                          className={styles.dropZoneRemove}
+                      <span className={styles.fileRow}>
+                        <span>{cvFile.name}</span>
+                        <span
+                          className={styles.remove}
+                          role="button"
+                          tabIndex={0}
                           onClick={(e) => {
                             e.stopPropagation()
                             setCvFile(null)
                           }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.stopPropagation()
+                              setCvFile(null)
+                            }
+                          }}
                         >
                           Remove
-                        </button>
-                      </div>
-                    ) : (
-                      <div className={styles.dropZoneEmpty}>
-                        <span className={styles.dropZoneIcon}>⬆</span>
-                        <span className={styles.dropZoneText}>
-                          Drag and drop your CV here, or <span className={styles.dropZoneLink}>click to browse</span>
                         </span>
-                        <span className={styles.dropZoneHint}>PDF or Word · Max 5MB</span>
-                      </div>
+                      </span>
+                    ) : (
+                      <>
+                        Drag and drop your CV here, or click to browse.
+                        <span className={styles.dropHint}>PDF or Word, max 5MB</span>
+                      </>
                     )}
-                  </div>
+                  </button>
                 </div>
 
-                <button type="submit" disabled={submitting} className={styles.submitBtn}>
-                  {submitting ? 'Sending...' : 'Submit Specialist Profile'}
+                <button type="submit" disabled={submitting} className={styles.submit}>
+                  {submitting ? 'Sending...' : 'Send expression of interest'}
                 </button>
               </form>
             )}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      <section className={styles.dark}>
+        <div className={styles.darkInner}>
+          <div className={styles.rule} />
+          <h2 className={styles.title2}>No theatre. Just systems.</h2>
+          <p className={styles.sub}>
+            If there is a fit, the conversation starts with the work.{' '}
+            <strong>Scoped roles only, confirmed before posting.</strong>
+          </p>
+          <Link href="/services" className={styles.ctaGreen}>
+            See how we work
+          </Link>
+        </div>
+      </section>
     </div>
   )
 }

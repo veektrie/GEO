@@ -183,3 +183,9 @@ Before anything reaches Victory:
 - Payments, wallet or settlement imagery. Strata is a GTM engineering practice.
 - Green or cyan text or logo on white.
 - Em dashes.
+
+## Tranche 4 trust and utility pages
+
+- Careers: expression of interest and specialist roster only. No invented open roles, location, employment type or compensation. Portfolio link and CV upload, rectangular softened CTA, varied CTA copy.
+- Login: client access for agreed workspaces only, never public self-serve or free signup framing. Labelled fields with autocomplete, rectangular softened sign in CTA, non-client route to the teardown form.
+- Privacy and terms: design structure only until legal review. Existing legal text stays verbatim, no placeholder legal copy is published, section index repeats existing headings only. Legal review is required before any privacy or terms wording change, including governing law, entity, retention and processor details.
