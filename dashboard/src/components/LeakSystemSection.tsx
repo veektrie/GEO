@@ -91,10 +91,6 @@ export default function LeakSystemSection() {
           </Link>
         </div>
 
-        <p className={styles.proof}>
-          <span>Our GTM engineers ranked top 4%: #137 of 3,392, Grade A.</span>
-          <span>aeostrata.com</span>
-        </p>
       </div>
     </section>
   )
