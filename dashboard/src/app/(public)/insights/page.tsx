@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getPosts, getFeaturedPost, getCategories } from '@/lib/sanity/queries'
-import { DarkClose, Hero, trancheStyles as styles } from '@/components/TrancheOne'
+import { DarkClose, trancheStyles as styles } from '@/components/TrancheOne'
 import { ArticleRow, CategoryRow, trancheThreeStyles as t3 } from '@/components/TrancheThree'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
