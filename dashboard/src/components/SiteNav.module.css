@@ -1,0 +1,482 @@
+.shell {
+  position: fixed;
+  top: 24px;
+  left: 36px;
+  right: 36px;
+  z-index: 1000;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  color: #0b0f12;
+}
+
+.bar {
+  min-height: 64px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(11, 15, 18, 0.28);
+  display: flex;
+  align-items: center;
+  padding: 8px 18px 8px 22px;
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  border-radius: 6px;
+}
+
+.logo {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+
+.desktopLinks {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+}
+
+.navLink,
+.servicesTrigger {
+  font: inherit;
+  font-size: 17.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: #0b0f12;
+  text-decoration: none;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.navLink:hover,
+.servicesTrigger:hover,
+.navLinkActive {
+  background: rgba(11, 15, 18, 0.07);
+}
+
+.servicesTriggerOpen {
+  background: #0b0f12;
+  color: #fff;
+}
+
+.chevron {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 13px;
+  color: #0b0f12;
+  transition: transform 0.18s ease;
+}
+
+.servicesTriggerOpen .chevron {
+  color: #d4ff00;
+  transform: rotate(180deg);
+}
+
+.cta {
+  display: inline-block;
+  background: #d4ff00;
+  color: #0b0f12;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 13px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.desktopLinks .cta {
+  margin-left: 11px;
+}
+
+.cta:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.logoLink:focus-visible,
+.navLink:focus-visible,
+.servicesTrigger:focus-visible,
+.cta:focus-visible,
+.dropdownItem:focus-visible,
+.hamburger:focus-visible,
+.mobileClose:focus-visible,
+.mobileRow:focus-visible,
+.mobileSubLink:focus-visible,
+.mobileCta:focus-visible {
+  outline: 3px solid #0b0f12;
+  outline-offset: 2px;
+}
+
+.dropdown {
+  margin-top: 10px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(11, 15, 18, 0.3);
+  display: grid;
+  grid-template-columns: 1fr 1fr 310px;
+  overflow: hidden;
+  animation: dropdownIn 0.18s ease-out;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdownColumn {
+  padding: 28px 28px 24px;
+}
+
+.dropdownColumn + .dropdownColumn {
+  border-left: 1px solid rgba(11, 15, 18, 0.1);
+}
+
+.label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(11, 15, 18, 0.62);
+  margin: 0;
+}
+
+.label i {
+  display: block;
+  width: 36px;
+  height: 5px;
+  background: #d4ff00;
+  margin-top: 8px;
+}
+
+.dropdownItem {
+  display: block;
+  color: #0b0f12;
+  text-decoration: none;
+  padding: 13px 0 11px;
+  border-bottom: 1px solid rgba(11, 15, 18, 0.08);
+  border-radius: 6px;
+}
+
+.dropdownItem:last-child {
+  border-bottom: 0;
+}
+
+.dropdownItem:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dropdownItem strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.dropdownItem > span:last-child {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(11, 15, 18, 0.68);
+  margin-top: 3px;
+}
+
+.arrow {
+  float: right;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.startPanel {
+  background: #0b0f12;
+  color: #fff;
+  padding: 28px;
+}
+
+.startLabel {
+  color: #00f5ff;
+}
+
+.startPanel h2 {
+  font-size: 29px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 18px 0 0;
+}
+
+.startPanel h2 em {
+  font-style: normal;
+  background: #d4ff00;
+  color: #0b0f12;
+  padding: 0 6px;
+}
+
+.startPanel > p:not(.label):not(.panelNote) {
+  font-size: 16.5px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 14px 0 0;
+}
+
+.startPanel .cta {
+  margin-top: 20px;
+}
+
+.startPanel .cta:focus-visible {
+  outline-color: #d4ff00;
+}
+
+.panelNote {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 16px 0 0;
+}
+
+.stackNote {
+  color: #00f5ff;
+  margin-top: 32px;
+}
+
+.hamburger {
+  display: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #0b0f12;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #0b0f12;
+}
+
+.mobileSheet {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .shell {
+    left: 18px;
+    right: 18px;
+    top: 18px;
+  }
+
+  .logo {
+    width: 140px;
+  }
+
+  .navLink,
+  .servicesTrigger,
+  .cta {
+    font-size: 16px;
+  }
+
+  .navLink,
+  .servicesTrigger {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .desktopLinks,
+  .dropdown {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .bar {
+    min-height: 60px;
+    padding: 8px 12px 8px 16px;
+    border-radius: 14px;
+  }
+
+  .logo {
+    width: 140px;
+  }
+
+  .mobileSheet {
+    position: fixed;
+    inset: 18px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: #0b0f12;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(11, 15, 18, 0.34);
+    overflow: hidden;
+  }
+
+  .mobileBar {
+    display: flex;
+    align-items: center;
+    padding: 17px 20px;
+    border-bottom: 1px solid rgba(11, 15, 18, 0.1);
+  }
+
+  .mobileLogo {
+    width: 140px;
+    height: auto;
+    display: block;
+  }
+
+  .mobileClose {
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    border: 2px solid #0b0f12;
+    border-radius: 7px;
+    background: #fff;
+    color: #0b0f12;
+    font: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mobileNav {
+    padding: 6px 20px 4px;
+    overflow-y: auto;
+  }
+
+  .mobileRow {
+    width: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #0b0f12;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(11, 15, 18, 0.08);
+    font: inherit;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-align: left;
+    text-decoration: none;
+    padding: 14px 0;
+    cursor: pointer;
+  }
+
+  .mobileChevron {
+    font-size: 18px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    transition: transform 0.18s ease;
+  }
+
+  .mobileChevronOpen {
+    background: #d4ff00;
+    transform: rotate(180deg);
+  }
+
+  .mobileSubmenu {
+    padding: 4px 0 10px 14px;
+    border-left: 5px solid #d4ff00;
+    margin: 2px 0 4px;
+  }
+
+  .mobileSubLink {
+    display: block;
+    min-height: 44px;
+    color: rgba(11, 15, 18, 0.82);
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 0;
+  }
+
+  .mobileSubLink span {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(11, 15, 18, 0.6);
+    margin-top: 2px;
+  }
+
+  .mobileFoot {
+    margin-top: auto;
+    padding: 18px 20px 22px;
+    background: #0b0f12;
+    color: #fff;
+  }
+
+  .mobileFoot p {
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+  }
+
+  .mobileFoot p strong {
+    color: #fff;
+  }
+
+  .mobileCta {
+    display: block;
+    text-align: center;
+    background: #d4ff00;
+    color: #0b0f12;
+    font-size: 21px;
+    font-weight: 700;
+    padding: 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 16px;
+  }
+
+  .mobileNote {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px !important;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.62) !important;
+    margin-top: 14px !important;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown {
+    animation: none;
+  }
+
+  .chevron,
+  .mobileChevron {
+    transition: none;
+  }
+}
