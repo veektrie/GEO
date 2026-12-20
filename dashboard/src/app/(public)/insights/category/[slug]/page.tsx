@@ -34,7 +34,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         <CategoryRow categories={categories} activeSlug={slug} />
       </section>
       <section className={styles.innerTight}>
-        {posts.length ? posts.map((post: never, i: number) => <ArticleRow key={(post as { _id: string })._id} post={post} index={i} />) : <p className={t3.empty}>No articles in this category yet.</p>}
+        {posts.length ? posts.map((post, i) => <ArticleRow key={post._id} post={post} index={i} />) : <p className={t3.empty}>No articles in this category yet.</p>}
       </section>
       <section className={styles.innerTight}>
         <div className={styles.grid2}>
