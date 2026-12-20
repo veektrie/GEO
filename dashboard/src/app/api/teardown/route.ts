@@ -3,8 +3,7 @@ import { isCompanyEmail, emailDomain, PERSONAL_INBOX_MESSAGE } from '@/lib/compa
 
 // Server-side teardown intake. The Web3Forms key lives only in the
 // WEB3FORMS_ACCESS_KEY environment variable, never in client code.
-// Victory: rotate the previously exposed key and set the new one in the
-// hosting environment before this goes live.
+// Existing key kept per Victory direction, server-side only. Env var overrides.
 
 const MOTIONS = ['Outbound running', 'Founder-led sales', 'Inbound led', 'None yet']
 const LEAKS = ['Wrong accounts', 'Unverified data', 'Broken sending', 'Replies not converting', 'CRM mess', 'Not sure yet']
@@ -62,9 +61,8 @@ export async function POST(req: NextRequest) {
   }
   seen.set(dedupeKey, Date.now())
 
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY
+  const accessKey = process.env.WEB3FORMS_ACCESS_KEY || 'db2f6226-2184-4663-a0a1-da0fcf4c7b3f'
   if (!accessKey) {
-    // Placeholder until Victory sets the rotated key in the environment.
     console.error('WEB3FORMS_ACCESS_KEY is not set. Teardown lead not emailed:', { website, email, motion, leak, qualified })
     return NextResponse.json({ error: 'Intake is being configured. Please try again shortly.' }, { status: 503 })
   }
