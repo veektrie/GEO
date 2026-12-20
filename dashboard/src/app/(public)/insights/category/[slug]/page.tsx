@@ -1,95 +1,49 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPostsByCategory, getCategoryBySlug, getCategories } from '@/lib/sanity/queries'
-import NewsletterStrip from '@/components/NewsletterStrip'
-import { PostCard } from '@/components/BlogPostCard'
-import styles from '../../insights.module.css'
+import { DarkClose, trancheStyles as styles } from '@/components/TrancheOne'
+import { ArticleRow, CategoryRow, trancheThreeStyles as t3 } from '@/components/TrancheThree'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
-
 export async function generateStaticParams() {
   const categories = await getCategories()
   return categories.map((c: { slug: string }) => ({ slug: c.slug }))
 }
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const category = await getCategoryBySlug(slug)
   if (!category) return {}
-
-  return {
-    title: `${category.title} | Insights | Strata`,
-    description: category.description || `Articles on ${category.title} from the Strata Insights compendium.`,
-    alternates: { canonical: `${SITE_URL}/insights/category/${slug}` },
-  }
+  return { title: `${category.title} | Insights | Strata`, description: category.description || `Articles on ${category.title} from Strata Insights.`, alternates: { canonical: `${SITE_URL}/insights/category/${slug}` } }
 }
-
-export default async function CategoryPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const [category, posts] = await Promise.all([
-    getCategoryBySlug(slug),
-    getPostsByCategory(slug),
-  ])
-
+  const [category, posts, categories] = await Promise.all([getCategoryBySlug(slug), getPostsByCategory(slug), getCategories()])
   if (!category) notFound()
-
-  const accent = category.color || '#D4FF00'
-
+  const idx = categories.findIndex((c: { slug: string }) => c.slug === slug)
+  const next = categories.length > 1 ? categories[(idx + 1) % categories.length] : null
+  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${category.title} | Strata Insights`, url: `${SITE_URL}/insights/category/${slug}`, isPartOf: { '@type': 'Blog', name: 'Strata Insights', url: `${SITE_URL}/insights` } }
   return (
     <div className={styles.page}>
-      {/* Category Hero */}
-      <section className={styles.categoryHero}>
-        <div className="container">
-          <div className={styles.categoryHeroLabel} style={{ color: accent }}>
-            Insights ·&nbsp;
-            <span style={{ color: 'var(--text-muted)' }}>
-              {category.title.toUpperCase()}
-            </span>
-          </div>
-          <h1
-            className={styles.categoryHeroTitle}
-            style={{ color: 'var(--text-primary)' }}
-          >
-            {category.title}
-          </h1>
-          {category.description && (
-            <p className={styles.categoryHeroDesc}>{category.description}</p>
-          )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <section className={styles.inner}>
+        <div className={styles.rule} />
+        <p className={t3.breadcrumb}><Link href="/insights">Insights</Link> / Category</p>
+        <h1 className={styles.title}>{category.title},<br /><span className={styles.slab}>ranked properly.</span></h1>
+        <p className={styles.sub}>{category.description || <>Every article on {category.title.toLowerCase()}, and the ordering discipline behind it. <strong>Fit tells you who. Signals tell you when.</strong></>}</p>
+        <CategoryRow categories={categories} activeSlug={slug} />
+      </section>
+      <section className={styles.innerTight}>
+        {posts.length ? posts.map((post: never, i: number) => <ArticleRow key={(post as { _id: string })._id} post={post} index={i} />) : <p className={t3.empty}>No articles in this category yet.</p>}
+      </section>
+      <section className={styles.innerTight}>
+        <div className={styles.grid2}>
+          {next ? <div className={styles.card}><p className={styles.cardLabel}>NEXT CATEGORY</p><h3>{next.title}</h3><p>{next.description || 'Keep reading across the system.'}</p><Link className={styles.cardCta} href={`/insights/category/${next.slug}`}>Browse {next.title.toLowerCase()}</Link></div> : null}
+          <div className={styles.card}><p className={styles.cardLabel}>APPLIED</p><h3>Teardowns</h3><p>37+ public reads where weak targeting and stale signals get named in the open.</p><Link className={styles.cardCta} href="/teardowns">See the teardowns</Link></div>
         </div>
       </section>
-
-      <div className="container">
-        <div style={{ paddingTop: 48, paddingBottom: 100 }}>
-          {/* Newsletter Strip */}
-          <NewsletterStrip compact />
-
-          {/* Posts */}
-          <div className={styles.gridSectionLabel} style={{ marginTop: 40 }}>
-            {posts.length} Article{posts.length !== 1 ? 's' : ''} in {category.title}
-          </div>
-
-          {posts.length === 0 ? (
-            <div className={styles.emptyState}>
-              <div className={styles.emptyStateTitle}>No articles in this category yet.</div>
-              <p className={styles.emptyStateSub}>The engine is writing. Check back shortly.</p>
-            </div>
-          ) : (
-            <div className={styles.postGrid}>
-              {posts.map((post: Parameters<typeof PostCard>[0]['post']) => (
-                <PostCard key={post._id} post={post} />
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+      <DarkClose title="Signals only help if someone acts." cta="Check my signal stack"
+        sub={<>We build the ranking, routing and reporting into your stack, then hand over the keys. <strong>Scoped after fit check.</strong></>} />
     </div>
   )
 }
