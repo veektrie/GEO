@@ -27,8 +27,19 @@ export default function TermsPage() {
           </div>
         </div>
 
+        <nav className={styles.legalToc} aria-label="Sections">
+          <a href="#section-01">01 Definitions</a>
+          <a href="#section-02">02 Engagement Scope &amp; Entry Gate</a>
+          <a href="#section-03">03 Fractional Continuity &amp; Day 91 Ownership</a>
+          <a href="#section-04">04 Payment, Renewal &amp; Termination</a>
+          <a href="#section-05">05 Intellectual Property</a>
+          <a href="#section-06">06 Public Teardowns &amp; Client Results Standard</a>
+          <a href="#section-07">07 Limitation of Liability &amp; Governing Law</a>
+          <a href="#section-08">08 Contact</a>
+        </nav>
+
         <div className={styles.legalBody}>
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-01">
             <div className={styles.legalSectionNum}>01</div>
             <h2 className={styles.legalSectionTitle}>Definitions</h2>
             <div className={styles.legalTable}>
@@ -46,7 +57,7 @@ export default function TermsPage() {
             </div>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-02">
             <div className={styles.legalSectionNum}>02</div>
             <h2 className={styles.legalSectionTitle}>Engagement Scope &amp; Entry Gate</h2>
             <div className={styles.legalHighlight}>
@@ -60,7 +71,7 @@ export default function TermsPage() {
             </div>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-03">
             <div className={styles.legalSectionNum}>03</div>
             <h2 className={styles.legalSectionTitle}>Fractional Continuity &amp; Day 91 Ownership</h2>
             <p>No separate standalone software license or subscription fee applies to Strata engagements:</p>
@@ -78,7 +89,7 @@ export default function TermsPage() {
             </div>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-04">
             <div className={styles.legalSectionNum}>04</div>
             <h2 className={styles.legalSectionTitle}>Payment, Renewal &amp; Termination</h2>
             <ul className={styles.legalList}>
@@ -88,7 +99,7 @@ export default function TermsPage() {
             </ul>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-05">
             <div className={styles.legalSectionNum}>05</div>
             <h2 className={styles.legalSectionTitle}>Intellectual Property</h2>
             <ul className={styles.legalList}>
@@ -97,7 +108,7 @@ export default function TermsPage() {
             </ul>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-06">
             <div className={styles.legalSectionNum}>06</div>
             <h2 className={styles.legalSectionTitle}>Public Teardowns &amp; Client Results Standard</h2>
             <ul className={styles.legalList}>
@@ -106,7 +117,7 @@ export default function TermsPage() {
             </ul>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-07">
             <div className={styles.legalSectionNum}>07</div>
             <h2 className={styles.legalSectionTitle}>Limitation of Liability &amp; Governing Law</h2>
             <ul className={styles.legalList}>
@@ -116,7 +127,7 @@ export default function TermsPage() {
             </ul>
           </section>
 
-          <section className={styles.legalSection}>
+          <section className={styles.legalSection} id="section-08">
             <div className={styles.legalSectionNum}>08</div>
             <h2 className={styles.legalSectionTitle}>Contact</h2>
             <div className={styles.legalContactBlock}>
