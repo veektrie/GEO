@@ -1,4 +1,4 @@
-/* Hero variant B, strata terraces. Centered copy, logo carousel, ranking once. */
+/* Hero variant B, strata terraces. Centered copy, brush splash sub-line, logo carousel, ranking once. */
 .hero {
   position: relative;
   overflow: hidden;
@@ -53,11 +53,28 @@
   padding: 0 0.12em;
 }
 
+/* Approved brush splash: the one organic shape on the site, hero sub-line only.
+   Text sits in the solid middle with clearance from every bristle edge. */
+.subWrap {
+  position: relative;
+  max-width: 740px;
+  margin: 18px auto 0;
+}
+
+.brush {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 13px 18px rgba(0, 0, 0, 0.38));
+}
+
 .sub {
-  max-width: 640px;
-  margin: 32px auto 0;
-  padding: 20px 24px;
-  background: #ffffff;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 260px;
+  margin: 0;
+  padding: 76px 112px;
   color: #0b0f12;
   font-size: 19px;
   font-weight: 500;
@@ -183,9 +200,14 @@
     font-size: clamp(38px, 11vw, 52px);
   }
 
+  .subWrap {
+    max-width: 520px;
+  }
+
   .sub {
+    min-height: 290px;
     font-size: 17px;
-    padding: 18px;
+    padding: 72px 60px;
   }
 
   .actions {
