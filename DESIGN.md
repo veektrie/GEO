@@ -101,7 +101,8 @@ Realistic photo rules: photorealistic editorial photo, no text, no logos, no rea
 
 ## 7. Website
 
-- Hero background image and hero style do not change. Copy changes only, unless Victory instructs otherwise.
+- Hero, variant B strata terraces, approved by Victory 20 December 2026: dark layered geological strata with a lime signal pathway, centered headline, sub-line, actions and note, rectangular softened call to action Request a GTM teardown, secondary link See 37+ teardowns. Whole stack logos with actual logo marks move in a carousel in the dark proof band directly below, ranking once under the carousel. GEO is not mentioned in the navbar or hero. Responsive: mobile stacks copy, full width call to action, carousel keeps moving, reduced motion shows a static wrapped strip.
+- Homepage order after the 20 December 2026 upgrade: hero, leak to system, proof, engagement, fit, FAQ featured five, teardown form, closing CTA band, footer. Previous sections removed as duplicates: About Strata, Problem and Why, Service Pillars, Pipeline and outbound system, Process and Audience, Feature bento, Defined Engagement Models pricing cards including Launch Package, teardown decision block. Diagnostic, FAQ and fit appear once each.
 - Short H2. Team theme, not individual. Instances that read as an individual change back to team.
 - Proof layer sits directly under the hero, where buyers check credibility before reading offers.
 - Proof logos move, not static. Marquee loop, pause on hover and focus, static wrapped strip under reduced motion, duplicate strip hidden from assistive tech with one label naming the tools.
