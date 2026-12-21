@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import { DarkClose, Hero, Price, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: 'Pricing | Strata',
+  title: 'Pricing',
   description: 'Five ways in, one sensible order. GTM Teardown scoped first, Diagnostic $3,000 one time, architecture plan, build and fractional GTM engineering scoped after fit check.',
-  alternates: { canonical: 'https://aeostrata.com/pricing' },
-  openGraph: { title: 'Pricing | Strata', description: 'Start with the leak. Pay for the system.', url: 'https://aeostrata.com/pricing', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Pricing' }] },
+  alternates: { canonical: 'https://www.aeostrata.com/pricing' },
+  openGraph: { title: 'Pricing | Strata', description: 'Start with the leak. Pay for the system.', url: 'https://www.aeostrata.com/pricing', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Pricing' }] },
   twitter: { title: 'Pricing | Strata', description: 'Start with the leak. Pay for the system.', card: 'summary_large_image' },
 }
 

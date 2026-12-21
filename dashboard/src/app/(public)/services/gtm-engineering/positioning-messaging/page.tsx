@@ -3,17 +3,17 @@ import Script from 'next/script'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: "Positioning and Messaging | Strata",
+  title: "Positioning and Messaging",
   description: "Positioning and messaging for outbound and the sales call: the claim, the proof and the offer, sharp enough to survive a cold inbox.",
-  alternates: { canonical: "https://aeostrata.com/services/gtm-engineering/positioning-messaging" },
-  openGraph: { title: "Positioning and Messaging | Strata", description: "One buyer. One claim. Proof attached.", url: "https://aeostrata.com/services/gtm-engineering/positioning-messaging", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Positioning and Messaging" }] },
+  alternates: { canonical: "https://www.aeostrata.com/services/gtm-engineering/positioning-messaging" },
+  openGraph: { title: "Positioning and Messaging | Strata", description: "One buyer. One claim. Proof attached.", url: "https://www.aeostrata.com/services/gtm-engineering/positioning-messaging", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Positioning and Messaging" }] },
   twitter: { title: "Positioning and Messaging | Strata", description: "One buyer. One claim. Proof attached.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "Positioning and Messaging",
   description: "Positioning and messaging for outbound and the sales call: the claim, the proof and the offer, sharp enough to survive a cold inbox.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
 }
 
 export default function PositioningMessagingPage() {

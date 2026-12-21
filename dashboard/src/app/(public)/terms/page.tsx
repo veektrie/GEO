@@ -3,7 +3,7 @@ import styles from '@/app/privacy/legal.module.css'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Strata',
+  title: 'Terms of Service',
   description:
     'Engagement and platform terms governing advisory, system builds, and deployed AEO assets from Strata Engineering and Ventures.',
 }
@@ -65,8 +65,8 @@ export default function TermsPage() {
               <ul className={styles.legalList} style={{ marginTop: 16 }}>
                 <li><strong>24-Hour GTM Teardown:</strong> Written diagnostic assessment of public materials delivered in one business day.</li>
                 <li><strong>Diagnostic Audit:</strong> $3,000 fixed scope over two to three weeks delivering a prioritised friction ledger.</li>
-                <li><strong>GTM Build:</strong> Eight to thirteen weeks, exact fixed fee quoted in the Diagnostic Audit (recommended starting price $15,000, Recommended price, to be costed before publication).</li>
-                <li><strong>Launch Package:</strong> Four to six weeks, zero percent equity, for pre-product founders (recommended fixed fee from $7,500, Recommended price, to be costed before publication).</li>
+                <li><strong>GTM Build:</strong> Eight to thirteen weeks, exact fixed fee quoted in the Diagnostic Audit (scoped and priced after the Diagnostic).</li>
+                <li><strong>Launch Package:</strong> Four to six weeks, zero percent equity, for pre-product founders (scoped fixed fee agreed after a fit check).</li>
               </ul>
             </div>
           </section>
@@ -79,7 +79,7 @@ export default function TermsPage() {
               {[
                 ['GTM Build (Days 1 to 90)', 'Includes ninety days of managed Autonomous AEO pipeline operation and citation lift measurement on your site.'],
                 ['Day 91 Onward Ownership', 'Client owns 100% of deployed assets (schema, content, CMS integrations, engine configuration) and operates them paying their own API costs.'],
-                ['Fractional GTM Engineer', 'Available only after a GTM Build at a recommended $5,000 per month (Recommended price, to be costed before publication) on a fixed three-month term, renewable only by a new written agreement.'],
+                ['Fractional GTM Engineer', 'Available only after a GTM Build on scoped monthly terms agreed in writing on a fixed three-month term, renewable only by a new written agreement.'],
               ].map(([k, v]) => (
                 <div key={k} className={styles.legalTableRow}>
                   <div className={styles.legalTableKey}>{k}</div>
@@ -123,7 +123,7 @@ export default function TermsPage() {
             <ul className={styles.legalList}>
               <li>To the maximum extent permitted by applicable law, Strata is not liable for indirect or consequential damages or search-ranking fluctuations outside its direct control.</li>
               <li>Total cumulative liability arising out of an engagement shall not exceed the fees paid by the Client under the applicable written Statement of Work.</li>
-              <li>Unless otherwise specified in a signed written SOW, these Terms are governed by the laws stated in the executed engagement agreement (default placeholder: State of Delaware, subject to formal legal confirmation).</li>
+              <li>Unless otherwise specified in a signed written SOW, these Terms are governed by the laws stated in the executed engagement agreement.</li>
             </ul>
           </section>
 

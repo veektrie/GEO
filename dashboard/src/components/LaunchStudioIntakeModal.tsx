@@ -42,8 +42,8 @@ const TIMELINE_OPTIONS = [
 
 const BUDGET_OPTIONS = [
   { id: 'under_5k', label: 'Pre-Seed Scoping Inquiry' },
-  { id: '5k_15k', label: 'Launch Package (from $7,500 Recommended)' },
-  { id: '15k_35k', label: '$15,000+ (Extended Technical Scope)' },
+  { id: '5k_15k', label: 'Launch Package (scoped)' },
+  { id: '15k_35k', label: 'Extended technical scope (scoped)' },
   { id: '35k_plus', label: 'Custom Scoped Proposal' },
 ]
 

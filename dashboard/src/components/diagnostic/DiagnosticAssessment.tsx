@@ -339,7 +339,7 @@ export default function DiagnosticAssessment() {
       '================================================================',
       'SINGLE ENTRY POINT',
       '================================================================',
-      'Start with the 24-Hour GTM Teardown: https://aeostrata.com/#diagnostic-form',
+      'Start with the 24-Hour GTM Teardown: https://www.aeostrata.com/#diagnostic-form',
       'Diagnostic Audit ($3,000, two to three weeks) is unlocked under Decision Table rule (b).',
       '================================================================',
     ]

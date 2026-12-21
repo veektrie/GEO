@@ -4,9 +4,9 @@ import { getPosts, getFeaturedPost, getCategories } from '@/lib/sanity/queries'
 import { DarkClose, trancheStyles as styles } from '@/components/TrancheOne'
 import { ArticleRow, CategoryRow, trancheThreeStyles as t3 } from '@/components/TrancheThree'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
+const SITE_URL = 'https://www.aeostrata.com'
 export const metadata: Metadata = {
-  title: 'Insights | Strata',
+  title: 'Insights',
   description: 'Operator notes on signal-based outbound: targeting, data, sending, CRM and the handoffs between them.',
   alternates: { canonical: `${SITE_URL}/insights` },
   openGraph: { title: 'Insights | Strata', description: 'Operator notes. No growth theatre.', url: `${SITE_URL}/insights`, type: 'website' },

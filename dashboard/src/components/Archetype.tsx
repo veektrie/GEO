@@ -144,10 +144,10 @@ export function techArticleSchema({
     publisher: {
       '@type': 'Organization',
       name: 'Strata',
-      url: 'https://aeostrata.com',
-      logo: { '@type': 'ImageObject', url: 'https://aeostrata.com/logo-horizontal.jpeg' },
+      url: 'https://www.aeostrata.com',
+      logo: { '@type': 'ImageObject', url: 'https://www.aeostrata.com/logo-horizontal.jpeg' },
     },
-    author: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+    author: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
     about: about.map((thing) => ({ '@type': 'Thing', name: thing })),
   }
 }

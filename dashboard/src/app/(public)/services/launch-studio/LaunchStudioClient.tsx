@@ -69,7 +69,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               </h1>
               <div className={styles.templateSubtitle}>
                 <p>
-                  Bespoke website, market intelligence dossier, and a ninety-day Africa-first acquisition roadmap in four to six weeks, for a fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity.
+                  Bespoke website, market intelligence dossier, and a ninety-day Africa-first acquisition roadmap in four to six weeks, for a fixed fee scoped after a fit check at zero percent equity.
                 </p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: '14px 0 0 0', display: 'flex', flexDirection: 'column', gap: '6px', textAlign: 'center' }}>
                   <li>&bull; Four to six weeks delivery: bespoke website, commercial copywriting, AEO structured data graph, CMS integration, and 100 percent code and domain ownership handoff.</li>
@@ -130,7 +130,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               <div className={styles.bentoCardBottomLeft}>
                 <div className={styles.bentoBigNum}>4 to 6 Wks</div>
                 <p className={styles.bentoCardDesc}>
-                  Fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity.
+                  Fixed fee scoped after a fit check at zero percent equity.
                 </p>
               </div>
 
@@ -297,7 +297,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                 <p>The founders who win are the ones who build their market presence and launch strategy simultaneously with an operator who has executed in their target market.</p>
               </div>
               <p>
-                Launch Studio is Strata&rsquo;s single Launch Package for pre-product founders. I work with you directly: delivering your bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, market intelligence dossier, and ninety-day Africa-first acquisition roadmap in four to six weeks for a fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity.
+                Launch Studio is Strata&rsquo;s single Launch Package for pre-product founders. I work with you directly: delivering your bespoke website, commercial copywriting, AEO structured data graph, CMS integration, 100 percent code and domain ownership handoff, market intelligence dossier, and ninety-day Africa-first acquisition roadmap in four to six weeks for a fixed fee scoped after a fit check at zero percent equity.
               </p>
             </div>
 
@@ -584,7 +584,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
           {/* ── ACT III : 8. INTERACTIVE BUILD & SPRINT ESTIMATOR (DIRECTLY ABOVE LAUNCH PACKAGE) ── */}
           <div id="estimator">
             <p className={styles.sectionDesc} style={{ maxWidth: 840, margin: '0 auto 24px', textAlign: 'center' }}>
-              The calculator below models your Launch Package timeline across target market focus, included deliverables, and founder readiness. The canonical Launch Package is delivered in four to six weeks for a fixed fee from $7,500 (Recommended price, to be costed before publication) at zero percent equity.
+              The calculator below models your Launch Package timeline across target market focus, included deliverables, and founder readiness. The canonical Launch Package is delivered in four to six weeks for a fixed fee scoped after a fit check at zero percent equity.
             </p>
             <StudioEstimator />
           </div>
@@ -600,7 +600,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               <div className={styles.qualificationGrid}>
                 <div className={styles.qualItem}>
                   <div className={styles.qualLabel}>Recommended Fixed Fee</div>
-                  <div className={styles.qualValue}>from $7,500 (Recommended price, to be costed before publication)</div>
+                  <div className={styles.qualValue}>scoped after a fit check</div>
                 </div>
                 <div className={styles.qualItem}>
                   <div className={styles.qualLabel}>Duration &amp; Equity</div>
@@ -620,7 +620,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>FOUR TO SIX WEEKS</span>
                 </div>
                 <div className={styles.engagementCardTitle}>
-                  Launch Package: from $7,500 (Recommended price, to be costed before publication)
+                  Launch Package: scoped after a fit check
                 </div>
                 <div className={styles.engagementCardDesc}>
                   For pre-product founders. Bespoke website plus market intelligence dossier plus a ninety-day Africa-first acquisition roadmap. Zero percent equity, against accelerators taking seven to fifteen percent at pre-seed. Includes bespoke website, commercial copywriting, AEO structured data graph, CMS integration, and 100 percent code and domain ownership handoff.
@@ -676,7 +676,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
         {/* ── ACT IV : 11. FINAL CTA (FLOATING GLOBE TEMPLATE: NO PILLS) ── */}
         <FloatingGlobeCta
           title="Every Engagement Starts With the 24-Hour GTM Teardown."
-          description="Submit your public site and brief. Under Decision Table rule (a), pre-product founders with no validated MVP route directly into the Launch Package (from $7,500: Recommended price, to be costed before publication; four to six weeks; zero percent equity)."
+          description="Submit your public site and brief. Under Decision Table rule (a), pre-product founders with no validated MVP route directly into the Launch Package (scoped after a fit check; four to six weeks; zero percent equity)."
           primaryText="Book Your 24-Hour GTM Teardown →"
           primaryHref="/#diagnostic-form"
           secondaryText="Have a Validated MVP? GTM Engineering →"

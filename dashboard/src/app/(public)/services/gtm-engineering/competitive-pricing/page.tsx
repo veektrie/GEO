@@ -3,17 +3,17 @@ import Script from 'next/script'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: "Competitive and Pricing | Strata",
+  title: "Competitive and Pricing",
   description: "Competitive and pricing work grounded in what buyers compare you against, including doing nothing, so the offer wins on value, not discount.",
-  alternates: { canonical: "https://aeostrata.com/services/gtm-engineering/competitive-pricing" },
-  openGraph: { title: "Competitive and Pricing | Strata", description: "Know the alternative. Price the outcome.", url: "https://aeostrata.com/services/gtm-engineering/competitive-pricing", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Competitive and Pricing" }] },
+  alternates: { canonical: "https://www.aeostrata.com/services/gtm-engineering/competitive-pricing" },
+  openGraph: { title: "Competitive and Pricing | Strata", description: "Know the alternative. Price the outcome.", url: "https://www.aeostrata.com/services/gtm-engineering/competitive-pricing", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Competitive and Pricing" }] },
   twitter: { title: "Competitive and Pricing | Strata", description: "Know the alternative. Price the outcome.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "Competitive and Pricing",
   description: "Competitive and pricing work grounded in what buyers compare you against, including doing nothing, so the offer wins on value, not discount.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
 }
 
 export default function CompetitivePricingPage() {

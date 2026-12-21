@@ -5,7 +5,7 @@ import { getPostsByCategory, getCategoryBySlug, getCategories } from '@/lib/sani
 import { DarkClose, trancheStyles as styles } from '@/components/TrancheOne'
 import { ArticleRow, CategoryRow, trancheThreeStyles as t3 } from '@/components/TrancheThree'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
+const SITE_URL = 'https://www.aeostrata.com'
 export async function generateStaticParams() {
   const categories = await getCategories()
   return categories.map((c: { slug: string }) => ({ slug: c.slug }))

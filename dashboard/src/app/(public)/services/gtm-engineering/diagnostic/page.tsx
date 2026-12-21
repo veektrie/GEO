@@ -3,17 +3,17 @@ import Script from 'next/script'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: 'GTM Diagnostic | Strata',
+  title: 'GTM Diagnostic',
   description: 'A deeper audit of accounts, data, sending, replies and CRM as one system. Diagnostic $3,000 one time, teardown first for most teams.',
-  alternates: { canonical: 'https://aeostrata.com/services/gtm-engineering/diagnostic' },
-  openGraph: { title: 'GTM Diagnostic | Strata', description: 'One leak is a symptom. Find the system.', url: 'https://aeostrata.com/services/gtm-engineering/diagnostic', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata GTM Diagnostic' }] },
+  alternates: { canonical: 'https://www.aeostrata.com/services/gtm-engineering/diagnostic' },
+  openGraph: { title: 'GTM Diagnostic | Strata', description: 'One leak is a symptom. Find the system.', url: 'https://www.aeostrata.com/services/gtm-engineering/diagnostic', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata GTM Diagnostic' }] },
   twitter: { title: 'GTM Diagnostic | Strata', description: 'One leak is a symptom. Find the system.', card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: 'GTM Diagnostic', serviceType: 'Go-to-Market Audit',
   description: 'Audit of target accounts, enrichment and sending infrastructure, reply routing and CRM reporting as one system.',
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
   offers: { '@type': 'Offer', price: '3000', priceCurrency: 'USD' },
 }
 

@@ -3,17 +3,17 @@ import Script from 'next/script'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: "ICP and Segmentation | Strata",
+  title: "ICP and Segmentation",
   description: "ICP and segmentation built from buying signals, fit and timing, so outbound starts with accounts that can buy now, not everyone who looks similar.",
-  alternates: { canonical: "https://aeostrata.com/services/gtm-engineering/icp-segmentation" },
-  openGraph: { title: "ICP and Segmentation | Strata", description: "Right accounts. Ranked, not listed.", url: "https://aeostrata.com/services/gtm-engineering/icp-segmentation", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata ICP and Segmentation" }] },
+  alternates: { canonical: "https://www.aeostrata.com/services/gtm-engineering/icp-segmentation" },
+  openGraph: { title: "ICP and Segmentation | Strata", description: "Right accounts. Ranked, not listed.", url: "https://www.aeostrata.com/services/gtm-engineering/icp-segmentation", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata ICP and Segmentation" }] },
   twitter: { title: "ICP and Segmentation | Strata", description: "Right accounts. Ranked, not listed.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "ICP and Segmentation",
   description: "ICP and segmentation built from buying signals, fit and timing, so outbound starts with accounts that can buy now, not everyone who looks similar.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
 }
 
 export default function IcpSegmentationPage() {

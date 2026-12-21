@@ -3,7 +3,7 @@ import Script from 'next/script'
 import { StrataTracker } from '@/lib/StrataTracker'
 import '../styles/globals.css'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
+const SITE_URL = 'https://www.aeostrata.com'
 
 const OG_IMAGE = {
   url: '/logo-horizontal.jpeg',

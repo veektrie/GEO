@@ -14,7 +14,7 @@ import {
 const TITLE = 'Reference Architecture: Cross-Border Fintech Settlement and Ledger | Strata'
 const DESCRIPTION =
   'Reference architecture, not a client case study. A proposed design for multi-currency settlement with a double-entry ledger, idempotent webhooks, tiered KYC and a 90-day build plan.'
-const URL = 'https://aeostrata.com/services/launch-studio/archetypes/fintech-cross-border'
+const URL = 'https://www.aeostrata.com/services/launch-studio/archetypes/fintech-cross-border'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

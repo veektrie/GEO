@@ -101,7 +101,7 @@ export default async function Image({
             </div>
           </div>
 
-          {/* Category Badge & AI Cited Pill */}
+          {/* Category Badge */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <div
               style={{
@@ -120,36 +120,6 @@ export default async function Image({
             >
               {categoryTitle}
             </div>
-
-            {post?.aiCited ? (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
-                borderRadius: '4px',
-                border: '1px solid rgba(212, 255, 0, 0.3)',
-                backgroundColor: 'rgba(212, 255, 0, 0.08)',
-                color: '#D4FF00',
-                fontSize: '11px',
-                fontWeight: 700,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  width: '6px',
-                  height: '6px',
-                  borderRadius: '50%',
-                  backgroundColor: '#D4FF00',
-                }}
-              />
-              <span style={{ display: 'flex' }}>AI Cited</span>
-            </div>
-            ) : null}
           </div>
         </div>
 

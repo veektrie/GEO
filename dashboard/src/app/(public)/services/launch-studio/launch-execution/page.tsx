@@ -3,17 +3,17 @@ import Script from 'next/script'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: "Launch Execution | Strata Launch Studio",
+  title: "Launch Execution",
   description: "Launch execution for products and new motions: page, sequences, partner outreach and measurement run as one campaign with a fix order after.",
-  alternates: { canonical: "https://aeostrata.com/services/launch-studio/launch-execution" },
-  openGraph: { title: "Launch Execution | Strata Launch Studio", description: "Launch week is a system, not a post.", url: "https://aeostrata.com/services/launch-studio/launch-execution", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Launch Execution" }] },
+  alternates: { canonical: "https://www.aeostrata.com/services/launch-studio/launch-execution" },
+  openGraph: { title: "Launch Execution | Strata Launch Studio", description: "Launch week is a system, not a post.", url: "https://www.aeostrata.com/services/launch-studio/launch-execution", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Launch Execution" }] },
   twitter: { title: "Launch Execution | Strata Launch Studio", description: "Launch week is a system, not a post.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "Launch Execution",
   description: "Launch execution for products and new motions: page, sequences, partner outreach and measurement run as one campaign with a fix order after.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
 }
 
 export default function LaunchExecutionPage() {
