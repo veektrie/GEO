@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 import { trancheThreeStyles as t3 } from '@/components/TrancheThree'
 export const metadata: Metadata = {
-  title: 'Client Documentation | Strata', description: 'Documentation you actually keep: runbooks, field maps, sequence docs and handover records inside your own accounts.',
-  alternates: { canonical: 'https://aeostrata.com/docs' },
-  openGraph: { title: 'Client Documentation | Strata', description: 'Documentation you actually keep.', url: 'https://aeostrata.com/docs', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Client Documentation' }] },
+  title: 'Client Documentation', description: 'Documentation you actually keep: runbooks, field maps, sequence docs and handover records inside your own accounts.',
+  alternates: { canonical: 'https://www.aeostrata.com/docs' },
+  openGraph: { title: 'Client Documentation | Strata', description: 'Documentation you actually keep.', url: 'https://www.aeostrata.com/docs', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Client Documentation' }] },
   twitter: { title: 'Client Documentation | Strata', description: 'Documentation you actually keep.', card: 'summary_large_image' },
 }
 const docs = [

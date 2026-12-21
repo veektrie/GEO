@@ -25,7 +25,7 @@ export default function PostFooterClient({ tags, slug, title, relatedPosts }: Pr
 
   const shareUrl = typeof window !== 'undefined'
     ? window.location.href
-    : `https://aeostrata.com/insights/${slug}`
+    : `https://www.aeostrata.com/insights/${slug}`
 
   const handleCopy = async () => {
     try {

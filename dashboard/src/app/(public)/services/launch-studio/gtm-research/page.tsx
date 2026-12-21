@@ -3,17 +3,17 @@ import Script from 'next/script'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: "GTM Research | Strata Launch Studio",
+  title: "GTM Research",
   description: "GTM research for launches and new motions: buyers, competitors and the words the market already uses, turned into positioning and targeting decisions.",
-  alternates: { canonical: "https://aeostrata.com/services/launch-studio/gtm-research" },
-  openGraph: { title: "GTM Research | Strata Launch Studio", description: "Research before a page is written.", url: "https://aeostrata.com/services/launch-studio/gtm-research", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata GTM Research" }] },
+  alternates: { canonical: "https://www.aeostrata.com/services/launch-studio/gtm-research" },
+  openGraph: { title: "GTM Research | Strata Launch Studio", description: "Research before a page is written.", url: "https://www.aeostrata.com/services/launch-studio/gtm-research", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata GTM Research" }] },
   twitter: { title: "GTM Research | Strata Launch Studio", description: "Research before a page is written.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "GTM Research",
   description: "GTM research for launches and new motions: buyers, competitors and the words the market already uses, turned into positioning and targeting decisions.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
 }
 
 export default function GtmResearchPage() {

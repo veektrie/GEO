@@ -3,17 +3,17 @@ import Script from 'next/script'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: "Engagement Models | Strata",
+  title: "Engagement Models",
   description: "How engagements run: written findings before any build is priced, scoped work in your accounts, and handover documented from day one.",
-  alternates: { canonical: "https://aeostrata.com/services/gtm-engineering/engagement-models" },
-  openGraph: { title: "Engagement Models | Strata", description: "Teardown first. Then plan, build, run.", url: "https://aeostrata.com/services/gtm-engineering/engagement-models", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Engagement Models" }] },
+  alternates: { canonical: "https://www.aeostrata.com/services/gtm-engineering/engagement-models" },
+  openGraph: { title: "Engagement Models | Strata", description: "Teardown first. Then plan, build, run.", url: "https://www.aeostrata.com/services/gtm-engineering/engagement-models", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Engagement Models" }] },
   twitter: { title: "Engagement Models | Strata", description: "Teardown first. Then plan, build, run.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "Engagement Models",
   description: "How engagements run: written findings before any build is priced, scoped work in your accounts, and handover documented from day one.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
 }
 
 export default function EngagementModelsPage() {

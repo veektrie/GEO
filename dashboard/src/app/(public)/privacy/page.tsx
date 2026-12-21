@@ -3,7 +3,7 @@ import styles from '@/app/privacy/legal.module.css'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Strata',
+  title: 'Privacy Policy',
   description: 'How Strata collects, uses, and protects your data and your clients\' proprietary information.',
 }
 
@@ -62,7 +62,7 @@ export default function PrivacyPage() {
             <div className={styles.legalSectionNum}>02</div>
             <h2 className={styles.legalSectionTitle}>Multi-Tenant Data Isolation</h2>
             <div className={styles.legalHighlight}>
-              <p><strong>Your proprietary data is yours alone.</strong> Strata operates as a multi-tenant platform. Each operator account is strictly isolated at the database level via Supabase Row Level Security (RLS).</p>
+              <p><strong>Your proprietary data is yours alone.</strong> Strata is a GTM engineering practice. Client data is kept separate per engagement and is not shared across clients.</p>
               <p style={{ marginTop: 16 }}>Specifically:</p>
               <ul className={styles.legalList}>
                 <li>Semantic triplets, knowledge graph extractions, and competitor analysis produced for your account are <strong>never shared with, surfaced to, or used to train models for any other operator account.</strong></li>

@@ -14,7 +14,7 @@ import {
 const TITLE = 'Reference Architecture: Citation-Bound Enterprise Knowledge Retrieval | Strata'
 const DESCRIPTION =
   'Reference architecture, not a client case study. A proposed design for structured parsing, hybrid retrieval, citation verification and refusal of unsupported answers, with a 90-day build plan.'
-const URL = 'https://aeostrata.com/services/launch-studio/archetypes/enterprise-ai-rag'
+const URL = 'https://www.aeostrata.com/services/launch-studio/archetypes/enterprise-ai-rag'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

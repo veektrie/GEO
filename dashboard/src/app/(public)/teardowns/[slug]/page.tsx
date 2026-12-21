@@ -70,7 +70,7 @@ function cleanFraming(kind: string): string {
   return 'Short teardown from public material. Not a paid engagement.'
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
+const SITE_URL = 'https://www.aeostrata.com'
 
 export function generateStaticParams() {
   return TEARDOWNS.map((item) => ({ slug: item.slug }))
@@ -89,9 +89,10 @@ export async function generateMetadata({
   const canonical = `${SITE_URL}/teardowns/${teardown.slug}`
 
   return {
-    title: `${teardown.title} | Strata`,
+    title: `${teardown.title}`,
     description,
     alternates: { canonical },
+    robots: teardown.kind === 'self-analysis' ? { index: false, follow: true } : undefined,
     openGraph: {
       title: teardown.title,
       description,

@@ -37,7 +37,7 @@ export function ArticleRow({ post, index }: { post: InsightPost; index: number }
       <div className={styles.tag}>
         {post.category?.title ? <><b>{post.category.title}</b><br /></> : null}
         {post.readTime ? `${post.readTime} MIN` : ''}
-        {post.aiCited ? <><br />AI CITED</> : null}
+        
       </div>
     </article>
   )

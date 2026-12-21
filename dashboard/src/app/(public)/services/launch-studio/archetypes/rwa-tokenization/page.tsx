@@ -14,7 +14,7 @@ import {
 const TITLE = 'Reference Architecture: Permissioned RWA Tokenization on Base L2 | Strata'
 const DESCRIPTION =
   'Reference architecture, not a client case study. A proposed design for ERC-3643 style compliance hooks, investor eligibility, reserve evidence and a 90-day build plan.'
-const URL = 'https://aeostrata.com/services/launch-studio/archetypes/rwa-tokenization'
+const URL = 'https://www.aeostrata.com/services/launch-studio/archetypes/rwa-tokenization'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

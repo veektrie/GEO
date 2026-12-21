@@ -4,25 +4,25 @@ import Script from 'next/script'
 import { Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: 'GTM Engineering Services | Strata',
+  title: 'GTM Engineering Services',
   description: 'Signal-based outbound, engineered. Target, enrich, send and record layers built in Clay, Apollo, Smartlead, Instantly, HubSpot and Salesforce for B2B SaaS, fintech and payments teams.',
   keywords: ['GTM Engineering','signal-based outbound','Clay enrichment','HubSpot RevOps','Salesforce','cold email deliverability'],
-  alternates: { canonical: 'https://aeostrata.com/services/gtm-engineering' },
-  openGraph: { title: 'GTM Engineering Services | Strata', description: 'Signal-based outbound, engineered.', url: 'https://aeostrata.com/services/gtm-engineering', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata GTM Engineering' }] },
+  alternates: { canonical: 'https://www.aeostrata.com/services/gtm-engineering' },
+  openGraph: { title: 'GTM Engineering Services | Strata', description: 'Signal-based outbound, engineered.', url: 'https://www.aeostrata.com/services/gtm-engineering', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata GTM Engineering' }] },
   twitter: { title: 'GTM Engineering Services | Strata', description: 'Signal-based outbound, engineered.', card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: 'GTM Engineering', serviceType: 'Go-to-Market Engineering',
   description: 'Signal-based outbound systems for B2B SaaS, fintech and payments teams: target accounts, enrichment waterfalls, deliverability, sequencing and CRM recording.',
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'GTM Engineering Services', itemListElement: [
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'GTM Diagnostic', url: 'https://aeostrata.com/services/gtm-engineering/diagnostic' } },
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'ICP and Segmentation', url: 'https://aeostrata.com/services/gtm-engineering/icp-segmentation' } },
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Positioning and Messaging', url: 'https://aeostrata.com/services/gtm-engineering/positioning-messaging' } },
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Revenue Systems', url: 'https://aeostrata.com/services/gtm-engineering/revenue-systems' } },
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Acquisition Partnerships', url: 'https://aeostrata.com/services/gtm-engineering/acquisition-partnerships' } },
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Engagement Models', url: 'https://aeostrata.com/services/gtm-engineering/engagement-models' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'GTM Diagnostic', url: 'https://www.aeostrata.com/services/gtm-engineering/diagnostic' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'ICP and Segmentation', url: 'https://www.aeostrata.com/services/gtm-engineering/icp-segmentation' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Positioning and Messaging', url: 'https://www.aeostrata.com/services/gtm-engineering/positioning-messaging' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Revenue Systems', url: 'https://www.aeostrata.com/services/gtm-engineering/revenue-systems' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Acquisition Partnerships', url: 'https://www.aeostrata.com/services/gtm-engineering/acquisition-partnerships' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Engagement Models', url: 'https://www.aeostrata.com/services/gtm-engineering/engagement-models' } },
   ] },
 }
 

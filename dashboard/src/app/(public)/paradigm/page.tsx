@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 import { trancheThreeStyles as t3 } from '@/components/TrancheThree'
 export const metadata: Metadata = {
-  title: 'Paradigm | Strata', description: 'The Strata thesis: outbound is an engineering problem. Pipeline leaks are system faults, not effort shortages.',
-  alternates: { canonical: 'https://aeostrata.com/paradigm' },
-  openGraph: { title: 'Paradigm | Strata', description: 'Outbound is an engineering problem.', url: 'https://aeostrata.com/paradigm', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Paradigm' }] },
+  title: 'Paradigm', description: 'The Strata thesis: outbound is an engineering problem. Pipeline leaks are system faults, not effort shortages.',
+  alternates: { canonical: 'https://www.aeostrata.com/paradigm' },
+  openGraph: { title: 'Paradigm | Strata', description: 'Outbound is an engineering problem.', url: 'https://www.aeostrata.com/paradigm', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Paradigm' }] },
   twitter: { title: 'Paradigm | Strata', description: 'Outbound is an engineering problem.', card: 'summary_large_image' },
 }
 export default function ParadigmPage() {

@@ -3,10 +3,10 @@ import Link from 'next/link'
 import { Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: 'Services | Strata',
+  title: 'Services',
   description: 'Two practices, one pipeline. GTM Engineering for signal-based outbound, Launch Studio for offers going to market, plus diagnostic, teardowns and pricing.',
-  alternates: { canonical: 'https://aeostrata.com/services' },
-  openGraph: { title: 'Services | Strata', description: 'Two practices. One pipeline.', url: 'https://aeostrata.com/services', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Services' }] },
+  alternates: { canonical: 'https://www.aeostrata.com/services' },
+  openGraph: { title: 'Services | Strata', description: 'Two practices. One pipeline.', url: 'https://www.aeostrata.com/services', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Services' }] },
   twitter: { title: 'Services | Strata', description: 'Two practices. One pipeline.', card: 'summary_large_image' },
 }
 

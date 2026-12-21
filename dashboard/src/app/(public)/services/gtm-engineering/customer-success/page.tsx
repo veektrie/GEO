@@ -3,17 +3,17 @@ import Script from 'next/script'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: "Customer Success Handoff | Strata",
+  title: "Customer Success Handoff",
   description: "Customer success handoff systems: closed-won context, onboarding signals and expansion triggers passed from sales to success without the thread going cold.",
-  alternates: { canonical: "https://aeostrata.com/services/gtm-engineering/customer-success" },
-  openGraph: { title: "Customer Success Handoff | Strata", description: "Closed won is a handoff, not a finish.", url: "https://aeostrata.com/services/gtm-engineering/customer-success", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Customer Success Handoff" }] },
+  alternates: { canonical: "https://www.aeostrata.com/services/gtm-engineering/customer-success" },
+  openGraph: { title: "Customer Success Handoff | Strata", description: "Closed won is a handoff, not a finish.", url: "https://www.aeostrata.com/services/gtm-engineering/customer-success", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Customer Success Handoff" }] },
   twitter: { title: "Customer Success Handoff | Strata", description: "Closed won is a handoff, not a finish.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "Customer Success Handoff",
   description: "Customer success handoff systems: closed-won context, onboarding signals and expansion triggers passed from sales to success without the thread going cold.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
 }
 
 export default function CustomerSuccessPage() {

@@ -3,17 +3,17 @@ import Script from 'next/script'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: "Acquisition Partnerships | Strata",
+  title: "Acquisition Partnerships",
   description: "Acquisition partnerships for B2B SaaS, fintech and payments: co-marketing, integration partners and channel motions built on shared accounts, not logo swaps.",
-  alternates: { canonical: "https://aeostrata.com/services/gtm-engineering/acquisition-partnerships" },
-  openGraph: { title: "Acquisition Partnerships | Strata", description: "Partners who already own the buyer.", url: "https://aeostrata.com/services/gtm-engineering/acquisition-partnerships", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Acquisition Partnerships" }] },
+  alternates: { canonical: "https://www.aeostrata.com/services/gtm-engineering/acquisition-partnerships" },
+  openGraph: { title: "Acquisition Partnerships | Strata", description: "Partners who already own the buyer.", url: "https://www.aeostrata.com/services/gtm-engineering/acquisition-partnerships", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Acquisition Partnerships" }] },
   twitter: { title: "Acquisition Partnerships | Strata", description: "Partners who already own the buyer.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "Acquisition Partnerships",
   description: "Acquisition partnerships for B2B SaaS, fintech and payments: co-marketing, integration partners and channel motions built on shared accounts, not logo swaps.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
 }
 
 export default function AcquisitionPartnershipsPage() {

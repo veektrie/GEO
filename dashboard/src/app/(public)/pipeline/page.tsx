@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 import { trancheThreeStyles as t3 } from '@/components/TrancheThree'
 export const metadata: Metadata = {
-  title: 'Pipeline | Strata', description: 'One pipeline, four owned stages: target, enrich, send, record. Where signal becomes meeting, and where it usually leaks.',
-  alternates: { canonical: 'https://aeostrata.com/pipeline' },
-  openGraph: { title: 'Pipeline | Strata', description: 'One pipeline. Four owned stages.', url: 'https://aeostrata.com/pipeline', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Pipeline' }] },
+  title: 'Pipeline', description: 'One pipeline, four owned stages: target, enrich, send, record. Where signal becomes meeting, and where it usually leaks.',
+  alternates: { canonical: 'https://www.aeostrata.com/pipeline' },
+  openGraph: { title: 'Pipeline | Strata', description: 'One pipeline. Four owned stages.', url: 'https://www.aeostrata.com/pipeline', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Pipeline' }] },
   twitter: { title: 'Pipeline | Strata', description: 'One pipeline. Four owned stages.', card: 'summary_large_image' },
 }
 const stages = [

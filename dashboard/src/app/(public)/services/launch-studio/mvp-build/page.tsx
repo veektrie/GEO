@@ -3,17 +3,17 @@ import Script from 'next/script'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
-  title: "MVP Build | Strata Launch Studio",
+  title: "MVP Build",
   description: "MVP build inside Launch Studio: landing page, offer and first outbound system for a product or motion going to market, scoped after research.",
-  alternates: { canonical: "https://aeostrata.com/services/launch-studio/mvp-build" },
-  openGraph: { title: "MVP Build | Strata Launch Studio", description: "Build the smallest thing that can sell.", url: "https://aeostrata.com/services/launch-studio/mvp-build", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata MVP Build" }] },
+  alternates: { canonical: "https://www.aeostrata.com/services/launch-studio/mvp-build" },
+  openGraph: { title: "MVP Build | Strata Launch Studio", description: "Build the smallest thing that can sell.", url: "https://www.aeostrata.com/services/launch-studio/mvp-build", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata MVP Build" }] },
   twitter: { title: "MVP Build | Strata Launch Studio", description: "Build the smallest thing that can sell.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "MVP Build",
   description: "MVP build inside Launch Studio: landing page, offer and first outbound system for a product or motion going to market, scoped after research.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://aeostrata.com' },
+  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
 }
 
 export default function MvpBuildPage() {

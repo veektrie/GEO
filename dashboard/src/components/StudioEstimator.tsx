@@ -127,7 +127,7 @@ export default function StudioEstimator() {
   }, [selectedTrack, selectedStage])
 
   const canonicalOffer = 'Launch Package'
-  const canonicalPrice = 'from $7,500 (Recommended price, to be costed before publication)'
+  const canonicalPrice = 'scoped after a fit check'
 
   return (
     <>
@@ -269,7 +269,7 @@ export default function StudioEstimator() {
               Book Your 24-Hour GTM Teardown →
             </Link>
             <div className={styles.disclaimer}>
-              Pre-product founders route into the Launch Package (four to six weeks, from $7,500: Recommended price, to be costed before publication, zero percent equity) via the 24-Hour GTM Teardown under Decision Table rule (a).
+              Pre-product founders route into the Launch Package (four to six weeks, scoped after a fit check, zero percent equity) via the 24-Hour GTM Teardown under Decision Table rule (a).
             </div>
           </div>
         </div>

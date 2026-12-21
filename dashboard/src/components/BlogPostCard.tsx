@@ -62,7 +62,7 @@ export function FeaturedCard({ post }: { post: any }) {
           {post.category && (
             <CategoryBadge title={post.category.title} color={post.category.color} />
           )}
-          {post.aiCited && <AICitedBadge />}
+          
         </div>
       </div>
 
@@ -134,7 +134,7 @@ export function PostCard({ post }: { post: any }) {
           {post.category && (
             <CategoryBadge title={post.category.title} color={post.category.color} />
           )}
-          {post.aiCited && <AICitedBadge />}
+          
         </div>
       </div>
 

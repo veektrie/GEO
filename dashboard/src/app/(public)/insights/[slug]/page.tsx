@@ -9,7 +9,7 @@ import ReadingProgressBar from '@/components/ReadingProgressBar'
 import { DarkClose, trancheStyles as styles } from '@/components/TrancheOne'
 import { ArticleRow, trancheThreeStyles as t3 } from '@/components/TrancheThree'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
+const SITE_URL = 'https://www.aeostrata.com'
 export async function generateStaticParams() {
   const slugs = await getPostSlugs()
   return slugs.map((s: { slug: string }) => ({ slug: s.slug }))
@@ -63,7 +63,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <ReadingProgressBar />
       <section className={styles.inner}>
         <div className={styles.rule} />
-        <p className={t3.breadcrumb}><Link href="/insights">Insights</Link>{post.category ? <> / <Link href={`/insights/category/${post.category.slug}`}>{post.category.title}</Link></> : null}{post.aiCited ? ' / AI Cited' : ''}</p>
+        <p className={t3.breadcrumb}><Link href="/insights">Insights</Link>{post.category ? <> / <Link href={`/insights/category/${post.category.slug}`}>{post.category.title}</Link></> : null}</p>
         <h1 className={styles.title}>{post.title}</h1>
         {post.excerpt ? <p className={styles.sub}>{post.excerpt}</p> : null}
         <div className={t3.byline}>

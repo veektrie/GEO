@@ -151,7 +151,7 @@ export const MASTER_FAQS: FAQItem[] = [
     category: "teardown-engagements",
     featured: true,
     question: "What is a GTM teardown and what does it cover?",
-    answer: "A GTM teardown is a written review of where pipeline leaks: targeting, signals, data quality, sending infrastructure, personalisation, reply handling and HubSpot wiring. We name the leaks in priority order and state the fix for each. Request a teardown through the site or @Strataincbot on Telegram.",
+    answer: "A GTM teardown is a written review of where pipeline leaks: targeting, signals, data quality, sending infrastructure, personalisation, reply handling and HubSpot wiring. We name the leaks in priority order and state the fix for each. Request a teardown through the site.",
     keywords: ["what", "teardown", "what", "does", "cover"],
   },
   {

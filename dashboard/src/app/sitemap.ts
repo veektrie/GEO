@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getPostSlugs, getCategories } from '@/lib/sanity/queries'
 import { TEARDOWNS } from '@/data/teardowns'
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeostrata.com'
+const BASE_URL = 'https://www.aeostrata.com'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Use YYYY-MM-DD format to avoid Search Console parsing discrepancies
@@ -49,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/services/gtm-engineering/engagement-models', changeFrequency: 'monthly', priority: 0.8 },
 
     // Public Distribution Teardowns
-    ...TEARDOWNS.map((item) => ({
+    ...TEARDOWNS.filter((item) => item.kind !== 'self-analysis').map((item) => ({
       url: `/teardowns/${item.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
