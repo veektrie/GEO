@@ -99,14 +99,14 @@ export default function ProofSection() {
 
         <div className={styles.grid}>
           <div className={styles.geo}>
-            <div className={styles.geoTag}>FLAGSHIP SYSTEM</div>
+            <div className={styles.geoTag}>SUPPORTING PROOF</div>
             <h3>
               <a href="https://github.com/veektrie/GEO" target="_blank" rel="noreferrer">
                 Strata Engine (GEO)
               </a>
             </h3>
             <p>
-              Our multi-tenant AI content production and deployment system. Python core, Next.js
+              Our AI content production and deployment system, supporting proof behind the outbound practice. Python core, Next.js
               dashboard, knowledge graph, CMS adapters and a billing ledger. Public on GitHub,
               engineering proof behind the practice.
             </p>

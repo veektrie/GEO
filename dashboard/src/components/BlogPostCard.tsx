@@ -29,15 +29,6 @@ export function CategoryBadge({ title, color }: { title: string; color?: string 
   )
 }
 
-export function AICitedBadge() {
-  return (
-    <span className={styles.aiCitedBadge} title="This article has been cited as a primary source by an AI answer engine.">
-      <span className={styles.aiCitedDot} />
-      AI Cited
-    </span>
-  )
-}
-
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function FeaturedCard({ post }: { post: any }) {
   const imageUrl = post.coverImage?.asset?.url

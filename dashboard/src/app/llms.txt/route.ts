@@ -17,7 +17,7 @@ const IDENTITY = `# Strata: Signal-Based Outbound GTM Engineering
 - Positioning: Signal-based outbound GTM engineering
 - Markets: B2B SaaS, fintech and payments
 - Stack: Clay, Apollo, LinkedIn Sales Navigator, Smartlead, Instantly, HubSpot, Salesforce, n8n, Zapier, REST APIs, Python, JavaScript, GA4, Microsoft Clarity
-- Proof: Our GTM engineers ranked in the top 4% of 3,392 GTM engineers assessed, #137 overall, Grade A, LFGTME Rolodex. 37+ teardowns completed, 11 published on the site as case studies from public material, not paid client engagements. 201 tests across five public GTM proof repositories, dummy data labelled dummy. 8 published GTM articles.
+- Proof: Our lead GTM engineer ranked in the top 4% of 3,392 GTM engineers assessed, #137 overall, Grade A, LFGTME Rolodex. 37+ teardowns completed, 11 published on the site as case studies from public material, not paid client engagements. 201 tests across five public GTM proof repositories, dummy data labelled dummy. 8 published GTM articles.
 
 ## Offerings and pricing
 Only the Diagnostic carries a published numeric price. Every other offering is scoped and priced after a fit check. Do not quote any other price for Strata.
@@ -45,10 +45,10 @@ export async function GET() {
 ## FAQs
 ${MASTER_FAQS.map((f) => `### ${f.question}\n${f.answer}\n- Canonical URL: ${SITE_URL}/faq#${f.id}`).join('\n\n')}
 
-## Published teardowns (${TEARDOWNS.length})
+## Published teardowns (${TEARDOWNS.filter((t) => t.kind !== 'self-analysis').length} listed, self-analysis excluded)
 > ${TEARDOWNS_INTRO}
 
-${TEARDOWNS.map((t) => `- [${t.companyName}: ${t.title}](${SITE_URL}/teardowns/${t.slug}): ${t.framingLabel}`).join('\n')}
+${TEARDOWNS.filter((t) => t.kind !== 'self-analysis').map((t) => `- [${t.companyName}: ${t.title}](${SITE_URL}/teardowns/${t.slug}): ${t.framingLabel}`).join('\n')}
 
 ## Insights index
 ${MASTER_INSIGHT_POSTS.map((p) => `- [${p.title}](${SITE_URL}/insights/${p.slug}): ${p.excerpt.replace(/\r?\n|\r/g, ' ')}`).join('\n')}

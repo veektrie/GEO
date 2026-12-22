@@ -166,7 +166,7 @@ export const MASTER_FAQS: FAQItem[] = [
     category: "teardown-engagements",
     featured: true,
     question: "What engagement models does Strata offer?",
-    answer: "Engagements run in sequence: GTM teardown, Diagnostic Audit, GTM Build, then Fractional GTM Engineer where ongoing operation is needed. Scope and duration are stated in writing before work starts. Fees are quoted on request or after diagnostic review, because honest pricing needs the leak map first.",
+    answer: "Engagements run in sequence: GTM Teardown, GTM Architecture Plan, Diagnostic, GTM Build, then Fractional GTM Engineering where ongoing operation is needed. Scope and duration are stated in writing before work starts. The Diagnostic is $3,000 one time. Every other offering is scoped and priced after a fit check, because honest pricing needs the leak map first.",
     keywords: ["what", "engagement", "models", "does", "strata"],
   },
   {

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const category = await getCategoryBySlug(slug)
   if (!category) return {}
-  return { title: `${category.title} | Insights | Strata`, description: category.description || `Articles on ${category.title} from Strata Insights.`, alternates: { canonical: `${SITE_URL}/insights/category/${slug}` } }
+  return { title: `${category.title} | Insights`, description: category.description || `Articles on ${category.title} from Strata Insights.`, alternates: { canonical: `${SITE_URL}/insights/category/${slug}` } }
 }
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -39,7 +39,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       <section className={styles.innerTight}>
         <div className={styles.grid2}>
           {next ? <div className={styles.card}><p className={styles.cardLabel}>NEXT CATEGORY</p><h3>{next.title}</h3><p>{next.description || 'Keep reading across the system.'}</p><Link className={styles.cardCta} href={`/insights/category/${next.slug}`}>Browse {next.title.toLowerCase()}</Link></div> : null}
-          <div className={styles.card}><p className={styles.cardLabel}>APPLIED</p><h3>Teardowns</h3><p>37+ public reads where weak targeting and stale signals get named in the open.</p><Link className={styles.cardCta} href="/teardowns">See the teardowns</Link></div>
+          <div className={styles.card}><p className={styles.cardLabel}>APPLIED</p><h3>Teardowns</h3><p>37+ teardowns completed, 11 published reads where weak targeting and stale signals get named in the open.</p><Link className={styles.cardCta} href="/teardowns">See the teardowns</Link></div>
         </div>
       </section>
       <DarkClose title="Signals only help if someone acts." cta="Check my signal stack"

@@ -34,7 +34,7 @@ export default function ServicesPage() {
       <section className={styles.innerTight}>
         <Rows rows={[
           { num: '01', title: 'Diagnostic', body: 'The deep audit when several leaks compound.', right: <Meta lines={['$3,000','One time']} /> },
-          { num: '02', title: 'Teardowns', body: '37+ public reads of real funnels. Start there if you want proof before a call.', right: <Meta lines={['37+','Published']} /> },
+          { num: '02', title: 'Teardowns', body: '37+ teardowns completed, 11 published reads of real funnels. Start there if you want proof before a call.', right: <Meta lines={['37+ completed','11 published']} /> },
           { num: '03', title: 'Pricing', body: 'Five ways in, one sensible order. Teardown first.', right: <Meta lines={['Teardown','Plan, build, run']} /> },
         ]} />
       </section>
