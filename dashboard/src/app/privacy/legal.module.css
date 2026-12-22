@@ -39,3 +39,20 @@
 .legalFooterNav a{font-family:var(--font-mono),'IBM Plex Mono',monospace;font-size:.875rem;font-weight:600;color:#0b0f12;text-decoration:none}
 .legalFooterNav a:hover{text-decoration:underline;text-decoration-color:#d4ff00;text-decoration-thickness:3px;text-underline-offset:3px}
 @media(max-width:768px){.legalPage{padding-top:120px}.legalMain{padding:48px 20px 72px}.legalToc{grid-template-columns:1fr}.legalTableRow{grid-template-columns:1fr}.legalTableKey{border-right:none;border-bottom:1px solid #dde3e8}.legalHighlight{padding:24px}}
+.legalDetails{border-top:2px solid #0b0f12;scroll-margin-top:160px}
+.legalDetails:last-child{border-bottom:2px solid #0b0f12}
+.legalSummary{display:grid;grid-template-columns:64px 1fr 40px;align-items:center;gap:16px;padding:28px 8px;cursor:pointer;list-style:none;min-height:48px;border-radius:6px}
+.legalSummary::-webkit-details-marker{display:none}
+.legalSummary:hover{background:#f4f6f8}
+.legalSummary:focus-visible{outline:3px solid #0b0f12;outline-offset:3px}
+.legalSummary .legalSectionTitle{margin:0;font-size:1.625rem}
+.legalToggle{width:32px;height:32px;border:2px solid #0b0f12;border-radius:6px;position:relative;justify-self:end;flex-shrink:0}
+.legalToggle:before{content:'+';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.125rem;line-height:1}
+.legalDetails[open] .legalToggle{background:#d4ff00}
+.legalDetails[open] .legalToggle:before{content:'−'}
+.legalDetailsBody{padding:0 8px 40px 88px;max-width:860px}
+.legalDetailsBody p{font-size:1.0625rem;line-height:1.65;color:#222a31;margin:20px 0 0}
+.legalDetailsBody p:first-child{margin-top:4px}
+.legalDetailsBody a{color:#0b0f12;font-weight:600;text-decoration:underline;text-decoration-color:#d4ff00;text-decoration-thickness:3px;text-underline-offset:3px}
+@media(max-width:768px){.legalSummary{grid-template-columns:44px 1fr 36px;gap:10px;padding:22px 4px}.legalSummary .legalSectionTitle{font-size:1.375rem}.legalDetailsBody{padding:0 4px 32px 4px}}
+@media print{.legalToc,.legalFooterNav,.legalToggle{display:none}.legalDetailsBody{display:block}}
