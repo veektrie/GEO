@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Flagships & Hubs
     { url: '', changeFrequency: 'weekly', priority: 1.0 },
     { url: '/services', changeFrequency: 'weekly', priority: 0.9 },
-    { url: '/services/launch-studio', changeFrequency: 'weekly', priority: 0.95 },
+    { url: '/services/launch-studio', changeFrequency: 'weekly', priority: 0.7 },
     { url: '/services/gtm-engineering', changeFrequency: 'weekly', priority: 0.95 },
     { url: '/insights', changeFrequency: 'daily', priority: 0.9 },
     { url: '/paradigm', changeFrequency: 'weekly', priority: 0.85 },
@@ -80,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (Array.isArray(posts) && posts.length > 0) {
       postRoutes = posts.map((p: { slug: string; _updatedAt?: string }) => ({
         url: `${BASE_URL}/insights/${p.slug}`,
-        lastModified: p._updatedAt ? new Date(p._updatedAt).toISOString().split('T')[0] : lastModified,
+        ...(p._updatedAt ? { lastModified: new Date(p._updatedAt).toISOString().split('T')[0] } : {}),
         changeFrequency: 'weekly' as const,
         priority: 0.85,
       }))
@@ -89,7 +89,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (Array.isArray(categories) && categories.length > 0) {
       categoryRoutes = categories.map((c: { slug: string }) => ({
         url: `${BASE_URL}/insights/category/${c.slug}`,
-        lastModified,
         changeFrequency: 'weekly' as const,
         priority: 0.75,
       }))
@@ -117,7 +116,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const fallbackCats = ['founder-strategy', 'market-intelligence', 'product-strategy']
     categoryRoutes = fallbackCats.map((slug) => ({
       url: `${BASE_URL}/insights/category/${slug}`,
-      lastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.75,
     }))
@@ -126,7 +124,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes.map((route) => ({
       url: `${BASE_URL}${route.url}`,
-      lastModified,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),

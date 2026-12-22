@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import {
-  FUTURE_TEARDOWN_STANDARD,
   SHORT_SERIES_NOTE,
   TEARDOWNS,
   TEARDOWNS_INTRO,
@@ -36,7 +35,7 @@ export default function TeardownsIndexPage() {
             </div>
             <div className={styles.heroRight}>
               <span className={styles.countBadge}>
-                {TEARDOWNS.length} Teardowns · Public Material Only
+                37+ Completed · {TEARDOWNS.length} Published · Public Material Only
               </span>
             </div>
           </div>
@@ -77,17 +76,6 @@ export default function TeardownsIndexPage() {
             ))}
           </div>
 
-          <section className={styles.standardSection} aria-labelledby="publication-standard">
-            <h2 id="publication-standard" className={styles.standardHeading}>
-              Publication Standard &amp; Template for Future Teardowns
-            </h2>
-            <p className={styles.standardText}>{FUTURE_TEARDOWN_STANDARD.rule}</p>
-            <ol className={styles.standardFieldsList}>
-              {FUTURE_TEARDOWN_STANDARD.requiredFields.map((field) => (
-                <li key={field}>{field}</li>
-              ))}
-            </ol>
-          </section>
         </div>
       </main>
     </div>

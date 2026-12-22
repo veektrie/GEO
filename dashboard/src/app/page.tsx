@@ -88,7 +88,17 @@ const LD_HOME_SERVICE = {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Diagnostic Audit',
+          name: 'GTM Architecture Plan',
+          url: 'https://www.aeostrata.com/pricing',
+          description:
+            'Scoped, fixed plan priced after fit check. ICP, signals, stack, sequences and measurement, mapped to your accounts.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Diagnostic',
           url: 'https://www.aeostrata.com/services/gtm-engineering/diagnostic',
           description:
             'Two to three weeks. Reviews pipeline data, ICP fit and leakage, delivering a prioritised friction ledger. Fixed fee $3,000.',
@@ -108,7 +118,7 @@ const LD_HOME_SERVICE = {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Fractional GTM Engineer',
+          name: 'Fractional GTM Engineering',
           url: 'https://www.aeostrata.com/services/gtm-engineering/engagement-models',
           description:
             'Fixed three-month term, available only after a GTM Build, renewable only by a new written agreement.',

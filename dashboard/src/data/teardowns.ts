@@ -18,7 +18,7 @@ export interface TeardownEntry {
 }
 
 export const TEARDOWNS_INTRO =
-  'Teardowns of real companies, from public material. Each one shows how I think about distribution before I build anything. None of these is a paid client engagement.'
+  '37+ teardowns completed, 11 published here. Teardowns of real companies, from public material. Each one shows how we think about distribution before we build anything. None of these is a paid client engagement.'
 
 export const SHORT_SERIES_NOTE =
   'This series was planned for 21 days. Only 7 were drafted, then expanded and verified on Dec 5, 2026.'
