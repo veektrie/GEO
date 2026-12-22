@@ -9,9 +9,10 @@ interface FaqClientProps {
 const CATEGORY_ORDER = Object.keys(FAQ_CATEGORY_LABELS) as FAQCategory[]
 
 /*
- * Approved FAQ page design: homepage FAQ section language at page scale.
- * All answers expanded, no accordion, no search filter, so visible text
- * stays identical to the FAQPage schema generated from the same registry.
+ * FAQ page design: homepage FAQ section language at page scale.
+ * Detailed answers in collapsible sections (native details/summary, first
+ * answer open). Answer text stays in the DOM and identical to the FAQPage
+ * schema generated from the same registry, collapsed or not.
  * Server rendered; the file name is kept so page.tsx imports stay stable.
  */
 export default function FaqClient({ faqs }: FaqClientProps) {
@@ -40,8 +41,8 @@ export default function FaqClient({ faqs }: FaqClientProps) {
               Skip to the teardown <span aria-hidden="true">→</span>
             </Link>
             <p className={styles.note}>
-              {faqs.length} questions. {grouped.length} groups. Same answers our team
-              gives on calls.
+              {faqs.length} questions. {grouped.length} groups. Open any question for the
+              detailed answer our team gives on calls.
             </p>
             <nav className={styles.index} aria-label="FAQ groups">
               {grouped.map((group) => (
@@ -67,19 +68,27 @@ export default function FaqClient({ faqs }: FaqClientProps) {
                   const lead = splitAt > 0 ? faq.answer.slice(0, splitAt + 1) : faq.answer
                   const rest = splitAt > 0 ? faq.answer.slice(splitAt + 1) : ''
                   return (
-                    <article key={faq.id} id={faq.id} className={styles.qa}>
-                      <div className={styles.num}>
-                        {number}
-                        <i aria-hidden="true" />
-                      </div>
-                      <div>
+                    <details
+                      key={faq.id}
+                      id={faq.id}
+                      className={styles.qa}
+                      open={running === 1}
+                    >
+                      <summary className={styles.qaSummary}>
+                        <span className={styles.num}>
+                          {number}
+                          <i aria-hidden="true" />
+                        </span>
                         <h3>{faq.question}</h3>
+                        <span className={styles.qaToggle} aria-hidden="true" />
+                      </summary>
+                      <div className={styles.qaBody}>
                         <p>
                           <strong>{lead}</strong>
                           {rest}
                         </p>
                       </div>
-                    </article>
+                    </details>
                   )
                 })}
               </section>
