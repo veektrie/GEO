@@ -92,7 +92,7 @@ export default function SolarHero({ onOpenDiagnostic }: SolarHeroProps) {
           </div>
         </div>
         <p className={styles.ranking}>
-          Our GTM engineers ranked in the <strong>top 4%</strong> of 3,392 GTM
+          Our lead GTM engineer ranked in the <strong>top 4%</strong> of 3,392 GTM
           engineers assessed: #137 overall, Grade A, LFGTME Rolodex.
         </p>
       </section>
