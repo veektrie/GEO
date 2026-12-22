@@ -152,11 +152,69 @@ section:first-of-type .groupHeading {
 
 .qa {
   border-top: 2px solid #0b0f12;
-  padding: 36px 0 40px;
-  display: grid;
-  grid-template-columns: 56px 1fr;
-  column-gap: 28px;
   scroll-margin-top: 112px;
+}
+
+.qaSummary {
+  display: grid;
+  grid-template-columns: 56px 1fr 32px;
+  column-gap: 28px;
+  align-items: start;
+  padding: 32px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.qaSummary::-webkit-details-marker {
+  display: none;
+}
+
+.qaSummary:focus-visible {
+  outline: 3px solid #0b0f12;
+  outline-offset: 4px;
+}
+
+.qaToggle {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #0b0f12;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+
+.qaToggle::before,
+.qaToggle::after {
+  content: '';
+  position: absolute;
+  background: #0b0f12;
+  left: 50%;
+  top: 50%;
+}
+
+.qaToggle::before {
+  width: 14px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.qaToggle::after {
+  width: 2px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  transition: transform 160ms ease;
+}
+
+.qa[open] .qaToggle {
+  background: #d4ff00;
+}
+
+.qa[open] .qaToggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.qaBody {
+  padding: 0 60px 40px 84px;
 }
 
 .num {
@@ -251,15 +309,25 @@ section:first-of-type .groupHeading {
     padding: 64px 20px 56px;
   }
 
-  .qa {
-    grid-template-columns: 40px 1fr;
+  .qaSummary {
+    grid-template-columns: 40px 1fr 32px;
     column-gap: 16px;
-    padding: 28px 0 32px;
+    padding: 24px 0;
+  }
+
+  .qaBody {
+    padding: 0 0 32px 56px;
   }
 
   .cta,
   .ctaGreen {
     display: block;
     text-align: center;
+  }
+}
+
+@media print {
+  .qaToggle {
+    display: none;
   }
 }

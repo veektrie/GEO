@@ -151,7 +151,7 @@ export const MASTER_FAQS: FAQItem[] = [
     category: "teardown-engagements",
     featured: true,
     question: "What is a GTM teardown and what does it cover?",
-    answer: "A GTM teardown is a written review of where pipeline leaks: targeting, signals, data quality, sending infrastructure, personalisation, reply handling and HubSpot wiring. We name the leaks in priority order and state the fix for each. Request a teardown through the site.",
+    answer: "A GTM teardown is a written review of where pipeline leaks: targeting, signals, data quality, sending infrastructure, personalisation, reply handling and HubSpot wiring. We name the leaks in priority order and state the fix for each. Request a teardown through the site. It is scoped after a fit check, with written findings in priority order. It names the leaks. It does not promise meetings or revenue, because honest diagnosis comes before any commitment.",
     keywords: ["what", "teardown", "what", "does", "cover"],
   },
   {
@@ -166,7 +166,7 @@ export const MASTER_FAQS: FAQItem[] = [
     category: "teardown-engagements",
     featured: true,
     question: "What engagement models does Strata offer?",
-    answer: "Engagements run in sequence: GTM Teardown, GTM Architecture Plan, Diagnostic, GTM Build, then Fractional GTM Engineering where ongoing operation is needed. Scope and duration are stated in writing before work starts. The Diagnostic is $3,000 one time. Every other offering is scoped and priced after a fit check, because honest pricing needs the leak map first.",
+    answer: "Engagements run in sequence: GTM Teardown, GTM Architecture Plan, Diagnostic, GTM Build, then Fractional GTM Engineering where ongoing operation is needed. Scope and duration are stated in writing before work starts. The Diagnostic is $3,000 one time. Every other offering is scoped and priced after a fit check, because honest pricing needs the leak map first. Every stage has a written scope, owner and handover, so you can stop after any stage and keep the work. No indefinite retainer, no rented activity.",
     keywords: ["what", "engagement", "models", "does", "strata"],
   },
   {
@@ -174,14 +174,14 @@ export const MASTER_FAQS: FAQItem[] = [
     category: "teardown-engagements",
     featured: true,
     question: "Who is Strata for and who is it not for?",
-    answer: "Strata is for B2B SaaS, fintech and cross-border payments teams with a validated product and a pipeline leak. It is not for pre-product ideas looking for validation, teams wanting guaranteed meetings, or anyone asking for spam volume. If the product works and pipeline leaks, that is the conversation.",
+    answer: "Strata is for B2B SaaS, fintech and cross-border payments teams with a validated product and a pipeline leak. It is not for pre-product ideas looking for validation, teams wanting guaranteed meetings, or anyone asking for spam volume. If the product works and pipeline leaks, that is the conversation. Fit is checked before scope is quoted, and we say no plainly when the leak is product, pricing or sales capacity rather than outbound.",
     keywords: ["strata"],
   },
   {
     id: "does-strata-publish-client-work-or-proof",
     category: "teardown-engagements",
     question: "Does Strata publish client work or proof?",
-    answer: "We publish systems, articles and labelled dummy artefacts that show logic without exposing client data. Teardowns are described honestly as case studies where permission exists, never dressed as paid engagements they were not. Honest proof beats inflated proof, and client names appear only with consent.",
+    answer: "We publish systems, articles and labelled dummy artefacts that show logic without exposing client data. Teardowns are described honestly as case studies where permission exists, never dressed as paid engagements they were not. Honest proof beats inflated proof, and client names appear only with consent. What you can inspect today: 37+ teardowns completed with 11 published, 201 tests across five public proof repos, and eight published GTM articles.",
     keywords: ["does", "strata", "publish", "client", "work"],
   },
   {
@@ -195,7 +195,7 @@ export const MASTER_FAQS: FAQItem[] = [
     id: "how-is-client-data-handled-during-outbound-work",
     category: "teardown-engagements",
     question: "How is client data handled during outbound work?",
-    answer: "Client data stays in client-owned tools wherever possible, with access limited to the systems needed for the engagement. Suppression lists, unsubscribes and existing-customer records are respected across every campaign. We do not resell lists, reuse one client data for another, or send to contacts outside agreed ICP and suppression rules.",
+    answer: "Client data stays in client-owned tools wherever possible, with access limited to the systems needed for the engagement. Suppression lists, unsubscribes and existing-customer records are respected across every campaign. We do not resell lists, reuse one client data for another, or send to contacts outside agreed ICP and suppression rules. Lists and copy are approved before launch, and compliance checks are part of the system, not an afterthought.",
     keywords: ["client", "data", "handled", "during", "outbound"],
   },
   {
