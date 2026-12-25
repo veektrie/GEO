@@ -3,7 +3,7 @@ import styles from './ProofSection.module.css'
 
 const ANCHORS = [
   { num: '37+', label: 'GTM teardowns completed' },
-  { num: '201', label: 'Tests across five public proof repos' },
+  { num: '368', label: 'Tests across five public proof repos' },
   { num: '8', label: 'Published GTM articles' },
 ]
 
@@ -11,31 +11,31 @@ const REPOS = [
   {
     name: 'signal-to-sequencer-gate',
     body: 'Signal decay, fit scoring, tier routing, suppression',
-    tests: '30 tests',
+    tests: '60 tests',
     href: 'https://github.com/veektrie/signal-to-sequencer-gate',
   },
   {
     name: 'outbound-draft-validator',
     body: 'Fact checks, deliverability, compliance, scored send gate',
-    tests: '50 tests',
+    tests: '81 tests',
     href: 'https://github.com/veektrie/outbound-draft-validator',
   },
   {
     name: 'clay-enrichment-waterfall-helper',
     body: 'Waterfall confidence, catch-alls, cost per record',
-    tests: '20 tests',
+    tests: '46 tests',
     href: 'https://github.com/veektrie/clay-enrichment-waterfall-helper',
   },
   {
     name: 'hubspot-revops-field-map',
     body: 'HubSpot and Salesforce mapping, sync conflict rules',
-    tests: '49 tests',
+    tests: '102 tests',
     href: 'https://github.com/veektrie/hubspot-revops-field-map',
   },
   {
     name: 'inbound-routing-table',
     body: 'Owner clock, fallback routing, escalation, audit trail',
-    tests: '52 tests',
+    tests: '79 tests',
     href: 'https://github.com/veektrie/inbound-routing-table',
   },
 ]
