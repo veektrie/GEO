@@ -79,6 +79,23 @@ export default function SiteFooter(_props: SiteFooterProps) {
               Find your leak
             </Link>
             <p className={styles.note}>NO NEWSLETTER, NO SPAM.</p>
+            <a
+              href="https://t.me/Strataincbot"
+              target="_blank"
+              rel="noreferrer"
+              className={styles.navLink}
+              style={{ marginTop: 18 }}
+            >
+              Telegram DM: @Strataincbot
+            </a>
+            <a
+              href="https://t.me/aeostrata"
+              target="_blank"
+              rel="noreferrer"
+              className={styles.navLink}
+            >
+              Telegram channel: @aeostrata
+            </a>
           </div>
         </div>
         <div className={styles.bar}>
