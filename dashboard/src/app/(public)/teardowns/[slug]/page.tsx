@@ -1,80 +1,33 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Script from 'next/script'
 import { notFound } from 'next/navigation'
 import ReadingProgressBar from '@/components/ReadingProgressBar'
 import TeardownMarkdownRenderer from '@/components/TeardownMarkdownRenderer'
+import TeardownCtaBand from '@/components/teardowns/TeardownCtaBand'
+import TeardownDiagram from '@/components/teardowns/TeardownDiagram'
+import TeardownLogo from '@/components/teardowns/TeardownLogo'
+import { getTeardownBySlug, TEARDOWNS, type TeardownEntry } from '@/data/teardowns'
 import {
-  getAdjacentTeardowns,
-  getTeardownBySlug,
-  TEARDOWNS,
-} from '@/data/teardowns'
+  formatTeardownDate,
+  getPublicTeardown,
+  getRelatedTeardowns,
+  TEARDOWN_LABEL,
+  type PublicTeardown,
+  type ScoreRating,
+} from '@/data/teardowns-structured'
+import { cleanTeardownBody } from '@/lib/cleanTeardownBody'
+import { jsonLd } from '@/lib/jsonLd'
 import styles from '../teardowns.module.css'
 
-
-/*
- * Public editorial clean (Tranche 1 audit). Source entries stay untouched
- * behind the teardown gate; the detail page drops internal working notes
- * that were never meant for readers: prepared-for meeting meta, teardown
- * IDs, plan dates, slug lines, Sources appendices, thin-or-unverified
- * working sections, base-draft references and internal pricing notes.
- * Honest framing stays in the hero: not a paid engagement, or
- * self-analysis where that is the entry.
- */
-function cleanTeardownBody(markdown: string): string {
-  const dropSection = /^##\s+(sources\b|what was thin|two facts i could not verify)/i
-  const metaPara =
-    /^(prepared\b|short teardown\b|slug:|\/teardowns\/|date:|teardown id|plan date|facts checked|\*?short teardown|\*?slug:|one disclaimer up front)/i
-  const internalSentence =
-    /(TD-\d{4}-|base draft|appendix entry|recheck .* before republishing|costed before publication|recommended price)/i
-
-  const lines = markdown.replace(/\r\n/g, '\n').split('\n')
-  const kept: string[] = []
-  let skipping = false
-  let seenHeading = false
-  for (const line of lines) {
-    if (/^##\s+/.test(line)) {
-      seenHeading = true
-      skipping = dropSection.test(line)
-      if (skipping) continue
-    }
-    if (!skipping) kept.push(line)
-  }
-
-  const blocks = kept.join('\n').split(/\n{2,}/)
-  const out: string[] = []
-  let pastFirstHeading = false
-  for (const block of blocks) {
-    const text = block.trim()
-    if (!text) continue
-    if (/^#{1,4}\s+/.test(text)) {
-      pastFirstHeading = true
-      out.push(text)
-      continue
-    }
-    if (!pastFirstHeading && metaPara.test(text)) continue
-    if (/teardown id|plan date/i.test(text) && text.length < 220) continue
-    if (/^sources\b/i.test(text)) continue
-    const sentences = text
-      .split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/)
-      .filter((sentence) => !internalSentence.test(sentence))
-    const cleaned = sentences.join(' ').trim()
-    if (cleaned) out.push(cleaned)
-  }
-  return out.join('\n\n')
-}
-
-function cleanFraming(kind: string): string {
-  if (kind === 'self-analysis') return 'Self-analysis: Strata, by Strata. Not a client teardown.'
-  if (kind === 'long-form') return 'Long-form teardown from public material. Not a paid engagement.'
-  return 'Short teardown from public material. Not a paid engagement.'
-}
-
 const SITE_URL = 'https://www.aeostrata.com'
+const SELF_DESCRIPTION = 'Self-analysis: Strata, by Strata. We grade our own go-to-market in public.'
 
 export function generateStaticParams() {
   return TEARDOWNS.map((item) => ({ slug: item.slug }))
 }
+
+const describe = (item: PublicTeardown) =>
+  `${TEARDOWN_LABEL} of ${item.companyName}. ${item.bottleneck}`
 
 export async function generateMetadata({
   params,
@@ -82,22 +35,34 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const teardown = getTeardownBySlug(slug)
-  if (!teardown) return {}
+  const entry = getTeardownBySlug(slug)
+  if (!entry) return {}
 
-  const description = cleanFraming(teardown.kind)
-  const canonical = `${SITE_URL}/teardowns/${teardown.slug}`
+  const item = getPublicTeardown(slug)
+  const description = item ? describe(item) : SELF_DESCRIPTION
+  const canonical = `${SITE_URL}/teardowns/${slug}`
 
   return {
-    title: `${teardown.title}`,
+    title: entry.title,
     description,
     alternates: { canonical },
-    robots: teardown.kind === 'self-analysis' ? { index: false, follow: true } : undefined,
+    robots: item ? undefined : { index: false, follow: true },
     openGraph: {
-      title: teardown.title,
+      title: entry.title,
       description,
       type: 'article',
       url: canonical,
+      images: ['/logo-horizontal.jpeg'],
+      ...(item && {
+        publishedTime: item.dateISO,
+        modifiedTime: item.updatedISO ?? item.dateISO,
+      }),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: entry.title,
+      description,
+      images: ['/logo-horizontal.jpeg'],
     },
   }
 }
@@ -108,21 +73,40 @@ export default async function TeardownDetailPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const teardown = getTeardownBySlug(slug)
+  const entry = getTeardownBySlug(slug)
+  if (!entry) notFound()
 
-  if (!teardown) {
-    notFound()
-  }
+  const item = getPublicTeardown(slug)
+  return item ? <PublicDetail item={item} /> : <SelfAnalysis entry={entry} />
+}
 
-  const { prev, next } = getAdjacentTeardowns(slug)
-  const canonical = `${SITE_URL}/teardowns/${teardown.slug}`
+function Breadcrumb({ current }: { current: string }) {
+  return (
+    <nav className={styles.crumb} aria-label="Breadcrumb">
+      <Link href="/teardowns">Teardowns</Link>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{current}</span>
+    </nav>
+  )
+}
+
+const RATING_CLASS: Record<ScoreRating, string> = {
+  Green: styles.rateGreen,
+  Amber: styles.rateAmber,
+  Red: styles.rateRed,
+}
+
+function PublicDetail({ item }: { item: PublicTeardown }) {
+  const canonical = `${SITE_URL}/teardowns/${item.slug}`
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: teardown.title,
-    description: cleanFraming(teardown.kind),
+    headline: item.title,
+    description: item.verdict,
     url: canonical,
     mainEntityOfPage: canonical,
+    datePublished: item.dateISO,
+    dateModified: item.updatedISO ?? item.dateISO,
     author: { '@type': 'Organization', name: 'Strata', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'Strata', url: SITE_URL },
   }
@@ -131,102 +115,206 @@ export default async function TeardownDetailPage({
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Teardowns', item: `${SITE_URL}/teardowns` },
-      { '@type': 'ListItem', position: 2, name: teardown.companyName, item: canonical },
+      { '@type': 'ListItem', position: 2, name: item.companyName, item: canonical },
     ],
   }
 
   return (
-    <div className={styles.page}>
-      <Script id="ld-teardown-article" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <Script id="ld-teardown-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+    <main className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
       <ReadingProgressBar />
 
-      <header className={styles.articleHero}>
-        <div className={styles.articleContainer}>
-          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-            <Link href="/teardowns">Teardowns</Link>
-            <span className={styles.breadcrumbSep}>›</span>
-            <span>{teardown.companyName}</span>
-          </nav>
+      <div className={styles.wrap}>
+        <Breadcrumb current={item.companyName} />
 
-          <h1 className={styles.articleTitle}>{teardown.title}</h1>
-          {teardown.subtitle && (
-            <p className={styles.articleSubtitle}>{teardown.subtitle}</p>
-          )}
-
-          <div className={styles.bylineBlock}>
-            <div className={styles.bylineRow}>
-              <span className={styles.bylineName}>{teardown.byline}</span>
-              <span className={styles.bylineDivider} aria-hidden="true" />
-              <span className={styles.bylineMeta}>{teardown.date}</span>
-              <span className={styles.bylineDivider} aria-hidden="true" />
-              <span className={styles.bylineMeta}>
-                {teardown.wordCount.toLocaleString()} words
-              </span>
-              <span className={styles.bylineDivider} aria-hidden="true" />
-              <span className={styles.bylineMeta}>
-                {teardown.readTimeMinutes} min read
-              </span>
-            </div>
-            <p className={styles.framingUnderByline}>{cleanFraming(teardown.kind)}</p>
+        <header className={styles.detailHero}>
+          <div>
+            <TeardownLogo logo={{ ...item.logo, iconOnly: false }} companyName={item.companyName} />
+            <h1 className={styles.title}>{item.companyName}</h1>
+            <p className={styles.sub}>
+              {item.sector}. {item.format}.{' '}
+              <time dateTime={item.dateISO}>{formatTeardownDate(item.dateISO)}</time>
+              {item.updatedISO && (
+                <>
+                  , facts checked{' '}
+                  <time dateTime={item.updatedISO}>{formatTeardownDate(item.updatedISO)}</time>
+                </>
+              )}
+              . {item.readTimeMinutes} min read.
+            </p>
+            <p className={styles.label}>{TEARDOWN_LABEL}</p>
           </div>
-        </div>
-      </header>
-
-      <main className={styles.articleMain}>
-        <div className={styles.articleContainer}>
-          <article>
-            <TeardownMarkdownRenderer markdown={cleanTeardownBody(teardown.bodyMarkdown)} />
-          </article>
-
-          <nav className={styles.articleFooterNav} aria-label="Teardown Navigation">
-            <div className={styles.adjacentGrid}>
-              {prev ? (
-                <Link
-                  href={`/teardowns/${prev.slug}`}
-                  className={styles.adjacentLink}
-                >
-                  <span className={styles.adjacentDir}>← Previous Teardown</span>
-                  <span className={styles.adjacentName}>{prev.companyName}</span>
-                </Link>
-              ) : (
-                <span className={styles.adjacentSpacer} aria-hidden="true" />
-              )}
-
-              {next ? (
-                <Link
-                  href={`/teardowns/${next.slug}`}
-                  className={`${styles.adjacentLink} ${styles.adjacentLinkNext}`}
-                >
-                  <span className={styles.adjacentDir}>Next Teardown →</span>
-                  <span className={styles.adjacentName}>{next.companyName}</span>
-                </Link>
-              ) : (
-                <span className={styles.adjacentSpacer} aria-hidden="true" />
-              )}
+          {item.facts ? (
+            <dl className={styles.ledger}>
+              {item.facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <div className={styles.heroTile}>
+              <TeardownDiagram type={item.diagram} />
             </div>
+          )}
+        </header>
 
-            <div className={styles.backLinkRow}>
-              <Link href="/teardowns" className={styles.backLink}>
-                ← Back to all teardowns
-              </Link>
-            </div>
-          </nav>
+        <section className={styles.verdict}>
+          <h2>{item.headline}</h2>
+          <p>{item.verdict}</p>
+        </section>
+
+        {item.leakRail && (
+          <section>
+            <h2 className={styles.sectionTitle}>Where it leaks</h2>
+            <ol className={styles.leakRail}>
+              {item.leakRail.map((step) => (
+                <li key={step.title} className={step.leak ? styles.leakStep : undefined}>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                  {step.leak && <p className={styles.leakFlag}>The leak</p>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        <div className={styles.panels}>
+          <section className={styles.panel}>
+            <h2>Working</h2>
+            <ul>
+              {item.evidenceWorking.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
+          <section className={styles.panel}>
+            <h2>Leaking</h2>
+            <ul>
+              {item.evidenceLeaking.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
         </div>
-      </main>
 
-      <section className={styles.dark}>
-        <div className={styles.darkInner}>
-          <div className={styles.rule} />
-          <h2 className={styles.closeTitle}>Want yours read this way?</h2>
-          <p className={styles.darkSub}>
-            Same lens, your funnel. <strong>Written findings, fix order, your call next.</strong>
+        {item.scorecard && (
+          <section>
+            <h2 className={styles.sectionTitle}>Scorecard</h2>
+            <p className={styles.sectionNote}>
+              Rated red, amber or green from the public surface. A judgement, not a measurement.
+            </p>
+            <ul className={styles.score}>
+              {item.scorecard.map((row) => (
+                <li key={row.workstream} className={RATING_CLASS[row.rating]}>
+                  <div>
+                    <strong>{row.workstream}</strong>
+                    <p>{row.evidence}</p>
+                  </div>
+                  <span className={styles.meter} aria-hidden="true">
+                    <i /><i /><i />
+                  </span>
+                  <em>{row.rating}</em>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section>
+          <h2 className={styles.sectionTitle}>
+            {item.roadmap ? 'First move, then roadmap' : 'First move'}
+          </h2>
+          {item.roadmap ? (
+            <ol className={styles.roadmap}>
+              {item.roadmap.map((move, index) => (
+                <li key={move.title}>
+                  <b aria-hidden="true">{index + 1}</b>
+                  <h3>{move.title}</h3>
+                  <p>{move.firstStep}</p>
+                  <p className={styles.followOn}>
+                    <strong>Then:</strong> {move.followOn}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className={styles.firstMove}>{item.firstMove}</p>
+          )}
+        </section>
+
+        <section className={styles.note}>
+          <h2>How we read this</h2>
+          <p>
+            Built from public material only. No internal access. Where the record conflicts, we name
+            it and leave it open.
           </p>
-          <Link href="/#diagnostic-form" className={styles.ctaGreen}>
-            Get your leak map
+          <ul>
+            {item.conflicts.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.fullText}>
+          <h2 className={styles.sectionTitle}>Full teardown</h2>
+          <p className={styles.fullTitle}>{item.title}</p>
+          <p className={styles.byline}>By {item.byline}</p>
+          <article>
+            <TeardownMarkdownRenderer
+              markdown={cleanTeardownBody(item.bodyMarkdown)}
+              baseLevel={3}
+            />
+          </article>
+        </section>
+
+        <nav className={styles.related} aria-label="More teardowns">
+          <h2 className={styles.sectionTitle}>Read next</h2>
+          <ul>
+            {getRelatedTeardowns(item.slug).map((other) => (
+              <li key={other.slug}>
+                <Link href={`/teardowns/${other.slug}`}>
+                  <strong>{other.companyName}</strong>
+                  <span>{other.headline}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/teardowns" className={styles.textLink}>
+            Back to all teardowns
           </Link>
-        </div>
-      </section>
-    </div>
+        </nav>
+
+        <TeardownCtaBand heading="Your surface, read like this." cta="Find your leak" />
+      </div>
+    </main>
+  )
+}
+
+/** Kept reachable, noindex, and out of the library, sitemap, llms files and related links. */
+function SelfAnalysis({ entry }: { entry: TeardownEntry }) {
+  return (
+    <main className={styles.page}>
+      <ReadingProgressBar />
+      <div className={styles.wrap}>
+        <Breadcrumb current={entry.companyName} />
+        <header className={styles.selfHero}>
+          <h1 className={styles.title}>{entry.title}</h1>
+          <p className={styles.sub}>We grade our own go-to-market. {entry.readTimeMinutes} min read.</p>
+          <p className={styles.label}>Self-analysis</p>
+        </header>
+        <article className={styles.fullText}>
+          <TeardownMarkdownRenderer markdown={cleanTeardownBody(entry.bodyMarkdown)} />
+        </article>
+        <p>
+          <Link href="/teardowns" className={styles.textLink}>
+            Back to all teardowns
+          </Link>
+        </p>
+        <TeardownCtaBand heading="Your surface, read like this." cta="Find your leak" />
+      </div>
+    </main>
   )
 }

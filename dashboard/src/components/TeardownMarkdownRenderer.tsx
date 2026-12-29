@@ -161,19 +161,28 @@ function renderInline(text: string): React.ReactNode[] {
   return nodes
 }
 
-export default function TeardownMarkdownRenderer({ markdown }: { markdown: string }) {
+/** baseLevel is the tag used for `##`, so a body can nest under a page section heading. */
+export default function TeardownMarkdownRenderer({
+  markdown,
+  baseLevel = 2,
+}: {
+  markdown: string
+  baseLevel?: 2 | 3
+}) {
   const blocks = parseMarkdownBlocks(markdown)
+  const [Major, Minor, Small] =
+    baseLevel === 3 ? (['h3', 'h4', 'h5'] as const) : (['h2', 'h3', 'h4'] as const)
 
   return (
     <div className={styles.body}>
       {blocks.map((block, idx) => {
         switch (block.type) {
           case 'h2':
-            return <h2 key={idx}>{renderInline(block.text)}</h2>
+            return <Major key={idx} className={styles.bodyMajor}>{renderInline(block.text)}</Major>
           case 'h3':
-            return <h3 key={idx}>{renderInline(block.text)}</h3>
+            return <Minor key={idx} className={styles.bodyMinor}>{renderInline(block.text)}</Minor>
           case 'h4':
-            return <h4 key={idx}>{renderInline(block.text)}</h4>
+            return <Small key={idx} className={styles.bodySmall}>{renderInline(block.text)}</Small>
           case 'hr':
             return <hr key={idx} />
           case 'ul':
@@ -194,7 +203,7 @@ export default function TeardownMarkdownRenderer({ markdown }: { markdown: strin
             )
           case 'table':
             return (
-              <div key={idx} className={styles.tableScroll}>
+              <div key={idx} className={styles.tableScroll} role="region" aria-label="Scrollable table" tabIndex={0}>
                 <table className={styles.scoreTable}>
                   <thead>
                     <tr>

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getPostSlugs, getCategories } from '@/lib/sanity/queries'
-import { TEARDOWNS } from '@/data/teardowns'
+import { PUBLIC_TEARDOWNS } from '@/data/teardowns-structured'
 
 const BASE_URL = 'https://www.aeostrata.com'
 
@@ -9,11 +9,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const today = new Date()
   const lastModified = today.toISOString().split('T')[0]
 
+  const latestTeardown = PUBLIC_TEARDOWNS.map((item) => item.updatedISO ?? item.dateISO).sort().at(-1)
+
   // ── Core Commercial & Architectural Routes ─────────────────────────────────
   const staticRoutes: Array<{
     url: string
     changeFrequency: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never'
     priority: number
+    lastModified?: string
   }> = [
     // Flagships & Hubs
     { url: '', changeFrequency: 'weekly', priority: 1.0 },
@@ -24,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/paradigm', changeFrequency: 'weekly', priority: 0.85 },
     { url: '/pipeline', changeFrequency: 'weekly', priority: 0.85 },
     { url: '/pricing', changeFrequency: 'weekly', priority: 0.85 },
-    { url: '/teardowns', changeFrequency: 'weekly', priority: 0.9 },
+    { url: '/teardowns', changeFrequency: 'weekly', priority: 0.9, lastModified: latestTeardown },
     { url: '/docs', changeFrequency: 'weekly', priority: 0.8 },
     { url: '/faq', changeFrequency: 'weekly', priority: 0.85 },
 
@@ -48,9 +51,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/services/gtm-engineering/customer-success', changeFrequency: 'monthly', priority: 0.8 },
     { url: '/services/gtm-engineering/engagement-models', changeFrequency: 'monthly', priority: 0.8 },
 
-    // Public Distribution Teardowns
-    ...TEARDOWNS.filter((item) => item.kind !== 'self-analysis').map((item) => ({
+    // Named public teardowns only: no self-analysis, no private entries
+    ...PUBLIC_TEARDOWNS.map((item) => ({
       url: `/teardowns/${item.slug}`,
+      lastModified: item.updatedISO ?? item.dateISO,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
@@ -124,6 +128,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes.map((route) => ({
       url: `${BASE_URL}${route.url}`,
+      ...(route.lastModified ? { lastModified: route.lastModified } : {}),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),

@@ -1,0 +1,670 @@
+import { TEARDOWNS, type TeardownEntry } from '@/data/teardowns'
+
+/*
+ * Structured fields for the teardowns library.
+ *
+ * Server only: this module imports the full teardown bodies. Client components
+ * may import its types, never its values.
+ *
+ * Rules: sourced fields only. leakRail, scorecard and roadmap stay absent where
+ * the source teardown has none. Conflicts in the public record are named, not
+ * settled. No prices, no prepared-for names, no client relationship implied.
+ */
+
+export type TeardownCategory = 'payments' | 'ai' | 'gtm' | 'other'
+export type DiagramType = 'rail' | 'bars' | 'grid' | 'funnel'
+export type ScoreRating = 'Green' | 'Amber' | 'Red'
+
+export interface TeardownLogo {
+  src: string
+  /** Rendered size in px. Always the source aspect ratio, never cropped. */
+  width: number
+  height: number
+  /** Official mark is an icon without the name, so set the name beside it. */
+  iconOnly?: boolean
+}
+
+export interface LeakStep {
+  title: string
+  text: string
+  leak?: boolean
+}
+
+export interface ScoreRow {
+  workstream: string
+  rating: ScoreRating
+  evidence: string
+}
+
+export interface RoadmapMove {
+  title: string
+  firstStep: string
+  followOn: string
+}
+
+export interface StructuredTeardown {
+  sector: string
+  category: TeardownCategory
+  /** Short diagnosis for cards and the verdict slab. */
+  headline: string
+  bottleneck: string
+  verdict: string
+  firstMove: string
+  evidenceWorking: string[]
+  evidenceLeaking: string[]
+  /** Where the public record disagrees. Named, never settled. */
+  conflicts: string[]
+  dateISO: string
+  /** Facts-checked date. Null where the source gives none. */
+  updatedISO: string | null
+  logo: TeardownLogo
+  diagram: DiagramType
+  featured: boolean
+  facts?: { value: string; label: string }[]
+  leakRail?: LeakStep[]
+  scorecard?: ScoreRow[]
+  roadmap?: RoadmapMove[]
+}
+
+export const TEARDOWN_LABEL = 'Independent teardown'
+export const PRIVATE_TEARDOWN_LABEL = 'Private teardown, redacted'
+
+/** Private ledger total. Only the redacted entries below open as pages. */
+export const PRIVATE_TEARDOWN_COUNT = 29
+
+const STRUCTURED: Record<string, StructuredTeardown> = {
+  heatmap: {
+    sector: 'E-commerce analytics',
+    category: 'ai',
+    headline: 'Sharp wedge. Pipeline and retention to prove.',
+    bottleneck:
+      'Sharp revenue-per-element wedge. The work is predictable pipeline and retention against no-cost or low-floor alternatives.',
+    verdict:
+      'Clicks do not equal cash, and the scan proves it before any sales call. The work now is turning that sharp thesis into predictable pipeline and retention. Trial follow-up decides who converts and who churns silently.',
+    firstMove:
+      'Confirm pricing, trial length, leadership details and security position, then align them across the website, G2 and press mentions.',
+    evidenceWorking: [
+      'One idea everywhere: revenue per element, in every section.',
+      'Concrete proof mechanics: live numbers and a specific promise of 15 minutes to first findings.',
+      'The scan as lead magnet: store-specific findings before a call. Clear ICP pocket, 32 certified agencies.',
+    ],
+    evidenceLeaking: [
+      'Mid-market basics missing: no pricing on the homepage, no visible team page, no security or SOC 2 mention found.',
+      'Case studies show percentage lifts without showing how the lift was measured or isolated.',
+      'Only Klaviyo and Attentive are live. HubSpot, Gorgias and others are listed as coming soon.',
+    ],
+    conflicts: [
+      'Pricing: the pricing page, G2 and the July 2025 press release do not agree.',
+      'Trial length: 14 days in one place, 30 days in another.',
+      'Company profile: founding date, headquarters and leadership details differ across public sources.',
+    ],
+    dateISO: '2026-11-30',
+    updatedISO: '2026-12-05',
+    logo: { src: '/teardowns/logos/heatmap.svg', width: 40, height: 40, iconOnly: true },
+    diagram: 'rail',
+    featured: true,
+    facts: [
+      { value: '1', label: 'wedge: revenue per element' },
+      { value: '15 min', label: 'to first findings, public promise' },
+    ],
+    leakRail: [
+      { title: 'Scan proves value', text: 'Store-specific findings, before a call.' },
+      { title: 'Trial promises speed', text: '15 minutes to first findings.' },
+      {
+        title: 'Signals go nowhere',
+        text: 'Only Klaviyo and Attentive live. No CRM routing visible.',
+        leak: true,
+      },
+      { title: 'Trials stall quietly', text: 'No follow-up play in the public flow.' },
+      {
+        title: 'Retention carries risk',
+        text: 'Trial length conflicts in public: 14 vs 30 days. Named, not settled.',
+      },
+    ],
+    scorecard: [
+      {
+        workstream: 'Positioning and lead magnet',
+        rating: 'Green',
+        evidence: 'One clear idea, repeated. The scan is a genuine lead magnet.',
+      },
+      {
+        workstream: 'Public story and trust',
+        rating: 'Red',
+        evidence: 'Pricing, trial length and leadership details conflict across sources.',
+      },
+      {
+        workstream: 'Proof and content',
+        rating: 'Amber',
+        evidence: 'Headline percentages without methodology. Blog leans on comparison posts.',
+      },
+      {
+        workstream: 'Pricing and packaging',
+        rating: 'Amber',
+        evidence: 'Revenue caps give an expansion lever. MCP and API sit behind the top tier.',
+      },
+      {
+        workstream: 'Integrations and CRM',
+        rating: 'Red',
+        evidence: 'Two live integrations. A/B testing relies on external tools.',
+      },
+      {
+        workstream: 'Activation',
+        rating: 'Amber',
+        evidence: 'Strong scan and 15-minute promise, no CRM routing or trial nudges visible.',
+      },
+      {
+        workstream: 'Outbound and retention',
+        rating: 'Amber',
+        evidence: 'Clear ICP pocket and 32 certified agencies, ready to be systematised.',
+      },
+    ],
+    roadmap: [
+      {
+        title: 'Clean the public story',
+        firstStep:
+          'Confirm pricing, trial length, leadership and security position. Align the website, G2 and press mentions.',
+        followOn: 'Add methodology to case studies. Widen the blog past comparison posts.',
+      },
+      {
+        title: 'Wire signals to CRM',
+        firstStep:
+          'Own the HubSpot spec, define a healthy 48-hour trial, and rescue a trial that goes quiet for 3 days.',
+        followOn: 'Run outbound to scanned stores that never started a trial. Add a churn health score.',
+      },
+      {
+        title: 'Systematise the assets',
+        firstStep:
+          'Launch a first 50-store, scan-led outbound cohort. Score the 32 agency partners in the same pass.',
+        followOn: 'Extend to the lookalike universe. Turn findings into a ranked test backlog.',
+      },
+    ],
+  },
+  'act101-ai': {
+    sector: 'AI code quality infrastructure',
+    category: 'ai',
+    headline: 'Strong product. Distribution is the problem.',
+    bottleneck: 'Strong product, distribution problem: enough of the right teams need to see it.',
+    verdict:
+      'The merge gate is the feature the go-to-market should be built around. The setup exists and the price structure is fair. Reach is missing, and nothing fires when a user gets value.',
+    firstMove:
+      'Make the act101 online scan the first thing a visitor is offered on the homepage, with a live example of a pull request comment and a Health Score.',
+    evidenceWorking: [
+      'Sharp positioning: "agentic debt" names the category, and the site says plainly who the product is not for.',
+      'Measured proof: roughly 88 percent token savings on query operations, with method and raw numbers shown.',
+      'A strong wedge: a GitHub-native health scanner that lands inside the pull request.',
+    ],
+    evidenceLeaking: [
+      'Reach is thin: 10 GitHub stars, 2 watchers and 1 fork after 13 directory launches, as checked in December 2026.',
+      'No social proof on the homepage, for a merge gate that is a trust decision.',
+      'One page serves every buyer, and the GitHub Marketplace app is still listed as coming soon.',
+    ],
+    conflicts: [
+      'Analyzer and token figures: the GitHub README says 33 analyzers and roughly 85 percent, the homepage says 42 and about 88 percent.',
+      'Which tier opens the merge gate is an open question from the public pages.',
+    ],
+    dateISO: '2026-12-03',
+    updatedISO: '2026-12-05',
+    logo: { src: '/teardowns/logos/act101.svg', width: 72, height: 72 },
+    diagram: 'bars',
+    featured: true,
+    roadmap: [
+      {
+        title: 'Make the scan the front door',
+        firstStep:
+          'Offer the scan first on the homepage, with a live pull request comment and Health Score example.',
+        followOn: 'Ship the GitHub Marketplace app, even in a narrow form.',
+      },
+      {
+        title: 'Build the eng-leader page',
+        firstStep:
+          'Write for the buyer who decides for a team: the gate in CI, rollout, first month and risk case.',
+        followOn: 'Add one before-and-after proof asset from a real repository.',
+      },
+      {
+        title: 'Run narrow, named outreach',
+        firstStep:
+          'List 50 teams visibly running agents in CI. Send each one its own score and a one-line invitation.',
+        followOn: 'Once 10 teams run the gate, publish the before and after as the proof asset.',
+      },
+    ],
+  },
+  edemics: {
+    sector: 'School management software, Nigeria',
+    category: 'other',
+    headline: 'Story sells itself. Almost no findable presence beyond schools.',
+    bottleneck: 'Product story sells itself. Outside existing schools it has almost no findable presence.',
+    verdict:
+      'The parent timeline, the one-payment flow and the one-record architecture each land on a different person in the buying decision. What is missing is the evidence a buyer checks before the demo, and one number they can compare.',
+    firstMove:
+      'Publish a starting price anchor on the Basic plan card, per student per term, and keep the custom quote for the higher tiers.',
+    evidenceWorking: [
+      'Three buyer stories that need no sales call: parent timeline, one payment, one record.',
+      "Demo-led conversion in the right shape: 30 minutes on the school's own fee structure and class list.",
+      'Tiers map to school size, with a size selector on the homepage.',
+    ],
+    evidenceLeaking: [
+      'No published price, while competitors publish per-student figures.',
+      'No proof asset with a number. The success story section still carried placeholder wording when read.',
+      'No low-friction entry, and no social, app store, press or directory presence found in search on 3 December 2026.',
+    ],
+    conflicts: [
+      'About page stats rendered as 0 when read, beside a claim of 5,000-plus users. Treated as unverified, not a real zero.',
+      'Whether a demo form submission actually books was not tested.',
+      'Mobile apps are promised on one tier, but no app store listing was found. They may be published under a school name.',
+    ],
+    dateISO: '2026-12-03',
+    updatedISO: null,
+    logo: { src: '/teardowns/logos/edemics.svg', width: 128, height: 37 },
+    diagram: 'grid',
+    featured: true,
+    roadmap: [
+      {
+        title: 'Publish a price anchor',
+        firstStep: 'Put a starting figure or a typical range on the Basic card. Keep custom quotes above it.',
+        followOn: 'Repeat the anchor on the homepage, the demo confirmation and the WhatsApp reply.',
+      },
+      {
+        title: 'Ship one proof asset',
+        firstStep:
+          'Pick one named school. Record admission time, fee collection share and reconciliation hours, before and after.',
+        followOn: 'Turn the same three numbers into the demo script.',
+      },
+      {
+        title: 'Run narrow, named outreach',
+        firstStep:
+          'Verify 50 Lagos private schools with 300 to 800 students. Send the parent timeline in 60 seconds and offer a 7-day pilot.',
+        followOn: 'Track contacted, started and converted weekly. Ask each pilot for one introduction.',
+      },
+    ],
+  },
+  moniepoint: {
+    sector: 'Nigerian SME banking',
+    category: 'payments',
+    headline: 'Instant account first. KYC ladder decides the rest.',
+    bottleneck: 'Instant account number first, with a five-level KYC ladder deciding what the account can do.',
+    verdict:
+      'Moniepoint chose activation over completeness, the right call when plenty of businesses start unregistered. The risk is the restriction moment: a merchant restricted mid-sale blames the bank, not the regulator. The fight is not at signup, it is at the first limit.',
+    firstMove:
+      'Reorder the page and FAQ so the instant account number and under-10-minute signup come first, with the document list collapsed under what you will need later.',
+    evidenceWorking: [
+      'Value before paperwork: an account number appears before a utility bill is asked for.',
+      'Resume where you stopped, so a dropped signup is not a lost signup.',
+      'In-app business registration turns a compliance wall into a product, and opens the top KYC levels.',
+    ],
+    evidenceLeaking: [
+      'The FAQ front-loads the whole document list before any value is seen.',
+      'No published fee page: the account page says no hidden charges, but lists none.',
+      'Thin proof for the scale claimed: one homepage testimonial, with no business name.',
+    ],
+    conflicts: [
+      'KYC ladder: the blog lays out five levels, while help centre articles describe Level 2 and Level 3 as if they were the whole story.',
+      'Limits per level could not be read from the public page, so none are quoted.',
+    ],
+    dateISO: '2026-10-26',
+    updatedISO: '2026-12-05',
+    logo: { src: '/teardowns/logos/moniepoint.svg', width: 146, height: 48 },
+    diagram: 'funnel',
+    featured: false,
+  },
+  clay: {
+    sector: 'GTM data and workflow platform',
+    category: 'gtm',
+    headline: 'Sell one workflow. The product is a toolbox.',
+    bottleneck:
+      'Sell one workflow when the product is a toolbox: first enriched table before the blank canvas scares users off.',
+    verdict:
+      'Clay picked depth and let education carry onboarding, right for GTM engineers. The cost lands on the non-technical buyer approving spend. The job now is making usage pricing predictable.',
+    firstMove:
+      'Load one role-matched template as the first workbook at signup: outbound for SDRs, CRM cleanup for RevOps, a hiring list for recruiters.',
+    evidenceWorking: [
+      'One onboarding framework, with every advanced feature framed as a layer on the same four steps.',
+      'Waterfalls sit on the no-cost plan, and credits are charged only for data found.',
+      'Named customers with numbers on the homepage, plus 70-plus workflow templates as a starting point.',
+    ],
+    evidenceLeaking: [
+      'Pricing runs on two currencies, actions and data credits, plus fixed and variable AI pricing.',
+      'Card and FAQ price figures disagreed when read, and the page never explained why.',
+      'Sequencer inclusion on the no-cost plan and the provider count disagreed across pages.',
+    ],
+    conflicts: [
+      'Plan prices and credits: the card and the FAQ showed different figures for the same plan. The gap looks like monthly versus annual billing, but the page did not say so.',
+      'Provider count: 150-plus in some places, 200-plus on the homepage. Trial credits also differ between pages.',
+    ],
+    dateISO: '2026-10-27',
+    updatedISO: '2026-12-05',
+    logo: { src: '/teardowns/logos/clay.svg', width: 121, height: 38 },
+    diagram: 'grid',
+    featured: false,
+  },
+  paystack: {
+    sector: 'Payments, Nigeria and Africa',
+    category: 'payments',
+    headline: 'Test mode first. Compliance second.',
+    bottleneck: 'Test mode first, compliance second: keep the build moving while KYC catches up.',
+    verdict:
+      'Paystack bets the build pulls the merchant through compliance. Right bet: sunk effort is a strong retention tool. The cost is the gap between integrated and live, and that is where activation revenue is won or lost.',
+    firstMove:
+      'Add inline name matching across ID, BVN and payout account, so a mismatch blocks saving and names the field.',
+    evidenceWorking: [
+      'Test mode decouples engineering from compliance, so the integration is finished when approval lands.',
+      'Unregistered sellers can start and upgrade later, and the full fee table is published.',
+      'Named proof: logos, 200-plus testimonials and case studies, plus no-code routes.',
+    ],
+    evidenceLeaking: [
+      'Name-match and SCUML traps surface late, after the merchant has already submitted.',
+      'Test-mode pages and invoices do not carry into live mode, so the merchant rebuilds them.',
+      'One checklist goes to one account, while developer and owner are often different people.',
+    ],
+    conflicts: [
+      'Success rate: the homepage claims the highest in the market with no number beside it, so none is cited.',
+      'Speed: a 30-minute promise sits beside a review time of up to 48 hours.',
+      'Business count: the homepage figure and a third-party report differ.',
+    ],
+    dateISO: '2026-10-28',
+    updatedISO: '2026-12-05',
+    logo: { src: '/teardowns/logos/paystack.svg', width: 134, height: 25 },
+    diagram: 'rail',
+    featured: false,
+  },
+  glean: {
+    sector: 'Enterprise AI search and agents',
+    category: 'ai',
+    headline: 'The demo sells predictability, not search.',
+    bottleneck: 'The demo page sells predictability, not search: permission safety and forecastable AI spend.',
+    verdict:
+      'An enterprise AI buyer fears data reaching the wrong people, and model spend nobody can forecast. Glean answers the first with permission-aware access, and the second only in part. When cost is the objection, show the bill before the demo.',
+    firstMove:
+      'Ship a spend estimator before the demo form that returns a monthly credit range from the percentiles already in the rate card.',
+    evidenceWorking: [
+      'Permission-aware access sits next to the cost line, backed by SOC 2 Type II, ISO 27001, HIPAA and GDPR badges.',
+      'Seats plus pooled credits, with search unlimited and admins able to switch premium models off.',
+      'An unusually open rate card, with 50th and 90th percentiles per task.',
+    ],
+    evidenceLeaking: [
+      'The rate card is transparent in credits and opaque in dollars. No pricing page, no trial found.',
+      'The spread is wide: a standard agent run is about 7 credits at the median and about 114 at the 90th percentile.',
+      'Only one door in. Every call to action is Get a demo.',
+    ],
+    conflicts: [
+      'Headline statistics on hours saved, adoption and searches had no methodology on the page.',
+      'Dollar prices for seats and credits, and the demo form fields, could not be verified.',
+    ],
+    dateISO: '2026-10-29',
+    updatedISO: '2026-12-05',
+    logo: { src: '/teardowns/logos/glean.svg', width: 119, height: 48 },
+    diagram: 'bars',
+    featured: false,
+  },
+  wise: {
+    sector: 'International money account',
+    category: 'payments',
+    headline: 'KYC at the till, not the door.',
+    bottleneck: 'KYC at the till, not the door: set up the transfer before verification.',
+    verdict:
+      'Most fintechs put KYC at the door. Wise lets you set up the transfer first, and a first bank payment can verify the sender. The fix is not less KYC. It is telling people earlier, in plain numbers, what a transfer will need and how long it will take.',
+    firstMove:
+      'Put the KYC forecast on the quote: ID only, ID plus proof of address, or ID plus source of funds, with one time estimate.',
+    evidenceWorking: [
+      'KYC is triggered by risk, not by signup, so small senders barely feel it.',
+      'Payment as verification removes a step when names match.',
+      'Plain pricing: one visible fee shown before payment, with the quote as the lead magnet.',
+    ],
+    evidenceLeaking: [
+      'Timing ranges are wide: 10 minutes to a day, 1 to 2 working days, about 2 working days for large transfers.',
+      'Homepage proof is aggregate, with no named customer logos or case studies found.',
+      'Nigerian naira is listed as a currency you can only send money to, not from.',
+    ],
+    conflicts: [
+      'Customer and volume figures come from different dates and different bases, so they are not merged.',
+      'No live transfer or signup was tested. Actual review time was not verified.',
+    ],
+    dateISO: '2026-10-30',
+    updatedISO: '2026-12-05',
+    logo: { src: '/teardowns/logos/wise.svg', width: 44, height: 44, iconOnly: true },
+    diagram: 'funnel',
+    featured: false,
+  },
+  'smile-id': {
+    sector: 'Identity verification, African markets',
+    category: 'payments',
+    headline: 'A sandbox that refuses real data is the pitch.',
+    bottleneck:
+      'A sandbox wall that refuses real data is the reliability pitch to engineers and compliance teams.',
+    verdict:
+      'Test identities return fixed outcomes, real data is refused in testing, and test identities are refused in production. That wins the engineer and answers the compliance team at once. The path to production needs to be just as clear.',
+    firstMove:
+      'Publish one production-readiness checklist: what is checked before production is enabled, plus a stated review window.',
+    evidenceWorking: [
+      'Deterministic sandbox outcomes let an engineer rehearse the whole matrix without real personal data.',
+      'The ID availability check can be rehearsed online, interrupted, offline and with no data.',
+      'Docs as lead magnet: markdown pages, an llms.txt index and an MCP server for agents.',
+    ],
+    evidenceLeaking: [
+      'Production access gets one line: enable it through the dashboard. No criteria or timelines found.',
+      'No published pricing, so modelling unit cost per country means a sales call.',
+      'Proof thins out fast: one named case study could be verified.',
+    ],
+    conflicts: [
+      'Case study figures are one customer’s reported results, not a general promise.',
+      'The identity check count is a company claim, and is not independently verified.',
+    ],
+    dateISO: '2026-10-31',
+    updatedISO: '2026-12-05',
+    logo: { src: '/teardowns/logos/smile-id.svg', width: 150, height: 44 },
+    diagram: 'grid',
+    featured: false,
+  },
+  apollo: {
+    sector: 'Sales intelligence and outbound',
+    category: 'gtm',
+    headline: 'One integration line does the upgrade work.',
+    bottleneck: 'The Gmail-only integration line on the no-cost plan does the upgrade work.',
+    verdict:
+      'Apollo grows its no-cost base and monetises sending, credits and seats. The friction sits in mixed teams, agencies, and a first session that asks for setup before value. Keep every lever and move the value moment earlier.',
+    firstMove:
+      'Reorder the Day 1 checklist so a filtered ICP search ending in a saved list of 25 prospects comes first.',
+    evidenceWorking: [
+      'Trial fallback drops a team to the no-cost plan instead of locking it out, so lists are kept.',
+      'Deliverability guidance comes before the first send.',
+      'Gmail only on the no-cost plan is a clean wedge, and the Chrome extension works inside LinkedIn and Salesforce.',
+    ],
+    evidenceLeaking: [
+      'Day one is setup before value: mailbox, signature, dialer and extension come before a first search.',
+      'No-cost credits run out fast: 75 a month buys 75 emails or about 9 phone numbers.',
+      'One plan per account means buying for the heaviest user, and agencies may miss the internal-use-only rule.',
+    ],
+    conflicts: [
+      'Organization plan: a listed price in some reads, custom priced through sales in another.',
+      'Database total: three different contact counts appear across Apollo’s own pages.',
+      'The logged-in onboarding checklist could not be verified.',
+    ],
+    dateISO: '2026-11-01',
+    updatedISO: '2026-12-05',
+    logo: { src: '/teardowns/logos/apollo.svg', width: 129, height: 34 },
+    diagram: 'bars',
+    featured: false,
+  },
+}
+
+export type PublicTeardown = TeardownEntry & StructuredTeardown & { format: 'Full-length' | 'Short' }
+
+/** The named, public teardowns in display order. The self-analysis is not one of them. */
+export const PUBLIC_TEARDOWNS: PublicTeardown[] = Object.entries(STRUCTURED).map(([slug, fields]) => {
+  const entry = TEARDOWNS.find((item) => item.slug === slug)
+  if (!entry || entry.kind === 'self-analysis') {
+    throw new Error(`Structured teardown "${slug}" has no public entry in teardowns.ts`)
+  }
+  return { ...entry, ...fields, format: entry.kind === 'long-form' ? 'Full-length' : 'Short' }
+})
+
+for (const item of TEARDOWNS) {
+  if (item.kind !== 'self-analysis' && !STRUCTURED[item.slug]) {
+    throw new Error(`Teardown "${item.slug}" is missing structured fields`)
+  }
+}
+
+export function getPublicTeardown(slug: string): PublicTeardown | undefined {
+  return PUBLIC_TEARDOWNS.find((item) => item.slug === slug)
+}
+
+/** Next in order first, then others in the same category. Named teardowns only. */
+export function getRelatedTeardowns(slug: string, limit = 3): PublicTeardown[] {
+  const index = PUBLIC_TEARDOWNS.findIndex((item) => item.slug === slug)
+  if (index === -1) return []
+  const following = [...PUBLIC_TEARDOWNS.slice(index + 1), ...PUBLIC_TEARDOWNS.slice(0, index)]
+  const [next, ...rest] = following
+  const category = PUBLIC_TEARDOWNS[index].category
+  return [
+    next,
+    ...rest.filter((item) => item.category === category),
+    ...rest.filter((item) => item.category !== category),
+  ].slice(0, limit)
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+export function formatTeardownDate(iso: string): string {
+  const [year, month, day] = iso.split('-').map(Number)
+  return `${day} ${MONTHS[month - 1]} ${year}`
+}
+
+/*
+ * Private teardowns: approved public copy only. Sector and bottleneck are the
+ * only identity. Never add a name, logo, date, metric, place, customer,
+ * integration or price here, and never list these in the sitemap or llms files.
+ */
+export interface PrivateTeardown {
+  sectorSlug: string
+  sector: string
+  bottleneck: string
+  evidence: string[]
+  firstMove: string
+  diagram: DiagramType
+}
+
+export const PRIVATE_METHOD_NOTE =
+  'Built from public material, from outside the company. The bottleneck is a hypothesis with a counter-reading, and pipeline data would test it.'
+
+export const PRIVATE_TEARDOWNS: PrivateTeardown[] = [
+  {
+    sectorSlug: 'ai-agent-workspace-platform-1',
+    sector: 'AI agent workspace platform',
+    bottleneck: 'Platform is clear. Which buyer and job lead the next sale is not.',
+    evidence: [
+      'Control is the strong story: budgets, approvals, and ownership of what agents produce answer the buyer fear directly.',
+      'A self-serve entry offer and high-touch enterprise delivery sit side by side, with no visible ladder between them.',
+      'Public praise spans many sectors, but proof a careful buyer can check, with a named result and a baseline, is thin.',
+    ],
+    firstMove:
+      'Keep the platform broad and narrow the first sale to one buyer and one finished job, then publish proof that buyer can verify.',
+    diagram: 'funnel',
+  },
+  {
+    sectorSlug: 'ai-inference-infrastructure-1',
+    sector: 'AI inference infrastructure',
+    bottleneck: 'Volume story is strong. Homepage sells tokens first.',
+    evidence: [
+      'Unit pricing and a cost calculator are easy for a developer to check.',
+      'Self-serve, dedicated, and on-premise paths each ask for a different buyer, yet the homepage leads with the smallest unit of sale.',
+      'A high-volume buyer cannot build an internal case from unit price alone, because a named workload result with a baseline is not carrying the page.',
+    ],
+    firstMove:
+      'Split the paths, lead the high-volume path with one workload result and its baseline, and keep unit pricing where developers expect it.',
+    diagram: 'rail',
+  },
+  {
+    sectorSlug: 'home-services-performance-pay-1',
+    sector: 'Home services performance pay',
+    bottleneck: 'Lead with what the owner kept, not only what technicians earned.',
+    evidence: [
+      'Headline proof is framed as money paid out to technicians, which an owner can read as cost.',
+      'Named customer stories do carry the owner side, including ticket and retention style outcomes, but they sit behind the payout volume.',
+      'A newer agent offer is early access by waitlist, and who qualifies or what to do while waiting is not clear in public.',
+    ],
+    firstMove:
+      'Put owner return first, with payout cost beside ticket, margin, or retention, and split the waitlist so owners outside the first batch know what to do today.',
+    diagram: 'rail',
+  },
+  {
+    sectorSlug: 'lending-infrastructure-1',
+    sector: 'Lending infrastructure',
+    bottleneck: 'Lending rails are clear. Whether a new partner can qualify itself is not.',
+    evidence: [
+      'The regulated rails story is clear, covering the lending lifecycle on one platform without the partner building local operations.',
+      'Fit is not testable in public: minimum workable volume, partner obligations, and what moves price are not stated.',
+      'No named platform proof was found in public for a careful partner to check.',
+    ],
+    firstMove:
+      'Publish a fit block above the contact route, covering whose licence applies, minimum workable volume, and price drivers, with no price list needed.',
+    diagram: 'grid',
+  },
+  {
+    sectorSlug: 'stablecoin-payments-1',
+    sector: 'Stablecoin payments',
+    bottleneck: 'Stablecoins should disappear. Diligence should not.',
+    evidence: [
+      'The settlement story is simple for the buyer: familiar currency in and out, with stablecoins underneath.',
+      'The route in is partnership and enterprise conversation, with commercial terms negotiated rather than published.',
+      'A finance buyer cannot finish the diligence check in public: which entity contracts, which licence or partner sits behind a route, and who holds funds on the way.',
+    ],
+    firstMove:
+      'Pick one buyer type and one live route, then publish a one-page diligence brief that buyer can clear alone, while commercial terms stay in conversation.',
+    diagram: 'rail',
+  },
+  {
+    sectorSlug: 'pricing-and-billing-infrastructure-1',
+    sector: 'Pricing and billing infrastructure',
+    bottleneck: 'Which pricing event should trigger the first sales call, before buyers build it themselves.',
+    evidence: [
+      'Named, published customer proof exists, so the product claim is checkable.',
+      'Early sales were founder-led, and the first repeatable sales motion is still being built.',
+      'Signal timing is untested: a visible pricing change may land after engineering has already built the workaround, while repeated pricing changes may mark ongoing pain earlier.',
+    ],
+    firstMove:
+      'Date each pricing event against the first call across won, lost, and stalled deals, then give the seller a timing rule, not just an account list.',
+    diagram: 'rail',
+  },
+  {
+    sectorSlug: 'hiring-and-recruiting-1',
+    sector: 'Hiring and recruiting',
+    bottleneck: 'What a client does in the first 30 days that predicts a second role.',
+    evidence: [
+      'The hybrid split is clear and credible: expert recruiters judge and close, agents handle coordination.',
+      'The next constraint may sit after the first hire, not before the first call, because repeat behaviour is where the book grows.',
+      'Rival explanations are still open: onboarding quality and recruiter coverage may explain repeat more than how fresh the first role was.',
+    ],
+    firstMove:
+      'Study the existing book first, log first-month actions and onboarding steps, and compare repeat clients with one-role clients before the account playbook hardens.',
+    diagram: 'funnel',
+  },
+  {
+    sectorSlug: 'sme-software-connectors-1',
+    sector: 'SME software connectors',
+    bottleneck: 'Connector network is the asset. The next country is the sale.',
+    evidence: [
+      'Coverage is broad across finance software categories, and named proof exists beside it.',
+      'Coverage is sold as a total, while the deal turns on one local ledger a vendor needs for its own customers.',
+      'That single-connector fit is hard to test before a demo, and pricing is not published, so a vendor cannot weigh coverage against building.',
+    ],
+    firstMove:
+      'Sell one market wedge at a time: one market, one missing ledger set, one regulatory deadline, and a hand-checked vendor list, after tagging past deals by first connector requested.',
+    diagram: 'grid',
+  },
+  {
+    sectorSlug: 'ai-customer-support-1',
+    sector: 'AI customer support',
+    bottleneck: 'A high resolution claim needs a first sector to land in.',
+    evidence: [
+      'Agents execute actions in connected systems, not only answers, which is the stronger claim.',
+      'A very high autonomous resolution claim needs a definition a buyer can audit: what counts as resolved, over what window, and what counts as escalation.',
+      'Breadth across many sectors is reported, but sector-level proof, retention, and expansion are not shown, so a support leader cannot find a company like theirs in the proof.',
+    ],
+    firstMove:
+      'Compare resolution, retention, and expansion by sector, lead with the winning sector, and publish its ticket types, escalation reasons, and cost unit with the definition attached.',
+    diagram: 'grid',
+  },
+]
+
+export function getPrivateTeardown(sectorSlug: string): PrivateTeardown | undefined {
+  return PRIVATE_TEARDOWNS.find((item) => item.sectorSlug === sectorSlug)
+}
