@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { PRIVATE_TEARDOWNS, PUBLIC_TEARDOWNS } from '../src/data/teardowns-structured'
+import { PRIVATE_TEARDOWN_COUNT, PRIVATE_TEARDOWNS, PUBLIC_TEARDOWNS } from '../src/data/teardowns-structured'
 
 const BANNED_COPY =
   /paid (client )?engagement|paid client|\bKage\b|\bKenn\b|free teardown|[\u2013\u2014]/i
@@ -22,21 +22,24 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
     }
   })
 
-  test('renders Teardowns directly after Insights on desktop and mobile navigation', async ({ browser }) => {
+  test('renders Teardowns first in the approved floating navbar order on desktop and mobile', async ({ browser }) => {
+    // Approved floating navbar order (20 Dec 2026): Teardowns, Services,
+    // Pricing, Insights, Docs, FAQ, then the Find your leak CTA.
+    const expectedOrder = ['Teardowns', 'Services', 'Pricing', 'Insights', 'Docs', 'FAQ']
+
     // Desktop check
     const desktopCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
     const desktopPage = await desktopCtx.newPage()
     await desktopPage.goto('/')
 
-    const nav = desktopPage.getByRole('navigation', { name: 'Main Navigation' })
+    const nav = desktopPage.getByRole('navigation', { name: 'Main navigation' })
     const navItems = await nav.locator('button, a').allInnerTexts()
-    const cleanLabels = navItems.map((s) => s.trim()).filter(Boolean)
-    const insightsIdx = cleanLabels.indexOf('Insights')
-    const teardownsIdx = cleanLabels.indexOf('Teardowns')
-    expect(insightsIdx).toBeGreaterThan(-1)
-    expect(teardownsIdx).toBe(insightsIdx + 1)
+    const cleanLabels = navItems
+      .map((s) => s.replace(/\s+/g, ' ').replace(/[▾↗]/g, '').trim())
+      .filter(Boolean)
+    expect(cleanLabels).toEqual([...expectedOrder, 'Find your leak'])
 
-    await desktopPage.locator('nav').getByRole('link', { name: 'Teardowns', exact: true }).click()
+    await nav.getByRole('link', { name: 'Teardowns', exact: true }).click()
     await expect(desktopPage).toHaveURL(/\/teardowns$/)
     await desktopCtx.close()
 
@@ -44,15 +47,18 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
     const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 } })
     const mobilePage = await mobileCtx.newPage()
     await mobilePage.goto('/')
-    await mobilePage.getByRole('button', { name: 'Open menu' }).click()
-    const dialog = mobilePage.getByRole('dialog', { name: 'Mobile Navigation' })
-    const mobileLabels = (await dialog.locator('button.navMobileAccordionTrigger, a.navMobileAccordionTrigger, button, a').allInnerTexts())
-      .map((s) => s.replace(/\s+/g, ' ').trim())
-      .filter((s) => ['Services', 'The Engine', 'Pricing', 'Insights', 'Teardowns ↗'].some((k) => s.startsWith(k.replace(' ↗', ''))))
-    const mInsights = mobileLabels.findIndex((s) => s.startsWith('Insights'))
-    const mTeardowns = mobileLabels.findIndex((s) => s.startsWith('Teardowns'))
-    expect(mInsights).toBeGreaterThan(-1)
-    expect(mTeardowns).toBe(mInsights + 1)
+    const dialog = mobilePage.getByRole('dialog', { name: 'Mobile navigation' })
+    // A click before hydration is lost, so retry until the sheet opens.
+    await expect(async () => {
+      if (!(await dialog.isVisible())) {
+        await mobilePage.getByRole('button', { name: 'Open menu' }).click()
+      }
+      await expect(dialog).toBeVisible({ timeout: 1000 })
+    }).toPass({ timeout: 15000 })
+    const mobileLabels = (await dialog.locator('button, a').allInnerTexts())
+      .map((s) => s.replace(/\s+/g, ' ').replace(/[▾↗]/g, '').trim())
+      .filter((s) => expectedOrder.includes(s))
+    expect(mobileLabels).toEqual(expectedOrder)
     await mobileCtx.close()
   })
 
@@ -189,22 +195,31 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
     }
   })
 
-  test('verifies core rebuilt pages, TeardownDecisionBlock with booking links, docs/terms/careers cleanup, and llms.txt consistency', async ({ browser, request }) => {
+  test('verifies core rebuilt pages, retired decision block stays removed, docs/terms/careers cleanup, and llms.txt consistency', async ({ browser, request }) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } })
     const page = await ctx.newPage()
 
-    for (const route of ['/', '/pricing', '/services/gtm-engineering']) {
-      await page.goto(route)
+    // The TeardownDecisionBlock was retired with the pre-upgrade homepage
+    // sections on 22 Dec 2026 and is used on no page. The current pages
+    // route to the diagnostic form instead of a booking table.
+    const routeChecks: Array<[string, string[]]> = [
+      ['/', ['Tell us']],
+      ['/pricing', ['GTM Teardown', 'Diagnostic', '$3,000', 'Scoped first']],
+      ['/services/gtm-engineering', ['Four layers. One pipeline.']],
+    ]
+    for (const [route, expectedText] of routeChecks) {
+      const res = await page.goto(route)
+      expect(res?.status(), `Expected 200 for ${route}`).toBe(200)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
       expect(overflow, `Mobile horizontal overflow on ${route}`).toBe(false)
 
-      const block = page.locator('#decision-table')
-      await expect(block).toBeVisible()
-      await expect(block).toContainText('GTM Teardown: Eight Nodes, One Written Decision')
-      await expect(block.locator('table tbody tr')).toHaveCount(3)
-      await expect(block.locator('a[href^="mailto:adugbovictory@aeostrata.com"]')).toBeVisible()
-      await expect(block.locator('a[href^="mailto:sales@aeostrata.com"]')).toHaveCount(0)
-      expect(await block.innerText()).not.toContain('Booking link to be supplied')
+      await expect(page.locator('#decision-table')).toHaveCount(0)
+      await expect(page.locator('a[href="/#diagnostic-form"]:visible').first()).toBeVisible()
+      await expect(page.locator('a[href^="mailto:sales@aeostrata.com"]')).toHaveCount(0)
+      const bodyText = await page.evaluate(() => document.body.innerText)
+      expect(bodyText).not.toContain('Booking link to be supplied')
+      expect(bodyText).not.toContain('GTM Teardown: Eight Nodes, One Written Decision')
+      for (const text of expectedText) expect(bodyText).toContain(text)
     }
 
     for (const cleanRoute of ['/docs', '/terms', '/careers']) {
@@ -215,19 +230,29 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
       expect(txt).not.toMatch(/[\u2014\u2013]/)
     }
 
-    // Intake form 7 fields
+    // Intake form: five fields since 20 Dec 2026 (website, name, company
+    // email, pipeline motion chips, leak chips), plus a hidden honeypot.
     await page.goto('/')
     const form = page.locator('#diagnostic-form')
     await expect(form).toBeVisible()
-    await expect(form.locator('input, select')).toHaveCount(7)
+    await expect(form.locator('input:visible:not([name="company_fax"])')).toHaveCount(3)
+    await expect(form.locator('input[name="company_fax"]')).toHaveCount(1)
+    await expect(form.locator('fieldset')).toHaveCount(2)
+    await expect(form.getByLabel(/Company website/)).toBeVisible()
+    await expect(form.getByLabel(/Full name/)).toBeVisible()
+    await expect(form.getByLabel(/Company email/)).toBeVisible()
+    await expect(form.getByText('Current pipeline motion')).toBeVisible()
+    await expect(form.getByText('Where pipeline leaks most')).toBeVisible()
 
     // llms.txt consistency
     const llmsRes = await request.get('/llms.txt')
     expect(llmsRes.status()).toBe(200)
     const llmsText = await llmsRes.text()
-    expect(llmsText).toContain('Strata Engineering and Ventures')
-    expect(llmsText).toContain('Victory Adugbo')
-    expect(llmsText).toContain('38')
+    expect(llmsText).toContain('# Strata: Signal-Based Outbound GTM Engineering')
+    expect(llmsText).toContain('Brand: Strata')
+    expect(llmsText).toContain('37+ teardowns completed')
+    expect(llmsText).toContain(`${PUBLIC_TEARDOWNS.length} independent teardowns published`)
+    expect(llmsText).toContain(`A further ${PRIVATE_TEARDOWN_COUNT} teardowns are private`)
     expect(llmsText).toContain('/teardowns/act101-ai')
     expect(llmsText).not.toContain('live on-chain receipts')
     expect(llmsText).not.toMatch(/\b(OneDosh|Orokii|Cohorte)\b/i)
