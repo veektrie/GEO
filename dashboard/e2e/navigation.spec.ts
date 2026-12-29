@@ -62,6 +62,9 @@ test.describe('Navigation & Command Palette', () => {
   });
 
   test('Cmd+K palette searches and navigates', async ({ page }) => {
+    // Dev-server cold compiles of /admin/monitor and /admin/graph can take
+    // most of the default 30s test budget on CI, before any assertion runs.
+    test.setTimeout(90000);
     // Navigate to admin root (will bypass middleware due to mock cookie)
     await page.goto('/admin/monitor');
     
@@ -87,9 +90,9 @@ test.describe('Navigation & Command Palette', () => {
     await page.locator('text=Go to Knowledge Graph Auditor').click();
     
     // Should navigate to /admin/graph
-    await expect(page).toHaveURL(/.*\/admin\/graph/, { timeout: 15000 });
-    
+    await expect(page).toHaveURL(/.*\/admin\/graph/, { timeout: 30000 });
+
     // The graph auditor UI should be visible
-    await expect(page.locator('text=Knowledge Graph Auditor').first()).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('text=Knowledge Graph Auditor').first()).toBeVisible({ timeout: 30000 });
   });
 });
