@@ -71,9 +71,10 @@ export const PRIVATE_TEARDOWN_LABEL = 'Private teardown, redacted'
 
 /**
  * Private ledger total. Only the redacted entries below open as pages.
- * Updated 30 Dec 2026: 29 through 28 Dec plus 15 sent 29 Dec.
+ * Recount 30 Dec 2026: 29 through 28 Dec plus 15 sent 29 Dec plus 21 sent 30 Dec, all delivered, zero bounces.
+ * Headline claim stays 44+ as directed, a true floor under the exact ledger.
  */
-export const PRIVATE_TEARDOWN_COUNT = 44
+export const PRIVATE_TEARDOWN_COUNT = 65
 
 const STRUCTURED: Record<string, StructuredTeardown> = {
   heatmap: {
@@ -671,3 +672,73 @@ export const PRIVATE_TEARDOWNS: PrivateTeardown[] = [
 export function getPrivateTeardown(sectorSlug: string): PrivateTeardown | undefined {
   return PRIVATE_TEARDOWNS.find((item) => item.sectorSlug === sectorSlug)
 }
+
+/**
+ * Summary-only private rows: sector and bottleneck, no detail page.
+ * With the nine redacted detail entries above, all 65 private teardowns
+ * are displayed by sector. No names, logos, recipients, metrics, dates
+ * or geography.
+ */
+export interface PrivateSummaryRow {
+  sector: string
+  bottleneck: string
+}
+
+export const PRIVATE_SUMMARY_ROWS: PrivateSummaryRow[] = [
+  { sector: "Energy and commercial advisory", bottleneck: "Generalist positioning had to become named buyer routes for operators and scale-ups." },
+  { sector: "AI agent infrastructure", bottleneck: "No chosen first buyer. Proof second." },
+  { sector: "High-consideration consumer pipeline", bottleneck: "Strongest proof sits in one vertical. Whether it transfers is the test." },
+  { sector: "AI post-training", bottleneck: "The pivot story still sells the old and new product at once." },
+  { sector: "Product analytics and investigations", bottleneck: "Investigations are the product. Analytics framing undersells them." },
+  { sector: "Analytics for data teams", bottleneck: "What it sells is clear. Who it sells to first is not." },
+  { sector: "Messaging infrastructure for AI agents", bottleneck: "Developers have found it. Who pays for production is less clear." },
+  { sector: "AI marketing for commerce brands", bottleneck: "Activation to paid is the first constraint to test, not pilot count." },
+  { sector: "Sales operating system", bottleneck: "A cold prospect may file it as a notetaker." },
+  { sector: "E-commerce shipping and payments platform", bottleneck: "Referrals carried trust. A new product needs a new carrier." },
+  { sector: "Health technology", bottleneck: "Institutional proof is strong. Whether it transfers is the question." },
+  { sector: "AI for private credit operations", bottleneck: "A countable market should make the next conversations countable too." },
+  { sector: "Payments for merchants", bottleneck: "Named merchants show demand. Which trigger repeats is not visible." },
+  { sector: "Professional services time capture", bottleneck: "Captured time is clear. Collected proof is the test." },
+  { sector: "Banking technology", bottleneck: "Large-bank proof is real. Sequencing across markets is the problem." },
+  { sector: "Restaurant technology", bottleneck: "Venue traction is real. The next order of magnitude needs a channel." },
+  { sector: "Enterprise workforce intelligence", bottleneck: "Enterprise customers are reported, none named yet. Sell the trigger moment." },
+  { sector: "Developer platform", bottleneck: "Active developers are reported. Production use is the sale." },
+  { sector: "Rent and property payments", bottleneck: "Monthly rent is spreading. Who owns renewal is open." },
+  { sector: "Browser-based 3D and spatial", bottleneck: "A city in a browser link. Repeat use is the sale." },
+  { sector: "Payments and advertising", bottleneck: "Pay-per-sale makes it easy to try. Scaling needs proof of new sales." },
+  { sector: "Warehousing and logistics", bottleneck: "If demand is strong, which request gets capacity first." },
+  { sector: "Interior design software", bottleneck: "Designers found it. Which operator buys first is unclear." },
+  { sector: "Enterprise AI deployment", bottleneck: "Channel access is real. The first deployment still needs one clear shape." },
+  { sector: "Licensed payments", bottleneck: "Licensed capability is visible. Which buyer growth starts with is not." },
+  { sector: "Healthcare technology", bottleneck: "Machines travel. Which buyer leads in each new market is unclear." },
+  { sector: "AI workforce for hospital finance", bottleneck: "Not another dashboard. Who signs first is unclear." },
+  { sector: "Business analytics", bottleneck: "Business teams ask the most questions. Who owns expansion is open." },
+  { sector: "Medical AI data", bottleneck: "Two sides to sell, one founder calendar. Split the two pipelines." },
+  { sector: "AI infrastructure, usage based", bottleneck: "Usage is surging. Which buyer repeats when sales arrives." },
+  { sector: "Cash and treasury product", bottleneck: "Cash for everyone is the thesis. Which channel carries the next market is open." },
+  { sector: "Energy access", bottleneck: "A named buyer bought in. Which sites earn the next capital is the test." },
+  { sector: "Agent identity", bottleneck: "Identity is clear. The path from first agent to paid production is the part to prove." },
+  { sector: "AI agents", bottleneck: "The agent claim is clear. Which vertical proves it first is not." },
+  { sector: "Forecasting for institutions", bottleneck: "Forecasts travel. Which institution buys first, and through which route, is unclear." },
+  { sector: "Clinical trial operations software", bottleneck: "Selling full-service trial execution needs reference-driven, timing-based pipeline, not volume outbound." },
+  { sector: "Voice AI for field sales", bottleneck: "New enterprise sellers need one shared account map, or qualification varies by territory." },
+  { sector: "AI business administration for small firms", bottleneck: "Direct small-firm acquisition and partner pipeline are two motions. Separate their economics before scaling both." },
+  { sector: "Bank payments platform", bottleneck: "Strong volume proof needs segmentation by payment use case and fraud pain, not generic outbound." },
+  { sector: "Agentic development platform", bottleneck: "The relaunch speaks to several buyer types at once. Expansion depends on spotting which accounts will grow usage." },
+  { sector: "AI code review", bottleneck: "Low typical spend means growth needs large self-serve volume or a move to high-volume teams." },
+  { sector: "Robotics software", bottleneck: "Many contracts are still in pilot. What turns a pilot into an annual licence is the test." },
+  { sector: "Security operations", bottleneck: "Proof before commitment shifts risk to the vendor, so budget and engineer load may decide margin." },
+  { sector: "Memory layer for AI agents", bottleneck: "A small set of high-volume agent products may need to carry revenue. Sign-ups do not show which accounts they are." },
+  { sector: "Tokenised asset platform", bottleneck: "Four audiences carry different trust bars, and reported usage may not answer an issuer credibility check." },
+  { sector: "Autonomous systems software", bottleneck: "Two verticals risk pilot sprawl. One beachhead and a repeatable pilot-to-contract path matter more." },
+  { sector: "E-invoicing and tax compliance", bottleneck: "Mandate dates create demand. Interest must be sorted early by date, system, and budget owner." },
+  { sector: "Payments and billing for software", bottleneck: "Self-serve pull looks strong. What qualifies a larger software account needs its own motion." },
+  { sector: "Creator marketing platform", bottleneck: "Qualified brand buyers may be lost between a managed service promise and a software platform promise." },
+  { sector: "Customer support automation", bottleneck: "Support opens the door. Who can buy the wider offer needs clearer separation." },
+  { sector: "AI for industrial distribution", bottleneck: "Custom AI across many industrial categories may blur the ideal customer and first use case." },
+  { sector: "Electronics design software", bottleneck: "Enterprise pipeline needs segmentation by design stack, board complexity, and verification pain." },
+  { sector: "Aftersales claims and returns platform", bottleneck: "Qualified accounts need separation by claim volume, category, incumbent process, and budget owner." },
+  { sector: "Ad signal and customer data infrastructure", bottleneck: "Partner referrals and inbound interest may leak if accounts are not qualified by spend, signal breakage, and stack." },
+  { sector: "Stablecoin payment infrastructure", bottleneck: "Each corridor needs its own first buyer and partner qualification, or unlike buyers end up in one pipeline." },
+  { sector: "Insurance loss control software", bottleneck: "Clearest proof is one carrier in property. How far it travels to other lines is the test." },
+]

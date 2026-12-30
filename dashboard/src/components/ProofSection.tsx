@@ -2,7 +2,7 @@ import Link from 'next/link'
 import styles from './ProofSection.module.css'
 
 const ANCHORS = [
-  { num: '37+', label: 'GTM teardowns completed' },
+  { num: '44+', label: 'GTM teardowns completed' },
   { num: '368', label: 'Tests across five public proof repos' },
   { num: '8', label: 'Published GTM articles' },
 ]

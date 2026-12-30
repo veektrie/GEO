@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { PRIVATE_TEARDOWN_COUNT, PRIVATE_TEARDOWNS, PUBLIC_TEARDOWNS } from '../src/data/teardowns-structured'
+import { PRIVATE_SUMMARY_ROWS, PRIVATE_TEARDOWN_COUNT, PRIVATE_TEARDOWNS, PUBLIC_TEARDOWNS } from '../src/data/teardowns-structured'
 
 const BANNED_COPY =
   /paid (client )?engagement|paid client|\bKage\b|\bKenn\b|free teardown|[\u2013\u2014]/i
@@ -62,7 +62,7 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
     await mobileCtx.close()
   })
 
-  test('renders the library with 10 named cards, a 10 / 44 ledger and 9 private rows', async ({ browser }) => {
+  test('renders the library with 10 named cards, a 10 / 65 ledger and 65 private rows', async ({ browser }) => {
     for (const vp of [
       { width: 1280, height: 900, name: 'desktop' },
       { width: 390, height: 844, name: 'mobile' },
@@ -79,8 +79,10 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
       expect(await page.locator('main article h3').allInnerTexts()).toEqual(
         PUBLIC_TEARDOWNS.map((t) => t.companyName)
       )
-      expect(await page.locator('main dl dd').allInnerTexts()).toEqual(['10', '44'])
+      expect(await page.locator('main dl dd').allInnerTexts()).toEqual(['10', String(PRIVATE_TEARDOWN_COUNT)])
+      await expect(page.locator('#private li')).toHaveCount(PRIVATE_TEARDOWN_COUNT)
       await expect(page.locator('#private li a')).toHaveCount(PRIVATE_TEARDOWNS.length)
+      expect(PRIVATE_TEARDOWNS.length + PRIVATE_SUMMARY_ROWS.length).toBe(PRIVATE_TEARDOWN_COUNT)
       for (const t of PUBLIC_TEARDOWNS) {
         await expect(page.locator(`main article a[href="/teardowns/${t.slug}"]`)).toHaveCount(1)
       }
@@ -250,7 +252,7 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
     const llmsText = await llmsRes.text()
     expect(llmsText).toContain('# Strata: Signal-Based Outbound GTM Engineering')
     expect(llmsText).toContain('Brand: Strata')
-    expect(llmsText).toContain('37+ teardowns completed')
+    expect(llmsText).toContain('44+ teardowns completed')
     expect(llmsText).toContain(`${PUBLIC_TEARDOWNS.length} independent teardowns published`)
     expect(llmsText).toContain(`A further ${PRIVATE_TEARDOWN_COUNT} teardowns are private`)
     expect(llmsText).toContain('/teardowns/act101-ai')

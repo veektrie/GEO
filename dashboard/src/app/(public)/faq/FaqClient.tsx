@@ -104,7 +104,7 @@ export default function FaqClient({ faqs }: FaqClientProps) {
             Still have a pipeline <span className={styles.slab}>leak to name?</span>
           </h2>
           <p className={styles.darkSub}>
-            <strong>37+ teardowns completed.</strong> We review every teardown brief
+            <strong>44+ teardowns completed.</strong> We review every teardown brief
             directly and state the leaks in priority order, in writing.
           </p>
           <Link href="/#diagnostic-form" className={styles.ctaGreen}>

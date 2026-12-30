@@ -5,6 +5,7 @@ import TeardownLibrary from '@/components/teardowns/TeardownLibrary'
 import {
   PRIVATE_TEARDOWN_COUNT,
   PRIVATE_TEARDOWN_LABEL,
+  PRIVATE_SUMMARY_ROWS,
   PRIVATE_TEARDOWNS,
   PUBLIC_TEARDOWNS,
   TEARDOWN_LABEL,
@@ -117,7 +118,7 @@ export default function TeardownsIndexPage() {
         <section id="private" className={styles.privateSection}>
           <h2 className={styles.sectionTitle}>Private. Sector only.</h2>
           <p className={styles.sectionNote}>
-            Nine open as redacted reads. No name, no logo, no identifying metrics.
+            {PRIVATE_TEARDOWN_COUNT} shown by sector. Nine open as redacted reads, the rest are summary rows. No name, no logo, no identifying metrics.
           </p>
           <ul className={styles.rows}>
             {PRIVATE_TEARDOWNS.map((item) => (
@@ -127,6 +128,15 @@ export default function TeardownsIndexPage() {
                   <span>{item.bottleneck}</span>
                   <em>{PRIVATE_TEARDOWN_LABEL}</em>
                 </Link>
+              </li>
+            ))}
+            {PRIVATE_SUMMARY_ROWS.map((item, index) => (
+              <li key={`${item.sector}-${index}`}>
+                <div className={styles.row}>
+                  <strong>{item.sector}</strong>
+                  <span>{item.bottleneck}</span>
+                  <em>{PRIVATE_TEARDOWN_LABEL}</em>
+                </div>
               </li>
             ))}
           </ul>
