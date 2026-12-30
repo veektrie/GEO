@@ -1,25 +1,28 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
+import { jsonLd } from '@/lib/jsonLd'
+import { breadcrumbLd, ORG_ID } from '@/lib/seo'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
   title: "MVP Build",
   description: "MVP build inside Launch Studio: landing page, offer and first outbound system for a product or motion going to market, scoped after research.",
   alternates: { canonical: "https://www.aeostrata.com/services/launch-studio/mvp-build" },
-  openGraph: { title: "MVP Build | Strata Launch Studio", description: "Build the smallest thing that can sell.", url: "https://www.aeostrata.com/services/launch-studio/mvp-build", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata MVP Build" }] },
-  twitter: { title: "MVP Build | Strata Launch Studio", description: "Build the smallest thing that can sell.", card: 'summary_large_image' },
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: "MVP Build | Strata Launch Studio", description: "Build the smallest thing that can sell.", url: "https://www.aeostrata.com/services/launch-studio/mvp-build", siteName: 'Strata', type: 'website' },
+  twitter: { images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: "MVP Build | Strata Launch Studio", description: "Build the smallest thing that can sell.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "MVP Build",
   description: "MVP build inside Launch Studio: landing page, offer and first outbound system for a product or motion going to market, scoped after research.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
+  url: 'https://www.aeostrata.com/services/launch-studio/mvp-build',
+  provider: { '@id': ORG_ID },
 }
 
 export default function MvpBuildPage() {
   return (
     <div className={styles.page}>
-      <Script id="ld-mvp-build" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_SERVICE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(LD_SERVICE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd([{ name: 'Services', path: '/services' }, { name: 'Launch Studio', path: '/services/launch-studio' }, { name: 'MVP Build', path: '/services/launch-studio/mvp-build' }])) }} />
       <Hero title="Build the smallest" slab="thing that can sell." cta="Scope the MVP" note="Launch engagements scoped after research."
         sub={<>MVP build inside Launch Studio: <strong>landing page, offer and first outbound system</strong> for a product or motion going to market, scoped after research.</>} />
       <section className={styles.innerTight}>

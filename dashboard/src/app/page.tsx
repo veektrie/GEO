@@ -12,6 +12,8 @@ import { generateFaqSchema, getFeaturedFaqs } from '@/data/faqs'
 import SiteFooter from '@/components/SiteFooter'
 import TeardownFormSection from '@/components/TeardownFormSection'
 import ClosingCtaBand from '@/components/ClosingCtaBand'
+import { jsonLd } from '@/lib/jsonLd'
+import { ORG_ID } from '@/lib/seo'
 
 // Homepage order after the 20 December 2026 upgrade. Diagnostic, FAQ and
 // fit appear once each, in the sections below. Regression check on every
@@ -19,8 +21,12 @@ import ClosingCtaBand from '@/components/ClosingCtaBand'
 // hits for the retired pre-upgrade section headings.
 function LandingPageContent() {
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <SiteNav />
+      <main id="main">
 
       {/* Hero variant B, strata terraces, centered, logo carousel */}
       <SolarHero />
@@ -45,18 +51,19 @@ function LandingPageContent() {
 
       {/* Closing CTA band near footer, separate from form, approved option B */}
       <ClosingCtaBand />
+      </main>
 
       <SiteFooter />
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_HOME_FAQ) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(LD_HOME_FAQ) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_HOME_SERVICE) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(LD_HOME_SERVICE) }}
       />
-    </main>
+    </div>
   )
 }
 
@@ -65,6 +72,7 @@ const LD_HOME_FAQ = generateFaqSchema(getFeaturedFaqs())
 const LD_HOME_SERVICE = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': ORG_ID,
   name: 'Strata',
   url: 'https://www.aeostrata.com',
   description:

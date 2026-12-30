@@ -1,25 +1,28 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
+import { jsonLd } from '@/lib/jsonLd'
+import { breadcrumbLd, ORG_ID } from '@/lib/seo'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
   title: "GTM Research",
   description: "GTM research for launches and new motions: buyers, competitors and the words the market already uses, turned into positioning and targeting decisions.",
   alternates: { canonical: "https://www.aeostrata.com/services/launch-studio/gtm-research" },
-  openGraph: { title: "GTM Research | Strata Launch Studio", description: "Research before a page is written.", url: "https://www.aeostrata.com/services/launch-studio/gtm-research", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata GTM Research" }] },
-  twitter: { title: "GTM Research | Strata Launch Studio", description: "Research before a page is written.", card: 'summary_large_image' },
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: "GTM Research | Strata Launch Studio", description: "Research before a page is written.", url: "https://www.aeostrata.com/services/launch-studio/gtm-research", siteName: 'Strata', type: 'website' },
+  twitter: { images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: "GTM Research | Strata Launch Studio", description: "Research before a page is written.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "GTM Research",
   description: "GTM research for launches and new motions: buyers, competitors and the words the market already uses, turned into positioning and targeting decisions.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
+  url: 'https://www.aeostrata.com/services/launch-studio/gtm-research',
+  provider: { '@id': ORG_ID },
 }
 
 export default function GtmResearchPage() {
   return (
     <div className={styles.page}>
-      <Script id="ld-gtm-research" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_SERVICE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(LD_SERVICE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd([{ name: 'Services', path: '/services' }, { name: 'Launch Studio', path: '/services/launch-studio' }, { name: 'GTM Research', path: '/services/launch-studio/gtm-research' }])) }} />
       <Hero title="Research before" slab="a page is written." cta="Start with research" note="Research engagements scoped after fit check."
         sub={<>GTM research for launches and new motions: <strong>buyers, competitors and the words the market already uses</strong>, turned into positioning and targeting decisions.</>} />
       <section className={styles.innerTight}>

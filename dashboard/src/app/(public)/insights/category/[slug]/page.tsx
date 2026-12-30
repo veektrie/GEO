@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import { getPostsByCategory, getCategoryBySlug, getCategories } from '@/lib/sanity/queries'
 import { DarkClose, trancheStyles as styles } from '@/components/TrancheOne'
 import { ArticleRow, CategoryRow, trancheThreeStyles as t3 } from '@/components/TrancheThree'
+import { jsonLd } from '@/lib/jsonLd'
+import { breadcrumbLd } from '@/lib/seo'
 
 const SITE_URL = 'https://www.aeostrata.com'
 export async function generateStaticParams() {
@@ -25,7 +27,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${category.title} | Strata Insights`, url: `${SITE_URL}/insights/category/${slug}`, isPartOf: { '@type': 'Blog', name: 'Strata Insights', url: `${SITE_URL}/insights` } }
   return (
     <div className={styles.page}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd([{ name: 'Insights', path: '/insights' }, { name: category.title, path: `/insights/category/${slug}` }])) }} />
       <section className={styles.inner}>
         <div className={styles.rule} />
         <p className={t3.breadcrumb}><Link href="/insights">Insights</Link> / Category</p>

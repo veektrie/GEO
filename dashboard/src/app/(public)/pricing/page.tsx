@@ -1,17 +1,43 @@
 import type { Metadata } from 'next'
 import { DarkClose, Hero, Price, Rows, trancheStyles as styles } from '@/components/TrancheOne'
+import { jsonLd } from '@/lib/jsonLd'
+import { breadcrumbLd, ORG_ID, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Pricing',
+  title: 'GTM Engineering Pricing',
   description: 'Five ways in, one sensible order. GTM Teardown scoped first, Diagnostic $3,000 one time, architecture plan, build and fractional GTM engineering scoped after fit check.',
   alternates: { canonical: 'https://www.aeostrata.com/pricing' },
-  openGraph: { title: 'Pricing | Strata', description: 'Start with the leak. Pay for the system.', url: 'https://www.aeostrata.com/pricing', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Pricing' }] },
-  twitter: { title: 'Pricing | Strata', description: 'Start with the leak. Pay for the system.', card: 'summary_large_image' },
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Pricing | Strata', description: 'Start with the leak. Pay for the system.', url: 'https://www.aeostrata.com/pricing', siteName: 'Strata', type: 'website' },
+  twitter: { images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Pricing | Strata', description: 'Start with the leak. Pay for the system.', card: 'summary_large_image' },
+}
+
+// Only the Diagnostic carries a numeric price. Every other offering is
+// scoped after a fit check, so no price is stated for them here either.
+const LD_PRICING = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Strata engagement models',
+  url: `${SITE_URL}/pricing`,
+  provider: { '@id': ORG_ID },
+  itemListElement: [
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'GTM Teardown', url: `${SITE_URL}/#diagnostic-form` } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'GTM Architecture Plan' } },
+    {
+      '@type': 'Offer',
+      price: '3000',
+      priceCurrency: 'USD',
+      itemOffered: { '@type': 'Service', name: 'Diagnostic', url: `${SITE_URL}/services/gtm-engineering/diagnostic` },
+    },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Build' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Fractional GTM Engineering' } },
+  ],
 }
 
 export default function PricingPage() {
   return (
     <div className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(LD_PRICING) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd([{ name: 'Pricing', path: '/pricing' }])) }} />
       <Hero title="Start with the leak." slab="Pay for the system." cta="Start with the teardown"
         sub={<>Five ways in, one order that makes sense. <strong>65+ teardowns</strong> come first, because pricing a build before naming the leak is guessing with a bigger invoice.</>} />
       <section className={styles.innerTight}>

@@ -48,21 +48,21 @@ export async function generateMetadata({
     alternates: { canonical },
     robots: item ? undefined : { index: false, follow: true },
     openGraph: {
+      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }],
       title: entry.title,
       description,
       type: 'article',
       url: canonical,
-      images: ['/logo-horizontal.jpeg'],
       ...(item && {
         publishedTime: item.dateISO,
         modifiedTime: item.updatedISO ?? item.dateISO,
       }),
     },
     twitter: {
+      images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }],
       card: 'summary_large_image',
       title: entry.title,
       description,
-      images: ['/logo-horizontal.jpeg'],
     },
   }
 }
@@ -120,7 +120,7 @@ function PublicDetail({ item }: { item: PublicTeardown }) {
   }
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
       <ReadingProgressBar />
@@ -289,14 +289,14 @@ function PublicDetail({ item }: { item: PublicTeardown }) {
 
         <TeardownCtaBand heading="Your surface, read like this." cta="Find your leak" />
       </div>
-    </main>
+    </div>
   )
 }
 
 /** Kept reachable, noindex, and out of the library, sitemap, llms files and related links. */
 function SelfAnalysis({ entry }: { entry: TeardownEntry }) {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <ReadingProgressBar />
       <div className={styles.wrap}>
         <Breadcrumb current={entry.companyName} />
@@ -315,6 +315,6 @@ function SelfAnalysis({ entry }: { entry: TeardownEntry }) {
         </p>
         <TeardownCtaBand heading="Your surface, read like this." cta="Find your leak" />
       </div>
-    </main>
+    </div>
   )
 }

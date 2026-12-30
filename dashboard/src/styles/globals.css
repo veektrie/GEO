@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+/* Fonts load once from the root layout head with preconnect and display=swap. */
+
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 200; background: #0B0F12; color: #FFFFFF; padding: 12px 20px; }
+.skip-link:focus { left: 16px; top: 16px; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 

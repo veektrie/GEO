@@ -1,18 +1,34 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
+import { jsonLd } from '@/lib/jsonLd'
+import { breadcrumbLd, ORG_ID, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Services',
+  title: 'GTM Engineering Services',
   description: 'Two practices, one pipeline. GTM Engineering for signal-based outbound, Launch Studio for offers going to market, plus diagnostic, teardowns and pricing.',
   alternates: { canonical: 'https://www.aeostrata.com/services' },
-  openGraph: { title: 'Services | Strata', description: 'Two practices. One pipeline.', url: 'https://www.aeostrata.com/services', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Services' }] },
-  twitter: { title: 'Services | Strata', description: 'Two practices. One pipeline.', card: 'summary_large_image' },
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Services | Strata', description: 'Two practices. One pipeline.', url: 'https://www.aeostrata.com/services', siteName: 'Strata', type: 'website' },
+  twitter: { images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Services | Strata', description: 'Two practices. One pipeline.', card: 'summary_large_image' },
+}
+
+const LD_SERVICES = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Strata services',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'GTM Engineering', url: `${SITE_URL}/services/gtm-engineering` },
+    { '@type': 'ListItem', position: 2, name: 'Launch Studio', url: `${SITE_URL}/services/launch-studio` },
+    { '@type': 'ListItem', position: 3, name: 'GTM Diagnostic', url: `${SITE_URL}/services/gtm-engineering/diagnostic` },
+  ],
+  provider: { '@id': ORG_ID },
 }
 
 export default function ServicesPage() {
   return (
     <div className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(LD_SERVICES) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd([{ name: 'Services', path: '/services' }])) }} />
       <Hero title="Two practices." slab="One pipeline."
         sub={<>GTM Engineering for teams with a product that works. Launch Studio for teams taking an offer to market. <strong>Both start with the leak.</strong></>} />
       <section className={styles.innerTight}>

@@ -285,7 +285,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
           </aside>
 
           {/* ── MAIN CONTENT AREA ── */}
-          <main className={styles.docMain}>
+          <div className={styles.docMain}>
             {/* ── ACT I : 2. THE PROBLEM & STAT STRIP ── */}
             <div className={styles.sectionHead} id="problem">
             <h2 className={styles.sectionTitle}>Most Founders Don&rsquo;t Fail Because the Idea Is Bad</h2>
@@ -670,7 +670,7 @@ export default function LaunchStudioClient({ pillars, faqs }: LaunchStudioClient
               </Link>
             </div>
           </div>
-        </main>
+        </div>
       </div>
 
         {/* ── ACT IV : 11. FINAL CTA (FLOATING GLOBE TEMPLATE: NO PILLS) ── */}

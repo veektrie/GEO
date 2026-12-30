@@ -1,25 +1,28 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
+import { jsonLd } from '@/lib/jsonLd'
+import { breadcrumbLd, ORG_ID } from '@/lib/seo'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
   title: "Launch Execution",
   description: "Launch execution for products and new motions: page, sequences, partner outreach and measurement run as one campaign with a fix order after.",
   alternates: { canonical: "https://www.aeostrata.com/services/launch-studio/launch-execution" },
-  openGraph: { title: "Launch Execution | Strata Launch Studio", description: "Launch week is a system, not a post.", url: "https://www.aeostrata.com/services/launch-studio/launch-execution", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Launch Execution" }] },
-  twitter: { title: "Launch Execution | Strata Launch Studio", description: "Launch week is a system, not a post.", card: 'summary_large_image' },
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: "Launch Execution | Strata Launch Studio", description: "Launch week is a system, not a post.", url: "https://www.aeostrata.com/services/launch-studio/launch-execution", siteName: 'Strata', type: 'website' },
+  twitter: { images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: "Launch Execution | Strata Launch Studio", description: "Launch week is a system, not a post.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "Launch Execution",
   description: "Launch execution for products and new motions: page, sequences, partner outreach and measurement run as one campaign with a fix order after.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
+  url: 'https://www.aeostrata.com/services/launch-studio/launch-execution',
+  provider: { '@id': ORG_ID },
 }
 
 export default function LaunchExecutionPage() {
   return (
     <div className={styles.page}>
-      <Script id="ld-launch-execution" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_SERVICE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(LD_SERVICE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd([{ name: 'Services', path: '/services' }, { name: 'Launch Studio', path: '/services/launch-studio' }, { name: 'Launch Execution', path: '/services/launch-studio/launch-execution' }])) }} />
       <Hero title="Launch week is" slab="a system, not a post." cta="Plan launch week" note="Launch engagements scoped after research."
         sub={<>Launch execution for products and new motions: <strong>page, sequences, partner outreach and measurement</strong> run as one campaign with a fix order after.</>} />
       <section className={styles.innerTight}>

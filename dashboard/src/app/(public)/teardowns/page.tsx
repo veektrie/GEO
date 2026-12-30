@@ -11,6 +11,7 @@ import {
   TEARDOWN_LABEL,
 } from '@/data/teardowns-structured'
 import { jsonLd } from '@/lib/jsonLd'
+import { breadcrumbLd } from '@/lib/seo'
 import styles from './teardowns.module.css'
 
 const SITE_URL = 'https://www.aeostrata.com'
@@ -23,17 +24,17 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/teardowns` },
   openGraph: {
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }],
     title: TITLE,
     description: DESCRIPTION,
     type: 'website',
     url: `${SITE_URL}/teardowns`,
-    images: ['/logo-horizontal.jpeg'],
   },
   twitter: {
+    images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }],
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/logo-horizontal.jpeg'],
   },
 }
 
@@ -84,8 +85,9 @@ export default function TeardownsIndexPage() {
   }
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(itemList) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd([{ name: 'Teardowns', path: '/teardowns' }])) }} />
 
       <header className={`${styles.wrap} ${styles.hero} ${styles.reveal}`}>
         <div>
@@ -157,6 +159,6 @@ export default function TeardownsIndexPage() {
 
         <TeardownCtaBand heading="Want your leak named?" cta="Request a GTM teardown" />
       </div>
-    </main>
+    </div>
   )
 }

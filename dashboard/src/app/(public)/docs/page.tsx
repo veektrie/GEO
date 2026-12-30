@@ -4,8 +4,8 @@ import { trancheThreeStyles as t3 } from '@/components/TrancheThree'
 export const metadata: Metadata = {
   title: 'Client Documentation', description: 'Documentation you actually keep: runbooks, field maps, sequence docs and handover records inside your own accounts.',
   alternates: { canonical: 'https://www.aeostrata.com/docs' },
-  openGraph: { title: 'Client Documentation | Strata', description: 'Documentation you actually keep.', url: 'https://www.aeostrata.com/docs', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Client Documentation' }] },
-  twitter: { title: 'Client Documentation | Strata', description: 'Documentation you actually keep.', card: 'summary_large_image' },
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Client Documentation | Strata', description: 'Documentation you actually keep.', url: 'https://www.aeostrata.com/docs', siteName: 'Strata', type: 'website' },
+  twitter: { images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Client Documentation | Strata', description: 'Documentation you actually keep.', card: 'summary_large_image' },
 }
 const docs = [
   ['01', 'RUNBOOKS', 'How the system runs', 'Signal sources, tiering rules, refresh cadence, failure alerts and the weekly operating rhythm, step by step.'],
