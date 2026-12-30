@@ -1,14 +1,13 @@
 import type { MetadataRoute } from 'next'
 import { getPostSlugs, getCategories } from '@/lib/sanity/queries'
 import { PUBLIC_TEARDOWNS } from '@/data/teardowns-structured'
+import { MASTER_INSIGHT_POSTS } from '@/data/insightsData'
 
 const BASE_URL = 'https://www.aeostrata.com'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Use YYYY-MM-DD format to avoid Search Console parsing discrepancies
-  const today = new Date()
-  const lastModified = today.toISOString().split('T')[0]
-
+  // lastModified is only set where a real content date exists. No build-date
+  // stamps: they teach crawlers to ignore the field.
   const latestTeardown = PUBLIC_TEARDOWNS.map((item) => item.updatedISO ?? item.dateISO).sort().at(-1)
 
   // ── Core Commercial & Architectural Routes ─────────────────────────────────
@@ -101,16 +100,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.warn('[sitemap] Remote fetch skipped or timed out, activating local dataset.', err)
   }
 
-  // Deterministic fallback guarantee: always preserve core thought-leadership articles in sitemap
+  // Deterministic fallback guarantee: if Sanity is unreachable, the local
+  // insights dataset still puts every published article in the sitemap.
   if (postRoutes.length === 0) {
-    const fallbackSlugs = [
-      { slug: 'how-to-build-an-mvp-without-a-technical-cofounder-africa', lastModified: '2026-10-07' },
-      { slug: 'gtm-research-for-early-stage-african-startups', lastModified: '2026-10-06' },
-      { slug: 'website-vs-mvp-what-to-build-first-and-why', lastModified: '2026-10-05' },
-    ]
-    postRoutes = fallbackSlugs.map((p) => ({
+    postRoutes = MASTER_INSIGHT_POSTS.map((p) => ({
       url: `${BASE_URL}/insights/${p.slug}`,
-      lastModified: p.lastModified,
+      ...(p.publishedAt ? { lastModified: p.publishedAt.split('T')[0] } : {}),
       changeFrequency: 'weekly' as const,
       priority: 0.85,
     }))
@@ -125,7 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   }
 
-  return [
+  const all: MetadataRoute.Sitemap = [
     ...staticRoutes.map((route) => ({
       url: `${BASE_URL}${route.url}`,
       ...(route.lastModified ? { lastModified: route.lastModified } : {}),
@@ -135,4 +130,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...postRoutes,
     ...categoryRoutes,
   ]
+  return [...new Map(all.map((route) => [route.url, route])).values()]
 }

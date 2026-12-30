@@ -1,25 +1,28 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
+import { jsonLd } from '@/lib/jsonLd'
+import { breadcrumbLd, ORG_ID } from '@/lib/seo'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
   title: "Customer Success Handoff",
   description: "Customer success handoff systems: closed-won context, onboarding signals and expansion triggers passed from sales to success without the thread going cold.",
   alternates: { canonical: "https://www.aeostrata.com/services/gtm-engineering/customer-success" },
-  openGraph: { title: "Customer Success Handoff | Strata", description: "Closed won is a handoff, not a finish.", url: "https://www.aeostrata.com/services/gtm-engineering/customer-success", siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: "Strata Customer Success Handoff" }] },
-  twitter: { title: "Customer Success Handoff | Strata", description: "Closed won is a handoff, not a finish.", card: 'summary_large_image' },
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: "Customer Success Handoff | Strata", description: "Closed won is a handoff, not a finish.", url: "https://www.aeostrata.com/services/gtm-engineering/customer-success", siteName: 'Strata', type: 'website' },
+  twitter: { images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: "Customer Success Handoff | Strata", description: "Closed won is a handoff, not a finish.", card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: "Customer Success Handoff",
   description: "Customer success handoff systems: closed-won context, onboarding signals and expansion triggers passed from sales to success without the thread going cold.",
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
+  url: 'https://www.aeostrata.com/services/gtm-engineering/customer-success',
+  provider: { '@id': ORG_ID },
 }
 
 export default function CustomerSuccessPage() {
   return (
     <div className={styles.page}>
-      <Script id="ld-customer-success" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_SERVICE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(LD_SERVICE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd([{ name: 'Services', path: '/services' }, { name: 'GTM Engineering', path: '/services/gtm-engineering' }, { name: 'Customer Success Handoff', path: '/services/gtm-engineering/customer-success' }])) }} />
       <Hero title="Closed won is" slab="a handoff, not a finish." cta="Fix the handoff" note="Scoped after fit check. Teardown first for most teams."
         sub={<>Customer success handoff systems: <strong>closed-won context, onboarding signals and expansion triggers</strong> passed from sales to success without the thread going cold.</>} />
       <section className={styles.innerTight}>

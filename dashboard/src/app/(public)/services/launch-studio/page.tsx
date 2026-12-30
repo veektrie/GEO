@@ -1,20 +1,21 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
+import { jsonLd } from '@/lib/jsonLd'
+import { breadcrumbLd, ORG_ID } from '@/lib/seo'
 import { DarkClose, Hero, Meta, Rows, trancheStyles as styles } from '@/components/TrancheOne'
 
 export const metadata: Metadata = {
   title: 'Launch Studio',
   description: 'Launch the offer, then the pipeline. GTM research, positioning and launch execution for teams taking a product or a new motion to market. Engagements scoped after research.',
   alternates: { canonical: 'https://www.aeostrata.com/services/launch-studio' },
-  openGraph: { title: 'Launch Studio | Strata', description: 'Launch the offer. Then the pipeline.', url: 'https://www.aeostrata.com/services/launch-studio', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Launch Studio' }] },
-  twitter: { title: 'Launch Studio | Strata', description: 'Launch the offer. Then the pipeline.', card: 'summary_large_image' },
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Launch Studio | Strata', description: 'Launch the offer. Then the pipeline.', url: 'https://www.aeostrata.com/services/launch-studio', siteName: 'Strata', type: 'website' },
+  twitter: { images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Launch Studio | Strata', description: 'Launch the offer. Then the pipeline.', card: 'summary_large_image' },
 }
 
 const LD_SERVICE = {
   '@context': 'https://schema.org', '@type': 'Service', name: 'Strata Launch Studio', serviceType: 'GTM Launch',
   url: 'https://www.aeostrata.com/services/launch-studio',
   description: 'GTM research, positioning and messaging, and launch execution for teams taking a product or a new motion to market. Engagements scoped after research.',
-  provider: { '@type': 'Organization', name: 'Strata', url: 'https://www.aeostrata.com' },
+  provider: { '@id': ORG_ID },
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Launch Studio Components', itemListElement: [
     { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'GTM Research', url: 'https://www.aeostrata.com/services/launch-studio/gtm-research' } },
     { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Launch Execution', url: 'https://www.aeostrata.com/services/launch-studio/launch-execution' } },
@@ -25,7 +26,8 @@ const LD_SERVICE = {
 export default function LaunchStudioPage() {
   return (
     <div className={styles.page}>
-      <Script id="ld-launch-studio" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_SERVICE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(LD_SERVICE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd([{ name: 'Services', path: '/services' }, { name: 'Launch Studio', path: '/services/launch-studio' }])) }} />
       <Hero title="Launch the offer." slab="Then the pipeline." cta="Plan the launch" note="Launch engagements scoped after research."
         sub={<>For teams taking a product or a new motion to market. Research, positioning and the first outbound system, <strong>built in that order</strong>.</>} />
       <section className={styles.innerTight}>

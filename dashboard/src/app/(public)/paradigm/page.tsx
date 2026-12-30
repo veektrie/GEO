@@ -4,8 +4,8 @@ import { trancheThreeStyles as t3 } from '@/components/TrancheThree'
 export const metadata: Metadata = {
   title: 'Paradigm', description: 'The Strata thesis: outbound is an engineering problem. Pipeline leaks are system faults, not effort shortages.',
   alternates: { canonical: 'https://www.aeostrata.com/paradigm' },
-  openGraph: { title: 'Paradigm | Strata', description: 'Outbound is an engineering problem.', url: 'https://www.aeostrata.com/paradigm', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Paradigm' }] },
-  twitter: { title: 'Paradigm | Strata', description: 'Outbound is an engineering problem.', card: 'summary_large_image' },
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Paradigm | Strata', description: 'Outbound is an engineering problem.', url: 'https://www.aeostrata.com/paradigm', siteName: 'Strata', type: 'website' },
+  twitter: { images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Paradigm | Strata', description: 'Outbound is an engineering problem.', card: 'summary_large_image' },
 }
 export default function ParadigmPage() {
   return (

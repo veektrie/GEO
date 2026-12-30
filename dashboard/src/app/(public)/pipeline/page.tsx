@@ -4,8 +4,8 @@ import { trancheThreeStyles as t3 } from '@/components/TrancheThree'
 export const metadata: Metadata = {
   title: 'Pipeline', description: 'One pipeline, four owned stages: target, enrich, send, record. Where signal becomes meeting, and where it usually leaks.',
   alternates: { canonical: 'https://www.aeostrata.com/pipeline' },
-  openGraph: { title: 'Pipeline | Strata', description: 'One pipeline. Four owned stages.', url: 'https://www.aeostrata.com/pipeline', siteName: 'Strata', type: 'website', images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata Pipeline' }] },
-  twitter: { title: 'Pipeline | Strata', description: 'One pipeline. Four owned stages.', card: 'summary_large_image' },
+  openGraph: { images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Pipeline | Strata', description: 'One pipeline. Four owned stages.', url: 'https://www.aeostrata.com/pipeline', siteName: 'Strata', type: 'website' },
+  twitter: { images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: 'Pipeline | Strata', description: 'One pipeline. Four owned stages.', card: 'summary_large_image' },
 }
 const stages = [
   ['01 / TARGET', 'Signal-ranked accounts', 'ICP fit scored, urgency from live buying signals, suppression applied before anything loads.', '1,000', 'example accounts tiered'],

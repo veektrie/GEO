@@ -1,16 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import { StrataTracker } from '@/lib/StrataTracker'
+import { jsonLd } from '@/lib/jsonLd'
+import { ORG_ID, PERSON_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo'
 import '../styles/globals.css'
 
-const SITE_URL = 'https://www.aeostrata.com'
-
-const OG_IMAGE = {
-  url: '/logo-horizontal.jpeg',
-  width: 1080,
-  height: 360,
-  alt: 'Strata | Signal-Based Outbound GTM Engineering',
-}
 
 export const metadata: Metadata = {
   title: {
@@ -18,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s | Strata',
   },
   description:
-    'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
+    'Signal-based outbound GTM engineering for B2B SaaS, fintech and payments: ICP, buying signals, Clay enrichment, sending infrastructure and HubSpot RevOps.',
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: SITE_URL,
@@ -28,17 +22,15 @@ export const metadata: Metadata = {
     siteName: 'Strata',
     title: 'Strata | Signal-Based Outbound GTM Engineering',
     description:
-      'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
+      'Signal-based outbound GTM engineering for B2B SaaS, fintech and payments: ICP, buying signals, Clay enrichment, sending infrastructure and HubSpot RevOps.',
     url: SITE_URL,
-    images: [OG_IMAGE],
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Strata | Signal-Based Outbound GTM Engineering',
     description:
-      'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
-    images: ['/logo-horizontal.jpeg'],
+      'Signal-based outbound GTM engineering for B2B SaaS, fintech and payments: ICP, buying signals, Clay enrichment, sending infrastructure and HubSpot RevOps.',
   },
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
@@ -65,27 +57,49 @@ export const viewport: Viewport = {
 
 const GA_ID = 'G-G5T5Y7WFKL'
 
-const LD_ORGANIZATION = {
+const LD_GRAPH = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Strata',
-  url: SITE_URL,
-  logo: `${SITE_URL}/strata-logo-horizontal-black.svg`,
-  description:
-    'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
-  contactPoint: [
-    { '@type': 'ContactPoint', email: 'sales@aeostrata.com', contactType: 'sales' },
-    { '@type': 'ContactPoint', email: 'help@aeostrata.com', contactType: 'customer support' },
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': ORG_ID,
+      name: 'Strata',
+      url: SITE_URL,
+      logo: `${SITE_URL}/strata-logo-horizontal-black.svg`,
+      description: 'Signal-based outbound GTM engineering for B2B SaaS, fintech and payments: ICP, buying signals, Clay enrichment, sending infrastructure and HubSpot RevOps.',
+      email: 'sales@aeostrata.com',
+      contactPoint: [
+        { '@type': 'ContactPoint', email: 'sales@aeostrata.com', contactType: 'sales' },
+        { '@type': 'ContactPoint', email: 'help@aeostrata.com', contactType: 'customer support' },
+      ],
+      knowsAbout: [
+        'GTM engineering',
+        'Signal-based outbound',
+        'Clay enrichment waterfalls',
+        'Cold email deliverability',
+        'HubSpot RevOps',
+        'GTM teardowns',
+      ],
+      sameAs: ['https://www.adugbovictory.com'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: SITE_URL,
+      name: 'Strata',
+      inLanguage: 'en',
+      description: 'Signal-based outbound GTM engineering for B2B SaaS, fintech and payments: ICP, buying signals, Clay enrichment, sending infrastructure and HubSpot RevOps.',
+      publisher: { '@id': ORG_ID },
+    },
+    {
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      name: 'Victory Adugbo',
+      jobTitle: 'GTM Engineer',
+      url: 'https://www.adugbovictory.com',
+      worksFor: { '@id': ORG_ID },
+    },
   ],
-  sameAs: [],
-}
-
-const LD_WEBSITE = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  url: SITE_URL,
-  name: 'Strata',
-  description: 'Signal-based outbound systems for B2B SaaS, fintech and cross-border payments teams: ICP and TAM, buying signals, Clay and Apollo enrichment, Smartlead and Instantly sending infrastructure, and HubSpot as the system of record.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -95,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-        <link rel="alternate" type="text/markdown" title="LLMs.txt" href="/llms.txt" />
+        <link rel="describedby" type="text/markdown" title="LLMs.txt" href="/llms.txt" />
         <link rel="alternate" type="text/markdown" title="LLMs-full.txt" href="/llms-full.txt" />
       </head>
       <body suppressHydrationWarning>
@@ -105,11 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* ── Structured Data ── */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_ORGANIZATION) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_WEBSITE) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(LD_GRAPH) }}
         />
 
         {/* ── Google Analytics 4 ── */}

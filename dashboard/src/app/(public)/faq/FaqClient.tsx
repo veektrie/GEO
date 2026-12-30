@@ -54,7 +54,7 @@ export default function FaqClient({ faqs }: FaqClientProps) {
             </nav>
           </div>
 
-          <main className={styles.list}>
+          <div className={styles.list}>
             {grouped.map((group) => (
               <section key={group.category} id={group.category} aria-label={group.label}>
                 <h2 className={styles.groupHeading}>
@@ -93,7 +93,7 @@ export default function FaqClient({ faqs }: FaqClientProps) {
                 })}
               </section>
             ))}
-          </main>
+          </div>
         </div>
       </div>
 

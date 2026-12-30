@@ -40,17 +40,17 @@ export async function generateMetadata({
     // Kept out of search so a redacted read cannot be matched back to a company.
     robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
     openGraph: {
+      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }],
       title,
       description,
       type: 'website',
       url: canonical,
-      images: ['/logo-horizontal.jpeg'],
     },
     twitter: {
+      images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }],
       card: 'summary_large_image',
       title,
       description,
-      images: ['/logo-horizontal.jpeg'],
     },
   }
 }
@@ -65,7 +65,7 @@ export default async function PrivateTeardownPage({
   if (!item) notFound()
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <div className={styles.wrap}>
         <nav className={styles.crumb} aria-label="Breadcrumb">
           <Link href="/teardowns">Teardowns</Link>
@@ -122,6 +122,6 @@ export default async function PrivateTeardownPage({
 
         <TeardownCtaBand heading="Want your leak named?" cta="Request a read like this" />
       </div>
-    </main>
+    </div>
   )
 }

@@ -170,7 +170,7 @@ const SECTIONS: Section[] = [
 export default function LegalPage() {
   return (
     <div className={styles.legalPage}>
-      <main className={styles.legalMain}>
+      <div className={styles.legalMain}>
         <div className={styles.legalHeader}>
           <div className={styles.legalBadge}>LEGAL DOCUMENT</div>
           <h1 className={styles.legalTitle}>Terms of Service</h1>
@@ -237,7 +237,7 @@ export default function LegalPage() {
           <Link href="/privacy">Privacy Policy →</Link>
           <Link href="/">← Back to Strata</Link>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

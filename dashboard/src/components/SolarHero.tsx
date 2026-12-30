@@ -29,7 +29,7 @@ export default function SolarHero({ onOpenDiagnostic }: SolarHeroProps) {
     <>
       <section className={styles.hero} id="hero" aria-label="Strata GTM engineering">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.bg} src={HERO_BG} alt="" aria-hidden="true" />
+        <img className={styles.bg} src={HERO_BG} alt="" aria-hidden="true" fetchPriority="high" decoding="async" />
         <div className={styles.scrim} aria-hidden="true" />
         <div className={styles.copy}>
           <div className={styles.rule} aria-hidden="true" />
@@ -83,7 +83,7 @@ export default function SolarHero({ onOpenDiagnostic }: SolarHeroProps) {
                 {STACK_LOGOS.map((logo) => (
                   <span key={`${copy}-${logo.name}`} className={styles.logoItem}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={logo.src} alt="" aria-hidden="true" />
+                    <img src={logo.src} alt="" aria-hidden="true" loading="lazy" decoding="async" />
                     {logo.name}
                   </span>
                 ))}

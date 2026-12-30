@@ -8,6 +8,8 @@ import PortableTextRenderer from '@/components/PortableTextRenderer'
 import ReadingProgressBar from '@/components/ReadingProgressBar'
 import { DarkClose, trancheStyles as styles } from '@/components/TrancheOne'
 import { ArticleRow, trancheThreeStyles as t3 } from '@/components/TrancheThree'
+import { jsonLd } from '@/lib/jsonLd'
+import { metaDescription, ORG_ID, PERSON_ID } from '@/lib/seo'
 
 const SITE_URL = 'https://www.aeostrata.com'
 export async function generateStaticParams() {
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = await getPostBySlug(slug)
   if (!post) return {}
   const title = post.seoTitle || post.title
-  const description = post.seoDescription || post.excerpt
+  const description = metaDescription(post.seoDescription || post.excerpt)
   const customImageUrl = post.coverImage?.asset?.url ? urlFor(post.coverImage).width(1200).height(630).url() : undefined
   return {
     title, description, alternates: { canonical: `${SITE_URL}/insights/${slug}` },
@@ -45,8 +47,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     '@context': 'https://schema.org', '@type': ['Article', 'TechArticle'], headline: post.title, description: post.excerpt,
     url: `${SITE_URL}/insights/${slug}`, mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/insights/${slug}` },
     datePublished: post.publishedAt, dateModified: post._updatedAt, inLanguage: 'en-US',
-    author: { '@type': 'Person', name: authorName, jobTitle: 'GTM Engineer', worksFor: { '@type': 'Organization', name: 'Strata', url: SITE_URL } },
-    publisher: { '@type': 'Organization', name: 'Strata', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo-horizontal.jpeg` } },
+    author: { '@type': 'Person', '@id': PERSON_ID, name: authorName, jobTitle: 'GTM Engineer', url: 'https://www.adugbovictory.com', worksFor: { '@id': ORG_ID } },
+    publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'Strata', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/strata-logo-horizontal-black.svg` } },
     isPartOf: { '@type': 'Blog', name: 'Strata Insights', url: `${SITE_URL}/insights` },
     image: imageUrl || `${SITE_URL}/logo-horizontal.jpeg`, keywords: post.tags?.join(', ') || '',
   }
@@ -58,8 +60,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   ] }
   return (
     <div className={styles.page}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_ARTICLE) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_BREADCRUMB) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(LD_ARTICLE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(LD_BREADCRUMB) }} />
       <ReadingProgressBar />
       <section className={styles.inner}>
         <div className={styles.rule} />

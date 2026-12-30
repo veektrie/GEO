@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
+import { jsonLd } from '@/lib/jsonLd'
 import {
   ArchetypeClose,
   ArchetypeHero,
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }],
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
     siteName: 'Strata',
     type: 'article',
-    images: [{ url: '/logo-horizontal.jpeg', width: 1080, height: 360, alt: 'Strata reference architecture' }],
   },
-  twitter: { title: TITLE, description: DESCRIPTION, card: 'summary_large_image' },
+  twitter: { images: [{ url: '/twitter-image', width: 1200, height: 630, alt: 'Strata. Signal-based outbound, engineered. B2B SaaS, fintech and payments. aeostrata.com' }], title: TITLE, description: DESCRIPTION, card: 'summary_large_image' },
 }
 
 const LD_ARTICLE = techArticleSchema({
@@ -41,11 +41,7 @@ const LD_ARTICLE = techArticleSchema({
 export default function RwaTokenizationArchetypePage() {
   return (
     <div className={styles.page}>
-      <Script
-        id="ld-archetype-rwa"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(LD_ARTICLE) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(LD_ARTICLE) }} />
       <ArchetypeHero
         title="A permissioned RWA protocol,"
         slab="specified on Base L2."
