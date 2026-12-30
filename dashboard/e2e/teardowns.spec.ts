@@ -252,7 +252,7 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
     const llmsText = await llmsRes.text()
     expect(llmsText).toContain('# Strata: Signal-Based Outbound GTM Engineering')
     expect(llmsText).toContain('Brand: Strata')
-    expect(llmsText).toContain('44+ teardowns completed')
+    expect(llmsText).toContain('65+ teardowns completed')
     expect(llmsText).toContain(`${PUBLIC_TEARDOWNS.length} independent teardowns published`)
     expect(llmsText).toContain(`A further ${PRIVATE_TEARDOWN_COUNT} teardowns are private`)
     expect(llmsText).toContain('/teardowns/act101-ai')

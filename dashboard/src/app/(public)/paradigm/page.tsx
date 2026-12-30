@@ -27,7 +27,7 @@ export default function ParadigmPage() {
       <section className={styles.innerTight}>
         <Rows rows={[
           { num: '01', title: 'Systems over campaigns', body: 'A campaign ends. A system keeps ranking, verifying, sending and recording while your team sells.', right: <Meta lines={['Signals', 'Waterfalls', 'Routing']} /> },
-          { num: '02', title: 'Evidence over claims', body: '44+ teardowns completed, written findings before any build is priced, dummy data labelled dummy.', right: <Meta lines={['Teardowns', 'Findings', 'Honest labels']} /> },
+          { num: '02', title: 'Evidence over claims', body: '65+ teardowns completed, written findings before any build is priced, dummy data labelled dummy.', right: <Meta lines={['Teardowns', 'Findings', 'Honest labels']} /> },
           { num: '03', title: 'Ownership over rental', body: 'Built in your Clay, sequencer and CRM accounts. Domains, data and documentation stay yours.', right: <Meta lines={['Your stack', 'Your data', 'Your keys']} /> },
         ]} />
       </section>

@@ -18,7 +18,7 @@ const IDENTITY = `# Strata: Signal-Based Outbound GTM Engineering
 - Positioning: Signal-based outbound GTM engineering
 - Markets: B2B SaaS, fintech and payments
 - Stack: Clay, Apollo, LinkedIn Sales Navigator, Smartlead, Instantly, HubSpot, Salesforce, n8n, Zapier, REST APIs, Python, JavaScript, GA4, Microsoft Clarity
-- Proof: Our lead GTM engineer ranked in the top 4% of 3,392 GTM engineers assessed, #137 overall, Grade A, LFGTME Rolodex. 44+ teardowns completed, ${PUBLIC_TEARDOWNS.length} independent teardowns published on the site from public material. 368 tests across five public GTM proof repositories, dummy data labelled dummy. 8 published GTM articles.
+- Proof: Our lead GTM engineer ranked in the top 4% of 3,392 GTM engineers assessed, #137 overall, Grade A, LFGTME Rolodex. 65+ teardowns completed, ${PUBLIC_TEARDOWNS.length} independent teardowns published on the site from public material. 368 tests across five public GTM proof repositories, dummy data labelled dummy. 8 published GTM articles.
 
 ## Offerings and pricing
 Only the Diagnostic carries a published numeric price. Every other offering is scoped and priced after a fit check. Do not quote any other price for Strata.
