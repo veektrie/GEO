@@ -72,7 +72,7 @@ export const PRIVATE_TEARDOWN_LABEL = 'Private teardown, redacted'
 /**
  * Private ledger total. Only the redacted entries below open as pages.
  * Recount 30 Dec 2026: 29 through 28 Dec plus 15 sent 29 Dec plus 21 sent 30 Dec, all delivered, zero bounces.
- * Headline claim stays 44+ as directed, a true floor under the exact ledger.
+ * Headline claim is 65+ as directed 30 Dec 2026, matching the exact private ledger floor.
  */
 export const PRIVATE_TEARDOWN_COUNT = 65
 
