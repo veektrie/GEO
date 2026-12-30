@@ -62,7 +62,7 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
     await mobileCtx.close()
   })
 
-  test('renders the library with 10 named cards, a 10 / 29 ledger and 9 private rows', async ({ browser }) => {
+  test('renders the library with 10 named cards, a 10 / 44 ledger and 9 private rows', async ({ browser }) => {
     for (const vp of [
       { width: 1280, height: 900, name: 'desktop' },
       { width: 390, height: 844, name: 'mobile' },
@@ -79,7 +79,7 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
       expect(await page.locator('main article h3').allInnerTexts()).toEqual(
         PUBLIC_TEARDOWNS.map((t) => t.companyName)
       )
-      expect(await page.locator('main dl dd').allInnerTexts()).toEqual(['10', '29'])
+      expect(await page.locator('main dl dd').allInnerTexts()).toEqual(['10', '44'])
       await expect(page.locator('#private li a')).toHaveCount(PRIVATE_TEARDOWNS.length)
       for (const t of PUBLIC_TEARDOWNS) {
         await expect(page.locator(`main article a[href="/teardowns/${t.slug}"]`)).toHaveCount(1)
