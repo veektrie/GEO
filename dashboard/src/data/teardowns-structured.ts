@@ -69,8 +69,11 @@ export interface StructuredTeardown {
 export const TEARDOWN_LABEL = 'Independent teardown'
 export const PRIVATE_TEARDOWN_LABEL = 'Private teardown, redacted'
 
-/** Private ledger total. Only the redacted entries below open as pages. */
-export const PRIVATE_TEARDOWN_COUNT = 29
+/**
+ * Private ledger total. Only the redacted entries below open as pages.
+ * Updated 30 Dec 2026: 29 through 28 Dec plus 15 sent 29 Dec.
+ */
+export const PRIVATE_TEARDOWN_COUNT = 44
 
 const STRUCTURED: Record<string, StructuredTeardown> = {
   heatmap: {
