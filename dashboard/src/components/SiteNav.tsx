@@ -403,7 +403,7 @@ export default function SiteNav(_props: SiteNavProps) {
             <aside className={styles.startPanel}>
               <p className={`${styles.label} ${styles.startLabel}`}>START HERE</p>
               <h2>
-                65+ teardowns. <em>Yours next.</em>
+                150+ teardowns. <em>Yours next.</em>
               </h2>
               <p>
                 We name where pipeline leaks, in priority order. Then your
@@ -520,7 +520,7 @@ export default function SiteNav(_props: SiteNavProps) {
 
           <div className={styles.mobileFoot}>
             <p>
-              <strong>65+ teardowns.</strong> Then your call.
+              <strong>150+ teardowns.</strong> Then your call.
             </p>
             <Link
               href="/#diagnostic-form"

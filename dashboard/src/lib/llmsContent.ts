@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/seo'
 /**
  * Single source for /llms.txt (concise, curated) and /llms-full.txt (complete).
  * Counts come from the teardown ledger constants so the two files cannot drift.
- * Rules held here: 65+ headline, exact 10 named and 65 private ledger,
+ * Rules held here: 150+ headline, exact 10 named and 150 private ledger,
  * Diagnostic $3,000 is the only numeric Strata price, other offerings are
  * scoped wording with no numbers, teardowns are Independent teardowns from
  * public material and are never presented as paid client case studies.
@@ -26,7 +26,7 @@ Base URL: ${SITE_URL}/
 - Markets: B2B SaaS, fintech and payments
 - Stack: Clay, Apollo, LinkedIn Sales Navigator, Smartlead, Instantly, HubSpot, Salesforce, n8n, Zapier, REST APIs, Python, JavaScript, GA4, Microsoft Clarity
 - Contact: sales@aeostrata.com for engagements, help@aeostrata.com for support
-- Proof: Our lead GTM engineer ranked in the top 4% of 3,392 GTM engineers assessed, #137 overall, Grade A, LFGTME Rolodex. 65+ teardowns completed, ${PUBLIC_TEARDOWNS.length} independent teardowns published on the site from public material. 368 tests across five public GTM proof repositories, dummy data labelled dummy. 8 published GTM articles.
+- Proof: Our lead GTM engineer ranked in the top 4% of 3,392 GTM engineers assessed, #137 overall, Grade A, LFGTME Rolodex. 150+ teardowns completed, ${PUBLIC_TEARDOWNS.length} independent teardowns published on the site from public material. 368 tests across five public GTM proof repositories, dummy data labelled dummy. 8 published GTM articles.
 - Teardown ledger: ${PUBLIC_TEARDOWNS.length} named public Independent teardowns and ${PRIVATE_TEARDOWN_COUNT} private teardowns counted by sector only. A further ${PRIVATE_TEARDOWN_COUNT} teardowns are private and counted by sector only. Published teardowns are labelled Independent teardown, use public material only, and are not client work or client case studies. A company name or logo on a teardown page does not imply endorsement or a client relationship.
 
 ## Offerings and pricing

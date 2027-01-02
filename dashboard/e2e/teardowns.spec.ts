@@ -62,7 +62,7 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
     await mobileCtx.close()
   })
 
-  test('renders the library with 10 named cards, a 10 / 65 ledger and 65 private rows', async ({ browser }) => {
+  test('renders the library with 10 named cards, a 10 / 150 ledger and 150 private rows', async ({ browser }) => {
     for (const vp of [
       { width: 1280, height: 900, name: 'desktop' },
       { width: 390, height: 844, name: 'mobile' },
@@ -252,7 +252,7 @@ test.describe('Tranche 4 & 8: Teardowns, Proof Redirect, Responsive & Integrity 
     const llmsText = await llmsRes.text()
     expect(llmsText).toContain('# Strata: Signal-Based Outbound GTM Engineering')
     expect(llmsText).toContain('Brand: Strata')
-    expect(llmsText).toContain('65+ teardowns completed')
+    expect(llmsText).toContain('150+ teardowns completed')
     expect(llmsText).toContain(`${PUBLIC_TEARDOWNS.length} independent teardowns published`)
     expect(llmsText).toContain(`A further ${PRIVATE_TEARDOWN_COUNT} teardowns are private`)
     expect(llmsText).toContain('/teardowns/act101-ai')
