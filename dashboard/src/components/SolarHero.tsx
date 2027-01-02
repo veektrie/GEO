@@ -62,7 +62,7 @@ export default function SolarHero({ onOpenDiagnostic }: SolarHeroProps) {
               Request a GTM teardown
             </a>
             <Link href="/teardowns" className={styles.secondary}>
-              See 65+ teardowns
+              See 150+ teardowns
             </Link>
           </div>
         </div>

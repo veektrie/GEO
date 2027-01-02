@@ -71,10 +71,10 @@ export const PRIVATE_TEARDOWN_LABEL = 'Private teardown, redacted'
 
 /**
  * Private ledger total. Only the redacted entries below open as pages.
- * Recount 30 Dec 2026: 29 through 28 Dec plus 15 sent 29 Dec plus 21 sent 30 Dec, all delivered, zero bounces.
- * Headline claim is 65+ as directed 30 Dec 2026, matching the exact private ledger floor.
+ * Recount 2 Jan 2027: 65 through 30 Dec 2026 plus 7 sent 31 Dec plus 39 delivered 1 Jan plus 39 delivered 2 Jan, hard bounces excluded.
+ * Headline claim is 150+, the private total with a plus sign, matching the exact private ledger floor.
  */
-export const PRIVATE_TEARDOWN_COUNT = 65
+export const PRIVATE_TEARDOWN_COUNT = 150
 
 const STRUCTURED: Record<string, StructuredTeardown> = {
   heatmap: {
@@ -675,7 +675,7 @@ export function getPrivateTeardown(sectorSlug: string): PrivateTeardown | undefi
 
 /**
  * Summary-only private rows: sector and bottleneck, no detail page.
- * With the nine redacted detail entries above, all 65 private teardowns
+ * With the nine redacted detail entries above, all 150 private teardowns
  * are displayed by sector. No names, logos, recipients, metrics, dates
  * or geography.
  */
@@ -741,4 +741,89 @@ export const PRIVATE_SUMMARY_ROWS: PrivateSummaryRow[] = [
   { sector: "Ad signal and customer data infrastructure", bottleneck: "Partner referrals and inbound interest may leak if accounts are not qualified by spend, signal breakage, and stack." },
   { sector: "Stablecoin payment infrastructure", bottleneck: "Each corridor needs its own first buyer and partner qualification, or unlike buyers end up in one pipeline." },
   { sector: "Insurance loss control software", bottleneck: "Clearest proof is one carrier in property. How far it travels to other lines is the test." },
+  { sector: "Website and advertising experimentation", bottleneck: "Growth leaders may stall at paid rollout because which segment reaches it fastest is not clear." },
+  { sector: "AI software development platform", bottleneck: "Engineering leaders may stall at enterprise rollout because public proof may not show review effort or merge outcomes." },
+  { sector: "AI code review and governance", bottleneck: "Partner-led interest may stall at qualification if it enters without an engineering sponsor." },
+  { sector: "Financial operations for clinical research", bottleneck: "Site network leaders may stall at the first scoped rollout because trust, scope and price land in one decision." },
+  { sector: "AI brand management", bottleneck: "Brand and agency leaders may stall at choosing a first paid entry because several buyer types share one offer without one named starting outcome." },
+  { sector: "Governed AI agents for regulated enterprises", bottleneck: "Regulated enterprise buyers may stall at first production sign-off because each new use case may restart risk review." },
+  { sector: "AI voice agents for small service businesses", bottleneck: "Owners may stall between signup and the first booked job if assisted onboarding sits behind a higher tier." },
+  { sector: "AI content detection", bottleneck: "Institutional buyers may stall at paid rollout because each segment may face a different trust and procurement check." },
+  { sector: "Outcome-priced customer experience agents", bottleneck: "Enterprise customer experience leaders may stall at first paid deployment because the billable outcome, baseline and expansion rule may not be visible." },
+  { sector: "Vision AI for heavy industry operations", bottleneck: "Plant and operations leaders may stall at pilot approval because no first industry and use case pairing is named." },
+  { sector: "Healthcare billing and collections automation", bottleneck: "Healthcare operators may stall at rollout to further sites because each specialty may bring its own software and rules." },
+  { sector: "Enterprise AI transformation services", bottleneck: "Enterprise leaders may stall at choosing a first scoped engagement because no first industry wedge is named." },
+  { sector: "AI relationship management for financial services", bottleneck: "Financial services leaders may stall at first paid deployment because one proof claim may cover several customer journeys." },
+  { sector: "Payee verification for payments", bottleneck: "Bank and payment provider leaders may stall at sponsor approval because several buyer types and deadline triggers carry equal weight." },
+  { sector: "Self-controlled AI infrastructure", bottleneck: "Early technical users may stall at joining the first cohort because individual and team use carry equal weight and no first group is named." },
+  { sector: "Custom enterprise AI deployment", bottleneck: "Enterprise leaders may stall at first production because each custom deployment may reuse too little of the last one." },
+  { sector: "Tender management software", bottleneck: "Capacity proof is clear. Win proof by sector is not, so demo to paid may stall. Hypothesis to test." },
+  { sector: "AI customer experience agents", bottleneck: "Named enterprise proof holds. The first use case may not be bounded before annual commitment is priced. Hypothesis to test." },
+  { sector: "Core banking platform", bottleneck: "A named design partner holds. Peer banks may wait to see live traffic before committing to a core migration. Hypothesis to test." },
+  { sector: "Engineering workflow agents", bottleneck: "Named teams and a clear offer hold. Which first job earns trust fastest, by team size, is not ranked, so pilot expansion may stall. Hypothesis to test." },
+  { sector: "AI visibility for brands", bottleneck: "Thesis and research hold. No public customer result was found, so larger brands may stall before enterprise approval. Hypothesis to test." },
+  { sector: "Embedded capital and finance", bottleneck: "Named brands and a clear capital offer hold. Which platform type should start first is not named, so partners may stall picturing a first pilot. Hypothesis to test." },
+  { sector: "Testing environments for AI agents", bottleneck: "Safe, resettable environments hold. Several use cases point to different owners, so agent teams may stall choosing a paid path. Hypothesis to test." },
+  { sector: "AI agents for people operations", bottleneck: "Named enterprise proof holds. Whether proof, price or compliance slows deployment is unclear, so deals may stall before full rollout. Hypothesis to test." },
+  { sector: "AI customer operations for financial services", bottleneck: "Named finance proof holds. Several bank types and first use cases at once may stall buyers before a first proposal. Hypothesis to test." },
+  { sector: "AI ad creative for commerce brands", bottleneck: "Named brands and clear bands hold. How fast a brand in a category reaches a first winning ad is not shown, so demo to paid may stall. Hypothesis to test." },
+  { sector: "Point of sale and payments for operators", bottleneck: "One platform across point of sale, payments and ordering holds. A quoted switch may need operations, finance and owner sign off, so pilots may stall. Hypothesis to test." },
+  { sector: "Embedded small business financing", bottleneck: "Regulated, partner led lending holds. Signed partners may stall before going live if integration, offer and credit checks have no single owner. Hypothesis to test." },
+  { sector: "AI search visibility for agencies", bottleneck: "Named brands and agencies hold. Pitch value may land before monthly client reporting value, so agency trials may stall before paid. Hypothesis to test." },
+  { sector: "AI agents for finance operations", bottleneck: "Agents working inside existing finance systems hold. Which first workflow to scope, and the effort involved, may blur, so demo to pilot may stall. Hypothesis to test." },
+  { sector: "Loan origination for credit unions", bottleneck: "Named outcomes and a clear transition offer hold. Core fit and conversion risk may still bind at the switch decision. Hypothesis to test." },
+  { sector: "Investment access platform", bottleneck: "Qualified investors may stall between eligibility and first allocation if verification asks for trust before live deal value is visible." },
+  { sector: "AI model access infrastructure", bottleneck: "Platform teams may stall between open source use and a paid licence if the governance trigger is visible inside accounts before it is visible to sales." },
+  { sector: "Healthcare logistics automation", bottleneck: "Logistics leaders may stall between demo and rollout if autonomous action needs segment specific proof of action, override, and result." },
+  { sector: "Buyer research for product marketing", bottleneck: "Product marketing leaders may stall between trial and paid rollout if the trial passes without a live decision to test buyer evidence on." },
+  { sector: "Business finance and treasury platform", bottleneck: "Finance leaders may stall at the paid plan if several entry jobs compete and the next tier has no public price anchor." },
+  { sector: "Currency and treasury platform", bottleneck: "Mid-market finance teams may stall in procurement if direct and bank routes enter with different owners and proof needs." },
+  { sector: "AI training data curation", bottleneck: "Model teams may stall before first paid deployment if proof waits on a finished training run." },
+  { sector: "Data query infrastructure", bottleneck: "Enterprise data teams may stall at enterprise pricing if production cost is hard to forecast at scale." },
+  { sector: "Hospital workforce operations", bottleneck: "Health systems may stall at wider rollout if nursing and operations owners need separate proof for each service line." },
+  { sector: "Commerce platform data", bottleneck: "New enterprise buyers may stall at the first paid market if they are asked to sign before they can see coverage history for that market." },
+  { sector: "Fraud prevention for financial institutions", bottleneck: "Bank buyers may stall at pilot approval if public proof comes from another setting and does not yet show payments stopped or wrongly flagged." },
+  { sector: "Law firm workflow software", bottleneck: "Larger law firms may stall between pilot and annual contract if users feel the value while someone else must approve the commitment." },
+  { sector: "AI customer support for consumer brands", bottleneck: "Consumer brands may stall at a scoped pilot if the clearest public result is a cost cut rather than resolution proof for their own ticket types." },
+  { sector: "Specialty care operations", bottleneck: "Community practices may stall at programme approval if visible proof comes from leading centres rather than practices with similar referral flow and economics." },
+  { sector: "Pharmacy inventory trading", bottleneck: "Larger pharmacy operators may stall at the first trade if a single location can join easily but a group needs internal sign-off before trading." },
+  { sector: "Industrial spare parts and maintenance software", bottleneck: "Rollout proof may not yet price the multi-plant business case by sector. Whether savings and uptime evidence transfers between sectors is the test." },
+  { sector: "Commerce infrastructure for AI agents", bottleneck: "Channel reach may be broad, but category-level conversion proof may be hard for merchants to see before paid rollout." },
+  { sector: "Agentic AI platform for technical organisations", bottleneck: "Proof may span many segments and deployment paths without showing which segment converts from pilot to annual deployment fastest." },
+  { sector: "Account-to-account payments infrastructure", bottleneck: "Business payments proof may not answer the bank review and corridor proof regulated institutions need before a first cross-border corridor." },
+  { sector: "Housing finance platform", bottleneck: "New partners may stall before a first disbursal if different partner types need different activation proof." },
+  { sector: "Agentic customer growth for consumer brands", bottleneck: "Proof concentrated in one segment may not transfer by vertical, so pilot approval may need its own evidence." },
+  { sector: "Embedded finance platform", bottleneck: "Signed clients may stall between signing and a live program where partner bank approval and compliance proof sit between the two." },
+  { sector: "Compliance software for bank operations", bottleneck: "A convincing demo may not show that a buyer's own compliance team can approve the workflow, so signoff may be where deals stall." },
+  { sector: "AI software for financial services", bottleneck: "Proof from a first deployment may not carry to a second use case where budget owners differ." },
+  { sector: "AI agents for operations teams", bottleneck: "Teams may know the price of a usage unit but not how many units a finished job will use, which may stall paid team rollout." },
+  { sector: "AI distribution for insurance", bottleneck: "A launched AI app may not earn a scaled budget until its quote quality and bind rate can be compared with existing channels." },
+  { sector: "Certification and audit software", bottleneck: "Auditor interest may not show that AI-assisted findings will stand up to accreditation review, so paid pilots may stall." },
+  { sector: "Spreadsheet AI analyst for professional services", bottleneck: "Firmwide rollout may stall where each firm needs its own methodology, security review, and sponsor before analysts can rely on the tool." },
+  { sector: "Real estate deal modelling software", bottleneck: "Analyst trials may stall before team adoption if the approver lacks firm-level proof for live deals." },
+  { sector: "Fraud and risk software for financial institutions", bottleneck: "Pilots may stall before production if risk, compliance, and integration approval take longer than proving the investigation gain." },
+  { sector: "Agent traffic analytics for developer tools", bottleneck: "Demos may stall before paid use if the budget owner is unclear while the value of agent traffic is still being proved." },
+  { sector: "Revenue planning and operations software", bottleneck: "Wider platform adoption may stall when each entry product keeps its own buyer and proof." },
+  { sector: "Restaurant guest communications software", bottleneck: "First locations may not convert into group rollout if proof does not show how adoption varies by group size and existing systems." },
+  { sector: "Payments fraud and chargeback software", bottleneck: "Enterprise commerce deals may stall after data review if baseline proof by vertical and volume is not shown." },
+  { sector: "Creator campaign distribution", bottleneck: "First campaigns may not lead to repeat campaigns if reach proof is not matched by buyer outcomes by vertical." },
+  { sector: "Enterprise procurement automation", bottleneck: "Procurement interest may stall before approved deployment if broad proof does not name the first approval path." },
+  { sector: "AI model access for committed volume", bottleneck: "Self-serve usage may stall before committed volume if discount-led proof does not answer reliability and procurement checks." },
+  { sector: "Talent data APIs for HR technology", bottleneck: "Expansion into matching may stall if parsing proof does not show matching outcomes by customer segment and existing systems." },
+  { sector: "Warehouse robotics coordination software", bottleneck: "A second workflow may stall if proof from the first workflow does not answer the owner and success measure for each new use." },
+  { sector: "Insurance underwriting and core software", bottleneck: "Expansion beyond underwriting may stall if existing proof does not answer migration risk by line of business." },
+  { sector: "B2B company and people data APIs", bottleneck: "Evaluations may stall before production volume if broad coverage proof is not matched by outcome proof for each workflow." },
+  { sector: "Interactive demo software", bottleneck: "Teams may stall between trial and paid rollout if demo engagement is easier to show than qualified meetings by use case." },
+  { sector: "Field sales software", bottleneck: "Teams may stall after a first event pilot if outcome proof by event type and team size is hard to find." },
+  { sector: "Advertising audience and measurement software", bottleneck: "Brands may stall between pilot and wider rollout if causal lift proof by customer segment is hard to find." },
+  { sector: "Enterprise AI agents", bottleneck: "Function leaders may stall between a first workflow and paid expansion if each function needs its own proof." },
+  { sector: "Healthcare operations automation", bottleneck: "Operations leaders may stall between a first voice workflow and wider rollout if activity volume does not show which workflow saves their team time." },
+  { sector: "Cross-border payments for small firms", bottleneck: "Finance leads may stall between a first payment route trial and repeat volume if speed claims do not show which route works for their payments." },
+  { sector: "Business onboarding and underwriting software", bottleneck: "Risk leaders may stall between a demo and a live onboarding flow if many products and segments each need their own proof." },
+  { sector: "Property data and seller signals", bottleneck: "Buyers may stall between a first signal list and a paid subscription if seller intent proof differs by buyer segment." },
+  { sector: "Customer experience operations", bottleneck: "Customer experience heads may stall between pilot and full rollout if implementation capacity is spread across many industries and use cases." },
+  { sector: "Developer email infrastructure", bottleneck: "Platform teams may stall between self-serve use and an enterprise agreement if developer proof does not answer security, retention, and deliverability review." },
+  { sector: "Consumer and audience intelligence", bottleneck: "Brand and agency teams may stall when expanding from one entry product to a wider platform if each product area keeps its own buyer and proof." },
+  { sector: "Employee benefits administration", bottleneck: "HR leaders may stall at consolidating benefits on one platform if lifestyle benefit proof does not answer pre-tax administration and migration risk." },
+  { sector: "AI search visibility software", bottleneck: "Marketing leaders may stall between self-serve tracking and an enterprise agreement if visibility proof does not yet show revenue outcomes in their category." },
 ]

@@ -181,7 +181,7 @@ export const MASTER_FAQS: FAQItem[] = [
     id: "does-strata-publish-client-work-or-proof",
     category: "teardown-engagements",
     question: "Does Strata publish client work or proof?",
-    answer: "We publish systems, articles and labelled dummy artefacts that show logic without exposing client data. Published teardowns are labelled independent teardowns and use public material only. Honest proof beats inflated proof, and client names appear only with consent. What you can inspect today: 65+ teardowns completed, with 10 independent teardowns published, 368 tests across five public proof repos, and eight published GTM articles.",
+    answer: "We publish systems, articles and labelled dummy artefacts that show logic without exposing client data. Published teardowns are labelled independent teardowns and use public material only. Honest proof beats inflated proof, and client names appear only with consent. What you can inspect today: 150+ teardowns completed, with 10 independent teardowns published, 368 tests across five public proof repos, and eight published GTM articles.",
     keywords: ["does", "strata", "publish", "client", "work"],
   },
   {

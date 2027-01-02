@@ -39,7 +39,7 @@ export default function PricingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(LD_PRICING) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd([{ name: 'Pricing', path: '/pricing' }])) }} />
       <Hero title="Start with the leak." slab="Pay for the system." cta="Start with the teardown"
-        sub={<>Five ways in, one order that makes sense. <strong>65+ teardowns</strong> come first, because pricing a build before naming the leak is guessing with a bigger invoice.</>} />
+        sub={<>Five ways in, one order that makes sense. <strong>150+ teardowns</strong> come first, because pricing a build before naming the leak is guessing with a bigger invoice.</>} />
       <section className={styles.innerTight}>
         <Rows rows={[
           { num: '01', title: 'GTM Teardown', body: 'Written findings on where pipeline leaks: accounts, data, sending, replies, CRM. The entry point for every engagement.', right: <Price value="Scoped first" sub="after fit check" /> },
