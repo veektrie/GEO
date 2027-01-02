@@ -1,0 +1,5 @@
+name: "video_generation"
+title: "Video Generation"
+description: "Plan, generate, edit and QC short-form generated and code-first videos with locked characters, exact dialogue, brand captions and honest failure handling. Use for UGC, reels, explainers and avatar videos."
+category: "Work and knowledge"
+include_in_prompt: true
